@@ -60,8 +60,8 @@ const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badg
   spaces: [
     // Above each wheel, the same on every car.
     ...(['left', 'right'] as const).flatMap((panel): Space[] => [
-      { kind: 'tyre', panel, at: [1.5, 0.765], width: 0.4, height: 0.07 },
-      { kind: 'tyre', panel, at: [-1.25, 0.81], width: 0.4, height: 0.07 },
+      { kind: 'tyre', panel, at: [1.5, 0.752], width: 0.4, height: 0.07 },
+      { kind: 'tyre', panel, at: [-1.25, 0.785], width: 0.4, height: 0.07 },
     ]),
     // On the corners of the bumpers. Where exactly depends on the lights.
     ...both((s): Space => ({ kind: 'oil', panel: 'front', at: [s * oil.front[0], oil.front[1]], width: 0.22, height: 0.11 })),
@@ -72,15 +72,15 @@ const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badg
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
     livery: { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
-    door: [0.79, 0.56, 0.04],
-    lean: -0.13,
-    roof: [0, 1.139, -0.6],
+    door: [0.864, 0.56, 0.1],
+    lean: -0.08,
+    roof: [0, 1.146, -0.3],
     slope: 0,
     badge: [
-      { center: [0, 0.4, 2.44], normal: [0, -0.2, 1], width: 0.22, height: 0.182 },
-      { center: [0, 0.65, -2.198], normal: [0, 0, -1], width: 0.16, height: 0.132 },
+      { center: [0, 0.445, 2.452], normal: [0, 0, 1], width: 0.22, height: 0.182 },
+      { center: [0, 0.62, -2.2], normal: [0, 0, -1], width: 0.16, height: 0.132 },
     ],
-    oil: { front: [0.7, 0.4], rear: [0.68, 0.63] },
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.59] },
   }),
   car('lamborghini', 'Lamborghini', {
     livery: { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },

@@ -29,6 +29,8 @@ export const MATERIALS = {
   Accent: { color: '#d3161c', roughness: 0.45 },
   Headlight: { color: '#fff7df', roughness: 0.2 },
   Taillight: { color: '#ff2b2b', roughness: 0.3 },
+  /** The series' strip across the windscreen. Only in the files of cars that have one. */
+  Strip: { color: '#f2f1ec', roughness: 0.5 },
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 
@@ -222,7 +224,8 @@ export interface Node {
 
 /** One root node with the parts under it; one primitive per material; flat normals; no UVs. */
 export function writeGlb(name: string, parts: Node[]): Buffer {
-  const mats = Object.keys(MATERIALS) as Mat[];
+  const strip = parts.some(({ mesh }) => mesh.tris.some((t) => t.mat === 'Strip'));
+  const mats = (Object.keys(MATERIALS) as Mat[]).filter((mat) => mat !== 'Strip' || strip);
   const chunks: Buffer[] = [];
   let length = 0;
   const bufferViews: object[] = [];

@@ -13,14 +13,17 @@ import { FLOOR, FRONT, REAR, SIZE } from './chassis';
 
 /** The outside of the arches is one flat plane that leans in a little. */
 const plane = (y: number) => 0.974 - 0.02 * Math.max(0, y - 0.3);
-/** The arch opens at the front bottom, goes over the tyre and stops here, as an angle, so that the tyre shows behind. */
-const CUT = 2.55;
+/** The front arch stops here behind the wheel, as an angle: the air comes out through a black gap. The rear one goes all the way round. */
+const CUT = 2.72;
 
-/** The top edge of the car's side: [z, y] over each arch, and where the arch's tail ends. */
-const FRONT_EDGE: Line = [[1.93, 0.765], [1.76, 0.838], [1.5, 0.85], [1.22, 0.846], [1.0, 0.815]];
-const FRONT_TAIL: Pt = [1.02, 0.6];
-const REAR_EDGE: Line = [[-0.74, 0.845], [-0.94, 0.888], [-1.25, 0.892], [-1.5, 0.885], [-1.76, 0.835]];
-const REAR_TAIL: Pt = [-1.75, 0.6];
+/** The top edge of the car's side: [z, y] over each arch, and where the front arch ends. The arches stand only just above the tyres. */
+const FRONT_EDGE: Line = [[1.93, 0.7], [1.76, 0.765], [1.62, 0.793], [1.3, 0.794], [1.04, 0.755]];
+const FRONT_TAIL: Pt = [1.06, 0.46];
+const REAR_EDGE: Line = [[-0.74, 0.765], [-0.95, 0.812], [-1.2, 0.828], [-1.5, 0.823], [-1.93, 0.782]];
+/** Where the paint stops and the black floor begins, along the doors. */
+const HEM = 0.35;
+/** How far in the wheel wells go: just past the tyre, so that they stay under a low bonnet. */
+const WELL = 0.63;
 
 /** Across the car, from the nose or tail inwards: bottom, lip, middle, edge, and the top where the bonnet or deck begins. */
 export type End = [P, P, P, P, P];
@@ -28,13 +31,11 @@ export type End = [P, P, P, P, P];
 export interface ShellSpec {
   /** Over the top of the car: the crest of the wings, the edge of bonnet and cabin, the middle. */
   lines: Record<'crestX' | 'crestY' | 'innerX' | 'innerY' | 'middleY', Line>;
-  /** The door: how far out its top edge stands and how high, and how far the skin below it is carved in. */
-  door: { x: Line; y: Line; waist: number };
-  /** Bumper columns from the middle of the car out to the corner, which the arches or the shared corner close. */
+  /** The door: how far out it stands at its top edge and at its hem, and how high the top edge is. */
+  door: { x: Line; y: Line; hem: number };
+  /** Bumper columns from the middle of the car out to the corner. */
   nose: End[];
   tail: End[];
-  /** The tail's corner behind the rear wheel. */
-  corner: number;
   roof: [z: number, x: number, y: number, middle: number][];
   screen: { foot: P[]; pillar: number };
   hidden: [from: number, to: number];
@@ -61,79 +62,72 @@ export class Shell {
       for (const t of [[a[i - 1], b[i - 1], b[i]], [a[i - 1], b[i], a[i]]] as [P, P, P][]) this.m.tri(mat, ...t, { dir: normalOf(t) });
   }
 
-  /** A square arch: a flat side with the wheel's opening in it, and the well behind. */
-  private arch({ z: cz, radius, arch: r }: typeof FRONT, front: P[], edge: Line, tail: Pt) {
+  /** A square arch: a flat side with the wheel's opening in it, and the well behind. `back` goes down from its top edge. */
+  private arch({ z: cz, radius, arch: r }: typeof FRONT, front: P[], edge: Line, back: Pt[], open: boolean) {
     const { m, near } = this;
     const steps = near ? 14 : 5;
     const start = Math.asin((FLOOR + 0.02 - radius) / r);
+    const stop = open ? CUT : Math.PI - start;
     const lip = Array.from({ length: steps + 1 }, (_, k): Pt => {
-      const a = start + ((CUT - start) * k) / steps;
+      const a = start + ((stop - start) * k) / steps;
       return [cz + r * Math.cos(a), radius + r * Math.sin(a)];
     });
-    const outline: Pt[] = [...front.map(([, y, z]): Pt => [z, y]), ...edge.slice(1), tail, ...[...lip].reverse()];
+    const outline: Pt[] = [...front.map(([, y, z]): Pt => [z, y]), ...edge.slice(1), ...back, ...[...lip].reverse()];
     const on = ([z, y]: Pt): P => [plane(y), y, z];
     const shape = outline.map(([z, y]) => new THREE.Vector2(z, y));
     for (const t of THREE.ShapeUtils.triangulateShape(shape, [])) m.face('Paint', t.map((i) => on(outline[i])), { dir: [1, 0, 0] });
-    // The well: round the tyre, then back under the arch's tail.
-    const inside: Pt[] = [...lip, tail];
+    // The well: round the tyre and, on an open arch, back under its tail.
+    const inside: Pt[] = open ? [...lip, back[back.length - 1]] : lip;
     for (let i = 1; i < inside.length; i++) {
       const [p, q] = [on(inside[i - 1]), on(inside[i])];
-      const deep = ([, y, z]: P): P => [0.52, y, z];
+      const deep = ([, y, z]: P): P => [WELL, y, z];
       const mid = mix(p, q, 0.5);
-      // A bright edge shows how thick the arch is.
+      const dir: P = [0, radius - mid[1], cz - mid[2]];
+      // The edge shows how thick the arch is.
       const [p1, q1] = near ? [p, q].map((v): P => [v[0] - 0.03, v[1], v[2]]) : [p, q];
-      if (near) m.face('Trim', [p, q, q1, p1], { dir: [0, radius - mid[1], cz - mid[2]] });
-      m.face('Dark', [p1, q1, deep(q), deep(p)], { dir: [0, radius - mid[1], cz - mid[2]] });
+      if (near) m.face('Trim', [p, q, q1, p1], { dir });
+      m.face('Dark', [p1, q1, deep(q), deep(p)], { dir });
     }
-    const under = this.line.innerY(cz) - 0.03;
-    m.face('Dark', [[0.52, FLOOR, cz + r], [0.52, under - 0.03, cz + r], [0.52, under, cz - r - 0.12], [0.52, FLOOR, cz - r - 0.12]], { dir: [1, 0, 0] });
+    m.face('Dark', [[WELL, FLOOR, cz + r], [WELL, 0.66, cz + r], [WELL, 0.7, cz - r - 0.12], [WELL, FLOOR, cz - r - 0.12]], { dir: [1, 0, 0] });
   }
 
   private body() {
     const { m, near, spec, line } = this;
     const every = <T>(a: T[]) => (near ? a : a.filter((_, i) => i % 2 === 0));
+    const flat = (z: number, ys: number[]): P[] => ys.map((y) => [plane(y), y, z]);
 
     // The sides, from the front. The corner of the nose stands at the front of the arch.
     const [f0] = FRONT_EDGE;
-    const noseCorner: P[] = [0.075, 0.2, 0.42, f0[1]].map((y): P => [plane(y), y, f0[0]]);
-    this.arch(FRONT, noseCorner, FRONT_EDGE, FRONT_TAIL);
+    const noseCorner = flat(f0[0], [0.075, 0.22, 0.42, f0[1]]);
+    this.arch(FRONT, noseCorner, FRONT_EDGE, [FRONT_TAIL], true);
 
     const [doorX, doorY] = [along(spec.door.x), along(spec.door.y)];
-    /** The side between the wheels: a flat door, carved in towards the waist, over a sill that stands out as a shelf. */
-    const side = (zs: number[]): P[] => {
-      const [b, f, h, w, u, e] = zs;
-      const x = doorX(e);
-      // One flat face from the waist up, for the number.
-      const lean = spec.door.waist + 0.025 + ((x - spec.door.waist - 0.025) * 0.18) / (doorY(e) - 0.42);
-      return [[0.955, 0.1, b], [0.95, 0.165, f], [spec.door.waist, 0.27, h], [spec.door.waist + 0.025, 0.42, w], [lean, 0.6, u], [x, doorY(e), e]];
-    };
-    const doors = [side([0.8, 0.8, 0.8, 0.86, 0.97, 0.985]), ...(near ? [0.55, 0.1, -0.3] : [0.1]).map((z) => side(Array(6).fill(z))), side([-0.56, -0.56, -0.58, -0.59, -0.6, -0.6])];
-    for (let i = 1; i < doors.length; i++) this.strip(doors[i - 1], doors[i]);
+    const { hem } = spec.door;
+    /** The side between the wheels, bottom to top: the black floor's edge, its shelf, the step up to the hem, and one flat door. */
+    const side = (low: number, high: number): P[] => [[0.955, 0.075, low], [0.95, 0.2, low], [hem - 0.05, 0.235, low], [hem - 0.02, HEM - 0.002, low], [hem, HEM, low], [doorX(high), doorY(high), high]];
+    const doors = [side(0.93, 1.02), ...(near ? [0.2] : []).map((z) => side(z, z)), side(-0.58, -0.58)];
     const [r0] = REAR_EDGE;
-    const ramp: P[] = [0.1, 0.165, 0.27, 0.42, 0.6, r0[1]].map((y): P => [plane(y), y, r0[0]]);
-    this.strip(doors[doors.length - 1], ramp);
-    this.arch(REAR, ramp, REAR_EDGE, REAR_TAIL);
-    // The channel behind the front wheel, from the well out to the door, and the back of the arch above it.
-    const first = doors[0];
-    this.strip(first.map(([, y]): P => [0.52, y, 1.14]), first, 'Trim');
-    const back = (top: Pt, low: Pt, [x, y, z]: P) => m.face('Dark', [[plane(top[1]), top[1], top[0]], [plane(low[1]), low[1], low[0]], [x, low[1], z], [x, y, z]], { dir: [0, 0, -1] });
+    const ramp = flat(r0[0], [0.075, 0.2, 0.235, HEM - 0.002, HEM, r0[1]]);
+    const between = [...doors, ramp];
+    for (let i = 1; i < between.length; i++) {
+      this.strip(between[i - 1].slice(0, 4), between[i].slice(0, 4), 'Trim');
+      this.strip(between[i - 1].slice(4), between[i].slice(4));
+    }
+    const tailCorner = flat(-1.93, [0.13, 0.42, 0.64, REAR_EDGE[REAR_EDGE.length - 1][1]]);
+    this.arch(REAR, ramp, REAR_EDGE, [...tailCorner].reverse().slice(1).map(([, y, z]): Pt => [z, y]), false);
+    // Behind the front wheel: from the well out to the door, and the back of the arch.
+    const [first] = doors;
+    this.strip(first.map(([, y]): P => [WELL, y, 1.13]), first, 'Dark');
     const lastF = FRONT_EDGE[FRONT_EDGE.length - 1];
-    back(lastF, FRONT_TAIL, first[5]);
-
-    // Behind the rear wheel the car is narrower again.
-    const c = spec.corner;
-    const lastR = REAR_EDGE[REAR_EDGE.length - 1];
-    const corner: P[] = [[c, 0.3, -1.86], [c, 0.42, -1.84], [c, 0.6, -1.775], [c, lastR[1] - 0.004, -1.775]];
-    back(lastR, REAR_TAIL, corner[3]);
-    this.strip(corner.map(([, y]): P => [0.52, y, -1.62]), corner, 'Dark');
+    m.face('Dark', [[plane(lastF[1]), lastF[1], lastF[0]], [plane(FRONT_TAIL[1]), FRONT_TAIL[1], FRONT_TAIL[0]], [hem, FRONT_TAIL[1], first[4][2] + 0.03], first[5]], { dir: [0, 0, -1] });
 
     // The nose and the tail.
     const [nose, tail] = [every(spec.nose), every(spec.tail)];
-    for (let i = 1; i < nose.length; i++) this.strip(nose[i - 1].slice(0, 5), nose[i].slice(0, 5));
+    for (let i = 1; i < nose.length; i++) this.strip(nose[i - 1], nose[i]);
     this.strip(nose[nose.length - 1].slice(0, 4), noseCorner);
-    const back2 = [...tail].reverse();
-    this.strip(corner, back2[0].slice(0, 4));
-    for (let i = 1; i < back2.length; i++) this.strip(back2[i - 1].slice(0, 5), back2[i].slice(0, 5));
+    const inward = [...tail].reverse();
+    this.strip(tailCorner, inward[0].slice(0, 4));
+    for (let i = 1; i < inward.length; i++) this.strip(inward[i - 1], inward[i]);
 
     // Over the top, station by station: the side's edge, the shoulder, the crest, the inner edge, the middle.
     const station = (z: number, x: number, y: number, chamfer: number): P[] => {
@@ -143,10 +137,9 @@ export class Shell {
       return near ? row : row.filter((_, k) => k !== 1 && k !== 4);
     };
     const top = [
-      ...FRONT_EDGE.map(([z, y]) => station(z, plane(y), y, 0.035)),
+      ...FRONT_EDGE.map(([z, y]) => station(z, plane(y), y, 0.03)),
       ...doors.map((d) => station(d[5][2], d[5][0], d[5][1], 0.025)),
-      ...REAR_EDGE.map(([z, y]) => station(z, plane(y), y, 0.035)),
-      station(corner[3][2], c, corner[3][1], 0.03),
+      ...REAR_EDGE.map(([z, y]) => station(z, plane(y), y, 0.03)),
     ];
     for (let i = 1; i < top.length; i++)
       for (let k = 1; k < top[i].length; k++) {
@@ -207,29 +200,27 @@ export function underside(m: Mesh, detail: Detail, foot: { z: number; y: number 
     m.plate('Trim', edge, [0, 0.02, 0]);
     m.plate('Trim', [[0.974, BLADE, 2.2], [0.974, BLADE, 1.88], [0.974, 0.3, 1.9], [0.974, 0.24, 2.03]], [-0.012, 0, 0]);
   } else m.face('Trim', edge, { dir: [0, 1, 0] });
-  // The floor between the wheels: as wide as the arches, with an upright edge.
-  const plan: P[] = [[0.52, BLADE, 1.14], [0.8, BLADE, 1.1], [0.974, BLADE, 0.92], [0.974, BLADE, -0.84], [0.52, BLADE, -0.84]];
-  if (near) {
-    m.plate('Trim', plan, [0, 0.022, 0]);
-    // The board that splits the air behind the front wheel.
-    m.plate('Trim', [[0.95, BLADE, 1.0], [0.95, BLADE, 0.62], [0.95, 0.17, 0.7], [0.95, 0.31, 0.9], [0.95, 0.31, 1.0]], [-0.014, 0, 0]);
-  } else m.face('Trim', plan, { dir: [0, 1, 0] });
+  // The floor between the wheels: as wide as the arches.
+  const plan: P[] = [[0.52, BLADE, 1.14], [0.8, BLADE, 1.1], [0.974, BLADE, 0.96], [0.974, BLADE, -0.84], [0.52, BLADE, -0.84]];
+  if (near) m.plate('Trim', plan, [0, 0.022, 0]);
+  else m.face('Trim', plan, { dir: [0, 1, 0] });
   m.face('Trim', [[0, FLOOR - 0.02, 2.2], [0.62, FLOOR - 0.02, 2.2], [0.62, FLOOR - 0.02, -1.6], [0, FLOOR - 0.02, -1.6]], { dir: [0, -1, 0] });
 
-  // The diffuser: tall, square and nearly as wide as the car.
-  const [y0, y1, z0, z1] = [0.07, 0.34, -1.64, -2.215];
-  const outer = 0.86;
-  m.face('Dark', [[0, y0, z0], [outer - 0.2, y0, z0], [outer, y1 - 0.02, z1 + 0.1], [0, y1 - 0.02, z1 + 0.02]], { dir: [0, -0.4, -1] });
-  m.plate('Trim', [[0, y1, -1.8], [outer, y1, -1.8], [outer, y1, z1 + 0.06], [0.6, y1, z1], [0, y1, z1]], [0, -0.022, 0]);
+  // The diffuser: a black box across the whole tail, open to the rear.
+  const [y0, y1, z0, z1] = [0.07, 0.36, -1.64, -2.2];
+  const outer = 0.84;
+  m.face('Dark', [[0, y0, z0], [outer, y0, z0], [outer, y1 - 0.02, z1 + 0.12], [0, y1 - 0.02, z1 + 0.03]], { dir: [0, -0.4, -1] });
   if (near) {
-    for (const x of [0.16, 0.38, 0.6]) m.plate('Trim', [[x, 0.06, z0 - 0.1], [x, 0.075, z1 - 0.005], [x, y1 - 0.02, z1 + 0.005], [x, 0.16, z0 - 0.1]], [0.012, 0, 0]);
-    m.plate('Trim', [[outer, 0.06, -1.76], [outer, 0.075, z1 + 0.03], [outer, y1, z1 + 0.05], [outer, y1, -1.8]], [0.016, 0, 0]);
-  } else m.face('Trim', [[outer, 0.06, -1.76], [outer, 0.075, z1 + 0.03], [outer, y1, z1 + 0.05], [outer, y1, -1.8]], { dir: [1, 0, 0] });
+    m.plate('Trim', [[0, y1, -1.95], [0.86, y1, -1.95], [0.86, y1, z1 + 0.05], [0.62, y1, z1 - 0.012], [0, y1, z1 - 0.015]], [0, -0.03, 0]);
+    for (const x of [0.2, 0.43, 0.66]) m.plate('Trim', [[x, 0.06, z0 - 0.1], [x, 0.075, z1], [x, y1 - 0.02, z1], [x, 0.16, z0 - 0.1]], [0.014, 0, 0]);
+    // The blade at the end of the car, outside the paint.
+    m.plate('Trim', [[0.85, 0.075, -1.78], [0.85, 0.085, -2.15], [0.85, 0.36, -2.15], [0.85, 0.36, -1.95]], [0.02, 0, 0]);
+  } else m.face('Trim', [[0, y1 + 0.03, z1 - 0.015], [0.86, y1 + 0.03, z1 + 0.05], [0.86, y1 - 0.08, z1 + 0.05], [0, y1 - 0.08, z1 - 0.015]], { dir: [0, 0, -1] });
 
-  // The wing: one blade, the full width of the car, between square end plates.
-  const half = 0.955;
+  // The wing: one thin straight blade, nearly the full width of the car, hung from two swan necks.
+  const half = 0.95;
   type Row = [z: number, y: number, t: number];
-  const blade: Row[] = near ? [[-2.13, 1.045, 0.006], [-2.19, 1.062, 0.024], [-2.33, 1.075, 0.024], [-2.475, 1.122, 0.006]] : [[-2.13, 1.045, 0.012], [-2.475, 1.122, 0.012]];
+  const blade: Row[] = near ? [[-2.17, 1.062, 0.005], [-2.24, 1.07, 0.018], [-2.36, 1.082, 0.016], [-2.48, 1.108, 0.005]] : [[-2.17, 1.062, 0.01], [-2.48, 1.108, 0.01]];
   const at = ([z, y, t]: Row): P[] => [[0, y - t, z], [half, y - t, z], [half, y + t, z], [0, y + t, z]];
   for (let i = 1; i < blade.length; i++) {
     const [a, b] = [at(blade[i - 1]), at(blade[i])];
@@ -238,16 +229,16 @@ export function underside(m: Mesh, detail: Detail, foot: { z: number; y: number 
   }
   m.face('Trim', at(blade[0]), { dir: [0, 0, 1] });
   m.face('Trim', at(blade[blade.length - 1]), { dir: [0, 0, -1] });
-  const end: P[] = [[half, 0.9, -2.16], [half, 1.09, -2.08], [half, 1.148, -2.13], [half, 1.148, SIZE.wing], [half, 0.86, SIZE.wing], [half, 0.86, -2.3]];
-  if (near) m.plate('Paint2', end, [0.018, 0, 0]);
+  const end: P[] = [[half, 0.97, -2.17], [half, 1.13, -2.13], [half, 1.145, SIZE.wing], [half, 0.985, SIZE.wing]];
+  if (near) m.plate('Paint2', end, [0.016, 0, 0]);
   else for (const dir of [1, -1]) m.face('Paint2', end.map(([x, y, z]): P => [x + 0.008, y, z]), { dir: [dir, 0, 0] });
-  const x = 0.32;
+  const x = 0.34;
   const { z, y } = foot;
   const neck: Pt[][] = [
-    [[z, y], [z - 0.2, y], [-2.1, 1.05], [-2.02, 1.06]],
-    [[-2.02, 1.06], [-2.1, 1.05], [-2.15, 1.1], [-2.1, 1.143]],
-    [[-2.1, 1.143], [-2.15, 1.1], [-2.24, 1.085], [-2.33, 1.1]],
+    [[z, y], [z - 0.16, y], [-2.09, 1.06], [-2.0, 1.09]],
+    [[-2.0, 1.09], [-2.09, 1.06], [-2.16, 1.1], [-2.09, 1.146]],
+    [[-2.09, 1.146], [-2.16, 1.1], [-2.26, 1.085], [-2.34, 1.09], [-2.24, 1.146]],
   ];
-  if (near) for (const s of neck) m.plate('Trim', s.map(([v, u]): P => [x, u, v]), [0.018, 0, 0]);
-  else for (const dir of [1, -1]) m.face('Trim', [[x, y, z], [x, y, z - 0.2], [x, 1.05, -2.2], [x, 1.05, -2.1]], { dir: [dir, 0, 0] });
+  if (near) for (const s of neck) m.plate('Trim', s.map(([v, u]): P => [x, u, v]), [0.022, 0, 0]);
+  else for (const dir of [1, -1]) m.face('Trim', [[x, y, z], [x, y, z - 0.16], [x, 1.07, -2.25], [x, 1.1, -2.1]], { dir: [dir, 0, 0] });
 }

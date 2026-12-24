@@ -19,7 +19,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 |---|---|
 | `scripts/car/gt3.ts` | The car's shape, near and far |
 | `scripts/car/mesh.ts` | Mesh builder (`inlay` cuts a hole, `sticker` lays a shape on top) and .glb writer |
-| `scripts/car/class1/` | The Class 1 cars: `chassis.ts` (shared), `body.ts` (skin from numbers), `shell.ts` (its successor, after the 2019-20 DTM cars, with square arches, floor and wing; only the Mazda uses it so far), `fittings.ts` (small parts), one file per make |
+| `scripts/car/class1/` | The Class 1 cars: `chassis.ts` (shared), `body.ts` (skin from numbers), `shell.ts` (its successor, after photos of DTM and GT500 cars: wide cabin, square arches, black floor, thin wing; only the Mazda uses it so far), `fittings.ts` (small parts), one file per make |
 | `scripts/template.ts` | Draws a livery template, for any car |
 | `scripts/make-*.ts` | Write the files in `assets/`. Never edit those by hand |
 | `scripts/check.ts` | What must stay true |
