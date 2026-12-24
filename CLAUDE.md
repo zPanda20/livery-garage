@@ -63,7 +63,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Decided:** they share the chassis, the wheels and the size of a GT500 car (4.725 m long, 5.01 m with the wing, 1.95 m wide, 1.15 m high, 2.75 m between the axles). Each make has its own body, face and livery template. Liveries are drawn for one car and never carried over to another.
 - They share one livery box, 5.2 × 2 × 1.2 m at 190 px per metre (`CLASS1_BOX`). Once Luke has painted a livery for a car, don't change the box or that car's shape in passing.
 - **Keep the partners' spaces smooth:** above all four wheels for a tyre maker, the same on every car, and on the front and rear bumper corners for an oil brand (a trial). They are in `src/class1.ts`, marked green on the templates, and `npm run check` fails if a vent or a light cuts into one. The game adds the logos later, so liveries leave them clear.
-- A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
+- **Factory liveries** are `liveries/class-1/<id>.webp` (quality 92), named in `src/class1.ts`. They carry the maker's own names only: main sponsors come later. `npm run add` and the library don't touch them. `npm run check` fails if one paints over a partner's space.
+- A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry and a livery in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
 - A badge is a picture on a small plane at the nose and tail. It belongs to the car, not to the livery.
 - 4,000 to 7,000 triangles near, about 1,000 far.
 - Make the .glb files with Node 24 (`.nvmrc`). Node 22 rounds a colour differently, and the check in the pull request then fails.

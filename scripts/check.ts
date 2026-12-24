@@ -1,6 +1,6 @@
 /** npm run check: the things that must stay true for liveries to move between this car and RallyX. */
 import { readdirSync, readFileSync } from 'node:fs';
-import { loadImage } from '@napi-rs/canvas';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
@@ -86,7 +86,7 @@ function seen(mesh: Mesh, axis: 0 | 2, side: 1 | -1, u: number, v: number): stri
 
 // The Class 1 cars: one chassis, one box, and room for the partners' logos on every body.
 check('the Class 1 template is 190 px per metre', CLASS1_LAYOUT.pxPerM === 190, CLASS1_LAYOUT.pxPerM);
-for (const { id, name, spec, spaces } of CLASS1) {
+for (const { id, name, spec, spaces, livery } of CLASS1) {
   for (const [end, detail, range] of [['', 'near', [4000, 7000]], ['-far', 'far', [700, 1200]]] as [string, Detail, [number, number]][]) {
     const file = `class-1/${id}${end}`;
     const { root } = prepareCar(await load(file, name, class1[id], detail, range), spec);
@@ -106,6 +106,21 @@ for (const { id, name, spec, spaces } of CLASS1) {
   for (const file of [`${id}-template.png`, `${id}-test.png`]) {
     const { width, height } = await loadImage(asset(`class-1/${file}`));
     check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  const painting = await loadImage(readFileSync(new URL(`../liveries/class-1/${livery.id}.webp`, import.meta.url)));
+  check(`${livery.id} is 2048 x 1024`, painting.width === 2048 && painting.height === 1024, [painting.width, painting.height]);
+  const ctx = createCanvas(painting.width, painting.height).getContext('2d');
+  ctx.drawImage(painting, 0, 0);
+  for (const { kind, panel, at: [u, v], width, height } of spaces) {
+    const p = CLASS1_LAYOUT.panels.find((q) => q.id === panel)!;
+    const [w, h] = [width, height].map((m) => Math.floor(m * CLASS1_LAYOUT.pxPerM));
+    const x = p.x + (u * (p.uAxis[0] + p.uAxis[2]) - p.u0) * CLASS1_LAYOUT.pxPerM - w / 2;
+    const y = p.y + (-v - p.v0) * CLASS1_LAYOUT.pxPerM - h / 2;
+    const { data } = ctx.getImageData(Math.round(x), Math.round(y), w, h);
+    const middle = (Math.floor(h / 2) * w + Math.floor(w / 2)) * 4;
+    let same = 0;
+    for (let i = 0; i < data.length; i += 4) if ([0, 1, 2].every((k) => Math.abs(data[i + k] - data[middle + k]) < 24)) same++;
+    check(`${livery.id} leaves the ${kind} logo's space on the ${panel}, at ${u}, plain`, same / (w * h) > 0.95, same / (w * h));
   }
 }
 

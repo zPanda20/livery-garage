@@ -25,12 +25,15 @@ export interface Class1Car {
   spec: CarSpec & { layout: LiveryLayout };
   badge: NonNullable<GameCar['badge']>['spots'];
   spaces: Space[];
+  /** The factory team's livery, painted for this car: a file in `liveries/class-1/`. */
+  livery: { id: string; name: string };
 }
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
 
 interface Own {
+  livery: Class1Car['livery'];
   /** The middle of the left door's plate, and how far the door leans back. */
   door: Vec3;
   lean: number;
@@ -40,9 +43,10 @@ interface Own {
   /** The middle of the oil logo on the left front and left rear corner: [x, y]. */
   oil: { front: [number, number]; rear: [number, number] };
 }
-const car = (id: Class1Id, name: string, { door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
+const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
   id,
   name,
+  livery,
   badge,
   spec: {
     livery: { Paint: 1, Paint2: 2 },
@@ -67,6 +71,7 @@ const car = (id: Class1Id, name: string, { door, lean, roof, slope, badge, oil }
 
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
+    livery: { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
     door: [0.838, 0.56, 0.12],
     lean: -0.06,
     roof: [0, 1.139, -0.5],
@@ -78,6 +83,7 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.65, 0.4], rear: [0.68, 0.63] },
   }),
   car('lamborghini', 'Lamborghini', {
+    livery: { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
     door: [0.854, 0.555, 0.32],
     lean: -0.16,
     roof: [0, 1.131, -0.46],
@@ -89,6 +95,7 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.66, 0.21], rear: [0.68, 0.55] },
   }),
   car('peugeot', 'Peugeot', {
+    livery: { id: 'peugeot-sport-1', name: 'Peugeot Sport' },
     door: [0.82, 0.54, 0.17],
     lean: -0.1,
     roof: [0, 1.127, -0.55],

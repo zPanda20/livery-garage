@@ -1,4 +1,4 @@
-/** The Class 1 page: pick a car, see it in two colours, in its test livery or in a painted PNG, and get its template. */
+/** The Class 1 page: pick a car, see it in its factory team's livery, in two colours, in its test livery or in a painted PNG, and get its template. */
 import { configureLiveryTexture, drawFallbackLivery, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { buildCar, type GameList } from './games';
@@ -13,6 +13,7 @@ const picker = $<HTMLInputElement>('file');
 
 const files = import.meta.glob<string>('../assets/class-1/**/*.{glb,png}', { eager: true, query: '?url', import: 'default' });
 const asset = (name: string) => files[`../assets/class-1/${name}`];
+const liveries = import.meta.glob<string>('../liveries/class-1/*.webp', { eager: true, query: '?url', import: 'default' });
 
 /** In the same form as a game's list, so that the garage's own code can build the cars. */
 const LIST: GameList = {
@@ -28,8 +29,8 @@ const LIST: GameList = {
 /** Two colours to start with, after the pictures the cars were drawn from. */
 const COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'] };
 
-type Look = 'colours' | 'test' | 'painting';
-let look: Look = 'colours';
+type Look = 'factory' | 'colours' | 'test' | 'painting';
+let look: Look = 'factory';
 /** The PNG from outside, and the car it was dropped on: a livery is for one car. */
 let dropped: { image: ImageBitmap; car: Class1Id } | undefined;
 let shown: Class1Car[] = [];
@@ -42,7 +43,10 @@ const alone = () => shown.length === 1;
 const coloursOf = ({ id }: Class1Car): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
 
 async function paint(car: Class1Car): Promise<THREE.Texture> {
-  if (look === 'test') return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(asset(`${car.id}-test.png`)));
+  if (look === 'factory' || look === 'test') {
+    const url = look === 'test' ? asset(`${car.id}-test.png`) : liveries[`../liveries/class-1/${car.livery.id}.webp`];
+    return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(url));
+  }
   const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width, height: LAYOUT.height });
   const ctx = canvas.getContext('2d')!;
   if (look === 'painting' && dropped?.car === car.id) ctx.drawImage(dropped.image, 0, 0, LAYOUT.width, LAYOUT.height);
@@ -79,7 +83,7 @@ async function show(cars: Class1Car[]): Promise<void> {
     if (mine !== asked) return next.forEach((c) => c.dispose());
     [shown, built] = [cars, next];
     setCars(next);
-    if (look === 'painting' && (!alone() || dropped?.car !== cars[0].id)) look = 'colours';
+    if (look === 'painting' && (!alone() || dropped?.car !== cars[0].id)) look = 'factory';
     if (alone()) [colour1.value, colour2.value] = COLOURS[cars[0].id];
     colour1.disabled = colour2.disabled = !alone();
     arrange(alone() ? 'one' : 'grid', cars.length);
@@ -89,7 +93,7 @@ async function show(cars: Class1Car[]): Promise<void> {
     note.textContent = "The car couldn't be loaded. Reload the page to try again.";
     return;
   }
-  note.textContent = `${cars.map((c) => c.name).join(', ')}. Drag to turn, scroll or pinch to zoom.`;
+  note.textContent = `${cars.map((c) => (look === 'factory' ? c.livery.name : c.name)).join(', ')}. Drag to turn, scroll or pinch to zoom.`;
   carButtons.forEach(([list, b]) => b.setAttribute('aria-pressed', String(list.length === cars.length && list[0] === cars[0])));
   document.querySelector('figure')!.hidden = !alone();
   if (alone()) {
@@ -103,7 +107,7 @@ async function show(cars: Class1Car[]): Promise<void> {
 
 const carButtons = [...CLASS1.map((c) => [c]), CLASS1].map((list) => [list, button(list.length === 1 ? list[0].name : 'All', () => void show(list))] as const);
 $('modes').append(...carButtons.map(([, b]) => b));
-const LOOKS: [Look, string][] = [['colours', 'Two colours'], ['test', 'Test livery'], ['painting', 'Your PNG']];
+const LOOKS: [Look, string][] = [['factory', 'Factory team'], ['colours', 'Two colours'], ['test', 'Test livery'], ['painting', 'Your PNG']];
 const examples = LOOKS.map(([l, name]) => {
   const b = button(name, () => {
     look = l;
@@ -113,7 +117,11 @@ const examples = LOOKS.map(([l, name]) => {
 });
 $('examples').append(...examples.map(([, b]) => b));
 
-for (const input of [colour1, colour2]) input.oninput = () => void dress();
+for (const input of [colour1, colour2])
+  input.oninput = () => {
+    if (look === 'factory') look = 'colours';
+    void dress();
+  };
 for (const input of [number, plate]) input.oninput = setNumbers;
 
 async function useFile(file: File | undefined): Promise<void> {

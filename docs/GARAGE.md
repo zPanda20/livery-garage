@@ -41,7 +41,7 @@ Added after the build order below. **Decided** by Luke:
 - One shared chassis, wheels and size (a GT500 car's), with a different body and face for each make, and real badges.
 - A livery template for each car. Liveries are drawn for the car they are for.
 - Every livery leaves room for a tyre partner above the wheels and an oil partner on the bumper corners. The bumper corners are a trial.
-- First three: Mazda, Lamborghini and Peugeot, from the pictures Luke circled. They are on a page of their own, `class-1.html`. Their liveries aren't part of the library yet.
+- First three: Mazda, Lamborghini and Peugeot, from the pictures Luke circled. They are on a page of their own, `class-1.html`. Each has a factory team livery in `liveries/class-1/`, shown on that page. These liveries aren't part of the library, which is for the GT3.
 
 ## Studio
 
