@@ -83,6 +83,131 @@
         "white"
       ],
       "added": "2026-12-24"
+    },
+    {
+      "id": "huber-motorsport-split",
+      "name": "Huber Motorsport Split",
+      "tags": [
+        "huber motorsport",
+        "gt3",
+        "split",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of car 20: red on the left, blue on the right, white down the middle.",
+      "status": "idea",
+      "paint": "#f5f6f6",
+      "paint2": "#e5161c",
+      "colours": [
+        "red",
+        "blue",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "huber-motorsport-tricolour",
+      "name": "Huber Motorsport Tricolour",
+      "tags": [
+        "huber motorsport",
+        "gt3",
+        "chevron",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "A take on Luke's picture of car 25: its light blue, red and green wing, with the colours from front to back.",
+      "status": "idea",
+      "paint": "#f5f6f6",
+      "paint2": "#3fd02c",
+      "colours": [
+        "red",
+        "blue",
+        "white",
+        "green"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "huber-motorsport-white",
+      "name": "Huber Motorsport White",
+      "tags": [
+        "huber motorsport",
+        "gt3",
+        "ribbon",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "The Huber colours turned round: a white car with a red and a blue ribbon.",
+      "status": "idea",
+      "paint": "#f5f6f6",
+      "paint2": "#d0101f",
+      "colours": [
+        "white",
+        "red",
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "proton-competition-black",
+      "name": "Proton Competition Black",
+      "tags": [
+        "proton competition",
+        "gt3",
+        "two-tone",
+        "chequer"
+      ],
+      "rating": 0,
+      "notes": "Car 60 turned upside down: black over orange.",
+      "status": "idea",
+      "paint": "#17181b",
+      "paint2": "#f58a1c",
+      "colours": [
+        "black",
+        "orange"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "proton-competition-chequer",
+      "name": "Proton Competition Chequer",
+      "tags": [
+        "proton competition",
+        "gt3",
+        "chequer",
+        "fade"
+      ],
+      "rating": 0,
+      "notes": "Orange that breaks up into black through a chequered flag.",
+      "status": "idea",
+      "paint": "#f58a1c",
+      "paint2": "#17181b",
+      "colours": [
+        "orange",
+        "black"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "proton-competition-orange",
+      "name": "Proton Competition Orange",
+      "tags": [
+        "proton competition",
+        "gt3",
+        "two-tone",
+        "chequer"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of car 60: orange over black with a white line.",
+      "status": "idea",
+      "paint": "#f58a1c",
+      "paint2": "#17181b",
+      "colours": [
+        "orange",
+        "black",
+        "white"
+      ],
+      "added": "2026-12-24"
     }
   ]
 }
