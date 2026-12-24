@@ -208,6 +208,385 @@
         "white"
       ],
       "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-applewood",
+      "name": "Flying Lizard Applewood",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "silver"
+      ],
+      "rating": 0,
+      "notes": "After car 5: silver and red with a gold wing.",
+      "status": "idea",
+      "paint": "#d3d6db",
+      "paint2": "#ea2a2e",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-art-car",
+      "name": "Flying Lizard Rainbow art car",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "art car"
+      ],
+      "rating": 0,
+      "notes": "After the rainbow car 80. Turquoise on the left, orange on the right.",
+      "status": "idea",
+      "paint": "#a8a39c",
+      "paint2": "#22c3d8",
+      "colours": [
+        "orange",
+        "grey",
+        "blue",
+        "purple"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-black-silver",
+      "name": "Flying Lizard Black and silver",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black"
+      ],
+      "rating": 0,
+      "notes": "After car 210: black with a silver lizard and blue mirrors.",
+      "status": "idea",
+      "paint": "#101114",
+      "paint2": "#d5d9dd",
+      "colours": [
+        "black"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-blue-white",
+      "name": "Flying Lizard Blue and white",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "classic"
+      ],
+      "rating": 0,
+      "notes": "After car 74.",
+      "status": "idea",
+      "paint": "#f4f5f4",
+      "paint2": "#1c58c6",
+      "colours": [
+        "blue",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-classic-red",
+      "name": "Flying Lizard Classic red",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "silver",
+        "classic"
+      ],
+      "rating": 0,
+      "notes": "After cars 44 and 45: silver front, red tail, the shield on the bonnet.",
+      "status": "idea",
+      "paint": "#c9ced4",
+      "paint2": "#e3222a",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-gold",
+      "name": "Flying Lizard Gold",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After car 2 in black, white and gold.",
+      "status": "idea",
+      "paint": "#131417",
+      "paint2": "#c79a4b",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-green-scales",
+      "name": "Flying Lizard Green scales",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "original",
+        "scales",
+        "black"
+      ],
+      "rating": 0,
+      "notes": "A new design: lizard scales that grow towards the tail.",
+      "status": "idea",
+      "paint": "#0c1513",
+      "paint2": "#19c37d",
+      "colours": [
+        "black",
+        "green"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-green",
+      "name": "Flying Lizard Green",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black"
+      ],
+      "rating": 0,
+      "notes": "After car 14 in black and green.",
+      "status": "idea",
+      "paint": "#131417",
+      "paint2": "#86d93c",
+      "colours": [
+        "green",
+        "black"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-heritage",
+      "name": "Flying Lizard Heritage",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "original",
+        "classic"
+      ],
+      "rating": 0,
+      "notes": "A new design: cream and deep red with gold lines.",
+      "status": "idea",
+      "paint": "#f0e6cf",
+      "paint2": "#7c1020",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-le-mans-blue",
+      "name": "Flying Lizard Le Mans blue",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "le mans",
+        "art car"
+      ],
+      "rating": 0,
+      "notes": "After car 81, the partner of Le Mans orange.",
+      "status": "idea",
+      "paint": "#1f86dc",
+      "paint2": "#17143c",
+      "colours": [
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-le-mans-orange",
+      "name": "Flying Lizard Le Mans orange",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "le mans",
+        "art car"
+      ],
+      "rating": 0,
+      "notes": "After car 80 in orange, the partner of Le Mans blue.",
+      "status": "idea",
+      "paint": "#ff8a12",
+      "paint2": "#151434",
+      "colours": [
+        "orange",
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-le-mans-sky",
+      "name": "Flying Lizard Le Mans sky",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "le mans",
+        "art car"
+      ],
+      "rating": 0,
+      "notes": "After car 80 in sky blue and silver. Its right side is red and orange.",
+      "status": "idea",
+      "paint": "#aeb4ba",
+      "paint2": "#66d0ee",
+      "colours": [
+        "blue",
+        "grey",
+        "red",
+        "teal"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-orange-black",
+      "name": "Flying Lizard Orange and black",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black",
+        "stars"
+      ],
+      "rating": 0,
+      "notes": "After the 5.11 car.",
+      "status": "idea",
+      "paint": "#141518",
+      "paint2": "#ff5a14",
+      "colours": [
+        "black",
+        "orange"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-pink-blue",
+      "name": "Flying Lizard Pink and blue",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "two-tone"
+      ],
+      "rating": 0,
+      "notes": "After car 18.",
+      "status": "idea",
+      "paint": "#1484d6",
+      "paint2": "#d32f9a",
+      "colours": [
+        "pink",
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-pink",
+      "name": "Flying Lizard Pink",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "sparkle"
+      ],
+      "rating": 0,
+      "notes": "After car 14 in pink, with a lilac door. The picture's unicorn is not on it.",
+      "status": "idea",
+      "paint": "#ff1fae",
+      "paint2": "#b9a2f5",
+      "colours": [
+        "pink",
+        "purple"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-red-scales",
+      "name": "Flying Lizard Red scales",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "original",
+        "scales",
+        "silver"
+      ],
+      "rating": 0,
+      "notes": "A new design: the classic colours, with the red as scales.",
+      "status": "idea",
+      "paint": "#d3d7dc",
+      "paint2": "#d61a24",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-silver-gts",
+      "name": "Flying Lizard Silver GTS",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "silver"
+      ],
+      "rating": 0,
+      "notes": "After car 3: silver bonnet, black roof and wing, red tail.",
+      "status": "idea",
+      "paint": "#a9aeb3",
+      "paint2": "#d8262c",
+      "colours": [
+        "red",
+        "grey",
+        "black"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-teal",
+      "name": "Flying Lizard Teal shatter",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black",
+        "shards"
+      ],
+      "rating": 0,
+      "notes": "After car 24: teal front, black tail with shards.",
+      "status": "idea",
+      "paint": "#2d9aa6",
+      "paint2": "#0d1016",
+      "colours": [
+        "black",
+        "teal",
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "flying-lizard-yellow",
+      "name": "Flying Lizard Yellow",
+      "tags": [
+        "flying lizard motorsports",
+        "gt3",
+        "black",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After car 2 in black, white and yellow.",
+      "status": "idea",
+      "paint": "#131417",
+      "paint2": "#ecdf1f",
+      "colours": [
+        "black",
+        "white",
+        "yellow"
+      ],
+      "added": "2026-12-24"
     }
   ]
 }
