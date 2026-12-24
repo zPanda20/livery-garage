@@ -1,6 +1,71 @@
 {
   "liveries": [
     {
+      "id": "iron-force-racing-dazzle-purple",
+      "name": "Iron Force Racing Dazzle purple",
+      "tags": [
+        "iron force racing",
+        "gt3",
+        "dazzle",
+        "lettering"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of car 69. The black and white is the team's name in giant letters.",
+      "status": "idea",
+      "paint": "#f4f4f2",
+      "paint2": "#a52bf0",
+      "colours": [
+        "white",
+        "black",
+        "purple",
+        "blue"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "iron-force-racing-dazzle-yellow",
+      "name": "Iron Force Racing Dazzle yellow",
+      "tags": [
+        "iron force racing",
+        "gt3",
+        "dazzle",
+        "sunset"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of car 8.",
+      "status": "idea",
+      "paint": "#f4f4f2",
+      "paint2": "#dff01e",
+      "colours": [
+        "white",
+        "black",
+        "yellow"
+      ],
+      "added": "2026-12-24"
+    },
+    {
+      "id": "iron-force-racing-sim-to-dtm",
+      "name": "Iron Force Racing Sim to DTM",
+      "tags": [
+        "iron force racing",
+        "gt3",
+        "splatter",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the 2023 car 9.",
+      "status": "idea",
+      "paint": "#74869a",
+      "paint2": "#17171b",
+      "colours": [
+        "blue",
+        "pink",
+        "black",
+        "teal"
+      ],
+      "added": "2026-12-24"
+    },
+    {
       "id": "barcode",
       "name": "Barcode",
       "tags": [
