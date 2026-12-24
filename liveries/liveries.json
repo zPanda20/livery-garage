@@ -1,1 +1,23 @@
-{ "liveries": [] }
+{
+  "liveries": [
+    {
+      "id": "barcode",
+      "name": "Barcode",
+      "tags": [
+        "stripes",
+        "monochrome",
+        "gt3"
+      ],
+      "rating": 0,
+      "notes": "Matte black and white with orange and yellow dashes. After Luke's two reference pictures, redrawn for this car. No brand names or logos.",
+      "status": "idea",
+      "paint": "#1a1b1e",
+      "paint2": "#1a1b1e",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "added": "2026-12-24"
+    }
+  ]
+}
