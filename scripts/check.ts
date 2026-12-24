@@ -1,10 +1,11 @@
 /** npm run check: the things that must stay true for liveries to move between this car and RallyX. */
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { loadImage } from '@napi-rs/canvas';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
+import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { gt3, WHEEL } from './car/gt3';
 import { writeGlb } from './car/mesh';
 
@@ -54,4 +55,24 @@ for (const name of ['livery-template.png', 'test-livery.png']) {
   const { width, height } = await loadImage(asset(name));
   check(`${name} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
 }
+
+const folder = new URL('../liveries/', import.meta.url);
+const { liveries } = JSON.parse(readFileSync(new URL('liveries.json', folder), 'utf8')) as { liveries: Entry[] };
+const ids = liveries.map((l) => l.id).sort();
+const files = (where: string) => readdirSync(new URL(where, folder)).filter((n) => n.endsWith('.webp')).map((n) => n.slice(0, -5)).sort();
+check('every livery has its own id', new Set(ids).size === ids.length, ids);
+check('every livery has a painting, and every painting a livery', files('.').join() === ids.join(), { files: files('.'), ids });
+check('every livery has a thumbnail, and every thumbnail a livery', files('thumbs').join() === ids.join(), { files: files('thumbs'), ids });
+for (const l of liveries) {
+  const { name, tags, rating, notes, status, paint, paint2 } = l;
+  const given = { name, tags, rating, notes, status, paint, paint2 };
+  const read = readDetails(given) as Record<string, unknown>;
+  check(`${l.id} has sound details`, Object.entries(given).every(([k, v]) => JSON.stringify(read[k]) === JSON.stringify(v)) && STATUSES.includes(status) && l.colours.every((c) => c in COLOURS), l);
+  const { width, height } = await loadImage(readFileSync(new URL(`${l.id}.webp`, folder)));
+  check(`${l.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+}
+const all = { words: '', tag: '', colour: '', status: '', rating: 0 };
+const one = { ...{ name: 'Night Owl', tags: ['dark'], rating: 3, notes: 'gold lines', status: 'good' as const, paint: '#000000', paint2: '#ffffff' }, colours: ['black' as const] };
+check('search finds words in any order, in any field', matches(one, { ...all, words: 'LINES owl' }) && !matches(one, { ...all, words: 'owl day' }));
+check('filters work together', matches(one, { ...all, tag: 'dark', colour: 'black', status: 'good', rating: 3 }) && !matches(one, { ...all, tag: 'dark', rating: 4 }));
 if (failed) process.exit(1);

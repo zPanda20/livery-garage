@@ -1,6 +1,6 @@
 # Livery garage
 
-A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); this is step 1 of its build order.
+A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 and 2 of its build order are done: the car with its preview, and the library.
 
 Once it is published: <https://zpanda20.github.io/livery-garage/>
 
@@ -9,9 +9,22 @@ Once it is published: <https://zpanda20.github.io/livery-garage/>
 1. Download the template from the page, or take [assets/livery-template.png](assets/livery-template.png).
 2. Paint over it on a new layer. Each panel shows the car as you'd see it standing on that side, so text you can read on the panel reads the right way round on the car.
 3. Save it as a PNG, 2048 × 1024, without the template's lines.
-4. Drop it on the page.
+4. Drop it on the page. You can drop several at once.
 
 Leave out race numbers: the page adds them, in the red boxes. Where the PNG is transparent, the two car colours show.
+
+## The library
+
+A PNG you drop on the page becomes a **draft**. Give it a name, tags, a rating, notes and a status (`idea`, `good` or `ported`), and find it again with the search and the filters. Its colours are worked out from the painting.
+
+Drafts and changes stay in your browser, on that computer. Clearing the browser's data deletes them, so keep your PNGs. To put them in the library for good:
+
+1. Press **Save details** on the page. You get a file called `liveries.json`.
+2. Put it in the folder with your PNGs. Leave the PNGs' names as they were.
+3. Run `npm run add -- <folder>`, then `npm run check`.
+4. Commit what is new in `liveries/`.
+
+The command keeps each painting as a WebP and makes a 256 px thumbnail. It skips pictures that aren't 2048 × 1024 and says so. A PNG with the name of a livery that is already there replaces its painting and keeps its details. Once a draft is in the library, delete the draft from the page.
 
 ## Run it
 
@@ -27,6 +40,7 @@ npm run dev
 | `npm run dev` | The page, at http://localhost:5173 |
 | `npm run build` | Type-checks and builds the page into `dist/` |
 | `npm run check` | Checks the car and the template against RallyX's |
+| `npm run add -- <folder>` | Adds a folder of paintings to the library |
 | `npm run car` | Makes `assets/gt3.glb` and the far version, `gt3-far.glb` |
 | `npm run template` | Draws the template from the car |
 | `npm run test-livery` | Draws the test livery over the template |

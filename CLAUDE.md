@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: step 1 of its build order (the GT3 car, the template, the preview page). Don't start a later step unless Luke asks.
+Built so far: steps 1 and 2 of its build order (the GT3 car, the template, the preview page, the library). Don't start a later step unless Luke asks.
 
 ## Rules
 
@@ -23,6 +23,18 @@ Built so far: step 1 of its build order (the GT3 car, the template, the preview 
 | `scripts/check.ts` | What must stay true |
 | `src/car.ts` | What the engine needs to know: painted materials, number plates, lamps |
 | `src/main.ts` | The page |
+| `src/library.ts` | A livery's details, its colours, and the search |
+| `src/store.ts` | The repository's liveries, plus drafts (IndexedDB) and changes (localStorage) in the browser |
+| `src/thumbnail.ts` | Draws a livery on the car without a graphics card, for thumbnails |
+| `scripts/add.ts` | `npm run add` |
+| `liveries/` | `liveries.json`, a WebP for each painting, and `thumbs/`. Written by `npm run add` |
+
+## The library
+
+- Only thumbnails load with the list. The page keeps one full painting on the graphics card at a time.
+- A livery's id is its file name. Don't rename the files.
+- Never put test liveries or other games' liveries in `liveries/`. `LIVERIES=<folder>` makes `npm run add` write somewhere else.
+- If the car's shape changes, the thumbnails don't follow by themselves.
 
 ## The car
 
