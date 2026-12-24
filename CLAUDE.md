@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: steps 1 to 3 of its build order (the GT3 car, the template, the preview page, the library, and compare, grid and TV view). Don't start a later step unless Luke asks.
+Built so far: steps 1 to 4 of its build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, and the garage). Don't start a later step unless Luke asks.
 
 ## Rules
 
@@ -22,9 +22,12 @@ Built so far: steps 1 to 3 of its build order (the GT3 car, the template, the pr
 | `scripts/make-*.ts` | Write the files in `assets/`. Never edit those by hand |
 | `scripts/check.ts` | What must stay true |
 | `src/car.ts` | What the engine needs to know: painted materials, number plates, lamps |
-| `src/main.ts` | The page: what the cars wear, the library and the form |
+| `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
 | `src/lineup.ts` | Where the cars and the race cameras stand |
+| `src/garage.ts` | The garage page (`garage.html`): filters, list, one car or a whole team |
+| `src/games.ts` | Reads each game's `garage.json` and builds its cars |
+| `src/paintings.ts` | The full paintings in memory, for both pages |
 | `src/library.ts` | A livery's details, its colours, and the search |
 | `src/store.ts` | The repository's liveries, plus drafts (IndexedDB) and changes (localStorage) in the browser |
 | `src/thumbnail.ts` | Draws a livery on the car without a graphics card, for thumbnails |
@@ -38,6 +41,15 @@ Built so far: steps 1 to 3 of its build order (the GT3 car, the template, the pr
 - A livery's id is its file name. Don't rename the files.
 - Never put test liveries or other games' liveries in `liveries/`. `LIVERIES=<folder>` makes `npm run add` write somewhere else.
 - If the car's shape changes, the thumbnails don't follow by themselves.
+
+## The garage
+
+- Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/games.ts` is the format; a change that old pages can't read needs a new `format` number.
+- The garage only shows. Cars, liveries and pictures stay in the game repositories.
+- What is special about a game's cars goes in its `garage.json`, not in code here. To add a game, add its address to `GAMES`.
+- A team is the same team in two games if it has the same id. Its name may differ.
+- Cars here take paint from attributes in the model (`paintFrom`), by a patch of the engine's shader. If the engine's shader changes, the console warns.
+- `VITE_GAMES=http://localhost:5190/` makes the page read the lists from somewhere else, to test one that isn't published.
 
 ## The car
 

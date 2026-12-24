@@ -7,6 +7,7 @@ import testUrl from '../assets/test-livery.png?url';
 import { GT3, LAYOUT } from './car';
 import { COLOURS, type Details, matches, STATUSES, type Status, tagsFrom } from './library';
 import { type Mode, MODES, MOST, MOST_COMPARED } from './lineup';
+import { isPainting, painting, tidy } from './paintings';
 import { arrange, button, cars, haveCars, label } from './scene';
 import { addDraft, change, detailsFile, type Item, items, load, undo } from './store';
 
@@ -45,33 +46,9 @@ let worn: { look: Look; texture: THREE.Texture }[] = [];
 /** Counts what was asked for, so that a slow image can't replace a newer choice. */
 let asked = 0;
 
-/** The loaded paintings by address: at most one for each car in the picture, as each is 8 MB on the graphics card. */
-const paintings = new Map<string, { loading: Promise<THREE.Texture | undefined>; texture?: THREE.Texture }>();
+/** The paintings that are about to be worn. */
 let wanted = new Set<string>();
-function painting(url: string): Promise<THREE.Texture | undefined> {
-  let p = paintings.get(url);
-  if (!p) {
-    const entry: { loading: Promise<THREE.Texture | undefined>; texture?: THREE.Texture } = {
-      loading: new THREE.TextureLoader().loadAsync(url).then(
-        (t) => {
-          if (paintings.get(url) !== entry) return void t.dispose(); // Nobody waits for it any more.
-          return (entry.texture = configureLiveryTexture(t));
-        },
-        () => void paintings.delete(url),
-      ),
-    };
-    paintings.set(url, (p = entry));
-  }
-  return p.loading;
-}
-/** Let go of every painting that isn't worn and isn't about to be. */
-function tidy(): void {
-  for (const [url, { texture }] of paintings) {
-    if (wanted.has(url) || worn.some((w) => w?.texture === texture)) continue;
-    texture?.dispose();
-    paintings.delete(url);
-  }
-}
+const tidyUp = () => tidy(wanted, worn.map((w) => w.texture));
 
 const twoColours = (paint: string, paint2: string) => {
   const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width, height: LAYOUT.height });
@@ -88,13 +65,13 @@ function dress(i: number, l: Look, texture?: THREE.Texture): void {
   cars[i].setColours(...coloursOf(l));
   cars[i].setLiveryTexture(worn[i].texture);
   // A two-colour design belongs to one car. Paintings are let go of by tidy().
-  if (before && ![...paintings.values()].some((p) => p.texture === before)) before.dispose();
+  if (before && !isPainting(before)) before.dispose();
 }
 /** Take the paint off the cars from this one on. */
 function undress(from: number): void {
   worn.splice(from).forEach(({ texture }, i) => {
     cars[from + i].setLiveryTexture(null);
-    if (![...paintings.values()].some((p) => p.texture === texture)) texture.dispose();
+    if (!isPainting(texture)) texture.dispose();
   });
 }
 
@@ -129,7 +106,7 @@ async function show(l: Look, item?: Item, text = 'Drag to turn, scroll or pinch 
   wanted = new Set(l.image ? [l.image] : []);
   if (mode !== 'one') {
     undress(1);
-    tidy();
+    tidyUp();
   }
   const texture = l.image ? await painting(l.image) : undefined;
   if (mine !== asked) return;
@@ -144,7 +121,7 @@ async function show(l: Look, item?: Item, text = 'Drag to turn, scroll or pinch 
   openLook(l, item);
   haveCars(template, 1);
   dress(0, l, texture ?? (l === worn[0]?.look && l.image ? worn[0].texture : undefined));
-  tidy();
+  tidyUp();
   arrange('one', 1);
   finish(`${l.name}. ${text}`);
 }
@@ -168,7 +145,7 @@ async function lineUp(to: Mode): Promise<void> {
   worn.forEach((w, i) => {
     if (w.look.image && !wanted.has(w.look.image)) dress(i, looks[i]);
   });
-  tidy();
+  tidyUp();
   haveCars(template, looks.length);
   arrange(mode, looks.length, looks.indexOf(look));
   note.textContent = 'Loading the liveries…';
@@ -179,7 +156,7 @@ async function lineUp(to: Mode): Promise<void> {
     if (l.image && !textures[i]) missing.push(l.name);
     dress(i, l, textures[i]);
   });
-  tidy();
+  tidyUp();
   const followed = looks[Math.max(0, looks.indexOf(look))].name;
   const text = {
     one: '',

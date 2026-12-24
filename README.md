@@ -1,8 +1,9 @@
 # Livery garage
 
-A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 to 3 of its build order are done: the car with its preview, the library, and the views for several liveries.
+A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 to 4 of its build order are done: the car with its preview, the library, the views for several liveries, and the garage.
 
-Once it is published: <https://zpanda20.github.io/livery-garage/>
+- Studio: <https://zpanda20.github.io/livery-garage/>
+- Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 
 ## Paint a livery
 
@@ -33,6 +34,12 @@ Pick liveries with the **+** on their pictures, up to 24. **Pick all shown** pic
 - **Compare:** two to four side by side, seen by one camera, on the turntable.
 - **Grid:** all your picks lined up. Each car's number is its place in your picks.
 - **TV:** the picks as a pack on a road, from the distance, angle and zoom of the games' race cameras. Click a livery in the library and the cameras follow that car. Without picks you see the open livery alone.
+
+## The garage
+
+Every car and livery of RallyX Manager and Parc Fermé, and the studio's own library. Filter by game, manufacturer, team or car, and flick through what is left with **Previous** and **Next** or the arrow keys. **Whole team** lines up all of a team's cars, from every game. The page's address remembers what you are looking at, so you can share it.
+
+The garage only shows. It reads a list that each game publishes with its own page, so a new livery appears once the game has been published again.
 
 ## Run it
 

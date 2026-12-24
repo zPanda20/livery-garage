@@ -9,7 +9,7 @@ body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; ba
 #note { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); margin: 0; padding: 6px 10px; border-radius: 6px; background: #f3f1eae6; color: #17181b; overflow-wrap: anywhere; pointer-events: none; }
 #bar { display: grid; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); }
 #modes, #views { display: flex; flex-wrap: wrap; gap: 6px; }
-#modes button { flex: 0 1 100px; padding: 0 8px; font-weight: 700; }
+#modes button { flex: 0 1 110px; padding: 0 8px; font-weight: 700; white-space: nowrap; }
 #labels p { position: absolute; margin: 0; padding: 4px 8px; border-radius: 6px; background: #17181bcc; color: #fff; font-size: 14px; overflow-wrap: anywhere; pointer-events: none; }
 button, select, input, textarea, .file { min-height: 44px; border-radius: 6px; font: inherit; color: inherit; }
 button { padding: 0 14px; border: 0; cursor: pointer; }
@@ -57,6 +57,14 @@ aside button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 #grid img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 4px; background: #a9b4b8; }
 #grid span, #grid small { display: block; }
 #grid span { overflow-wrap: anywhere; margin-top: 4px; }
+#grid.all { max-height: none; overflow: visible; }
+#grid h3 { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
+nav { flex-shrink: 0; display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+nav a { display: grid; place-items: center; min-height: 44px; text-decoration: none; }
+nav a[aria-current] { background: var(--ink); color: var(--bg); }
+#problem { margin: 0; padding: 8px 10px; border: 1px solid #c8372d; border-radius: 6px; font-size: 14px; }
+#team-colours { display: flex; gap: 6px; }
+#team-colours span { width: 44px; height: 22px; border: 1px solid var(--line); border-radius: 4px; }
 #examples { display: flex; flex-wrap: wrap; gap: 6px; }
 #examples button { font-size: 14px; }
 @media (max-width: 860px) {

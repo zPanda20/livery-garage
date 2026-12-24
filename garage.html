@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Garage · Livery garage</title>
+    <meta name="description" content="Every car and livery from Luke's racing games, in 3D." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="picture">
+        <canvas id="car" aria-label="The car in 3D"></canvas>
+        <div id="labels"></div>
+        <p id="note" role="status">Loading the garage…</p>
+      </div>
+      <div id="bar">
+        <div id="modes" role="group" aria-label="What to show"></div>
+        <div id="views" role="group" aria-label="Cameras"></div>
+      </div>
+    </main>
+    <aside>
+      <h1>Livery garage</h1>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html" aria-current="page">Garage</a></nav>
+      <p id="problem" role="alert" hidden></p>
+      <div class="row">
+        <select id="by-game" aria-label="Game"></select>
+        <select id="by-make" aria-label="Manufacturer"></select>
+        <select id="by-team" aria-label="Team"></select>
+        <select id="by-car" aria-label="Car"></select>
+      </div>
+      <section id="team" aria-label="Team" hidden>
+        <h2 id="team-name"></h2>
+        <div id="team-colours"></div>
+        <p id="team-games" class="hint"></p>
+      </section>
+      <section aria-label="Liveries">
+        <p id="count" class="hint" role="status"></p>
+        <div id="grid" class="all"></div>
+      </section>
+    </aside>
+    <script type="module" src="./src/garage.ts"></script>
+  </body>
+</html>

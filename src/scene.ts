@@ -117,17 +117,25 @@ export function stand(name: string | null): void {
 }
 controls.addEventListener('start', () => stand(null));
 
-/** Make sure there are this many cars. */
+function add(car: RaceCar): void {
+  car.object.traverse((o) => {
+    if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true;
+  });
+  car.object.visible = false;
+  cars.push(car);
+  scene.add(car.object);
+}
+/** Make sure there are this many cars, all of one model. */
 export function haveCars(template: CarTemplate, count: number): void {
-  while (cars.length < count) {
-    const car = new RaceCar(template);
-    car.object.traverse((o) => {
-      if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true;
-    });
-    car.object.visible = false;
-    cars.push(car);
-    scene.add(car.object);
+  while (cars.length < count) add(new RaceCar(template));
+}
+/** Other cars instead of the ones there are. Follow it with arrange(). */
+export function setCars(next: RaceCar[]): void {
+  for (const car of cars.splice(0)) {
+    scene.remove(car.object);
+    car.dispose();
   }
+  next.forEach(add);
 }
 
 /** Put the first `count` cars in their places. `follow` is the one the race cameras show. */
