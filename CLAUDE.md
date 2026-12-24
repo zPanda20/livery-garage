@@ -19,7 +19,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 |---|---|
 | `scripts/car/gt3.ts` | The car's shape, near and far |
 | `scripts/car/mesh.ts` | Mesh builder (`inlay` cuts a hole, `sticker` lays a shape on top) and .glb writer |
-| `scripts/car/class1/` | The Class 1 cars: `chassis.ts` (shared), `body.ts` (skin from numbers), `shell.ts` (its successor, after photos of DTM and GT500 cars: wide cabin, square arches, black floor, thin wing; only the Mazda uses it so far), `fittings.ts` (small parts), one file per make |
+| `scripts/car/class1/` | The Class 1 cars: `chassis.ts` (size and wheels), `shell.ts` (skin from numbers, after photos of DTM and GT500 cars: wide cabin, square arches, deep bonnet vents, black floor, thin wing), `fittings.ts` (small parts), one file per make |
 | `scripts/template.ts` | Draws a livery template, for any car |
 | `scripts/make-*.ts` | Write the files in `assets/`. Never edit those by hand |
 | `scripts/check.ts` | What must stay true |
@@ -65,6 +65,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Keep the partners' spaces smooth:** above all four wheels for a tyre maker, the same on every car, and on the front and rear bumper corners for an oil brand (a trial). They are in `src/class1.ts`, marked green on the templates, and `npm run check` fails if a vent or a light cuts into one. The game adds the logos later, so liveries leave them clear.
 - **Factory liveries** are `liveries/class-1/<id>.webp` (quality 92), named in `src/class1.ts`. They carry the maker's own names only: main sponsors come later. `npm run add` and the library don't touch them. `npm run check` fails if one paints over a partner's space.
 - A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry and a livery in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
+- **Decided (Luke, December 2026):** the look of the DTM cars of 2019-20 and of GT500: a believable road coupe of its make on top, a black racing floor below, deep vents in the bonnet, a strip across the windscreen. The makes differ in silhouette, face and tail.
 - A badge is a picture on a small plane at the nose and tail. It belongs to the car, not to the livery.
 - 4,000 to 7,000 triangles near, about 1,000 far.
 - Make the .glb files with Node 24 (`.nvmrc`). Node 22 rounds a colour differently, and the check in the pull request then fails.

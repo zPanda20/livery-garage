@@ -1,5 +1,5 @@
 import type { Detail, Node, P } from '../mesh';
-import { front, rear, side, stroke } from './body';
+import { front, rear, side, stroke } from './views';
 import { assemble } from './chassis';
 import { fittings } from './fittings';
 import { Shell, underside, type ShellSpec } from './shell';
@@ -44,24 +44,21 @@ export function mazda(detail: Detail): Node[] {
   const b = new Shell(SPEC, detail);
   const { m, near } = b;
   const inCabin = (p: P) => p[1] > 0.755 && p[0] < 0.785;
-  // The windscreen, with a strip across its top for the series.
-  const screen = (p: P) => p[2] < 1 && p[2] > 0.06 && inCabin(p);
-  b.cut({ axis: 2, mat: 'Strip', depth: 0, shape: [[0, 1.045], [0.61, 1.025], [0.57, 1.08], [0, 1.114]], zone: screen });
-  b.glass({ axis: 2, shape: [[0, 0.782], [0.715, 0.768], [0.609, 1.025], [0, 1.045]], zone: screen });
+  b.windscreen();
   b.glass({ ...side, shape: [[0.54, 0.768], [0.11, 1.06], [-0.25, 1.08], [-0.4, 1.08], [-0.42, 0.792]], zone: inCabin });
   b.glass({ ...side, shape: [[-0.47, 0.794], [-0.45, 1.078], [-0.65, 1.064], [-1.08, 0.975], [-1.02, 0.84]], zone: inCabin });
   b.glass({ axis: 1, shape: [[0, -0.8], [0.47, -0.84], [0.4, -1.64], [0, -1.64]], zone: (p) => p[1] > 0.87 && p[0] < 0.55 });
 
-  // The face. A Mazda's shield of a grille, down to the splitter; its bright edge runs out under long, sharp lamps.
-  b.cut({ ...front, mat: 'Steel', depth: 0, shape: [[0, 0.2], [0.43, 0.2], [0.5, 0.33], [0.58, 0.535], [0.53, 0.552], [0, 0.56]] });
-  b.cut({ ...front, on: ['Steel'], mat: 'Dark', depth: 0.09, shape: [[0, 0.19], [0.41, 0.19], [0.475, 0.335], [0.538, 0.522], [0, 0.538]] });
-  b.cut({ ...front, mat: 'Dark', on: ['Paint', 'Steel'], depth: 0.09, shape: [[0, 0.09], [0.645, 0.09], [0.635, 0.205], [0.53, 0.245], [0, 0.245]] });
-  b.cut({ ...front, mat: 'Steel', depth: 0, shape: [[0.53, 0.5525], [0.581, 0.535], [0.94, 0.572], [0.94, 0.584]] });
+  // The face. A wide, shallow shield. The bright wing under it runs out to the lamps, and the mouth opens right below.
+  b.cut({ ...front, mat: 'Dark', depth: 0.09, shape: [[0, 0.09], [0.645, 0.09], [0.635, 0.2], [0.44, 0.285], [0, 0.285]] });
+  b.cut({ ...front, mat: 'Steel', depth: 0, shape: [[0, 0.285], [0.4, 0.285], [0.6, 0.43], [0.65, 0.545], [0.6, 0.553], [0, 0.56]] });
+  b.cut({ ...front, on: ['Steel'], mat: 'Dark', depth: 0.07, shape: [[0, 0.31], [0.385, 0.31], [0.565, 0.442], [0.605, 0.54], [0, 0.545]] });
+  b.cut({ ...front, mat: 'Steel', depth: 0, shape: [[0.6, 0.553], [0.65, 0.538], [0.94, 0.572], [0.94, 0.584]] });
   b.cut({ ...front, mat: 'Dark', depth: 0.02, shape: [[0.55, 0.555], [0.945, 0.586], [0.935, 0.71], [0.66, 0.628]] });
   m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: 0.006, shape: [[0.61, 0.567], [0.93, 0.595], [0.925, 0.645], [0.67, 0.6]] });
   if (near) m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: 0.006, shape: [[0.76, 0.632], [0.922, 0.66], [0.918, 0.684], [0.78, 0.645]] });
   // The ducts beside it. The corner below stays smooth, for a logo.
-  b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0.6, 0.33], [0.87, 0.36], [0.87, 0.44], [0.645, 0.45]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0.62, 0.33], [0.87, 0.345], [0.87, 0.43], [0.69, 0.44]] });
 
   // The tail: one line of light that swells into a long swept wedge at each end.
   b.cut({ ...rear, mat: 'Dark', depth: 0.02, shape: [[0, 0.7], [0.36, 0.7], [0.36, 0.765], [0, 0.765]] });
@@ -73,12 +70,11 @@ export function mazda(detail: Detail): Node[] {
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0, 0.36], [0.84, 0.36], [0.6, 0.5], [0, 0.515]] });
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.85, 0.13], [0.85, 0.36], [0.55, 0.36]] });
 
+  b.vent([[0.19, 1.5], [0.5, 1.62], [0.6, 0.9], [0.25, 0.99]]);
+
   if (near) {
     m.sticker({ ...rear, on: ['Paint'], mat: 'Taillight', depth: 0.006, shape: stroke([0, 0.524], [0.606, 0.509], 0.016) });
     m.sticker({ ...rear, on: ['Paint'], mat: 'Taillight', depth: 0.006, shape: stroke([0.606, 0.509], [0.856, 0.363], 0.016) });
-    // Two big outlets in the bonnet, against the windscreen.
-    const bonnet = (p: P) => p[2] > 0.9 && p[1] > 0.6;
-    m.inlay({ axis: 1, mat: 'Dark', depth: 0.03, shape: [[0.3, 1.42], [0.5, 1.36], [0.56, 1.0], [0.4, 1.05]], zone: bonnet });
     // The scoop in front of the rear wheel.
     m.inlay({ ...side, mat: 'Dark', depth: 0.05, shape: [[-0.595, 0.37], [-0.725, 0.37], [-0.725, 0.74], [-0.61, 0.72]], zone: (p) => p[1] < 0.8 });
     // Two fins on each corner of the nose.

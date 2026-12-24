@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { Mesh, mix, normalOf, type Cut, type Detail, type P, type Pt } from '../mesh';
-import { along, UP, type Line } from './body';
+import { along, UP, type Line } from './views';
 import { FLOOR, FRONT, REAR, SIZE } from './chassis';
 
 /**
@@ -39,6 +39,8 @@ export interface ShellSpec {
   roof: [z: number, x: number, y: number, middle: number][];
   screen: { foot: P[]; pillar: number };
   hidden: [from: number, to: number];
+  /** How high the paint stands at the front end of the front arch, where the nose begins. */
+  corner?: number;
 }
 
 export class Shell {
@@ -88,7 +90,7 @@ export class Shell {
       if (near) m.face('Trim', [p, q, q1, p1], { dir });
       m.face('Dark', [p1, q1, deep(q), deep(p)], { dir });
     }
-    m.face('Dark', [[WELL, FLOOR, cz + r], [WELL, 0.66, cz + r], [WELL, 0.7, cz - r - 0.12], [WELL, FLOOR, cz - r - 0.12]], { dir: [1, 0, 0] });
+    m.face('Dark', [[WELL, FLOOR, cz + r], [WELL, 0.58, cz + r], [WELL, 0.7, cz - r - 0.12], [WELL, FLOOR, cz - r - 0.12]], { dir: [1, 0, 0] });
   }
 
   private body() {
@@ -97,15 +99,16 @@ export class Shell {
     const flat = (z: number, ys: number[]): P[] => ys.map((y) => [plane(y), y, z]);
 
     // The sides, from the front. The corner of the nose stands at the front of the arch.
-    const [f0] = FRONT_EDGE;
+    const f0: Pt = [FRONT_EDGE[0][0], spec.corner ?? FRONT_EDGE[0][1]];
+    const frontEdge: Line = [f0, ...FRONT_EDGE.slice(1)];
     const noseCorner = flat(f0[0], [0.075, 0.22, 0.42, f0[1]]);
-    this.arch(FRONT, noseCorner, FRONT_EDGE, [FRONT_TAIL], true);
+    this.arch(FRONT, noseCorner, frontEdge, [FRONT_TAIL], true);
 
     const [doorX, doorY] = [along(spec.door.x), along(spec.door.y)];
     const { hem } = spec.door;
     /** The side between the wheels, bottom to top: the black floor's edge, its shelf, the step up to the hem, and one flat door. */
     const side = (low: number, high: number): P[] => [[0.955, 0.075, low], [0.95, 0.2, low], [hem - 0.05, 0.235, low], [hem - 0.02, HEM - 0.002, low], [hem, HEM, low], [doorX(high), doorY(high), high]];
-    const doors = [side(0.93, 1.02), ...(near ? [0.2] : []).map((z) => side(z, z)), side(-0.58, -0.58)];
+    const doors = [side(0.93, 1.02), ...(near ? [0.62, 0.2] : []).map((z) => side(z, z)), side(-0.58, -0.58)];
     const [r0] = REAR_EDGE;
     const ramp = flat(r0[0], [0.075, 0.2, 0.235, HEM - 0.002, HEM, r0[1]]);
     const between = [...doors, ramp];
@@ -137,7 +140,7 @@ export class Shell {
       return near ? row : row.filter((_, k) => k !== 1 && k !== 4);
     };
     const top = [
-      ...FRONT_EDGE.map(([z, y]) => station(z, plane(y), y, 0.03)),
+      ...frontEdge.map(([z, y]) => station(z, plane(y), y, 0.03)),
       ...doors.map((d) => station(d[5][2], d[5][0], d[5][1], 0.025)),
       ...REAR_EDGE.map(([z, y]) => station(z, plane(y), y, 0.03)),
     ];
@@ -187,6 +190,48 @@ export class Shell {
   glass(cut: Omit<Cut, 'mat'>) {
     this.cut({ mat: 'Glass', depth: 0.012, ...cut });
   }
+
+  /** The windscreen, with the strip for the series across its top. */
+  windscreen() {
+    const { screen, roof } = this.spec;
+    const [z, x, y, mid] = roof[0];
+    const head: P[] = [[0, mid, z], [x * 0.62, mid - (mid - y) * 0.2, z], [x, y, z]];
+    const at = (k: number, t: number): Pt => {
+      const [px, py] = mix(screen.foot[k], head[k], t);
+      return [k === 2 ? px - 0.02 : px, py];
+    };
+    /** The strip's lower edge hangs a little in the middle, so that it looks straight from the front. */
+    const edge = [at(0, 0.67), at(1, 0.71), at(2, 0.775)];
+    const zone = (p: P) => p[2] > z - 0.02 && p[2] < screen.foot[0][2] + 0.02 && p[1] > screen.foot[2][1] && p[0] < screen.foot[2][0];
+    this.cut({ axis: 2, mat: 'Strip', depth: 0, shape: [...edge, at(2, 0.97), at(1, 0.97), at(0, 0.97)], zone });
+    this.glass({ axis: 2, shape: [at(0, 0.06), at(1, 0.06), at(2, 0.06), ...[...edge].reverse()], zone });
+  }
+
+  /** The height of the bonnet at a point, as `body` builds it. */
+  private bonnet(x: number, z: number): number {
+    const [ix, iy, mid] = [this.line.innerX(z), this.line.innerY(z), this.line.middleY(z)];
+    const half = (iy + mid * 3) / 4;
+    return x < ix / 2 ? mid + ((half - mid) * x) / (ix / 2) : half + ((iy - half) * (x - ix / 2)) / (ix / 2);
+  }
+
+  /**
+   * A deep opening in the bonnet, where the air from the radiator comes out: a drop at the front, a floor that climbs back
+   * up to the windscreen, and vanes along it. Corners [x, z]: front inside, front outside, rear outside, rear inside.
+   */
+  vent(shape: [Pt, Pt, Pt, Pt], vanes = 2) {
+    const { m } = this;
+    const zone = (p: P) => p[2] > this.spec.screen.foot[2][2] && p[1] > 0.55 && p[1] < 0.8;
+    if (!this.near) return this.m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape, zone });
+    m.inlay({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.13, shape, zone });
+    const on = ([x, z]: Pt, down: number): P => [x, this.bonnet(x, z) - down, z];
+    const [a, b, c, d] = shape;
+    m.face('Trim', [on(a, 0.1), on(b, 0.1), on(c, 0.018), on(d, 0.018)], UP);
+    const between = (p: Pt, q: Pt, t: number): Pt => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t];
+    for (let k = 1; k <= vanes; k++) {
+      const [p, q] = [between(a, b, k / (vanes + 1)), between(d, c, k / (vanes + 1))];
+      m.plate('Trim', [on(p, 0.11), on(p, 0.03), on(q, 0.004), on(q, 0.03)], [0.014, 0, 0]);
+    }
+  }
 }
 
 const BLADE = 0.05;
@@ -198,12 +243,18 @@ export function underside(m: Mesh, detail: Detail, foot: { z: number; y: number 
   const edge: P[] = [[0, BLADE, SIZE.nose], [0.45, BLADE, 2.48], [0.78, BLADE, 2.41], [0.93, BLADE, 2.29], [0.974, BLADE, 2.16], [0.974, BLADE, 1.88], [0, BLADE, 1.88]];
   if (near) {
     m.plate('Trim', edge, [0, 0.02, 0]);
-    m.plate('Trim', [[0.974, BLADE, 2.2], [0.974, BLADE, 1.88], [0.974, 0.3, 1.9], [0.974, 0.24, 2.03]], [-0.012, 0, 0]);
+    m.plate('Trim', [[0.974, BLADE, 2.2], [0.974, BLADE, 1.94], [0.974, 0.3, 1.94], [0.974, 0.24, 2.03]], [-0.012, 0, 0]);
   } else m.face('Trim', edge, { dir: [0, 1, 0] });
   // The floor between the wheels: as wide as the arches.
   const plan: P[] = [[0.52, BLADE, 1.14], [0.8, BLADE, 1.1], [0.974, BLADE, 0.96], [0.974, BLADE, -0.84], [0.52, BLADE, -0.84]];
   if (near) m.plate('Trim', plan, [0, 0.022, 0]);
   else m.face('Trim', plan, { dir: [0, 1, 0] });
+  if (near) {
+    // On the sill: a blade that turns the air out behind the front wheel, a rib along the shelf, and a kick up ahead of the rear wheel.
+    m.plate('Trim', [[0.955, 0.075, 0.9], [0.955, 0.33, 0.86], [0.955, 0.33, 0.74], [0.955, 0.2, 0.46], [0.955, 0.075, 0.46]], [0.016, 0, 0]);
+    m.plate('Trim', [[0.955, 0.075, -0.42], [0.955, 0.2, -0.42], [0.955, 0.33, -0.66], [0.955, 0.33, -0.76], [0.955, 0.075, -0.76]], [0.016, 0, 0]);
+    for (const z of [0.3, 0.02, -0.26]) m.plate('Trim', [[0.84, 0.2, z], [0.965, 0.2, z], [0.965, 0.235, z], [0.845, 0.335, z]], [0, 0, -0.016]);
+  }
   m.face('Trim', [[0, FLOOR - 0.02, 2.2], [0.62, FLOOR - 0.02, 2.2], [0.62, FLOOR - 0.02, -1.6], [0, FLOOR - 0.02, -1.6]], { dir: [0, -1, 0] });
 
   // The diffuser: a black box across the whole tail, open to the rear.

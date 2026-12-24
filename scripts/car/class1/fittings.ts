@@ -1,5 +1,5 @@
 import type { Mesh, P, Pt } from '../mesh';
-import { side, stroke } from './body';
+import { side, stroke } from './views';
 
 /** The small things every full car has: shut lines, mirrors, air in and out along the side, a wiper and an aerial. */
 export interface Fittings {
