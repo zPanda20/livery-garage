@@ -1,0 +1,4 @@
+import { defineConfig } from 'vite';
+
+/** Relative addresses, so the built page works in GitHub Pages' /livery-garage/ folder. */
+export default defineConfig({ base: './', build: { target: 'es2022', chunkSizeWarningLimit: 1200 } });

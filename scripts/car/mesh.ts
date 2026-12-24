@@ -1,0 +1,298 @@
+import * as THREE from 'three';
+
+/**
+ * A small flat-shaded mesh builder and .glb writer, after RallyX Manager's scripts/lib/carBuilder.ts.
+ * Car space: metres, +X the car's left, +Y up, +Z the front, origin on the ground under the middle.
+ */
+export type P = [number, number, number];
+export type Pt = [number, number];
+type Axis = 0 | 1 | 2;
+
+interface Material {
+  color: string;
+  roughness: number;
+  metalness?: number;
+}
+
+/** The same names as RallyX's cars. Paint and Paint2 take the livery. */
+export const MATERIALS = {
+  Paint: { color: '#e9e7e0', roughness: 0.42, metalness: 0.1 },
+  Paint2: { color: '#d9582b', roughness: 0.45, metalness: 0.05 },
+  Glass: { color: '#1d2a36', roughness: 0.12, metalness: 0.2 },
+  Trim: { color: '#1f2023', roughness: 0.7 },
+  Dark: { color: '#0b0c0e', roughness: 0.9 },
+  Tyre: { color: '#18181a', roughness: 0.92 },
+  Rim: { color: '#3a3d42', roughness: 0.35, metalness: 0.6 },
+  Steel: { color: '#a9adb3', roughness: 0.35, metalness: 0.7 },
+  Accent: { color: '#d3161c', roughness: 0.45 },
+  Headlight: { color: '#fff7df', roughness: 0.2 },
+  Taillight: { color: '#ff2b2b', roughness: 0.3 },
+} satisfies Record<string, Material>;
+export type Mat = keyof typeof MATERIALS;
+
+export interface Tri {
+  mat: Mat;
+  p: [P, P, P];
+}
+
+const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+export const cross = (a: P, b: P): P => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const dot = (a: P, b: P) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+export const mix = (a: P, b: P, t: number): P => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+export const unit = (a: P): P => {
+  const l = Math.hypot(...a);
+  return [a[0] / l, a[1] / l, a[2] / l];
+};
+const mean = (ps: P[]): P => [0, 1, 2].map((k) => ps.reduce((s, p) => s + p[k], 0) / ps.length) as P;
+
+/** The face's direction; its length is twice the area. */
+export const normalOf = ([a, b, c]: P[]): P => cross(sub(b, a), sub(c, a));
+
+/** Which way a face looks: away from a point, or roughly along a direction. */
+type Facing = { from: P } | { dir: P };
+
+/** A straight-on view of the car: which axis you look along, from which side, and what is across and up in it. */
+const VIEW: Record<Axis, [Axis, Axis]> = { 0: [2, 1], 1: [0, 2], 2: [0, 1] };
+
+export interface Cut {
+  /** The view the shape is drawn in: 0 from the side [z, y], 1 from above [x, z], 2 from the front or rear [x, y]. */
+  axis: Axis;
+  /** 1: from +axis, -1: from the other side. */
+  from?: 1 | -1;
+  /** Convex, corners in order. */
+  shape: Pt[];
+  mat: Mat;
+  /** How deep the hole is; 0 only changes the material. */
+  depth?: number;
+  wall?: Mat;
+  on?: Mat[];
+  /** Only faces whose middle is in here. */
+  zone?: (p: P) => boolean;
+}
+
+export class Mesh {
+  tris: Tri[] = [];
+
+  tri(mat: Mat, a: P, b: P, c: P, facing: Facing) {
+    const n = normalOf([a, b, c]);
+    if (dot(n, n) < 1e-13) return;
+    const out = 'dir' in facing ? facing.dir : sub(mean([a, b, c]), facing.from);
+    this.tris.push({ mat, p: dot(n, out) < 0 ? [a, c, b] : [a, b, c] });
+  }
+
+  /** A convex face, corners in order. */
+  face(mat: Mat, pts: P[], facing: Facing) {
+    for (let i = 2; i < pts.length; i++) this.tri(mat, pts[0], pts[i - 1], pts[i], facing);
+  }
+
+  /** Eight corners: the four of one end, then the matching four of the other end. */
+  hexa(mat: Mat, c: P[], top: Mat = mat) {
+    const from = mean(c);
+    [[0, 1, 2, 3], [4, 5, 6, 7], [0, 1, 5, 4], [1, 2, 6, 5], [2, 3, 7, 6], [3, 0, 4, 7]].forEach((f, i) => this.face(i === 4 ? top : mat, f.map((k) => c[k]), { from }));
+  }
+
+  /** A flat plate: a convex outline, and the same outline moved by `thick`. */
+  plate(mat: Mat, outline: P[], thick: P) {
+    const other = outline.map((p): P => [p[0] + thick[0], p[1] + thick[1], p[2] + thick[2]]);
+    const from = mean([...outline, ...other]);
+    this.face(mat, outline, { from });
+    this.face(mat, other, { from });
+    outline.forEach((p, i) => {
+      const n = (i + 1) % outline.length;
+      this.face(mat, [p, outline[n], other[n], other[i]], { from });
+    });
+  }
+
+  /** Cut a shape out of the paint and set it deeper, with walls. */
+  inlay(cut: Cut) {
+    this.stamp(cut, true);
+  }
+
+  /** Lay a shape over the surface like a sticker, `depth` metres proud of it. */
+  sticker(cut: Cut) {
+    this.stamp(cut, false);
+  }
+
+  private stamp({ axis, from = 1, shape, mat, depth = 0, wall = 'Trim', on = ['Paint', 'Paint2'], zone = () => true }: Cut, replace: boolean) {
+    const [u, v] = VIEW[axis];
+    const area = shape.reduce((s, [x, y], i) => s + x * shape[(i + 1) % shape.length][1] - shape[(i + 1) % shape.length][0] * y, 0);
+    const s = area > 0 ? shape : [...shape].reverse();
+    /** Distance inside each edge. */
+    const edges = s.map(([x0, y0], i) => {
+      const [x1, y1] = s[(i + 1) % s.length];
+      const l = Math.hypot(x1 - x0, y1 - y0);
+      const [nx, ny] = [-(y1 - y0) / l, (x1 - x0) / l];
+      return { nx, ny, d: (p: P) => (p[u] - x0) * nx + (p[v] - y0) * ny };
+    });
+    const move = (p: P, by: number): P => p.map((c, k) => (k === axis ? c + by * from : c)) as P;
+    const keep: Tri[] = [];
+    const added = new Mesh();
+    let hits = 0;
+    for (const t of this.tris) {
+      const n = normalOf(t.p);
+      if (!on.includes(t.mat) || (n[axis] * from) / Math.hypot(...n) < 0.08 || !zone(mean(t.p))) {
+        keep.push(t);
+        continue;
+      }
+      let rest: P[] = t.p;
+      const outside: P[][] = [];
+      for (const { d } of edges) {
+        const [inn, out] = split(rest, d);
+        if (big(out)) outside.push(out);
+        rest = inn;
+        if (!big(rest)) break;
+      }
+      if (!big(rest)) {
+        keep.push(t);
+        continue;
+      }
+      hits++;
+      if (!replace) {
+        keep.push(t);
+        added.face(mat, rest.map((p) => move(p, depth)), { dir: n });
+        continue;
+      }
+      for (const o of outside) for (let i = 2; i < o.length; i++) keep.push({ mat: t.mat, p: [o[0], o[i - 1], o[i]] });
+      added.face(mat, rest.map((p) => move(p, -depth)), { dir: n });
+      if (!depth) continue;
+      rest.forEach((p, i) => {
+        const q = rest[(i + 1) % rest.length];
+        // No wall down the middle of the car: the hole goes on in the other half.
+        if (Math.abs(p[0]) < 1e-6 && Math.abs(q[0]) < 1e-6) return;
+        const e = edges.find(({ d }) => Math.abs(d(p)) < 1e-6 && Math.abs(d(q)) < 1e-6);
+        if (!e) return;
+        const dir: P = [0, 0, 0];
+        dir[u] = e.nx;
+        dir[v] = e.ny;
+        added.face(wall, [p, q, move(q, -depth), move(p, -depth)], { dir });
+      });
+    }
+    if (!hits) throw new Error(`a ${mat} shape doesn't touch the car: ${JSON.stringify(shape)}`);
+    this.tris = [...keep.filter((t) => big(t.p)), ...added.tris];
+  }
+
+  add(other: Mesh, map: (p: P) => P = (p) => p) {
+    for (const { mat, p } of other.tris) this.tris.push({ mat, p: p.map(map) as [P, P, P] });
+  }
+
+  /** Both halves of a car built as its left half. */
+  mirrored(): Mesh {
+    const m = new Mesh();
+    m.add(this);
+    for (const { mat, p } of this.tris) {
+      const [a, b, c] = p.map((q): P => [-q[0], q[1], q[2]]);
+      m.tris.push({ mat, p: [a, c, b] });
+    }
+    return m;
+  }
+}
+
+const big = (poly: P[]) => {
+  const total: P = [0, 0, 0];
+  for (let i = 2; i < poly.length; i++) normalOf([poly[0], poly[i - 1], poly[i]]).forEach((v, k) => (total[k] += v));
+  return Math.hypot(...total) > 2e-7;
+};
+
+/** Cut a convex polygon in two along d = 0: the part where d > 0, then the rest. */
+function split(poly: P[], d: (p: P) => number): [P[], P[]] {
+  const [inn, out]: [P[], P[]] = [[], []];
+  poly.forEach((p, i) => {
+    const q = poly[(i + 1) % poly.length];
+    const [a, b] = [d(p), d(q)];
+    if (a >= -1e-9) inn.push(p);
+    if (a <= 1e-9) out.push(p);
+    if ((a > 1e-9 && b < -1e-9) || (a < -1e-9 && b > 1e-9)) {
+      const c = mix(p, q, a / (a - b));
+      inn.push(c);
+      out.push(c);
+    }
+  });
+  return [inn, out];
+}
+
+export interface Node {
+  name: string;
+  mesh: Mesh;
+  at?: P;
+  /** Turned half round, for the wheels on the right. */
+  turned?: boolean;
+}
+
+/** One root node with the parts under it; one primitive per material; flat normals; no UVs. */
+export function writeGlb(name: string, parts: Node[]): Buffer {
+  const mats = Object.keys(MATERIALS) as Mat[];
+  const chunks: Buffer[] = [];
+  let length = 0;
+  const bufferViews: object[] = [];
+  const accessors: object[] = [];
+  const meshes: object[] = [];
+  const push = (data: Float32Array | Uint16Array, target: number) => {
+    const b = Buffer.from(data.buffer, data.byteOffset, data.byteLength);
+    bufferViews.push({ buffer: 0, byteOffset: length, byteLength: b.length, target });
+    const pad = Buffer.alloc((4 - (b.length % 4)) % 4);
+    chunks.push(b, pad);
+    length += b.length + pad.length;
+    return bufferViews.length - 1;
+  };
+  const known = new Map<Mesh, number>();
+  const meshOf = (mesh: Mesh, meshName: string) => {
+    if (known.has(mesh)) return known.get(mesh)!;
+    const primitives = mats.flatMap((mat, material) => {
+      const tris = mesh.tris.filter((t) => t.mat === mat);
+      if (!tris.length) return [];
+      const seen = new Map<string, number>();
+      const [pos, nor, index]: number[][] = [[], [], []];
+      for (const { p } of tris) {
+        const n = unit(normalOf(p)).map((c) => +c.toFixed(4));
+        for (const corner of p) {
+          const q = corner.map((c) => +c.toFixed(4));
+          const key = `${q}|${n}`;
+          if (!seen.has(key)) {
+            seen.set(key, pos.length / 3);
+            pos.push(...q);
+            nor.push(...n);
+          }
+          index.push(seen.get(key)!);
+        }
+      }
+      const count = pos.length / 3;
+      const range = (f: (...n: number[]) => number) => [0, 1, 2].map((k) => Math.fround(f(...pos.filter((_, i) => i % 3 === k))));
+      accessors.push({ bufferView: push(new Float32Array(pos), 34962), componentType: 5126, count, type: 'VEC3', min: range(Math.min), max: range(Math.max) });
+      accessors.push({ bufferView: push(new Float32Array(nor), 34962), componentType: 5126, count, type: 'VEC3' });
+      accessors.push({ bufferView: push(new Uint16Array(index), 34963), componentType: 5123, count: index.length, type: 'SCALAR' });
+      const at = accessors.length;
+      return [{ attributes: { POSITION: at - 3, NORMAL: at - 2 }, indices: at - 1, material }];
+    });
+    known.set(mesh, meshes.push({ name: meshName, primitives }) - 1);
+    return meshes.length - 1;
+  };
+  const nodes = [
+    { name, children: parts.map((_, i) => i + 1) },
+    ...parts.map(({ name: n, mesh, at, turned }) => ({ name: n, mesh: meshOf(mesh, n), ...(at && { translation: at }), ...(turned && { rotation: [0, 1, 0, 0] }) })),
+  ];
+  const json = Buffer.from(
+    JSON.stringify({
+      asset: { version: '2.0', generator: 'livery-garage, npm run car' },
+      scene: 0,
+      scenes: [{ nodes: [0] }],
+      nodes,
+      meshes,
+      materials: mats.map((m) => {
+        const { color, roughness, metalness }: Material = MATERIALS[m];
+        const c = new THREE.Color(color);
+        return { name: m, pbrMetallicRoughness: { baseColorFactor: [c.r, c.g, c.b, 1], metallicFactor: metalness ?? 0, roughnessFactor: roughness } };
+      }),
+      accessors,
+      bufferViews,
+      buffers: [{ byteLength: length }],
+    }),
+  );
+  const text = Buffer.concat([json, Buffer.alloc((4 - (json.length % 4)) % 4, 0x20)]);
+  const bin = Buffer.concat(chunks);
+  const words = (...w: number[]) => {
+    const b = Buffer.alloc(w.length * 4);
+    w.forEach((x, i) => b.writeUInt32LE(x, i * 4));
+    return b;
+  };
+  return Buffer.concat([words(0x46546c67, 2, 28 + text.length + bin.length), words(text.length, 0x4e4f534a), text, words(bin.length, 0x004e4942), bin]);
+}

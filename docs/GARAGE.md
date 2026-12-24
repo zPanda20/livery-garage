@@ -1,0 +1,80 @@
+# The livery garage
+
+Spec for a new repo, **`zPanda20/livery-garage`** (working name). A place to paint endless livery ideas, and to walk through every car and livery from all the games.
+
+**Decided** means Luke has settled it. **Default** means a suggestion he can overrule.
+
+## Decided
+
+- It is **separate from the games**, so ideas never bloat them. Only the good ones get ported.
+- It has a **standard car** to paint on, a GT3 car or similar.
+- It has a **garage** showing every model, car and livery made for these games.
+
+## Two halves
+
+| | Studio | Garage |
+|---|---|---|
+| For | New ideas | Everything that exists |
+| Holds | Luke's own liveries on the GT3 car | Cars and liveries from RallyX Manager, Parc Fermé and later games, plus the studio's |
+| Can change things | Yes | No, it only shows them |
+
+## The GT3 car
+
+- An original low-poly GT3 shape, not a real model: wide arches, splitter, big rear wing. It follows the "Made for games" checklist in Parc Fermé's `CLAUDE.md`, with about 4,000 to 7,000 triangles like the RallyX cars and a far version of about 700.
+- Made by a generator script, as the other cars are.
+- **It uses the RallyX livery template:** the same 2048 × 1024 image with the same five panels. This is the most important choice here, because it decides how easily an idea can be ported.
+
+### What porting really means
+
+A livery is an image projected onto a car, so it only fits cars that share its template.
+
+| To | Work needed |
+|---|---|
+| Future GT games | None, if their cars use this template |
+| RallyX | Little. Its 26 own models already share one template, with points that line paint up on each body. Check it in 3D and nudge it. |
+| Parc Fermé | A repaint. An open-wheeler has a different template and hardly any side to paint. The colours and the idea carry over, not the image. |
+
+## Studio
+
+- **Drop a PNG** and see it on the car at once. Drop several to add several.
+- Each livery has a name, tags, a rating, notes and a status: `idea`, `good`, `ported`.
+- Search and filter by tag, colour, rating and status.
+- **Compare** two to four side by side, on a turntable.
+- **Grid view:** pick up to 24 and see them lined up. A livery that looks great alone can vanish in a pack.
+- **TV view:** from the distance and angle of the race cameras.
+- Numbers and plates are added on top, never painted in. Helmets don't apply to closed cars.
+- **Export** to a game: a zip with the PNG, the `liveries.json` line and a picture. It lists what still needs doing.
+
+## Garage
+
+- Pick a game, then a car, then flick through its liveries.
+- Filters: game, manufacturer, team, car.
+- A **team page** shows all of a team's cars in all games.
+- Cars and liveries come from the game repos through a small list each game publishes (`garage.json`: cars, teams, liveries, file addresses). **Nothing is copied into this repo.** The garage loads a full image only when it is on screen.
+- So a new RallyX livery shows up in the garage by itself.
+
+## Keeping it light
+
+RallyX's liveries already take 74 MB for about 300 files, so this matters.
+
+- A 256 px thumbnail for each livery, made by a script. The lists load only those.
+- At most 24 full-size images in memory.
+- **Default:** paintings live in the repo as WebP at high quality. Keep the PNG originals on Luke's own computer. Around 1,000 liveries this way should stay manageable. Past that, move the images to file storage.
+
+## Technology
+
+- Vite, TypeScript, three.js and `race-manager-3d-engine/render`, which already has the car loader, the projection and the numbers.
+- A static site on GitHub Pages.
+- Start from Parc Fermé's `liveries/preview`, which already has drop-a-PNG, colours, numbers, set views and a turntable.
+- **Saving:** a static page can't write to GitHub. Drafts stay in the browser. `npm run add -- <folder>` turns a folder of PNGs into liveries with thumbnails, ready to commit.
+- The site is public, like the games. Liveries with real brands on it would be public too.
+
+## Build order
+
+1. The repo, the GT3 car and its template, with drop-a-PNG preview.
+2. The library: `npm run add`, thumbnails, tags, ratings, search.
+3. Compare, grid view and TV view.
+4. `garage.json` in RallyX and Parc Fermé, and the garage half.
+5. Export to a game.
+
+After step 1 Luke can start painting.
