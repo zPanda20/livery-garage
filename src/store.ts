@@ -44,7 +44,18 @@ async function table(mode: IDBTransactionMode): Promise<IDBObjectStore> {
   if (!database) {
     const open = indexedDB.open('livery-garage', 1);
     open.onupgradeneeded = () => open.result.createObjectStore('drafts', { keyPath: 'id' });
-    database = request(open);
+    // Another tab may be holding the storage up. Don't let the page wait for it for ever.
+    const late = new Promise<never>((_, fail) => setTimeout(() => fail(new Error('The browser storage does not answer')), 3000));
+    database = Promise.race([request(open), late]);
+    database.then(
+      (db) => {
+        db.onversionchange = () => {
+          db.close();
+          database = undefined;
+        };
+      },
+      () => (database = undefined), // Try again next time.
+    );
   }
   return (await database).transaction('drafts', mode).objectStore('drafts');
 }
