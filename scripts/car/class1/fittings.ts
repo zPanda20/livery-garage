@@ -1,5 +1,5 @@
-import type { P, Pt } from '../mesh';
-import { side, stroke, type Body } from './body';
+import type { Mesh, P, Pt } from '../mesh';
+import { side, stroke } from './body';
 
 /** The small things every full car has: shut lines, mirrors, air in and out along the side, a wiper and an aerial. */
 export interface Fittings {
@@ -7,7 +7,7 @@ export interface Fittings {
   /** Where the mirrors stand (z). */
   mirror: number;
   /** The opening behind the front wheel, and the one in front of the rear wheel: [z, y], seen from the left. */
-  outlet: Pt[];
+  outlet?: Pt[];
   intake?: Pt[];
   /** A pair of round pipes in the tail. */
   exhaust?: { x: number; y: number; z: number };
@@ -15,9 +15,15 @@ export interface Fittings {
   scoop?: boolean;
 }
 
-export function fittings({ m, spec }: Body, { door, mirror, outlet, intake, exhaust, scoop }: Fittings) {
+/** The parts of a car's skin that the fittings stand on. */
+interface On {
+  m: Mesh;
+  spec: { screen: { foot: P[] }; roof: [z: number, x: number, y: number, middle: number][] };
+}
+
+export function fittings({ m, spec }: On, { door, mirror, outlet, intake, exhaust, scoop }: Fittings) {
   const low = (p: P) => p[1] < 0.8;
-  m.inlay({ ...side, mat: 'Dark', depth: 0.03, shape: outlet, zone: low });
+  if (outlet) m.inlay({ ...side, mat: 'Dark', depth: 0.03, shape: outlet, zone: low });
   if (intake) m.inlay({ ...side, mat: 'Dark', depth: 0.05, shape: intake, zone: low });
 
   const { front, rear, low: y0, high: y1 } = door;

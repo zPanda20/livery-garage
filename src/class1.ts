@@ -72,15 +72,15 @@ const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badg
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
     livery: { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
-    door: [0.838, 0.56, 0.12],
-    lean: -0.06,
-    roof: [0, 1.139, -0.5],
+    door: [0.79, 0.56, 0.04],
+    lean: -0.13,
+    roof: [0, 1.139, -0.6],
     slope: 0,
     badge: [
-      { center: [0, 0.445, 2.425], normal: [0, 0, 1], width: 0.2, height: 0.165 },
-      { center: [0, 0.642, -2.175], normal: [0, 0, -1], width: 0.15, height: 0.124 },
+      { center: [0, 0.4, 2.44], normal: [0, -0.2, 1], width: 0.22, height: 0.182 },
+      { center: [0, 0.65, -2.198], normal: [0, 0, -1], width: 0.16, height: 0.132 },
     ],
-    oil: { front: [0.65, 0.4], rear: [0.68, 0.63] },
+    oil: { front: [0.7, 0.4], rear: [0.68, 0.63] },
   }),
   car('lamborghini', 'Lamborghini', {
     livery: { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
