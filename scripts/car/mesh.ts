@@ -6,6 +6,8 @@ import * as THREE from 'three';
  */
 export type P = [number, number, number];
 export type Pt = [number, number];
+/** The full car, or the light one for far away. */
+export type Detail = 'near' | 'far';
 type Axis = 0 | 1 | 2;
 
 interface Material {

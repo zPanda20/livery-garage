@@ -5,13 +5,16 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
+import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { MOST, MOST_COMPARED, panes, places, TV } from '../src/lineup';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
-import { writeGlb } from './car/mesh';
+import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
+import { class1 } from './car/class1';
+import { FRONT, REAR, SIZE } from './car/class1/chassis';
 
 let failed = 0;
 function check(what: string, ok: boolean, found: unknown = '') {
@@ -36,9 +39,10 @@ for (const p of LAYOUT.panels) {
   check(`panel ${p.id} is RallyX's`, mine.every((v, i) => Math.abs(v - theirs[i]) < 1e-6), { mine, theirs });
 }
 
-for (const [file, detail, least, most] of [['gt3', 'near', 4000, 7000], ['gt3-far', 'far', 500, 800]] as const) {
+/** Load a car's file, and check what is asked of every car. */
+async function load(file: string, name: string, car: (detail: Detail) => Node[], detail: Detail, [least, most]: [number, number]) {
   const glb = asset(`${file}.glb`);
-  check(`${file}.glb is what the generator makes (npm run car)`, glb.equals(writeGlb('GT3', gt3(detail))));
+  check(`${file}.glb is what the generator makes (npm run car)`, glb.equals(writeGlb(name, car(detail))));
   const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(glb).buffer, '');
   let triangles = 0;
   let plain = true;
@@ -49,6 +53,10 @@ for (const [file, detail, least, most] of [['gt3', 'near', 4000, 7000], ['gt3-fa
   });
   check(`${file} has ${least} to ${most} triangles`, triangles >= least && triangles <= most, triangles);
   check(`${file} has no textures or UVs`, plain);
+  return scene;
+}
+for (const [file, detail, range] of [['gt3', 'near', [4000, 7000]], ['gt3-far', 'far', [500, 800]]] as [string, Detail, [number, number]][]) {
+  const scene = await load(file, 'GT3', gt3, detail, range);
   const { root } = prepareCar(scene, GT3); // Throws if a node or a material is missing.
   const box = new THREE.Box3().setFromObject(root, true);
   check(`${file} fits RallyX's livery box and stands on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= 1.65 && box.max.x <= 0.975 && -box.min.x <= 0.975 && box.max.z <= 2.15 && -box.min.z <= 2.15, box);
@@ -58,6 +66,47 @@ for (const [file, detail, least, most] of [['gt3', 'near', 4000, 7000], ['gt3-fa
 for (const name of ['livery-template.png', 'test-livery.png']) {
   const { width, height } = await loadImage(asset(name));
   check(`${name} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+}
+
+/** What you see looking straight at a panel from `u` across and `v` up: the nearest face's material. */
+function seen(mesh: Mesh, axis: 0 | 2, side: 1 | -1, u: number, v: number): string | undefined {
+  const across = axis === 0 ? 2 : 0;
+  let [nearest, mat]: [number, string | undefined] = [-Infinity, undefined];
+  for (const t of mesh.tris) {
+    if (unit(normalOf(t.p))[axis] * side < 0.05) continue;
+    const [p, q, r] = t.p;
+    const area = (q[across] - p[across]) * (r[1] - p[1]) - (r[across] - p[across]) * (q[1] - p[1]);
+    const b = ((u - p[across]) * (r[1] - p[1]) - (r[across] - p[across]) * (v - p[1])) / area;
+    const c = ((q[across] - p[across]) * (v - p[1]) - (u - p[across]) * (q[1] - p[1])) / area;
+    const depth = (p[axis] + b * (q[axis] - p[axis]) + c * (r[axis] - p[axis])) * side;
+    if (b >= -1e-9 && c >= -1e-9 && b + c <= 1 + 1e-9 && depth > nearest) [nearest, mat] = [depth, t.mat];
+  }
+  return mat;
+}
+
+// The Class 1 cars: one chassis, one box, and room for the partners' logos on every body.
+check('the Class 1 template is 190 px per metre', CLASS1_LAYOUT.pxPerM === 190, CLASS1_LAYOUT.pxPerM);
+for (const { id, name, spec, spaces } of CLASS1) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7000]], ['-far', 'far', [700, 1200]]] as [string, Detail, [number, number]][]) {
+    const file = `class-1/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, class1[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    check(`${file} is the shared size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= SIZE.height + 0.001 && box.max.x <= SIZE.half && -box.min.x <= SIZE.half && Math.abs(box.max.z - SIZE.nose) < 1e-3 && Math.abs(box.min.z - SIZE.wing) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [FRONT, REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  const [{ mesh }] = class1[id]('near');
+  for (const { kind, panel, at: [u, v], width, height } of spaces) {
+    const [axis, side] = ({ left: [0, 1], right: [0, -1], front: [2, 1], rear: [2, -1], top: [2, 1] } as const)[panel];
+    const found = new Set<string | undefined>();
+    for (let i = 0; i <= 12; i++) for (let k = 0; k <= 6; k++) found.add(seen(mesh, axis, side, u + (i / 12 - 0.5) * width, v + (k / 6 - 0.5) * height));
+    check(`${id}: the ${kind} logo's space on the ${panel}, at ${u}, is all paint`, found.size === 1 && found.has('Paint'), [...found]);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`class-1/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
 }
 
 const folder = new URL('../liveries/', import.meta.url);
