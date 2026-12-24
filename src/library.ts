@@ -10,15 +10,16 @@ export interface Details {
   rating: number;
   notes: string;
   status: Status;
+  /** The car's two colours: what shows where the painting is transparent. */
+  paint: string;
+  paint2: string;
 }
+export const NEW: Omit<Details, 'name'> = { tags: [], rating: 0, notes: '', status: 'idea', paint: '#e9e7e0', paint2: '#d9582b' };
 export interface Entry extends Details {
   /** Also the name of its files: liveries/<id>.webp and liveries/thumbs/<id>.webp. */
   id: string;
   /** The colours it can be found by, most of it first. */
   colours: Colour[];
-  /** What shows where the painting is transparent. */
-  paint: string;
-  paint2: string;
   /** The day it was added, YYYY-MM-DD. */
   added: string;
 }
@@ -36,7 +37,7 @@ export function colourName(r: number, g: number, b: number): Colour {
   if (hue < 12 || hue >= 345) return 'red';
   if (hue < 42) return 'orange';
   if (hue < 68) return 'yellow';
-  if (hue < 160) return 'green';
+  if (hue < 168) return 'green';
   if (hue < 196) return 'teal';
   if (hue < 252) return 'blue';
   return hue < 290 ? 'purple' : 'pink';
@@ -90,5 +91,6 @@ export function readDetails(from: Record<string, unknown>): Partial<Details> {
   if (Number.isInteger(from.rating) && (from.rating as number) >= 0 && (from.rating as number) <= 5) out.rating = from.rating as number;
   if (typeof from.notes === 'string') out.notes = from.notes;
   if (STATUSES.includes(from.status as Status)) out.status = from.status as Status;
+  for (const k of ['paint', 'paint2'] as const) if (typeof from[k] === 'string' && /^#[0-9a-f]{6}$/i.test(from[k])) out[k] = from[k];
   return out;
 }

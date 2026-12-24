@@ -1,17 +1,16 @@
-import { createCanvas, type Canvas } from '@napi-rs/canvas';
 import { carToTemplate } from 'race-manager-3d-engine/render';
-import { GT3, LAYOUT } from '../../src/car';
-import { gt3 } from '../car/gt3';
-import { cross, MATERIALS, normalOf, unit, type P } from '../car/mesh';
+import { GT3, LAYOUT } from './car';
+import { gt3 } from '../scripts/car/gt3';
+import { cross, MATERIALS, normalOf, unit, type P } from '../scripts/car/mesh';
 
-/** Small pictures of a livery on the car, drawn without a graphics card so that it works anywhere Node does. */
+/** Small pictures of a livery on the car, drawn without a graphics card or a canvas, so that `npm run add` and the page make the same ones. */
 export const THUMB = { width: 256, height: 144 };
 const SCALE = 2; // Drawn twice as big, then shrunk, for smooth edges.
 const [W, H] = [THUMB.width * SCALE, THUMB.height * SCALE];
 
 const EYE: P = [3.9, 2.1, 5.2];
-const TARGET: P = [0, 0.56, -0.05];
-const ZOOM = 3.25;
+const TARGET: P = [0, 0.52, 0];
+const ZOOM = 3;
 const sub = (a: P, b: P): P => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
 const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
 const ahead = unit(sub(TARGET, EYE));
@@ -64,11 +63,9 @@ const pixels = (() => {
   return { which, place, faces };
 })();
 
-/** @param painting the livery's pixels (RGBA), 2048 x 1024 */
-export function thumbnail(painting: Uint8ClampedArray, paint: string, paint2: string): Canvas {
-  const big = createCanvas(W, H);
-  const ctx = big.getContext('2d');
-  const out = ctx.createImageData(W, H);
+/** RGBA pixels, THUMB.width x THUMB.height. @param painting the livery's pixels (RGBA), 2048 x 1024 */
+export function thumbnail(painting: ArrayLike<number>, paint: string, paint2: string): Uint8ClampedArray<ArrayBuffer> {
+  const out = new Float32Array(THUMB.width * THUMB.height * 4);
   const under = [hex(paint), hex(paint2)];
   const plain = Object.fromEntries(Object.entries(MATERIALS).map(([m, { color }]) => [m, hex(color)]));
   pixels.which.forEach((f, i) => {
@@ -94,13 +91,27 @@ export function thumbnail(painting: Uint8ClampedArray, paint: string, paint2: st
       const base = under[slot - 1];
       colour = all ? base.map((c, k) => sum[k] / all + c * (1 - sum[3] / all)) : base;
     }
-    for (let k = 0; k < 3; k++) out.data[i * 4 + k] = colour[k] * light;
-    out.data[i * 4 + 3] = 255;
+    const to = (Math.floor(Math.floor(i / W) / SCALE) * THUMB.width + Math.floor((i % W) / SCALE)) * 4;
+    for (let k = 0; k < 3; k++) out[to + k] += Math.min(255, colour[k] * light);
+    out[to + 3]++;
   });
-  ctx.putImageData(out, 0, 0);
-  const small = createCanvas(THUMB.width, THUMB.height);
-  const s = small.getContext('2d');
-  s.imageSmoothingQuality = 'high';
-  s.drawImage(big, 0, 0, THUMB.width, THUMB.height);
+  const small = new Uint8ClampedArray(out.length);
+  for (let i = 0; i < out.length; i += 4) {
+    if (!out[i + 3]) continue;
+    for (let k = 0; k < 3; k++) small[i + k] = out[i + k] / out[i + 3];
+    small[i + 3] = (255 * out[i + 3]) / SCALE ** 2;
+  }
   return small;
+}
+
+/** Every 8th pixel each way inside the panels: enough to name a painting's colours. */
+export function panelPixels(data: ArrayLike<number>): number[] {
+  const out: number[] = [];
+  for (const p of LAYOUT.panels)
+    for (let y = Math.ceil(p.y); y < p.y + p.heightM * LAYOUT.pxPerM; y += 8)
+      for (let x = Math.ceil(p.x); x < p.x + p.widthM * LAYOUT.pxPerM; x += 8) {
+        const i = (y * LAYOUT.width + x) * 4;
+        out.push(data[i], data[i + 1], data[i + 2], data[i + 3]);
+      }
+  return out;
 }

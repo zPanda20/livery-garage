@@ -8,8 +8,8 @@ import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from '
 import { join, resolve } from 'node:path';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { LAYOUT } from '../src/car';
-import { coloursOf, type Entry, nameFrom, readDetails, slug } from '../src/library';
-import { thumbnail } from './library/thumbnail';
+import { coloursOf, type Entry, nameFrom, NEW, readDetails, slug } from '../src/library';
+import { panelPixels, THUMB, thumbnail } from '../src/thumbnail';
 
 const folder = process.argv[2];
 if (!folder || !existsSync(folder) || !statSync(folder).isDirectory()) {
@@ -35,7 +35,22 @@ const problem = (text: string) => {
   problems++;
   console.warn(`SKIPPED ${text}`);
 };
-const hex = (v: unknown, other: string) => (typeof v === 'string' && /^#[0-9a-f]{6}$/i.test(v) ? v : other);
+
+async function pixelsOf(file: string) {
+  const image = await loadImage(file);
+  const canvas = createCanvas(image.width, image.height);
+  const ctx = canvas.getContext('2d');
+  ctx.drawImage(image, 0, 0);
+  return { canvas, data: ctx.getImageData(0, 0, image.width, image.height).data };
+}
+async function writeThumb({ id, paint, paint2 }: Entry, painting: Uint8ClampedArray) {
+  const canvas = createCanvas(THUMB.width, THUMB.height);
+  const ctx = canvas.getContext('2d');
+  const image = ctx.createImageData(THUMB.width, THUMB.height);
+  image.data.set(thumbnail(painting, paint, paint2));
+  ctx.putImageData(image, 0, 0);
+  writeFileSync(join(DIR, 'thumbs', `${id}.webp`), await canvas.encode('webp', 85));
+}
 
 for (const file of readdirSync(folder).filter((f) => /\.(png|webp|jpe?g)$/i.test(f)).sort()) {
   const id = slug(file.replace(/\.[^.]+$/, ''));
@@ -43,20 +58,17 @@ for (const file of readdirSync(folder).filter((f) => /\.(png|webp|jpe?g)$/i.test
     problem(`${file}: ${seen.get(id)} has the same name`);
     continue;
   }
-  const image = await loadImage(join(folder, file)).catch(() => undefined);
-  if (!image) {
+  const read = await pixelsOf(join(folder, file)).catch(() => undefined);
+  if (!read) {
     problem(`${file}: not a picture that can be read`);
     continue;
   }
-  if (image.width !== LAYOUT.width || image.height !== LAYOUT.height) {
-    problem(`${file}: ${image.width} x ${image.height}, not ${LAYOUT.width} x ${LAYOUT.height}`);
+  const { canvas, data } = read;
+  if (canvas.width !== LAYOUT.width || canvas.height !== LAYOUT.height) {
+    problem(`${file}: ${canvas.width} x ${canvas.height}, not ${LAYOUT.width} x ${LAYOUT.height}`);
     continue;
   }
   seen.set(id, file);
-  const canvas = createCanvas(LAYOUT.width, LAYOUT.height);
-  const ctx = canvas.getContext('2d');
-  ctx.drawImage(image, 0, 0);
-  const { data } = ctx.getImageData(0, 0, LAYOUT.width, LAYOUT.height);
 
   const line = lines.find((l) => l.file === file) ?? lines.find((l) => l.id === id);
   if (line) used.add(line);
@@ -64,21 +76,14 @@ for (const file of readdirSync(folder).filter((f) => /\.(png|webp|jpe?g)$/i.test
   const entry: Entry = {
     id,
     name: nameFrom(file),
-    tags: [],
-    rating: 0,
-    notes: '',
-    status: 'idea',
+    ...NEW,
     ...old,
     ...(line && readDetails(line)),
-    colours: [],
-    paint: hex(line?.paint, old?.paint ?? '#e9e7e0'),
-    paint2: hex(line?.paint2, old?.paint2 ?? '#d9582b'),
+    colours: coloursOf(panelPixels(data)),
     added: old?.added ?? new Date().toLocaleDateString('sv'),
   };
-  const thumb = thumbnail(data, entry.paint, entry.paint2);
-  entry.colours = coloursOf(panelPixels(data));
   writeFileSync(join(DIR, `${id}.webp`), await canvas.encode('webp', 92));
-  writeFileSync(join(DIR, 'thumbs', `${id}.webp`), await thumb.encode('webp', 85));
+  await writeThumb(entry, data);
   if (old) liveries[liveries.indexOf(old)] = entry;
   else liveries.push(entry);
   console.log(`${old ? 'updated' : 'added'} ${id}`);
@@ -89,22 +94,12 @@ for (const line of lines.filter((l) => !used.has(l))) {
   const old = liveries.find((l) => l.id === line.id);
   if (!old) problem(`details of "${line.name ?? line.id}": its painting isn't in the folder`);
   else {
+    const colours = old.paint + old.paint2;
     Object.assign(old, readDetails(line));
+    if (old.paint + old.paint2 !== colours) await writeThumb(old, (await pixelsOf(join(DIR, `${old.id}.webp`))).data);
     console.log(`details ${old.id}`);
   }
 }
 writeFileSync(list, `${JSON.stringify({ liveries }, null, 2)}\n`);
 console.log(`${liveries.length} liveries in the library${problems ? `, ${problems} skipped` : ''}`);
 if (problems) process.exitCode = 1;
-
-/** Every 8th pixel each way inside the panels: enough to name the colours. */
-function panelPixels(data: Uint8ClampedArray): number[] {
-  const out: number[] = [];
-  for (const p of LAYOUT.panels)
-    for (let y = Math.ceil(p.y); y < p.y + p.heightM * LAYOUT.pxPerM; y += 8)
-      for (let x = Math.ceil(p.x); x < p.x + p.widthM * LAYOUT.pxPerM; x += 8) {
-        const i = (y * LAYOUT.width + x) * 4;
-        out.push(data[i], data[i + 1], data[i + 2], data[i + 3]);
-      }
-  return out;
-}
