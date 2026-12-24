@@ -12,6 +12,7 @@
     "car": "tsx scripts/make-car.ts",
     "template": "tsx scripts/make-template.ts",
     "test-livery": "tsx scripts/make-test-livery.ts",
+    "add": "tsx scripts/add.ts",
     "check": "tsx scripts/check.ts"
   },
   "dependencies": {
