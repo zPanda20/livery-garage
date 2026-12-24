@@ -6,31 +6,32 @@ import carUrl from '../assets/gt3.glb?url';
 import templateUrl from '../assets/livery-template.png?url';
 import testUrl from '../assets/test-livery.png?url';
 import { GT3, LAYOUT } from './car';
+import { COLOURS, type Details, matches, STATUSES, type Status, tagsFrom } from './library';
+import { addDraft, change, detailsFile, type Item, items, load, undo } from './store';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const stage = $('stage');
 const note = $('note');
 const picker = $<HTMLInputElement>('file');
-const livery = $<HTMLSelectElement>('livery');
 const [colour1, colour2, number] = [$<HTMLInputElement>('colour1'), $<HTMLInputElement>('colour2'), $<HTMLInputElement>('number')];
 const plate = $<HTMLSelectElement>('plate');
 $<HTMLImageElement>('template').src = $<HTMLAnchorElement>('download').href = templateUrl;
 
-interface Choice {
+interface Look {
   name: string;
   /** Without one, the engine's two-colour design. */
   image?: string;
-  paint?: [string, string];
+  paint?: string;
+  paint2?: string;
   number?: NumberStyle & { plate: PlateStyle };
 }
 // The RallyX livery is fetched from its own repository, never copied into this one.
 const RALLYX = 'https://raw.githubusercontent.com/zPanda20/RallyX-manager/bbbca9a29d2a9d9457bd6269a79eda7eae57c111/liveries/';
-const choices: Record<string, Choice | undefined> = {
-  colours: { name: 'Two colours' },
-  rallyx: { name: 'ToxiForge Racing (RallyX)', image: `${RALLYX}toxiforge-racing-1.png`, paint: ['#532099', '#79ed18'], number: { plate: '#79ED18', color: '#111111' } },
-  test: { name: 'Test livery', image: testUrl },
-};
-const OWN = 'own';
+const EXAMPLES: Look[] = [
+  { name: 'Two colours' },
+  { name: 'ToxiForge Racing (RallyX)', image: `${RALLYX}toxiforge-racing-1.png`, paint: '#532099', paint2: '#79ed18', number: { plate: '#79ED18', color: '#111111' } },
+  { name: 'Test livery', image: testUrl },
+];
 
 // The scene.
 const renderer = new THREE.WebGLRenderer({ canvas: $<HTMLCanvasElement>('car'), antialias: true });
@@ -72,15 +73,15 @@ type View = keyof typeof VIEWS;
 let view: View | null = 'Angle';
 
 const button = (text: string, onclick: () => void) => Object.assign(document.createElement('button'), { type: 'button', textContent: text, onclick });
-const viewButtons = (Object.keys(VIEWS) as View[]).map((name) => button(name, () => look(name)));
+const viewButtons = (Object.keys(VIEWS) as View[]).map((name) => button(name, () => stand(name)));
 const spin = button('Turntable', () => {
   controls.autoRotate = !controls.autoRotate;
-  look(null);
+  stand(null);
 });
 $('views').append(...viewButtons, spin);
 
 /** Go to a set view, or with null leave the camera to the mouse and the turntable. */
-function look(name: View | null): void {
+function stand(name: View | null): void {
   view = name;
   if (name) {
     controls.autoRotate = false;
@@ -91,12 +92,12 @@ function look(name: View | null): void {
   viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
   spin.setAttribute('aria-pressed', String(controls.autoRotate));
 }
-controls.addEventListener('start', () => look(null));
+controls.addEventListener('start', () => stand(null));
 new ResizeObserver(() => {
   renderer.setSize(stage.clientWidth, stage.clientHeight, false);
   camera.aspect = stage.clientWidth / stage.clientHeight;
   camera.updateProjectionMatrix();
-  look(view);
+  stand(view);
 }).observe(stage);
 renderer.setAnimationLoop(() => {
   controls.update();
@@ -105,7 +106,9 @@ renderer.setAnimationLoop(() => {
 
 let car: RaceCar | undefined;
 let worn: THREE.Texture | undefined;
-let wornId = 'colours';
+/** What the car wears, and the livery whose details are open. An example has none. */
+let look: Look = EXAMPLES[0];
+let open: Item | undefined;
 /** Counts what was asked for, so that a slow image can't replace a newer choice. */
 let asked = 0;
 
@@ -121,73 +124,168 @@ function wear(texture: THREE.Texture): void {
   worn?.dispose();
   worn = texture;
 }
-
 function setColours(): void {
   car?.setColours(colour1.value, colour2.value);
-  if (car && livery.value === 'colours') wear(twoColours());
+  if (car && !look.image) wear(twoColours());
 }
 function setNumber(): void {
-  const wanted = choices[livery.value]?.number;
   const style = plate.value as PlateStyle;
-  car?.setNumber(number.value, wanted?.plate === style ? wanted : { plate: style });
+  car?.setNumber(number.value, look.number?.plate === style ? look.number : { plate: style });
 }
 
-/** Dress the car. False if the image can't be loaded: then it keeps what it had on. */
-async function show(id: string): Promise<boolean> {
+async function show(wanted: Look, item?: Item, text = 'Drag to turn, scroll or pinch to zoom.'): Promise<void> {
+  if (!car) return;
   const mine = ++asked;
-  const { name, image, paint, number: style } = choices[id]!;
-  let texture: THREE.Texture;
-  let text = `${name}. Drag to turn, scroll or pinch to zoom.`;
-  try {
-    texture = image ? await new THREE.TextureLoader().loadAsync(image) : twoColours();
-  } catch {
-    if (mine === asked) {
-      note.textContent = `${name} couldn't be loaded. ${id === OWN ? 'Is it a PNG?' : 'Are you online?'} The car still wears the last livery.`;
-      livery.value = wornId;
-    }
-    return false;
+  let texture: THREE.Texture | undefined;
+  if (wanted.image) {
+    texture = await new THREE.TextureLoader().loadAsync(wanted.image).catch(() => undefined);
+    if (mine !== asked) return texture?.dispose();
+    if (!texture) return void (note.textContent = `${wanted.name} couldn't be loaded. Are you online? The car still wears the last livery.`);
   }
-  if (mine !== asked) {
-    texture.dispose();
-    return true;
+  [look, open] = [wanted, item];
+  if (wanted.paint && wanted.paint2) [colour1.value, colour2.value] = [wanted.paint, wanted.paint2];
+  if (wanted.number) {
+    if (![...plate.options].some((o) => o.value === wanted.number!.plate)) plate.add(new Option('The livery’s own', wanted.number.plate));
+    plate.value = wanted.number.plate;
   }
-  if (image) {
-    const { naturalWidth: w, naturalHeight: h } = texture.image as HTMLImageElement;
-    if (w !== LAYOUT.width || h !== LAYOUT.height) text = `${name} is ${w} × ${h}, not ${LAYOUT.width} × ${LAYOUT.height}, so it is stretched to fit.`;
-  }
-  if (![...livery.options].some((o) => o.value === id)) livery.add(new Option('', id), 0);
-  [...livery.options].find((o) => o.value === id)!.textContent = name;
-  livery.value = wornId = id;
-  if (paint) [colour1.value, colour2.value] = paint;
-  if (style) {
-    if (![...plate.options].some((o) => o.value === style.plate)) plate.add(new Option('The livery’s own', style.plate));
-    plate.value = style.plate;
-  }
-  wear(texture);
+  if (texture) wear(texture);
   setColours();
   setNumber();
-  note.textContent = text;
-  return true;
+  note.textContent = `${wanted.name}. ${text}`;
+  showDetails();
+  list();
 }
 
-/** A PNG from outside. */
-async function useFile(file: File | undefined): Promise<void> {
-  if (!file || !car) return;
-  const before = choices[OWN];
-  const own: Choice = { name: file.name, image: URL.createObjectURL(file) };
-  choices[OWN] = own;
-  const worked = await show(OWN);
-  if (!worked && choices[OWN] === own) choices[OWN] = before;
-  const gone = worked ? before : own;
-  if (gone?.image) URL.revokeObjectURL(gone.image);
+// The library.
+const words = $<HTMLInputElement>('words');
+const [byTag, byColour, byStatus, byRating] = ['by-tag', 'by-colour', 'by-status', 'by-rating'].map((id) => $<HTMLSelectElement>(id));
+const grid = $('grid');
+const stars = (n: number) => '★'.repeat(n) + '☆'.repeat(5 - n);
+const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
+
+/** Offer the tags in use, and keep the one that was chosen. */
+function listTags(): void {
+  const before = byTag.value;
+  const tags = [...new Set(items.flatMap((i) => i.tags))].sort();
+  byTag.replaceChildren(new Option('Any tag', ''), ...tags.map((t) => new Option(t, t)));
+  byTag.value = tags.includes(before) ? before : '';
+  $('known-tags').replaceChildren(...tags.map((t) => new Option(t, t)));
 }
 
-for (const [id, choice] of Object.entries(choices)) livery.add(new Option(choice!.name, id));
-livery.onchange = () => void show(livery.value);
-for (const input of [colour1, colour2]) input.oninput = setColours;
+function list(): void {
+  const found = items.filter((i) => matches(i, { words: words.value, tag: byTag.value, colour: byColour.value, status: byStatus.value, rating: +byRating.value }));
+  const focused = (document.activeElement as HTMLElement | null)?.dataset.id;
+  grid.replaceChildren(
+    ...found.map((item) => {
+      const card = button('', () => void show(item, item));
+      card.dataset.id = item.id;
+      card.setAttribute('aria-pressed', String(item === open));
+      const image = Object.assign(new Image(256, 144), { src: item.thumb, alt: '', loading: 'lazy' });
+      const line = Object.assign(document.createElement('small'), { textContent: `${item.rating ? `${item.rating}★ · ` : ''}${item.file ? 'draft · ' : ''}${item.status}` });
+      card.append(image, Object.assign(document.createElement('span'), { textContent: item.name }), line);
+      return card;
+    }),
+  );
+  if (focused) grid.querySelector<HTMLElement>(`[data-id="${CSS.escape(focused)}"]`)?.focus();
+  $('count').textContent = !items.length ? 'No liveries yet. Drop in a painted PNG to start.' : found.length === items.length ? `${items.length} ${items.length === 1 ? 'livery' : 'liveries'}` : `${found.length} of ${items.length}${found.length ? '' : '. Nothing matches these filters.'}`;
+  const unsaved = items.filter((i) => i.changed).length;
+  $('save').hidden = !unsaved;
+  $('unsaved').textContent = `${unsaved} ${unsaved === 1 ? 'livery has' : 'liveries have'} work that is only in this browser.`;
+}
+words.oninput = list;
+for (const s of [byTag, byColour, byStatus, byRating]) s.onchange = list;
+byColour.append(...Object.keys(COLOURS).map((c) => new Option(capital(c), c)));
+byStatus.append(...STATUSES.map((s) => new Option(capital(s), s)));
+
+const form = $<HTMLFormElement>('details');
+const [title, tags, notes] = [$<HTMLInputElement>('name'), $<HTMLInputElement>('tags'), $<HTMLTextAreaElement>('notes')];
+const status = $<HTMLSelectElement>('status');
+status.append(...STATUSES.map((s) => new Option(capital(s), s)));
+const rate = [1, 2, 3, 4, 5].map((n) => button('★', () => edit({ rating: open?.rating === n ? 0 : n })));
+rate.forEach((b, i) => b.setAttribute('aria-label', `${i + 1} ${i ? 'stars' : 'star'}`));
+$('rating').append(...rate);
+const undoButton = button('', async () => {
+  const item = open!;
+  if (item.file && !confirm(`Delete the draft "${item.name}"? Its painting stays only where you saved it.`)) return;
+  await undo(item);
+  listTags();
+  await (item.file ? show(EXAMPLES[0]) : show(item, item));
+});
+form.append(undoButton);
+form.onsubmit = (e) => e.preventDefault();
+
+function showDetails(): void {
+  form.hidden = !open;
+  examples.forEach((b, i) => b.setAttribute('aria-pressed', String(look === EXAMPLES[i])));
+  if (!open) return;
+  title.value = open.name;
+  tags.value = open.tags.join(', ');
+  notes.value = open.notes;
+  status.value = open.status;
+  showState();
+}
+function showState(): void {
+  rate.forEach((b, i) => b.setAttribute('aria-pressed', String(i < open!.rating)));
+  $('rating').title = stars(open!.rating);
+  undoButton.textContent = open!.file ? 'Delete draft' : 'Undo my changes';
+  undoButton.hidden = !open!.changed;
+}
+async function edit(to: Partial<Details>): Promise<void> {
+  const item = open;
+  if (!item) return;
+  const stored = await change(item, to);
+  if (!stored) note.textContent = "This browser can't store the change. It is lost when you leave the page.";
+  if (to.tags) listTags();
+  if (item === open) showState();
+  list();
+}
+title.onchange = () => {
+  title.value = title.value.trim() || open!.name;
+  void edit({ name: title.value });
+};
+tags.onchange = () => {
+  const now = tagsFrom(tags.value);
+  tags.value = now.join(', ');
+  void edit({ tags: now });
+};
+notes.onchange = () => void edit({ notes: notes.value.trim() });
+status.onchange = () => void edit({ status: status.value as Status });
+for (const input of [colour1, colour2]) {
+  input.oninput = setColours;
+  input.onchange = () => void edit({ paint: colour1.value, paint2: colour2.value });
+}
 for (const input of [number, plate]) input.oninput = setNumber;
+
+const examples = EXAMPLES.map((e) => button(e.name, () => void show(e)));
+$('examples').append(...examples);
+
+$('save-button').onclick = () => {
+  const link = Object.assign(document.createElement('a'), { href: URL.createObjectURL(detailsFile()), download: 'liveries.json' });
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href), 10_000);
+};
+
+/** Paintings from outside become drafts; the last one goes on the car. */
+async function useFiles(files: File[]): Promise<void> {
+  if (!car) return;
+  const wrong: string[] = [];
+  let last: Item | undefined;
+  for (const file of files) {
+    if (files.length > 1) note.textContent = `Adding ${file.name}…`;
+    try {
+      const { item, size, kept } = await addDraft(file);
+      last = item;
+      if (size[0] !== LAYOUT.width || size[1] !== LAYOUT.height) wrong.push(`${file.name} is ${size[0]} × ${size[1]}, not ${LAYOUT.width} × ${LAYOUT.height}, so it is stretched to fit.`);
+      if (!kept) wrong.push(`This browser can't store ${file.name}. It is lost when you leave the page.`);
+    } catch {
+      wrong.push(`${file.name} couldn't be opened. Is it a PNG?`);
+    }
+  }
+  if (last) await show(last, last, wrong.join(' ') || undefined);
+  else if (wrong.length) note.textContent = wrong.join(' ');
+}
 picker.onchange = () => {
-  void useFile(picker.files?.[0]);
+  void useFiles([...(picker.files ?? [])]);
   picker.value = ''; // So that the same file can be chosen again after a change.
 };
 addEventListener('dragover', (e) => {
@@ -200,18 +298,21 @@ addEventListener('dragleave', (e) => {
 addEventListener('drop', (e) => {
   e.preventDefault();
   document.body.classList.remove('dragging');
-  void useFile(e.dataTransfer?.files[0]);
+  void useFiles([...(e.dataTransfer?.files ?? [])]);
 });
 
 try {
   const template = await loadCar(carUrl, GT3);
   setLamps(template, true);
+  const drafts = await load();
+  listTags();
   car = new RaceCar(template);
   car.object.traverse((o) => {
     if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true;
   });
   scene.add(car.object);
-  await show('colours');
+  await (items[0] ? show(items[0], items[0]) : show(EXAMPLES[0]));
+  if (!drafts) note.textContent = "This browser can't keep drafts, so they are lost when you leave the page.";
 } catch (error) {
   console.error(error);
   note.textContent = "The car couldn't be loaded. Reload the page to try again.";

@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <title>Livery garage</title>
-    <meta name="description" content="Drop in a painted PNG and see it on a low-poly GT3 car." />
+    <meta name="description" content="Drop in painted PNGs, see them on a low-poly GT3 car, and tag, rate and search them." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./src/style.css" />
@@ -16,25 +16,62 @@
     </main>
     <aside>
       <h1>Livery garage</h1>
-      <label class="file">Choose a painted PNG<input type="file" id="file" accept="image/png,image/webp,image/jpeg" /></label>
-      <p class="hint">Or drop one anywhere on the page.</p>
-      <label>Livery<select id="livery"></select></label>
-      <div class="row">
-        <label>Colour 1<input type="color" id="colour1" value="#e9e7e0" /></label>
-        <label>Colour 2<input type="color" id="colour2" value="#d9582b" /></label>
-      </div>
-      <p class="hint">The colours show wherever the PNG is transparent.</p>
-      <div class="row">
-        <label>Race number<input type="text" id="number" value="27" maxlength="3" inputmode="numeric" autocomplete="off" /></label>
-        <label
-          >Number plate<select id="plate">
-            <option value="white">White</option>
-            <option value="black">Black</option>
-            <option value="yellow">Yellow</option>
-            <option value="none">None</option>
-          </select></label
-        >
-      </div>
+      <label class="file">Add painted PNGs<input type="file" id="file" multiple accept="image/png,image/webp,image/jpeg" /></label>
+      <p class="hint">Or drop them anywhere on the page.</p>
+      <form id="details" hidden>
+        <label>Name<input type="text" id="name" maxlength="80" autocomplete="off" /></label>
+        <div class="row">
+          <div class="field">Rating<div id="rating" role="group" aria-label="Rating"></div></div>
+          <label>Status<select id="status"></select></label>
+        </div>
+        <label>Tags, with commas between<input type="text" id="tags" list="known-tags" autocomplete="off" /></label>
+        <datalist id="known-tags"></datalist>
+        <label>Notes<textarea id="notes" rows="2"></textarea></label>
+      </form>
+      <section aria-label="Library">
+        <h2>Library</h2>
+        <input type="search" id="words" placeholder="Search" aria-label="Search the library" />
+        <div class="row">
+          <select id="by-tag" aria-label="Tag"><option value="">Any tag</option></select>
+          <select id="by-colour" aria-label="Colour"><option value="">Any colour</option></select>
+          <select id="by-status" aria-label="Status"><option value="">Any status</option></select>
+          <select id="by-rating" aria-label="Rating">
+            <option value="0">Any rating</option>
+            <option value="1">★ or more</option>
+            <option value="2">★★ or more</option>
+            <option value="3">★★★ or more</option>
+            <option value="4">★★★★ or more</option>
+            <option value="5">★★★★★</option>
+          </select>
+        </div>
+        <p id="count" class="hint" role="status"></p>
+        <div id="grid"></div>
+        <div id="save" hidden>
+          <p id="unsaved" class="hint"></p>
+          <button type="button" id="save-button">Save details</button>
+          <p class="hint">Put the file in the folder with your PNGs, then run <code>npm run add -- &lt;folder&gt;</code>.</p>
+        </div>
+      </section>
+      <section aria-label="Car">
+        <h2>Car</h2>
+        <div class="row">
+          <label>Colour 1<input type="color" id="colour1" value="#e9e7e0" /></label>
+          <label>Colour 2<input type="color" id="colour2" value="#d9582b" /></label>
+        </div>
+        <p class="hint">The colours show wherever the PNG is transparent.</p>
+        <div class="row">
+          <label>Race number<input type="text" id="number" value="27" maxlength="3" inputmode="numeric" autocomplete="off" /></label>
+          <label
+            >Number plate<select id="plate">
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="yellow">Yellow</option>
+              <option value="none">None</option>
+            </select></label
+          >
+        </div>
+        <div id="examples" role="group" aria-label="Examples"></div>
+      </section>
       <figure>
         <img id="template" width="2048" height="1024" alt="The livery template: the GT3 car from the left, right, top, front and rear" />
         <figcaption>Paint over this, 2048 × 1024. <a id="download" download="gt3-livery-template.png">Download the template</a></figcaption>
