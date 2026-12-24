@@ -3,16 +3,22 @@
   <head>
     <meta charset="utf-8" />
     <title>Livery garage</title>
-    <meta name="description" content="Drop in painted PNGs, see them on a low-poly GT3 car, and tag, rate and search them." />
+    <meta name="description" content="Drop in painted PNGs, see them on a low-poly GT3 car, tag, rate and search them, and compare them side by side." />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="./src/style.css" />
   </head>
   <body>
     <main id="stage">
-      <canvas id="car" aria-label="The GT3 car in 3D"></canvas>
-      <p id="note" role="status">Loading the car…</p>
-      <div id="views" role="group" aria-label="Views"></div>
+      <div id="picture">
+        <canvas id="car" aria-label="The GT3 car in 3D"></canvas>
+        <div id="labels"></div>
+        <p id="note" role="status">Loading the car…</p>
+      </div>
+      <div id="bar">
+        <div id="modes" role="group" aria-label="What to show"></div>
+        <div id="views" role="group" aria-label="Cameras"></div>
+      </div>
     </main>
     <aside>
       <h1>Livery garage</h1>
@@ -45,6 +51,11 @@
           </select>
         </div>
         <p id="count" class="hint" role="status"></p>
+        <div id="picking">
+          <p id="picked" class="hint" role="status"></p>
+          <button type="button" id="pick-all">Pick all shown</button>
+          <button type="button" id="pick-none">Clear picks</button>
+        </div>
         <div id="grid"></div>
         <div id="save" hidden>
           <p id="unsaved" class="hint"></p>

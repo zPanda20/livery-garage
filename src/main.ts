@@ -1,16 +1,16 @@
 /** The preview page: a painted PNG on the GT3 car, with the engine's own shader and number plates. After Parc Fermé's liveries/preview. */
 import * as THREE from 'three';
-import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
-import { configureLiveryTexture, drawFallbackLivery, loadCar, type NumberStyle, type PlateStyle, RaceCar, setLamps } from 'race-manager-3d-engine/render';
+import { configureLiveryTexture, drawFallbackLivery, loadCar, type CarTemplate, type NumberStyle, type PlateStyle, setLamps } from 'race-manager-3d-engine/render';
 import carUrl from '../assets/gt3.glb?url';
 import templateUrl from '../assets/livery-template.png?url';
 import testUrl from '../assets/test-livery.png?url';
 import { GT3, LAYOUT } from './car';
 import { COLOURS, type Details, matches, STATUSES, type Status, tagsFrom } from './library';
+import { type Mode, MODES, MOST, MOST_COMPARED } from './lineup';
+import { arrange, button, cars, haveCars, label } from './scene';
 import { addDraft, change, detailsFile, type Item, items, load, undo } from './store';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
-const stage = $('stage');
 const note = $('note');
 const picker = $<HTMLInputElement>('file');
 const [colour1, colour2, number] = [$<HTMLInputElement>('colour1'), $<HTMLInputElement>('colour2'), $<HTMLInputElement>('number')];
@@ -33,127 +33,187 @@ const EXAMPLES: Look[] = [
   { name: 'Test livery', image: testUrl },
 ];
 
-// The scene.
-const renderer = new THREE.WebGLRenderer({ canvas: $<HTMLCanvasElement>('car'), antialias: true });
-renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
-renderer.shadowMap.enabled = true;
-const scene = new THREE.Scene();
-scene.background = new THREE.Color('#a9b4b8');
-scene.fog = new THREE.Fog('#a9b4b8', 16, 45);
-const sun = new THREE.DirectionalLight('#fff3dc', 2.4);
-sun.position.set(4, 8, 5);
-sun.castShadow = true;
-sun.shadow.mapSize.set(2048, 2048);
-sun.shadow.normalBias = 0.02;
-Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 });
-const back = new THREE.DirectionalLight('#dfe9f5', 0.9); // So that the tail isn't always in the dark.
-back.position.set(-3, 3, -7);
-const road = new THREE.Mesh(new THREE.PlaneGeometry(120, 120).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ color: '#5c5f66' }));
-road.receiveShadow = true;
-scene.add(sun, back, new THREE.HemisphereLight('#dfe9f5', '#6a6a60', 1.6), road);
-
-const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
-const controls = new OrbitControls(camera, renderer.domElement);
-controls.target.set(0, 0.5, 0);
-controls.minDistance = 2.6;
-controls.maxDistance = 20;
-controls.maxPolarAngle = 1.52;
-controls.enablePan = false;
-
-/** Where the camera stands. The left is +X, as on the template. */
-const VIEWS = {
-  Angle: [3.6, 1.9, 5.6],
-  Left: [8.4, 0.6, 0],
-  Right: [-8.4, 0.6, 0],
-  Front: [0, 1, 6.6],
-  Rear: [0, 1.2, -6.6],
-  Top: [-0.001, 8.8, 0], // The front to the right, like the template.
-} satisfies Record<string, [number, number, number]>;
-type View = keyof typeof VIEWS;
-let view: View | null = 'Angle';
-
-const button = (text: string, onclick: () => void) => Object.assign(document.createElement('button'), { type: 'button', textContent: text, onclick });
-const viewButtons = (Object.keys(VIEWS) as View[]).map((name) => button(name, () => stand(name)));
-const spin = button('Turntable', () => {
-  controls.autoRotate = !controls.autoRotate;
-  stand(null);
-});
-$('views').append(...viewButtons, spin);
-
-/** Go to a set view, or with null leave the camera to the mouse and the turntable. */
-function stand(name: View | null): void {
-  view = name;
-  if (name) {
-    controls.autoRotate = false;
-    const further = Math.max(1, 1.45 / camera.aspect); // When the picture is narrow.
-    camera.position.set(...VIEWS[name]).multiplyScalar(further);
-    controls.update();
-  }
-  viewButtons.forEach((b) => b.setAttribute('aria-pressed', String(b.textContent === name)));
-  spin.setAttribute('aria-pressed', String(controls.autoRotate));
-}
-controls.addEventListener('start', () => stand(null));
-new ResizeObserver(() => {
-  renderer.setSize(stage.clientWidth, stage.clientHeight, false);
-  camera.aspect = stage.clientWidth / stage.clientHeight;
-  camera.updateProjectionMatrix();
-  stand(view);
-}).observe(stage);
-renderer.setAnimationLoop(() => {
-  controls.update();
-  renderer.render(scene, camera);
-});
-
-let car: RaceCar | undefined;
-let worn: THREE.Texture | undefined;
-/** What the car wears, and the livery whose details are open. An example has none. */
+let template: CarTemplate | undefined;
+let mode: Mode = 'one';
+/** The livery that is open: its colours and number are in the form. An example has no details. */
 let look: Look = EXAMPLES[0];
 let open: Item | undefined;
+/** The picked liveries' ids, in the order they were picked. */
+let picks: string[] = [];
+/** What each car in the picture wears. */
+let worn: { look: Look; texture: THREE.Texture }[] = [];
 /** Counts what was asked for, so that a slow image can't replace a newer choice. */
 let asked = 0;
 
-const twoColours = () => {
+/** The loaded paintings by address: at most one for each car in the picture, as each is 8 MB on the graphics card. */
+const paintings = new Map<string, { loading: Promise<THREE.Texture | undefined>; texture?: THREE.Texture }>();
+let wanted = new Set<string>();
+function painting(url: string): Promise<THREE.Texture | undefined> {
+  let p = paintings.get(url);
+  if (!p) {
+    const entry: { loading: Promise<THREE.Texture | undefined>; texture?: THREE.Texture } = {
+      loading: new THREE.TextureLoader().loadAsync(url).then(
+        (t) => {
+          if (paintings.get(url) !== entry) return void t.dispose(); // Nobody waits for it any more.
+          return (entry.texture = configureLiveryTexture(t));
+        },
+        () => void paintings.delete(url),
+      ),
+    };
+    paintings.set(url, (p = entry));
+  }
+  return p.loading;
+}
+/** Let go of every painting that isn't worn and isn't about to be. */
+function tidy(): void {
+  for (const [url, { texture }] of paintings) {
+    if (wanted.has(url) || worn.some((w) => w?.texture === texture)) continue;
+    texture?.dispose();
+    paintings.delete(url);
+  }
+}
+
+const twoColours = (paint: string, paint2: string) => {
   const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width, height: LAYOUT.height });
-  drawFallbackLivery(canvas.getContext('2d')!, LAYOUT, colour1.value, colour2.value);
-  return new THREE.CanvasTexture(canvas);
+  drawFallbackLivery(canvas.getContext('2d')!, LAYOUT, paint, paint2);
+  return configureLiveryTexture(new THREE.CanvasTexture(canvas));
 };
+/** The open livery's colours come from the form, so that they follow while you choose. */
+const coloursOf = (l: Look): [string, string] => (l === look || !l.paint || !l.paint2 ? [colour1.value, colour2.value] : [l.paint, l.paint2]);
 
-/** Put a texture on the car and let go of the last one: each is 8 MB on the graphics card. */
-function wear(texture: THREE.Texture): void {
-  car!.setLiveryTexture(configureLiveryTexture(texture));
-  worn?.dispose();
-  worn = texture;
+/** Dress a car. Without a painting it gets the two-colour design. */
+function dress(i: number, l: Look, texture?: THREE.Texture): void {
+  const before = worn[i]?.texture;
+  worn[i] = { look: l, texture: texture ?? twoColours(...coloursOf(l)) };
+  cars[i].setColours(...coloursOf(l));
+  cars[i].setLiveryTexture(worn[i].texture);
+  // A two-colour design belongs to one car. Paintings are let go of by tidy().
+  if (before && ![...paintings.values()].some((p) => p.texture === before)) before.dispose();
 }
+/** Take the paint off the cars from this one on. */
+function undress(from: number): void {
+  worn.splice(from).forEach(({ texture }, i) => {
+    cars[from + i].setLiveryTexture(null);
+    if (![...paintings.values()].some((p) => p.texture === texture)) texture.dispose();
+  });
+}
+
 function setColours(): void {
-  car?.setColours(colour1.value, colour2.value);
-  if (car && !look.image) wear(twoColours());
+  worn.forEach((w, i) => {
+    if (w.look !== look) return;
+    if (look.image) cars[i].setColours(colour1.value, colour2.value);
+    else dress(i, look);
+  });
 }
-function setNumber(): void {
+/** In the grid and on TV each car has its place in the picks as its number, so that you can tell which is which. */
+function setNumbers(): void {
   const style = plate.value as PlateStyle;
-  car?.setNumber(number.value, look.number?.plate === style ? look.number : { plate: style });
+  worn.forEach(({ look: l }, i) => cars[i].setNumber(worn.length > 1 && mode !== 'compare' ? i + 1 : number.value, l.number?.plate === style ? l.number : { plate: style }));
 }
 
-async function show(wanted: Look, item?: Item, text = 'Drag to turn, scroll or pinch to zoom.'): Promise<void> {
-  if (!car) return;
-  const mine = ++asked;
-  let texture: THREE.Texture | undefined;
-  if (wanted.image) {
-    texture = await new THREE.TextureLoader().loadAsync(wanted.image).catch(() => undefined);
-    if (mine !== asked) return texture?.dispose();
-    if (!texture) return void (note.textContent = `${wanted.name} couldn't be loaded. Are you online? The car still wears the last livery.`);
+/** Open a livery: its details and colours go in the form. */
+function openLook(l: Look, item?: Item): void {
+  [look, open] = [l, item];
+  if (l.paint && l.paint2) [colour1.value, colour2.value] = [l.paint, l.paint2];
+  if (l.number) {
+    if (![...plate.options].some((o) => o.value === l.number!.plate)) plate.add(new Option('The livery’s own', l.number.plate));
+    plate.value = l.number.plate;
   }
-  [look, open] = [wanted, item];
-  if (wanted.paint && wanted.paint2) [colour1.value, colour2.value] = [wanted.paint, wanted.paint2];
-  if (wanted.number) {
-    if (![...plate.options].some((o) => o.value === wanted.number!.plate)) plate.add(new Option('The livery’s own', wanted.number.plate));
-    plate.value = wanted.number.plate;
-  }
-  if (texture) wear(texture);
-  setColours();
-  setNumber();
-  note.textContent = `${wanted.name}. ${text}`;
   showDetails();
+}
+
+/** One car with one livery. */
+async function show(l: Look, item?: Item, text = 'Drag to turn, scroll or pinch to zoom.'): Promise<void> {
+  if (!template) return;
+  const mine = ++asked;
+  wanted = new Set(l.image ? [l.image] : []);
+  if (mode !== 'one') {
+    undress(1);
+    tidy();
+  }
+  const texture = l.image ? await painting(l.image) : undefined;
+  if (mine !== asked) return;
+  if (l.image && !texture) {
+    note.textContent = `${l.name} couldn't be loaded. Are you online?`;
+    if (mode === 'one') return;
+    // The others are gone, so go on with the first.
+    [l, text] = [worn[0].look, note.textContent];
+    item = items.find((i) => i === l);
+  }
+  mode = 'one';
+  openLook(l, item);
+  haveCars(template, 1);
+  dress(0, l, texture ?? (l === worn[0]?.look && l.image ? worn[0].texture : undefined));
+  tidy();
+  arrange('one', 1);
+  finish(`${l.name}. ${text}`);
+}
+
+const picked = () => picks.flatMap((id) => items.find((i) => i.id === id) ?? []);
+
+/** Several cars, each with its own livery. */
+async function lineUp(to: Mode): Promise<void> {
+  if (!template) return;
+  let looks: Look[] = picked().slice(0, to === 'compare' ? MOST_COMPARED : MOST);
+  if (to === 'tv' && !looks.length) looks = [look];
+  if (looks.length < (to === 'tv' ? 1 : 2)) {
+    note.textContent = `Pick ${to === 'compare' ? `2 to ${MOST_COMPARED}` : `2 to ${MOST}`} liveries first, with the + on their pictures in the library.`;
+    return;
+  }
+  const mine = ++asked;
+  mode = to;
+  wanted = new Set(looks.flatMap((l) => l.image ?? []));
+  // First let go of what isn't needed, so that there are never more paintings than cars.
+  undress(looks.length);
+  worn.forEach((w, i) => {
+    if (w.look.image && !wanted.has(w.look.image)) dress(i, looks[i]);
+  });
+  tidy();
+  haveCars(template, looks.length);
+  arrange(mode, looks.length, looks.indexOf(look));
+  note.textContent = 'Loading the liveries…';
+  const missing: string[] = [];
+  const textures = await Promise.all(looks.map((l) => (l.image ? painting(l.image) : undefined)));
+  if (mine !== asked) return;
+  looks.forEach((l, i) => {
+    if (l.image && !textures[i]) missing.push(l.name);
+    dress(i, l, textures[i]);
+  });
+  tidy();
+  const followed = looks[Math.max(0, looks.indexOf(look))].name;
+  const text = {
+    one: '',
+    compare: picks.length > MOST_COMPARED ? `The first ${MOST_COMPARED} of your ${picks.length} picks.` : `${looks.length} side by side.`,
+    grid: `${looks.length} liveries, numbered as you picked them.`,
+    tv: `The race cameras, on ${followed}${looks.length > 1 ? ` (${looks.findIndex((l) => l.name === followed) + 1})` : ''}.`,
+  }[to];
+  finish(missing.length ? `${text} Couldn't be loaded: ${missing.join(', ')}.` : text);
+}
+
+function finish(text: string): void {
+  setNumbers();
+  label(worn.map((w) => w.look.name));
+  note.textContent = text;
+  modeButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(MODE_NAMES[i] === mode)));
   list();
+}
+const MODE_NAMES = Object.keys(MODES) as Mode[];
+const modeButtons = MODE_NAMES.map((m) => button(MODES[m], () => void (m === 'one' ? show(look, open) : lineUp(m))));
+$('modes').append(...modeButtons);
+
+/** A click on a livery: open it where it is, or on its own if it isn't in the picture. */
+async function choose(item: Item): Promise<void> {
+  if (mode === 'one' || !worn.some((w) => w.look === item)) return show(item, item);
+  openLook(item, item);
+  await lineUp(mode);
+}
+
+function setPicks(to: string[]): void {
+  picks = to.slice(0, MOST);
+  if (to.length > MOST) note.textContent = `You can pick ${MOST} at most.`;
+  list();
+  if (mode === 'one') return;
+  void (picks.length < (mode === 'tv' ? 1 : 2) ? show(look, open) : lineUp(mode));
 }
 
 // The library.
@@ -172,22 +232,38 @@ function listTags(): void {
   $('known-tags').replaceChildren(...tags.map((t) => new Option(t, t)));
 }
 
+let shownIds: string[] = [];
+$('pick-all').onclick = () => setPicks([...new Set([...picks, ...shownIds])]);
+$('pick-none').onclick = () => setPicks([]);
+
 function list(): void {
   const found = items.filter((i) => matches(i, { words: words.value, tag: byTag.value, colour: byColour.value, status: byStatus.value, rating: +byRating.value }));
-  const focused = (document.activeElement as HTMLElement | null)?.dataset.id;
+  shownIds = found.map((i) => i.id);
+  const focused = (document.activeElement as HTMLElement | null)?.dataset.key;
   grid.replaceChildren(
     ...found.map((item) => {
-      const card = button('', () => void show(item, item));
-      card.dataset.id = item.id;
-      card.setAttribute('aria-pressed', String(item === open));
+      const card = Object.assign(document.createElement('div'), { className: 'card' });
+      const main = button('', () => void choose(item));
+      main.dataset.key = item.id;
+      main.setAttribute('aria-pressed', String(item === open));
       const image = Object.assign(new Image(256, 144), { src: item.thumb, alt: '', loading: 'lazy' });
       const line = Object.assign(document.createElement('small'), { textContent: `${item.rating ? `${item.rating}★ · ` : ''}${item.file ? 'draft · ' : ''}${item.status}` });
-      card.append(image, Object.assign(document.createElement('span'), { textContent: item.name }), line);
+      main.append(image, Object.assign(document.createElement('span'), { textContent: item.name }), line);
+      const at = picks.indexOf(item.id);
+      const pick = button(at < 0 ? '+' : String(at + 1), () => setPicks(at < 0 ? [...picks, item.id] : picks.filter((id) => id !== item.id)));
+      pick.className = 'pick';
+      pick.dataset.key = `pick:${item.id}`;
+      pick.setAttribute('aria-label', `Pick ${item.name}`);
+      pick.setAttribute('aria-pressed', String(at >= 0));
+      card.append(main, pick);
       return card;
     }),
   );
-  if (focused) grid.querySelector<HTMLElement>(`[data-id="${CSS.escape(focused)}"]`)?.focus();
+  if (focused) grid.querySelector<HTMLElement>(`[data-key="${CSS.escape(focused)}"]`)?.focus();
   $('count').textContent = !items.length ? 'No liveries yet. Drop in a painted PNG to start.' : found.length === items.length ? `${items.length} ${items.length === 1 ? 'livery' : 'liveries'}` : `${found.length} of ${items.length}${found.length ? '' : '. Nothing matches these filters.'}`;
+  $('picked').textContent = picks.length ? `${picks.length} picked` : 'Pick liveries with + to compare them or line them up.';
+  $('pick-none').hidden = !picks.length;
+  $('pick-all').hidden = found.length < 2;
   const unsaved = items.filter((i) => i.changed).length;
   $('save').hidden = !unsaved;
   $('unsaved').textContent = `${unsaved} ${unsaved === 1 ? 'livery has' : 'liveries have'} work that is only in this browser.`;
@@ -209,7 +285,8 @@ const undoButton = button('', async () => {
   if (item.file && !confirm(`Delete the draft "${item.name}"? Its painting stays only where you saved it.`)) return;
   await undo(item);
   listTags();
-  await (item.file ? show(EXAMPLES[0]) : show(item, item));
+  if (item.file) picks = picks.filter((id) => id !== item.id);
+  await (item.file ? show(EXAMPLES[0]) : choose(item));
 });
 form.append(undoButton);
 form.onsubmit = (e) => e.preventDefault();
@@ -254,7 +331,7 @@ for (const input of [colour1, colour2]) {
   input.oninput = setColours;
   input.onchange = () => void edit({ paint: colour1.value, paint2: colour2.value });
 }
-for (const input of [number, plate]) input.oninput = setNumber;
+for (const input of [number, plate]) input.oninput = setNumbers;
 
 const examples = EXAMPLES.map((e) => button(e.name, () => void show(e)));
 $('examples').append(...examples);
@@ -267,7 +344,7 @@ $('save-button').onclick = () => {
 
 /** Paintings from outside become drafts; the last one goes on the car. */
 async function useFiles(files: File[]): Promise<void> {
-  if (!car) return;
+  if (!template) return;
   const wrong: string[] = [];
   let last: Item | undefined;
   for (const file of files) {
@@ -302,15 +379,11 @@ addEventListener('drop', (e) => {
 });
 
 try {
-  const template = await loadCar(carUrl, GT3);
-  setLamps(template, true);
+  const loaded = await loadCar(carUrl, GT3);
+  setLamps(loaded, true);
   const drafts = await load();
   listTags();
-  car = new RaceCar(template);
-  car.object.traverse((o) => {
-    if (o instanceof THREE.Mesh) o.castShadow = o.receiveShadow = true;
-  });
-  scene.add(car.object);
+  template = loaded;
   await (items[0] ? show(items[0], items[0]) : show(EXAMPLES[0]));
   if (!drafts) note.textContent = "This browser can't keep drafts, so they are lost when you leave the page.";
 } catch (error) {

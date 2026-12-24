@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: steps 1 and 2 of its build order (the GT3 car, the template, the preview page, the library). Don't start a later step unless Luke asks.
+Built so far: steps 1 to 3 of its build order (the GT3 car, the template, the preview page, the library, and compare, grid and TV view). Don't start a later step unless Luke asks.
 
 ## Rules
 
@@ -22,7 +22,9 @@ Built so far: steps 1 and 2 of its build order (the GT3 car, the template, the p
 | `scripts/make-*.ts` | Write the files in `assets/`. Never edit those by hand |
 | `scripts/check.ts` | What must stay true |
 | `src/car.ts` | What the engine needs to know: painted materials, number plates, lamps |
-| `src/main.ts` | The page |
+| `src/main.ts` | The page: what the cars wear, the library and the form |
+| `src/scene.ts` | The picture: light, road, cars, cameras, panes |
+| `src/lineup.ts` | Where the cars and the race cameras stand |
 | `src/library.ts` | A livery's details, its colours, and the search |
 | `src/store.ts` | The repository's liveries, plus drafts (IndexedDB) and changes (localStorage) in the browser |
 | `src/thumbnail.ts` | Draws a livery on the car without a graphics card, for thumbnails |
@@ -31,7 +33,8 @@ Built so far: steps 1 and 2 of its build order (the GT3 car, the template, the p
 
 ## The library
 
-- Only thumbnails load with the list. The page keeps one full painting on the graphics card at a time.
+- Only thumbnails load with the list. The page keeps one full painting on the graphics card for each car in the picture, 24 at most.
+- The race cameras in `src/lineup.ts` copy the numbers in the engine's `render/cameraRig.ts`. When you move the engine to a new tag, compare them.
 - A livery's id is its file name. Don't rename the files.
 - Never put test liveries or other games' liveries in `liveries/`. `LIVERIES=<folder>` makes `npm run add` write somewhere else.
 - If the car's shape changes, the thumbnails don't follow by themselves.

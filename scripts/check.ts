@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
+import { MOST, MOST_COMPARED, panes, places, TV } from '../src/lineup';
 import { gt3, WHEEL } from './car/gt3';
 import { writeGlb } from './car/mesh';
 
@@ -75,4 +76,11 @@ const all = { words: '', tag: '', colour: '', status: '', rating: 0 };
 const one = { ...{ name: 'Night Owl', tags: ['dark'], rating: 3, notes: 'gold lines', status: 'good' as const, paint: '#000000', paint2: '#ffffff' }, colours: ['black' as const] };
 check('search finds words in any order, in any field', matches(one, { ...all, words: 'LINES owl' }) && !matches(one, { ...all, words: 'owl day' }));
 check('filters work together', matches(one, { ...all, tag: 'dark', colour: 'black', status: 'good', rating: 3 }) && !matches(one, { ...all, tag: 'dark', rating: 4 }));
+const apart = (mode: 'grid' | 'tv', n: number) => {
+  const p = places(mode, n);
+  return p.length === n && p.every(([x, z], i) => p.every(([u, v], j) => i === j || Math.abs(x - u) > 2.2 || Math.abs(z - v) > 4.8));
+};
+check('no two cars touch, from 1 to 24', Array.from({ length: MOST }, (_, i) => i + 1).every((n) => apart('grid', n) && apart('tv', n)));
+check('comparing always has a pane for each car', [2, 3, MOST_COMPARED].every((n) => [[1100, 700], [400, 500]].every(([w, h]) => { const [c, r] = panes(n, w, h); return c * r >= n; })));
+check('race cameras have a sensible zoom', Object.values(TV).every((shot) => { const p = places('tv', MOST); const { fov } = shot(p[5], p.filter((_, i) => i !== 5)); return fov >= 13 && fov <= 58; }));
 if (failed) process.exit(1);

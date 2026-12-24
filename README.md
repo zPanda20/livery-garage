@@ -1,6 +1,6 @@
 # Livery garage
 
-A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 and 2 of its build order are done: the car with its preview, and the library.
+A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 to 3 of its build order are done: the car with its preview, the library, and the views for several liveries.
 
 Once it is published: <https://zpanda20.github.io/livery-garage/>
 
@@ -25,6 +25,14 @@ Drafts and changes stay in your browser, on that computer. Clearing the browser'
 4. Commit what is new in `liveries/`.
 
 The command keeps each painting as a WebP and makes a 256 px thumbnail. It skips pictures that aren't 2048 × 1024 and says so. A PNG with the name of a livery that is already there replaces its painting and keeps its details. Once a draft is in the library, delete the draft from the page.
+
+## Several at once
+
+Pick liveries with the **+** on their pictures, up to 24. **Pick all shown** picks what the search and filters found. Then choose below the car:
+
+- **Compare:** two to four side by side, seen by one camera, on the turntable.
+- **Grid:** all your picks lined up. Each car's number is its place in your picks.
+- **TV:** the picks as a pack on a road, from the distance, angle and zoom of the games' race cameras. Click a livery in the library and the cameras follow that car. Without picks you see the open livery alone.
 
 ## Run it
 
