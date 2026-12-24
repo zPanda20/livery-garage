@@ -7,6 +7,7 @@ import testUrl from '../assets/test-livery.png?url';
 import { GT3, LAYOUT } from './car';
 import { COLOURS, type Details, matches, STATUSES, type Status, tagsFrom } from './library';
 import { type Mode, MODES, MOST, MOST_COMPARED } from './lineup';
+import { exportLivery, setUpExport } from './exporter';
 import { isPainting, painting, tidy } from './paintings';
 import { arrange, button, cars, haveCars, label } from './scene';
 import { addDraft, change, detailsFile, type Item, items, load, undo } from './store';
@@ -270,6 +271,7 @@ form.onsubmit = (e) => e.preventDefault();
 
 function showDetails(): void {
   form.hidden = !open;
+  exportLivery(open);
   examples.forEach((b, i) => b.setAttribute('aria-pressed', String(look === EXAMPLES[i])));
   if (!open) return;
   title.value = open.name;
@@ -291,6 +293,7 @@ async function edit(to: Partial<Details>): Promise<void> {
   if (!stored) note.textContent = "This browser can't store the change. It is lost when you leave the page.";
   if (to.tags) listTags();
   if (item === open) showState();
+  if (item === open && (to.paint || to.paint2)) exportLivery(item);
   list();
 }
 title.onchange = () => {
@@ -309,6 +312,8 @@ for (const input of [colour1, colour2]) {
   input.onchange = () => void edit({ paint: colour1.value, paint2: colour2.value });
 }
 for (const input of [number, plate]) input.oninput = setNumbers;
+plate.onchange = () => exportLivery(open);
+setUpExport({ plate: () => plate.value, makeRoom: async () => void (worn.length >= MOST && (await show(look, open))) });
 
 const examples = EXAMPLES.map((e) => button(e.name, () => void show(e)));
 $('examples').append(...examples);

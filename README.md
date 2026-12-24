@@ -1,6 +1,6 @@
 # Livery garage
 
-A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); steps 1 to 4 of its build order are done: the car with its preview, the library, the views for several liveries, and the garage.
+A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); its whole build order is done: the car with its preview, the library, the views for several liveries, the garage, and exporting to a game.
 
 - Studio: <https://zpanda20.github.io/livery-garage/>
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
@@ -34,6 +34,19 @@ Pick liveries with the **+** on their pictures, up to 24. **Pick all shown** pic
 - **Compare:** two to four side by side, seen by one camera, on the turntable.
 - **Grid:** all your picks lined up. Each car's number is its place in your picks.
 - **TV:** the picks as a pack on a road, from the distance, angle and zoom of the games' race cameras. Click a livery in the library and the cameras follow that car. Without picks you see the open livery alone.
+
+## Export to a game
+
+Open a livery and unfold **Export to a game**. Choose the game, the team and who wears it. The picture shows it on that team's car. **Save as a zip** gives you:
+
+| File | What |
+|---|---|
+| `<id>.png` | The painting, 2048 × 1024, under the name it gets in the game |
+| `liveries-line.txt` | The line for the game's `liveries/liveries.json` |
+| `picture.jpg` | The livery on the car from four sides |
+| `to-do.md` | What still needs doing, such as the old livery to take out |
+
+RallyX Manager's cars take the painting as it is. Parc Fermé's have another template, so there you get the painting as `idea.png` and the to-do list says to repaint it. Nothing is changed in the games: you put the files in yourself.
 
 ## The garage
 

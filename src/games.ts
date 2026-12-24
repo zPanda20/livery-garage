@@ -69,30 +69,28 @@ const GAMES = [
   { name: 'Parc Fermé', url: `${HOME}parc-ferme/garage.json` },
 ];
 
-function exhibits(list: GameList, base: string): Exhibit[] {
+function exhibits(list: GameList): Exhibit[] {
   return list.liveries.map((livery) => {
     const team = list.teams.find((t) => t.id === livery.team);
     const own = list.cars.filter((c) => c.id === team?.car);
-    return { key: `${list.game.id}/${livery.id}`, list, livery, team, cars: own.length ? own : list.cars, image: new URL(livery.image, list.files).href, picture: new URL(livery.picture, base).href };
+    return { key: `${list.game.id}/${livery.id}`, list, livery, team, cars: own.length ? own : list.cars, image: new URL(livery.image, list.files).href, picture: livery.picture };
   });
 }
 
 const pictures = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
-function studio(): Exhibit[] {
-  const list: GameList = {
-    format: 1,
-    game: { id: 'studio', name: 'Studio' },
-    files: location.href,
-    template: { length: 4.3, width: 1.95, height: 1.65 },
-    cars: [{ id: 'gt3', name: 'GT3', file: gt3Url, livery: GT3.livery, plates: GT3.plates, lamps: GT3.lamps }],
-    teams: [],
-    liveries: (saved as { liveries: StudioLivery[] }).liveries.map(({ id, name, paint, paint2 }) => ({ id, name, paint, paint2, image: pictures[`../liveries/${id}.webp`], picture: pictures[`../liveries/thumbs/${id}.webp`], number: { value: '27' } })),
-  };
-  return exhibits(list, location.href);
-}
+/** The studio's own car and liveries, in the same form. */
+export const STUDIO: GameList = {
+  format: 1,
+  game: { id: 'studio', name: 'Studio' },
+  files: location.href,
+  template: { length: 4.3, width: 1.95, height: 1.65 },
+  cars: [{ id: 'gt3', name: 'GT3', file: gt3Url, livery: GT3.livery, plates: GT3.plates, lamps: GT3.lamps }],
+  teams: [],
+  liveries: (saved as { liveries: StudioLivery[] }).liveries.map(({ id, name, paint, paint2 }) => ({ id, name, paint, paint2, image: pictures[`../liveries/${id}.webp`], picture: pictures[`../liveries/thumbs/${id}.webp`], number: { value: '27' } })),
+};
 
-/** Everything there is, and the names of the games that couldn't be reached. */
-export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }> {
+/** The games' lists, and the names of the games that couldn't be reached. */
+export async function loadLists(): Promise<{ lists: GameList[]; missing: string[] }> {
   const missing: string[] = [];
   const lists = await Promise.all(
     GAMES.map(async ({ name, url }) => {
@@ -101,7 +99,9 @@ export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }
         if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
         const list = (await answer.json()) as GameList;
         if (list.format !== 1) throw new Error(`${url} has format ${list.format}, which this page doesn't know`);
-        return exhibits(list, url);
+        // Pictures are next to the list.
+        for (const l of list.liveries) l.picture = new URL(l.picture, url).href;
+        return [list];
       } catch (error) {
         console.warn(error);
         missing.push(name);
@@ -109,7 +109,12 @@ export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }
       }
     }),
   );
-  return { all: [...lists.flat(), ...studio()], missing };
+  return { lists: lists.flat(), missing };
+}
+/** Everything there is to see. */
+export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }> {
+  const { lists, missing } = await loadLists();
+  return { all: [...lists, STUDIO].flatMap(exhibits), missing };
 }
 
 const models = new Map<string, Promise<CarTemplate>>();

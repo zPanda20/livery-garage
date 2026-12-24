@@ -65,6 +65,12 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #problem { margin: 0; padding: 8px 10px; border: 1px solid #c8372d; border-radius: 6px; font-size: 14px; }
 #team-colours { display: flex; gap: 6px; }
 #team-colours span { width: 44px; height: 22px; border: 1px solid var(--line); border-radius: 4px; }
+#export { border: 1px solid var(--line); border-radius: 6px; }
+#export summary { min-height: 44px; padding: 10px 12px; font-weight: 700; cursor: pointer; }
+#export > :not(summary) { margin: 0 12px 12px; }
+#export label { display: grid; }
+#export img { display: block; width: calc(100% - 24px); height: auto; border-radius: 4px; }
+#export-button { width: calc(100% - 24px); }
 #examples { display: flex; flex-wrap: wrap; gap: 6px; }
 #examples button { font-size: 14px; }
 @media (max-width: 860px) {

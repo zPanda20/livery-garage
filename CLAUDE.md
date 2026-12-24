@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: steps 1 to 4 of its build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, and the garage). Don't start a later step unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). Don't start something new unless Luke asks.
 
 ## Rules
 
@@ -28,6 +28,7 @@ Built so far: steps 1 to 4 of its build order (the GT3 car, the template, the pr
 | `src/garage.ts` | The garage page (`garage.html`): filters, list, one car or a whole team |
 | `src/games.ts` | Reads each game's `garage.json` and builds its cars |
 | `src/paintings.ts` | The full paintings in memory, for both pages |
+| `src/exporter.ts` | "Export to a game" in the studio. `src/export.ts` has the line and the to-do list, `src/snapshot.ts` the picture, `src/zip.ts` the zip |
 | `src/library.ts` | A livery's details, its colours, and the search |
 | `src/store.ts` | The repository's liveries, plus drafts (IndexedDB) and changes (localStorage) in the browser |
 | `src/thumbnail.ts` | Draws a livery on the car without a graphics card, for thumbnails |
@@ -47,6 +48,7 @@ Built so far: steps 1 to 4 of its build order (the GT3 car, the template, the pr
 - Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/games.ts` is the format; a change that old pages can't read needs a new `format` number.
 - The garage only shows. Cars, liveries and pictures stay in the game repositories.
 - What is special about a game's cars goes in its `garage.json`, not in code here. To add a game, add its address to `GAMES`.
+- Exporting uses the same lists. A painting goes into a game as it is if the game's `template` is the GT3's box; otherwise the export asks for a repaint. An export only makes a zip, it never changes a game.
 - A team is the same team in two games if it has the same id. Its name may differ.
 - Cars here take paint from attributes in the model (`paintFrom`), by a patch of the engine's shader. If the engine's shader changes, the console warns.
 - `VITE_GAMES=http://localhost:5190/` makes the page read the lists from somewhere else, to test one that isn't published.

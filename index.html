@@ -35,6 +35,15 @@
         <datalist id="known-tags"></datalist>
         <label>Notes<textarea id="notes" rows="2"></textarea></label>
       </form>
+      <details id="export" hidden>
+        <summary>Export to a game</summary>
+        <label>Game<select id="export-game" disabled></select></label>
+        <label>Team<select id="export-team" disabled></select></label>
+        <label>Who wears it<select id="export-wearer" disabled></select></label>
+        <img id="export-picture" width="1600" height="900" alt="The livery on the car, from four sides" hidden />
+        <p id="export-note" class="hint" role="status"></p>
+        <button type="button" id="export-button" disabled>Save as a zip</button>
+      </details>
       <section aria-label="Library">
         <h2>Library</h2>
         <input type="search" id="words" placeholder="Search" aria-label="Search the library" />
