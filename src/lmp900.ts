@@ -60,10 +60,10 @@ export const LMP900: Lmp900Car[] = [
   }),
   car('porsche', 'Porsche LMP2000', {
     side: [-0.28, 0.4],
-    top: { at: [0, 0.5, 1.42], slope: 0.43 },
+    top: { at: [0, 0.306, 1.79], slope: 0.33 },
     badge: [
-      { center: [0, 0.38, 1.7], normal: [0, 0.92, 0.39], width: 0.13, height: 0.17 },
-      { center: [0, 0.53, -2.284], normal: [0, 0, -1], width: 0.03, height: 0.039 },
+      { center: [0, 0.387, 1.555], normal: [0, 0.91, 0.415], width: 0.12, height: 0.157 },
+      { center: [0, 0.458, -2.284], normal: [0, 0, -1], width: 0.03, height: 0.039 },
     ],
   }),
 ];

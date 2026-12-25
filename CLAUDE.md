@@ -93,7 +93,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
 - `src/seriesPage.ts` is the page for both classes.
-- Porsche is the LMP2000 of 1999 in `porsche.ts`, a first draft in plain paint, after Luke's picture and the car in Porsche's museum: a flat shovel nose, big lamps over a hole in each wing, the driver on the right. Its back is a guess, as no picture of it was at hand.
+- Porsche is the LMP2000 of 1999 in `porsche.ts`, in plain paint, after Luke's pictures and the car in Porsche's museum. From Luke's review: a bump in the middle of the nose and a second one in front of the driver, who sits on the right, and the lamps of a 911 GT3 R (an oval with four points of light) in place of the car's own. The tray and the open middle at the back follow Luke's picture; the red lights at its corners are made up, as the real car shows none.
 - Partner logos, factory teams and which cars run in which colours are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
 
