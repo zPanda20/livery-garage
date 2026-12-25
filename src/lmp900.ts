@@ -97,7 +97,8 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('nissan', 'Nissan R391', {
-    side: [-0.02, 0.36],
+    liveries: team('nismo', 'Nismo', 3),
+    side: [0.4, 0.35],
     top: { at: [0, 0.682, 1.08], slope: 0.28 },
     badge: [
       { center: [0, 0.4, 1.9], normal: [0, 0.92, 0.39], width: 0.17, height: 0.145 },

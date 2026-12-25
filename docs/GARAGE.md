@@ -59,7 +59,7 @@ Added after the build order below. **Decided** by Luke:
 
 ## The LMP900 cars
 
-**Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`. Eight race teams run the first four cars, 20 liveries in all, after Luke's PDF "LMP900 liveries": two teams for each car, in `liveries/lmp900/`.
+**Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`. Eight race teams run the first four cars, 20 liveries in all, after Luke's PDF "LMP900 liveries": two teams for each car, in `liveries/lmp900/`. The Nissan has its factory team, Nismo: a blue, a white and a black car with the waving flag of the real R391 over the nose.
 
 ## All cars on one page
 
