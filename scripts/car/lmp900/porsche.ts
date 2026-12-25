@@ -91,5 +91,5 @@ export function porsche(detail: Detail): Node[] {
     pipes(whole, detail, [[0.2, 0.4, -2.3], [-0.2, 0.4, -2.3]], 0.05);
     tube(whole, 'Trim', [[0, 0.68, 0.96], [0, 0.98, 0.93]], [0.008, 0.008]);
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'silver');
 }
