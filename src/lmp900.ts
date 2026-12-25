@@ -20,7 +20,7 @@ interface Own {
   badge: Lmp900Car['badge'];
   liveries?: Lmp900Car['liveries'];
 }
-/** One team's liveries, from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
+/** One team's liveries, most of them from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
 const team = (id: string, name: string, cars: number): Lmp900Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
 const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = [] }: Own): Lmp900Car => {
   const spec: CarSpec = {
@@ -106,7 +106,8 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('porsche', 'Porsche LMP2000', {
-    side: [-0.28, 0.4],
+    liveries: team('porsche-motorsport', 'Porsche Motorsport', 3),
+    side: [0.3, 0.4],
     top: { at: [0, 0.306, 1.79], slope: 0.33 },
     badge: [
       { center: [0, 0.387, 1.555], normal: [0, 0.91, 0.415], width: 0.12, height: 0.157 },
