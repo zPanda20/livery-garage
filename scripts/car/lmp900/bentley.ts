@@ -66,5 +66,5 @@ export function bentley(detail: Detail): Node[] {
     const on = (z: number, up: number): P => [0.02, b.height(0, z) + up, z];
     whole.hexa('Trim', [on(0.93, 0), on(0.93, 0.014), on(0.905, 0.014), on(0.905, 0), on(0.5, 0), on(0.5, 0.014), on(0.48, 0.014), on(0.48, 0)].map(([x, y, z], i): P => [x + (i % 4 < 2 ? 0 : 0.012), y, z]));
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'dark');
 }
