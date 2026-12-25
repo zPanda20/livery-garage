@@ -1,11 +1,17 @@
-/** npm run car: writes assets/gt3.glb and assets/gt3-far.glb. */
+/** npm run car: writes the GT3 and the Class 1 cars into assets/, each with a light version for far away. */
 import { writeFileSync } from 'node:fs';
+import { CLASS1 } from '../src/class1';
 import { gt3 } from './car/gt3';
-import { writeGlb } from './car/mesh';
+import { type Detail, type Node, writeGlb } from './car/mesh';
+import { class1 } from './car/class1';
 
-for (const [file, detail] of [['gt3', 'near'], ['gt3-far', 'far']] as const) {
-  const parts = gt3(detail);
-  const glb = writeGlb('GT3', parts);
-  writeFileSync(new URL(`../assets/${file}.glb`, import.meta.url), glb);
-  console.log(`${file}.glb: ${parts.reduce((n, p) => n + p.mesh.tris.length, 0)} triangles, ${Math.round(glb.length / 1024)} KB`);
+function write(file: string, name: string, car: (detail: Detail) => Node[]) {
+  for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
+    const parts = car(detail);
+    const glb = writeGlb(name, parts);
+    writeFileSync(new URL(`../assets/${file}${end}.glb`, import.meta.url), glb);
+    console.log(`${file}${end}.glb: ${parts.reduce((n, p) => n + p.mesh.tris.length, 0)} triangles, ${Math.round(glb.length / 1024)} KB`);
+  }
 }
+write('gt3', 'GT3', gt3);
+for (const { id, name } of CLASS1) write(`class-1/${id}`, name, class1[id]);

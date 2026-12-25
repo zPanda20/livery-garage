@@ -2,14 +2,14 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). Don't start something new unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot). Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
-- **The livery template is RallyX's and must not change:** 2048 × 1024, five panels, `RALLY_CAR_LAYOUT` from the engine. `npm run check` compares it with RallyX's numbers.
-- **The car stays inside the livery box** (4.3 × 1.95 × 1.65 m) with its axles at z +1.32 and −1.23. That is why liveries line up.
+- **The GT3's livery template is RallyX's and must not change:** 2048 × 1024, five panels, `RALLY_CAR_LAYOUT` from the engine. `npm run check` compares it with RallyX's numbers.
+- **The GT3 stays inside that livery box** (4.3 × 1.95 × 1.65 m) with its axles at z +1.32 and −1.23. That is why liveries line up.
 - **Never edit `RallyX-manager`, `parc-ferme` or `race-manager-3d-engine` from here,** and don't copy their liveries in. Link to them.
-- The car is an original shape. No real model, no real badges. This repo and its page are public.
+- The GT3 is an original shape: no real model, no real badges. The Class 1 cars do wear their makers' badges (Luke's choice). This repo and its page are public.
 - The engine is pinned to a tag in `package.json`. Move it on purpose, not in passing.
 - Numbers and plates are added by the page, never painted into a livery.
 
@@ -19,9 +19,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 |---|---|
 | `scripts/car/gt3.ts` | The car's shape, near and far |
 | `scripts/car/mesh.ts` | Mesh builder (`inlay` cuts a hole, `sticker` lays a shape on top) and .glb writer |
+| `scripts/car/class1/` | The Class 1 cars: `chassis.ts` (size and wheels), `shell.ts` (skin from numbers, after photos of DTM and GT500 cars: wide cabin, square arches, deep bonnet vents, black floor, thin wing), `fittings.ts` (small parts), one file per make |
+| `scripts/template.ts` | Draws a livery template, for any car |
 | `scripts/make-*.ts` | Write the files in `assets/`. Never edit those by hand |
 | `scripts/check.ts` | What must stay true |
-| `src/car.ts` | What the engine needs to know: painted materials, number plates, lamps |
+| `src/class1.ts` | The same as `src/car.ts` for each Class 1 car, plus its badge and the partners' spaces |
+| `src/class1Page.ts` | The Class 1 page (`class-1.html`) |
+| `src/car.ts` | What the engine needs to know about the GT3: painted materials, number plates, lamps |
 | `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
 | `src/lineup.ts` | Where the cars and the race cameras stand |
@@ -53,7 +57,24 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Cars here take paint from attributes in the model (`paintFrom`), by a patch of the engine's shader. If the engine's shader changes, the console warns.
 - `VITE_GAMES=http://localhost:5190/` makes the page read the lists from somewhere else, to test one that isn't published.
 
-## The car
+## The Class 1 cars
+
+- Class 1, or C1, is Luke's name for them. Older notes say Super Super GT.
+- **Decided:** they share the chassis, the wheels and the size of a GT500 car (4.725 m long, 5.01 m with the wing, 1.95 m wide, 1.15 m high, 2.75 m between the axles). Each make has its own body, face and livery template. Liveries are drawn for one car and never carried over to another.
+- They share one livery box, 5.2 × 2 × 1.2 m at 190 px per metre (`CLASS1_BOX`). Once Luke has painted a livery for a car, don't change the box or that car's shape in passing.
+- **Keep the partners' spaces smooth:** above all four wheels for a tyre maker, the same on every car, and on the front and rear bumper corners for an oil brand (a trial). They are in `src/class1.ts`, marked green on the templates, and `npm run check` fails if a vent or a light cuts into one. The game adds the logos later, so liveries leave them clear.
+- **Factory liveries** are `liveries/class-1/<id>.webp` (quality 92), named in `src/class1.ts`. A car can do without one (leave `livery` out): the page then shows it in plain paint, in its first colour. They carry the maker's own names only: main sponsors come later. `npm run add` and the library don't touch them. `npm run check` fails if one paints over a partner's space.
+- A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry and a livery in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
+- **Decided (Luke, December 2026):** the look of the DTM cars of 2019-20 and of GT500: a believable road coupe of its make on top, a black racing floor below, deep vents in the bonnet, a strip across the windscreen. The makes differ in silhouette, face and tail.
+- `peugeot.ts` is a good file to copy for a new make. `SPEC` holds the lines along the car (`[z, value]`, front to rear), the columns of nose and tail (`[x, y, z]`, bottom to top, from the middle outwards), the roof and the windscreen. The function below it cuts glass, face, tail and vents with `cut`, `glass`, `windscreen` and `vent`. `shell.ts`, `chassis.ts`, `fittings.ts` and `views.ts` belong to every make: a change there changes all of them.
+- What makes a face work: a nose that leans back and comes to a point from above, swept corners, lights in pockets that go round the corner, and paint between the grille and the mouth. One tall flat grille looked blocky to Luke.
+- The bonnet has to stay above y 0.71 near x 0.63 over the front wheels (z 1.3 to 1.7), or the wheel well shows through. The oil space on the nose is at `[0.765, 0.2]` on every car so far: keep y 0.14 to 0.26 clear there.
+- Judge a car beside a photo through a long lens (about 11 degrees). The page's normal view makes the nose look too big.
+- A badge is a picture on a small plane at the nose and tail. It belongs to the car, not to the livery.
+- 4,000 to 7,000 triangles near, about 1,000 far.
+- Make the .glb files with Node 24 (`.nvmrc`). Node 22 rounds a colour differently, and the check in the pull request then fails.
+
+## The GT3
 
 - Metres, +X the car's left, +Y up, front +Z, origin on the ground under the middle. Nodes `Body`, `Wheel_FL`, `Wheel_FR`, `Wheel_RL`, `Wheel_RR`; wheels spin on X.
 - Flat-shaded, no textures, no UVs. 4,000 to 7,000 triangles near, about 700 far.

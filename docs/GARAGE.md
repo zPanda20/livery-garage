@@ -34,6 +34,15 @@ A livery is an image projected onto a car, so it only fits cars that share its t
 | RallyX | Little. Its 26 own models already share one template, with points that line paint up on each body. Check it in 3D and nudge it. |
 | Parc Fermé | A repaint. An open-wheeler has a different template and hardly any side to paint. The colours and the idea carry over, not the image. |
 
+## The Class 1 cars
+
+Added after the build order below. **Decided** by Luke:
+
+- One shared chassis, wheels and size (a GT500 car's), with a different body and face for each make, and real badges.
+- A livery template for each car. Liveries are drawn for the car they are for.
+- Every livery leaves room for a tyre partner above the wheels and an oil partner on the bumper corners. The bumper corners are a trial.
+- First three: Mazda, Lamborghini and Peugeot, from the pictures Luke circled. They are on a page of their own, `class-1.html`. Each has a factory team livery in `liveries/class-1/`, shown on that page. These liveries aren't part of the library, which is for the GT3.
+
 ## Studio
 
 - **Drop a PNG** and see it on the car at once. Drop several to add several.

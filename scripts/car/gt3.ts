@@ -1,4 +1,4 @@
-import { Mesh, mix, type Cut, type Mat, type Node, type P, type Pt } from './mesh';
+import { Mesh, mix, type Cut, type Detail, type Mat, type Node, type P, type Pt } from './mesh';
 
 /**
  * The studio's GT3 car: an original shape, no make. Built as its left half and mirrored.
@@ -7,8 +7,6 @@ import { Mesh, mix, type Cut, type Mat, type Node, type P, type Pt } from './mes
  * RallyX's cars have them. That is what makes a livery land in the same place on both.
  */
 export const WHEEL = { radius: 0.34, x: 0.805, halfWidth: 0.14, front: 1.32, rear: -1.23 };
-
-export type Detail = 'near' | 'far';
 
 /** Straight lines between [z, value] points, given from front to rear. */
 const along = (pts: Pt[]) => (z: number) => {
