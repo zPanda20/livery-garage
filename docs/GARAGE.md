@@ -50,6 +50,7 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
 - Then first drafts of BMW, Toyota and Nissan, each on its own body, after Luke's marked-up sheets: an M8, a Supra and a GT-R with the new Skyline's tail. Plain paint until they get liveries.
 - Then first drafts of Honda (the Prelude GT), Citroën (the chevron front, with the GT by Citroën's tail made calmer) and Maserati (a wide oval mouth with a trident, with the MC20's tail), after Luke's marked-up sheets. In plain paint for now.
+- Then first drafts of the Alfa Romeo, the Aston Martin and the Dodge Viper, each on its own body after Luke's marked-up sheets, in plain paint.
 
 ## The LMP900 cars
 
