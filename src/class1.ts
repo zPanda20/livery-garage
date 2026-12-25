@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -238,7 +238,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
   }),
   car('nissan', 'Nissan', {
-    door: [0.868, 0.55, 0.0],
+    liveries: [1, 2, 3].map((n) => ({ id: `nismo-${n}`, name: 'Nismo' })),
+    door: [0.868, 0.55, 0.55], // Behind the front wheel: the name fills the rest of the door.
     lean: -0.08,
     roof: [0, 1.146, -0.62],
     slope: -0.004,
@@ -277,6 +278,72 @@ export const CLASS1: Class1Car[] = [
     badge: [
       { center: [0, 0.553, 2.411], normal: [0, 0.83, 0.556], width: 0.085, height: 0.13 },
       { center: [0, 0.745, -2.174], normal: [0, 0.346, -0.938], width: 0.088, height: 0.135 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('alfa-romeo', 'Alfa Romeo', {
+    door: [0.864, 0.56, 0.12],
+    lean: -0.08,
+    roof: [0, 1.146, -0.57],
+    slope: -0.015,
+    badge: [
+      { center: [0, 0.535, 2.496], normal: [0, 0.09, 0.996], width: 0.15, height: 0.15 },
+      { center: [0, 0.724, -2.139], normal: [0, 0.468, -0.884], width: 0.13, height: 0.13 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.5] },
+  }),
+  car('aston-martin', 'Aston Martin', {
+    door: [0.864, 0.55, -0.1],
+    lean: -0.08,
+    roof: [0, 1.144, -0.58],
+    slope: -0.027,
+    badge: [
+      { center: [0, 0.577, 2.385], normal: [0, 0.83, 0.56], width: 0.3, height: 0.08 },
+      { center: [0, 0.862, -2.162], normal: [0, -0.51, -0.86], width: 0.3, height: 0.08 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.49] },
+  }),
+  car('dodge-viper', 'Dodge Viper', {
+    door: [0.864, 0.56, 0.1],
+    lean: -0.08,
+    roof: [0, 1.127, -0.64],
+    slope: -0.028,
+    badge: [
+      { center: [0, 0.565, 2.324], normal: [0, 0.86, 0.5], width: 0.13, height: 0.132 },
+      { center: [0, 0.888, -2.198], normal: [0, -0.55, -0.835], width: 0.09, height: 0.085 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.53] },
+  }),
+  car('ford', 'Ford', {
+    door: [0.864, 0.55, 0.0],
+    lean: -0.08,
+    roof: [0, 1.146, -0.6],
+    slope: -0.01,
+    badge: [
+      { center: [0, 0.632, 2.442], normal: [0, 0.82, 0.57], width: 0.21, height: 0.079 },
+      { center: [0, 0.715, -2.106], normal: [0, 0.1, -0.995], width: 0.24, height: 0.09 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.505] },
+  }),
+  car('porsche', 'Porsche', {
+    door: [0.864, 0.55, 0.13],
+    lean: -0.09,
+    roof: [0, 1.146, -0.38],
+    slope: -0.024,
+    badge: [
+      { center: [0, 0.55, 2.345], normal: [0, 0.87, 0.48], width: 0.092, height: 0.12 },
+      { center: [0, 0.62, -2.202], normal: [0, 0, -1], width: 0.092, height: 0.12 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('audi', 'Audi', {
+    door: [0.866, 0.55, 0.24],
+    lean: -0.1,
+    roof: [0, 1.13, -0.42],
+    slope: -0.02,
+    badge: [
+      { center: [0, 0.519, 2.32], normal: [0, 0.93, 0.367], width: 0.27, height: 0.112 },
+      { center: [0, 0.73, -2.128], normal: [0, 0.2, -0.98], width: 0.25, height: 0.096 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
