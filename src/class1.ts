@@ -226,7 +226,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.553] },
   }),
   car('toyota', 'Toyota', {
-    door: [0.856, 0.55, 0.05],
+    liveries: [1, 2, 3].map((n) => ({ id: `toyota-gazoo-racing-${n}`, name: 'Toyota Gazoo Racing' })),
+    door: [0.878, 0.55, -0.6], // Behind the door, over the hollow: the big GR fills the door.
     lean: -0.08,
     roof: [0, 1.146, -0.56],
     slope: -0.006,
@@ -282,7 +283,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
   car('alfa-romeo', 'Alfa Romeo', {
-    door: [0.864, 0.56, 0.12],
+    liveries: [1, 2, 3].map((n) => ({ id: `alfa-corse-${n}`, name: 'Alfa Corse' })),
+    door: [0.864, 0.56, 0.36], // Towards the front of the door: the name stands behind it.
     lean: -0.08,
     roof: [0, 1.146, -0.57],
     slope: -0.015,
@@ -326,7 +328,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.505] },
   }),
   car('porsche', 'Porsche', {
-    door: [0.864, 0.55, 0.13],
+    liveries: [1, 2, 3].map((n) => ({ id: `porsche-motorsport-${n}`, name: 'Porsche Motorsport' })),
+    door: [0.864, 0.55, 0.42], // At the front of the door: the team's three words stand behind it.
     lean: -0.09,
     roof: [0, 1.146, -0.38],
     slope: -0.024,
