@@ -86,8 +86,8 @@ export function citroen(detail: Detail): Node[] {
   // Between the deck and the haunch the air goes under the skin.
   b.cut({ axis: 1, mat: 'Dark', depth: 0.05, shape: [[0.6, -1.22], [0.7, -1.3], [0.77, -1.84], [0.64, -1.86]], zone: (p) => p[1] > 0.82 && p[2] > -1.95 });
 
-  // Two long vents down the hollow of the bonnet.
-  b.vent([[0.1, 1.62], [0.38, 1.66], [0.56, 1.1], [0.17, 1.16]]);
+  // Two long vents that lean back like the arms of the badge. The livery's chevrons lie ahead of them and behind them.
+  b.vent([[0.075, 1.734], [0.56, 1.37], [0.56, 1.19], [0.075, 1.554]]);
   // The big opening behind the door that feeds the engine.
   b.cut({ ...side, mat: 'Dark', depth: 0.06, shape: [[-0.34, 0.4], [-0.73, 0.4], [-0.73, 0.735], [-0.6, 0.7]], zone: (p) => p[1] < 0.8 });
 
