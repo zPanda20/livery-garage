@@ -10,7 +10,7 @@ await seriesPage({
   name: 'LMP900',
   box: LMP900_BOX,
   cars: LMP900,
-  colours: { audi: ['#b9bec4', '#e8c21c'], panoz: ['#8d959c', '#e2551c'], bentley: ['#14523a', '#c9ced0'] },
+  colours: { audi: ['#b9bec4', '#e8c21c'], panoz: ['#8d959c', '#e2551c'], bentley: ['#14523a', '#c9ced0'], porsche: ['#2b2e33', '#e6e8ea'] },
   asset: (name) => files[`../assets/lmp900/${name}`],
   painting: (id) => liveries[`../liveries/lmp900/${id}.webp`],
 });
