@@ -1,9 +1,11 @@
-/** npm run template: draws the livery template of the GT3 and of every Class 1 car. */
+/** npm run template: draws the livery template of the GT3 and of every Class 1 and LMP900 car. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
+import { LMP900 } from '../src/lmp900';
 import { gt3 } from './car/gt3';
 import { class1 } from './car/class1';
+import { lmp900 } from './car/lmp900';
 import { drawTemplate } from './template';
 
 const write = (file: string, png: Buffer) => {
@@ -13,3 +15,5 @@ const write = (file: string, png: Buffer) => {
 write('livery-template.png', drawTemplate({ nodes: gt3('near'), spec: { ...GT3, layout: LAYOUT }, title: 'GT3 CAR · LIVERY TEMPLATE 2048 × 1024', note: "The panels are the same as RallyX's." }));
 for (const { id, name, spec, spaces } of CLASS1)
   write(`class-1/${id}-template.png`, drawTemplate({ nodes: class1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · CLASS 1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of LMP900)
+  write(`lmp900/${id}-template.png`, drawTemplate({ nodes: lmp900[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP900 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));

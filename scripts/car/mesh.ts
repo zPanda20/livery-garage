@@ -31,8 +31,12 @@ export const MATERIALS = {
   Taillight: { color: '#ff2b2b', roughness: 0.3 },
   /** The series' strip across the windscreen. Only in the files of cars that have one. */
   Strip: { color: '#f2f1ec', roughness: 0.5 },
+  /** The driver's helmet. Only in the files of open cars, so that a game can give each driver a colour. */
+  Helmet: { color: '#f4f4f0', roughness: 0.3 },
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
+/** Left out of a file that doesn't use them. The others are in every file, used or not. */
+const OPTIONAL: Mat[] = ['Strip', 'Helmet'];
 
 export interface Tri {
   mat: Mat;
@@ -224,8 +228,8 @@ export interface Node {
 
 /** One root node with the parts under it; one primitive per material; flat normals; no UVs. */
 export function writeGlb(name: string, parts: Node[]): Buffer {
-  const strip = parts.some(({ mesh }) => mesh.tris.some((t) => t.mat === 'Strip'));
-  const mats = (Object.keys(MATERIALS) as Mat[]).filter((mat) => mat !== 'Strip' || strip);
+  const used = new Set(parts.flatMap(({ mesh }) => mesh.tris.map((t) => t.mat)));
+  const mats = (Object.keys(MATERIALS) as Mat[]).filter((mat) => !OPTIONAL.includes(mat) || used.has(mat));
   const chunks: Buffer[] = [];
   let length = 0;
   const bufferViews: object[] = [];

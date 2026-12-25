@@ -4,7 +4,7 @@
  */
 import { createCanvas } from '@napi-rs/canvas';
 import { carToTemplate, panelPixelSize, PLATE_ASPECT, type CarSpec, type LiveryLayout, type Panel, type PlateSpot } from 'race-manager-3d-engine/render';
-import type { Space } from '../src/class1';
+import type { Space } from '../src/series';
 import { cross, normalOf, unit, type Mat, type Node, type P } from './car/mesh';
 
 const C = { page: '#f4f5f7', panel: '#e3e7ec', border: '#9aa3ad', outline: '#14171b', line: '#2a2f36', own: '#ffffff', blend: '#cdd5de', other: '#a9b3bf', glass: '#6e8496', dark: '#555b63', plate: '#e0362c', partner: '#0b8a4a', text: '#1c2026', sub: '#5d6670' };
