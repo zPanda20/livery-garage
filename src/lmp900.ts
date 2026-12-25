@@ -60,9 +60,9 @@ export const LMP900: Lmp900Car[] = [
   }),
   car('toyota', 'Toyota GT-One', {
     side: [-0.68, 0.35],
-    top: { at: [0, 0.834, -0.72], slope: -0.28 },
+    top: { at: [0, 0.853, -0.72], slope: -0.32 },
     badge: [
-      { center: [0, 0.325, 2.065], normal: [0, 0.91, 0.41], width: 0.15, height: 0.102 },
+      { center: [0, 0.277, 2.17], normal: [0, 0.91, 0.41], width: 0.15, height: 0.102 },
       { center: [0, 0.449, -2.314], normal: [0, 0, -1], width: 0.05, height: 0.034 },
     ],
   }),
