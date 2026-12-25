@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP900_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP900_LAYOUT = liveryLayout(LMP900_BOX);
 
-export type Lmp900Id = 'audi' | 'panoz' | 'bentley' | 'porsche';
+export type Lmp900Id = 'audi' | 'panoz' | 'bentley' | 'cadillac' | 'toyota' | 'acura' | 'chrysler' | 'nissan' | 'porsche';
 export type Lmp900Car = SeriesCar<Lmp900Id>;
 type Vec3 = [number, number, number];
 
@@ -36,9 +36,9 @@ const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = 
 export const LMP900: Lmp900Car[] = [
   car('audi', 'Audi R8', {
     side: [-0.02, 0.33],
-    top: { at: [0, 0.655, 1.24], slope: 0.27 },
+    top: { at: [0, 0.63, 1.24], slope: 0.3 },
     badge: [
-      { center: [0, 0.425, 1.965], normal: [0, 0.89, 0.45], width: 0.3, height: 0.124 },
+      { center: [0, 0.369, 2.06], normal: [0, 0.945, 0.33], width: 0.33, height: 0.137 },
       { center: [0, 0.579, -2.284], normal: [0, 0, -1], width: 0.09, height: 0.037 },
     ],
   }),
@@ -56,6 +56,46 @@ export const LMP900: Lmp900Car[] = [
     badge: [
       { center: [0, 0.548, 1.46], normal: [0, 0.94, 0.34], width: 0.36, height: 0.113 },
       { center: [0, 0.54, -2.284], normal: [0, 0, -1], width: 0.13, height: 0.041 },
+    ],
+  }),
+  car('cadillac', 'Cadillac LMP-02', {
+    side: [-0.12, 0.33],
+    top: { at: [0, 0.695, 1.14], slope: 0.25 },
+    badge: [
+      { center: [0, 0.45, 1.86], normal: [0, 0.91, 0.42], width: 0.25, height: 0.2 },
+      { center: [0, 0.45, -2.29], normal: [0, 0, -1], width: 0.056, height: 0.045 },
+    ],
+  }),
+  car('toyota', 'Toyota GT-One', {
+    side: [-0.68, 0.35],
+    top: { at: [0, 0.853, -0.72], slope: -0.32 },
+    badge: [
+      { center: [0, 0.277, 2.17], normal: [0, 0.91, 0.41], width: 0.15, height: 0.102 },
+      { center: [0, 0.449, -2.314], normal: [0, 0, -1], width: 0.05, height: 0.034 },
+    ],
+  }),
+  car('acura', 'Acura LMP900', {
+    side: [-0.1, 0.33],
+    top: { at: [0, 0.655, 1.32], slope: 0.36 },
+    badge: [
+      { center: [0, 0.448, 1.93], normal: [0, 0.92, 0.39], width: 0.092, height: 0.091 },
+      { center: [0, 0.37, -2.14], normal: [0, 0, -1], width: 0.09, height: 0.089 },
+    ],
+  }),
+  car('chrysler', 'Chrysler LMP', {
+    side: [-0.46, 0.32],
+    top: { at: [0, 0.635, 1.28], slope: 0.28 },
+    badge: [
+      { center: [0, 0.417, 1.83], normal: [0, 0.86, 0.51], width: 0.28, height: 0.07 },
+      { center: [0, 0.408, -2.164], normal: [0, 0, -1], width: 0.16, height: 0.04 },
+    ],
+  }),
+  car('nissan', 'Nissan R391', {
+    side: [-0.02, 0.36],
+    top: { at: [0, 0.682, 1.08], slope: 0.28 },
+    badge: [
+      { center: [0, 0.4, 1.9], normal: [0, 0.92, 0.39], width: 0.17, height: 0.145 },
+      { center: [0, 0.505, -2.303], normal: [0, 0, -1], width: 0.084, height: 0.072 },
     ],
   }),
   car('porsche', 'Porsche LMP2000', {

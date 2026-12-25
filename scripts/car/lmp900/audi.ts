@@ -3,7 +3,7 @@ import { Body, type BodySpec } from './body';
 import { assemble, driver, underside } from './chassis';
 import { cockpit, disc, hump, mirrors, pipes, scoop, screen } from './parts';
 
-/** The Audi R8 of 2000 to 2005: a broad tongue of a nose between two ramps, square lamps in tall wings, one hoop off the middle and a long, flat tail. */
+/** The Audi R8 of 2000 to 2005: a broad, flat tongue of a nose between two ramps, with a lip over the intake, square lamps in tall wings, one hoop off the middle and a long, flat tail. */
 const SPEC: BodySpec = {
   lines: {
     side: [[2.22, 0.93], [1.95, 0.975], [1.72, 0.985], [1.0, 0.985], [0.6, 0.965], [-0.8, 0.97], [-1.0, 0.985], [-1.75, 0.985], [-2.28, 0.965]],
@@ -12,10 +12,10 @@ const SPEC: BodySpec = {
     wingX: [[2.22, 0.67], [1.7, 0.632], [1.0, 0.63], [0.3, 0.62], [-1.0, 0.632], [-1.75, 0.632], [-2.28, 0.64]],
     footX: [[2.22, 0.6], [1.7, 0.565], [1.0, 0.56], [0.3, 0.55], [-1.0, 0.56], [-1.75, 0.55], [-2.28, 0.5]],
     valley: [[2.22, 0.11], [1.9, 0.2], [1.5, 0.315], [1.05, 0.375], [0.87, 0.385], [0.83, 0.575], [0.3, 0.57], [-0.4, 0.57], [-0.9, 0.6], [-1.5, 0.61], [-2.28, 0.575]],
-    baseX: [[2.22, 0.27], [1.6, 0.34], [1.0, 0.41], [0.6, 0.45], [0, 0.46], [-0.8, 0.42], [-2.28, 0.3]],
-    bodyX: [[2.22, 0.23], [1.6, 0.3], [1.0, 0.375], [0.6, 0.42], [0, 0.42], [-0.6, 0.33], [-1.5, 0.25], [-2.28, 0.2]],
-    bodyY: [[2.22, 0.185], [1.9, 0.3], [1.5, 0.43], [1.0, 0.55], [0.6, 0.615], [0, 0.63], [-0.6, 0.625], [-1.5, 0.62], [-2.28, 0.58]],
-    middle: [[2.22, 0.27], [2.0, 0.39], [1.6, 0.545], [1.1, 0.68], [0.75, 0.735], [0, 0.74], [-0.6, 0.72], [-1.2, 0.68], [-2.28, 0.6]],
+    baseX: [[2.22, 0.262], [1.6, 0.335], [1.0, 0.41], [0.6, 0.45], [0, 0.46], [-0.8, 0.42], [-2.28, 0.3]],
+    bodyX: [[2.22, 0.24], [1.6, 0.31], [1.0, 0.375], [0.6, 0.42], [0, 0.42], [-0.6, 0.33], [-1.5, 0.25], [-2.28, 0.2]],
+    bodyY: [[2.22, 0.278], [1.9, 0.376], [1.5, 0.495], [1.0, 0.61], [0.6, 0.65], [0, 0.63], [-0.6, 0.625], [-1.5, 0.62], [-2.28, 0.58]],
+    middle: [[2.22, 0.298], [2.0, 0.372], [1.6, 0.5], [1.1, 0.655], [0.75, 0.73], [0, 0.74], [-0.6, 0.72], [-1.2, 0.68], [-2.28, 0.6]],
   },
   at: [2.22, 2.17, 2.1, 2.0, 1.88, 1.745, 0.98, 0.87, 0.83, 0.7, 0.5, 0.25, 0, -0.3, -0.6, -0.8, -0.93, -1.77, -1.95, -2.12, -2.28],
   keep: [2.22, 2.05, 1.8, 0.87, 0.83, 0.3, -0.5, -0.85, -1.9, -2.28],
@@ -23,12 +23,34 @@ const SPEC: BodySpec = {
   mat: (part, z) => (part === 'valley' && z < 0.87 && z > 0.83 ? 'Dark' : undefined),
 };
 
+/** The front edge of the nose: over the end of the body, round and down to a chin, and back underneath. */
+function lip(b: Body) {
+  const { m, near } = b;
+  const chin = 0.172;
+  /** Across, from the middle out: how far out, and how far forward the lip reaches there. */
+  const across: Pt[] = near ? [[0, 0.09], [0.1248, 0.085], [0.2088, 0.058], [0.24, 0.014]] : [[0, 0.09], [0.24, 0.03]];
+  const columns = across.map(([x, reach]): P[] => {
+    const y = b.height(x, SPEC.at[0]);
+    const z = SPEC.at[0] - x * 0.04; // The sweep of the nose.
+    const h = y - chin;
+    return [[x, y, z], ...(near ? [[x, y - h * 0.14, z + reach * 0.62] as P] : []), [x, y - h * 0.48, z + reach], [x, chin, z + reach * 0.72], [x, chin, z - 0.04]];
+  });
+  for (let i = 1; i < columns.length; i++)
+    for (let k = 1; k < columns[i].length; k++) {
+      const under = k === columns[i].length - 1;
+      m.face(under ? 'Trim' : 'Paint', [columns[i - 1][k - 1], columns[i][k - 1], columns[i][k], columns[i - 1][k]], under ? { dir: [0, -1, 0] } : { from: [0, chin, SPEC.at[0] - 0.1] });
+    }
+  m.face('Paint', columns[columns.length - 1], { dir: [1, 0, 0] });
+}
+
 export function audi(detail: Detail): Node[] {
   const b = new Body(SPEC, detail);
   const { m, near } = b;
   const nose = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 };
-  // The opening under the nose, and square lamps behind clear covers in the wings.
-  b.cut({ ...nose, mat: 'Dark', depth: 0.05, shape: [[0, 0.08], [0.21, 0.08], [0.21, 0.165], [0, 0.175]] });
+  // The flat middle of the nose ends in a rounded lip that hangs over a deep opening.
+  b.cut({ ...nose, mat: 'Dark', wall: 'Dark', depth: 0.16, shape: [[0, 0.08], [0.225, 0.08], [0.215, 0.175], [0, 0.175]] });
+  lip(b);
+  // Square lamps behind clear covers in the wings.
   b.cut({ ...nose, mat: 'Dark', depth: 0.03, shape: [[0.675, 0.33], [0.925, 0.33], [0.94, 0.42], [0.915, 0.6], [0.72, 0.6], [0.66, 0.45]] });
   for (const [x, y, r] of [[0.845, 0.51, 0.062], [0.735, 0.475, 0.048]]) {
     if (near) m.sticker({ ...nose, on: ['Dark'], mat: 'Steel', depth: 0.008, shape: disc(x, y, r) });
