@@ -27,6 +27,9 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `scripts/car/lmp900/` | The LMP900 cars: `chassis.ts` (size, wheels, floor, wing, driver), `body.ts` (skin from smooth lines), `parts.ts` (cockpit, fairing, hoop, mirrors), one file per make |
 | `src/lmp900.ts` | The same as `src/class1.ts` for the LMP900 cars |
 | `src/seriesPage.ts` | What the Class 1 and LMP900 pages do. `src/class1Page.ts` and `src/lmp900Page.ts` say which cars |
+| `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
+| `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/` |
+| `src/cinema.ts` | The camera moves of the cinematic view, only numbers. `src/scene.ts` runs them (light, full screen, names), `src/scenery.ts` is what passes by on the track |
 | `src/car.ts` | What the engine needs to know about the GT3: painted materials, number plates, lamps |
 | `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
@@ -49,6 +52,19 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Never put test liveries or other games' liveries in `liveries/`. `LIVERIES=<folder>` makes `npm run add` write somewhere else.
 - If the car's shape changes, the thumbnails don't follow by themselves.
 
+## The page with every car
+
+- `grid.html`, after the RallyX grid Luke liked: every make with its badge and side views on top, then a card for each team. It reads the lists in `src/class1.ts`, `src/lmp900.ts` and `liveries.json`, so a new car or team appears by itself.
+- **After any change to a car, a badge, a number plate or a livery: `npm run pictures`, and commit `assets/pictures/`.** It only draws what changed. `npm run check` fails if a picture is out of date. After a change to `scripts/picture.ts` itself: `npm run pictures -- all`.
+- A new GT3 team has to be named in `studio()` in `src/pictures.ts`, or its liveries stand under "Other liveries".
+- On the Class 1 and LMP900 pages, **All together** shows car 1, 2 or 3 of each team or every car, in rows or on the track. A field of more than 26 cars (8 on a phone) gets its paintings at half size, to spare the graphics card.
+
+## The cinematic view
+
+- **▶ Cinematic** stands with the cameras on every page. It works for one car, for rows and for the track, where the cars drive and the road passes by. Luke asked for it: camera changes and sweeps that look cool.
+- To add a move, write a `Maker` in `src/cinema.ts` and put it in `ALONE`, `ROWS` or `TRACK`. The first round plays in that order, so put the best first. `npm run check` flies every move around every car and fails if a camera goes through one.
+- The sun moves with every shot (`light` in `src/scene.ts`), so that the cars are never seen from their dark side.
+
 ## The garage
 
 - Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/games.ts` is the format; a change that old pages can't read needs a new `format` number.
@@ -66,7 +82,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - They share one livery box, 5.2 × 2 × 1.2 m at 190 px per metre (`CLASS1_BOX`). Once Luke has painted a livery for a car, don't change the box or that car's shape in passing.
 - **Keep the partners' spaces smooth:** above all four wheels for a tyre maker, the same on every car, and on the front and rear bumper corners for an oil brand (a trial). They are in `src/class1.ts`, marked green on the templates, and `npm run check` fails if a vent or a light cuts into one. The game adds the logos later, so liveries leave them clear.
 - **Factory liveries** are `liveries/class-1/<id>.webp` (quality 92), named in `src/class1.ts`. A factory team runs three cars, so it has three: `liveries: [{ id: 'mazda-motorsports-1', name: 'Mazda Motorsports' }, …]`, car 1 first, the same team name on each. The page then offers each car and the whole team (`class-1.html#mazda/2`, `#mazda/team`). A car can do without (leave `liveries` out): the page then shows it in plain paint, in its first colour. They carry the maker's own names only: main sponsors come later. `npm run add` and the library don't touch them. `npm run check` fails if one paints over a partner's space.
-- A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry and liveries in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
+- A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry, liveries and colours in `src/class1.ts` and a badge in `assets/class-1/badges/`.
 - **Decided (Luke, December 2026):** the look of the DTM cars of 2019-20 and of GT500: a believable road coupe of its make on top, a black racing floor below, deep vents in the bonnet, a strip across the windscreen. The makes differ in silhouette, face and tail.
 - `peugeot.ts` is a good file to copy for a new make. `SPEC` holds the lines along the car (`[z, value]`, front to rear), the columns of nose and tail (`[x, y, z]`, bottom to top, from the middle outwards), the roof and the windscreen. The function below it cuts glass, face, tail and vents with `cut`, `glass`, `windscreen` and `vent`. `shell.ts`, `chassis.ts`, `fittings.ts` and `views.ts` belong to every make: a change there changes all of them.
 - **Shared bodies (Luke's choice):** Volvo, Polestar and Lynk & Co are one body in `volvo.ts`. Only `FACES` (the lights) and the badge differ, plus Volvo's bar across the grille, which belongs to its badge. Change the body and all three change.
@@ -110,7 +126,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003), Cadillac LMP-02 (2002), Toyota GT-One (1998), the Acura, the Chrysler LMP (2001), Nissan R391, Porsche LMP2000 and BMW V12 LMR (1999), all approved by Luke. **Decided (Luke):** ten makes in all, and all ten are built.
 - **Decided (Luke):** the same size, wheels and floor for all, like Class 1; close to the real cars but clearly LMP900. 4.65 m long, 2 m wide, 2.74 m between the axles (`scripts/car/lmp900/chassis.ts`).
 - They share one livery box, the size of the Class 1 cars' (`LMP900_BOX`), but each car has its own template. Once Luke has painted a livery for a car, don't change that car's shape in passing.
-- A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry in `src/lmp900.ts`, colours in `src/lmp900Page.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
+- A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry and colours in `src/lmp900.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
 - The body is ten smooth lines along the car (`Lines` in `body.ts`, `[z, value]`, front to rear): the side, the wing over the wheels, the valley beside it, and the middle with nose, cockpit and engine. A sudden step in `valley` is an air duct; colour it with `mat`. `at` says where the car is measured: the places round the wheels come by themselves, so a step has to stand on one of them or outside the arches.
 - Over a wheel, keep `crestY` at least 5 cm above the arch (0.675 front, 0.724 rear) and `wingX` above 0.63, or the wheel well shows through.
 - Nissan (`nissan.ts`): Luke approved the shape. It is after his pictures of the R391, above all the plain gold test car: a flat nose with a slim spine, a square painted hoop across the whole cockpit with a fin behind the driver, who sits on the right. Its hoop is its own (`wideHoop`). Its lamps are Luke's choice: the climbing blades of the 2015 GT-R LM, with the thin line of light at their inner end, but with round lamps of about 2000 inside.

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>All cars · Livery garage</title>
+    <meta name="description" content="Every Class 1, LMP900 and GT3 car in every livery, on one page." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/grid.css" />
+  </head>
+  <body class="pictures-page">
+    <header>
+      <h1>Livery garage</h1>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html">Class 1</a><a href="./lmp900.html">LMP900</a><a href="./grid.html" aria-current="page">All cars</a></nav>
+    </header>
+    <div id="filters">
+      <div id="classes" role="group" aria-label="Class"></div>
+      <div id="sides" role="group" aria-label="Side of the cars"></div>
+    </div>
+    <main id="classes-shown"></main>
+    <script type="module" src="./src/gridPage.ts"></script>
+  </body>
+</html>

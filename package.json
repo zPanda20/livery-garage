@@ -13,6 +13,7 @@
     "template": "tsx scripts/make-template.ts",
     "test-livery": "tsx scripts/make-test-livery.ts",
     "add": "tsx scripts/add.ts",
+    "pictures": "tsx scripts/make-pictures.ts",
     "check": "tsx scripts/check.ts"
   },
   "dependencies": {

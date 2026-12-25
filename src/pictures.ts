@@ -1,0 +1,74 @@
+/** The small pictures on the page with every car: which there are and what their files are called. `npm run pictures` draws them. */
+import { CLASS1, CLASS1_COLOURS } from './class1';
+import type { Entry } from './library';
+import { LMP900, LMP900_COLOURS } from './lmp900';
+import { type SeriesCar, teamsOf } from './series';
+
+/** The three sides a car is drawn from. */
+export const VIEWS = { front: 'Front', rear: 'Rear', side: 'Side' } as const;
+export type View = keyof typeof VIEWS;
+export type ClassId = 'class-1' | 'lmp900' | 'gt3';
+
+export interface Pictured {
+  /** The class's folder and the livery, or the car if it is in plain paint. Its files are `assets/pictures/<key>-<view>.webp`. */
+  key: string;
+  name: string;
+  /** Its place in the team, which is also the number on its doors. */
+  number?: number;
+  /** The page that shows it in 3D. */
+  link: string;
+  car: string;
+  paint: string;
+  paint2: string;
+  /** Its file in `liveries/`. */
+  painting?: string;
+}
+export interface PicturedTeam {
+  id: string;
+  name: string;
+  cars: Pictured[];
+}
+export interface PicturedMake {
+  id: string;
+  name: string;
+  /** The badge's file in `assets/`. */
+  badge?: string;
+  /** None: the car is in plain paint. */
+  teams: PicturedTeam[];
+  plain?: Pictured;
+}
+export interface PicturedClass {
+  id: ClassId;
+  name: string;
+  makes: PicturedMake[];
+}
+
+function series(id: 'class-1' | 'lmp900', name: string, cars: SeriesCar[], colours: Record<string, [string, string]>): PicturedClass {
+  const page = `./${id}.html`;
+  const makes = cars.map((car): PicturedMake => {
+    const [paint, paint2] = colours[car.id];
+    const teams = teamsOf(car).map((liveries, t): PicturedTeam => ({
+      id: `${id}-${liveries[0].id.replace(/-1$/, '')}`,
+      name: liveries[0].name,
+      cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}, car ${i + 1}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint, paint2, painting: `${id}/${l.id}.webp` })),
+    }));
+    const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: car.twoTone ? paint2 : paint };
+    return { id: `${id}-${car.id}`, name: car.name, badge: `${id}/badges/${car.id}.png`, teams, plain };
+  });
+  return { id, name, makes };
+}
+
+/** The GT3 has no makes: its liveries stand by team, which is their first tag. The odd ones out come last. */
+function studio(liveries: Entry[]): PicturedClass {
+  const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing'];
+  const teamOf = (l: Entry) => known.find((t) => l.tags.includes(t)) ?? 'other liveries';
+  const makes = [...Map.groupBy(liveries, teamOf)].map(([team, own]): PicturedMake => {
+    const name = team === 'other liveries' ? 'Other liveries' : team.replace(/^\w|(?<= )\w/g, (c) => c.toUpperCase());
+    const id = `gt3-${team.replaceAll(' ', '-')}`;
+    return { id, name, teams: [{ id: `${id}-cars`, name, cars: own.map((l) => ({ key: `gt3/${l.id}`, name: l.name, link: `./garage.html#show=studio/${l.id}`, car: 'gt3', paint: l.paint, paint2: l.paint2, painting: `${l.id}.webp` })) }] };
+  });
+  return { id: 'gt3', name: 'GT3', makes: makes.sort((a, b) => b.teams[0].cars.length - a.teams[0].cars.length) };
+}
+
+export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), studio(liveries)];
+export const carsOf = ({ plain, teams }: PicturedMake): Pictured[] => (plain ? [plain] : teams.flatMap((t) => t.cars));

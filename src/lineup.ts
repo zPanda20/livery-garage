@@ -7,12 +7,11 @@ export const MOST_COMPARED = 4;
 
 export type Place = [x: number, z: number];
 
-/** Grid: rows that face the viewer, the first pick front left. TV: a pack in two staggered lines, the first pick ahead. */
-export function places(mode: Mode, count: number): Place[] {
+/** Grid: rows that face the viewer, the first pick front left, `wide` cars in a row. TV: a pack in two staggered lines, the first pick ahead. */
+export function places(mode: Mode, count: number, wide = count <= 4 ? count : count <= 8 ? 4 : 6): Place[] {
   const all = Array.from({ length: count }, (_, i) => i);
   if (mode === 'tv') return all.map((i) => [i % 2 ? -2.1 : 2.1, -6 * i]);
   if (mode !== 'grid') return all.map(() => [0, 0]);
-  const wide = count <= 4 ? count : count <= 8 ? 4 : 6;
   const rows = Math.ceil(count / wide);
   return all.map((i) => {
     const row = Math.floor(i / wide);

@@ -9,7 +9,7 @@ import { COLOURS, type Details, matches, STATUSES, type Status, tagsFrom } from 
 import { type Mode, MODES, MOST, MOST_COMPARED } from './lineup';
 import { exportLivery, setUpExport } from './exporter';
 import { isPainting, painting, tidy } from './paintings';
-import { arrange, button, cars, haveCars, label } from './scene';
+import { arrange, button, cars, haveCars, label, nameCars } from './scene';
 import { addDraft, change, detailsFile, type Item, items, load, undo } from './store';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -171,6 +171,7 @@ async function lineUp(to: Mode): Promise<void> {
 function finish(text: string): void {
   setNumbers();
   label(worn.map((w) => w.look.name));
+  nameCars(worn.map((w) => w.look.name));
   note.textContent = text;
   modeButtons.forEach((b, i) => b.setAttribute('aria-pressed', String(MODE_NAMES[i] === mode)));
   list();

@@ -14,15 +14,18 @@
         <canvas id="car" aria-label="The car in 3D"></canvas>
         <div id="labels"></div>
         <p id="note" role="status">Loading the car…</p>
+        <div id="chosen" role="status" hidden></div>
       </div>
       <div id="bar">
+        <div id="together" role="group" aria-label="All cars together" hidden></div>
         <div id="modes" role="group" aria-label="Car"></div>
         <div id="views" role="group" aria-label="Cameras"></div>
       </div>
     </main>
     <aside>
       <h1>Livery garage</h1>
-      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html" aria-current="page">Class 1</a><a href="./lmp900.html">LMP900</a></nav>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html" aria-current="page">Class 1</a><a href="./lmp900.html">LMP900</a><a href="./grid.html">All cars</a></nav>
+      <a class="pictures" href="./grid.html#class-1">Pictures of every Class 1 car</a>
       <label class="file"><span id="file-label">Show a painted PNG</span><input type="file" id="file" accept="image/png,image/webp,image/jpeg" /></label>
       <p class="hint">Or drop it anywhere on the page. It is only shown, not kept.</p>
       <section aria-label="Car">

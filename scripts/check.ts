@@ -7,10 +7,12 @@ import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
+import { makeMove, movesFor, programme } from '../src/cinema';
 import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { MOST, MOST_COMPARED, panes, places, TV } from '../src/lineup';
+import { VIEWS } from '../src/pictures';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
@@ -18,6 +20,7 @@ import { class1 } from './car/class1';
 import { FRONT, REAR, SIZE } from './car/class1/chassis';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
+import { everyCar, MADE, PICTURES } from './pictured';
 
 let failed = 0;
 function check(what: string, ok: boolean, found: unknown = '') {
@@ -152,6 +155,38 @@ for (const { id, name, spec, liveries } of LMP900) {
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
+
+// The cinematic view: fly every move around every car and stay out of the cars. The GT3 is the highest and its wing the widest.
+for (const [scenery, count, wide] of [['rows', 1, 1], ['rows', 2, 2], ['rows', 3, 3], ['rows', 25, 6], ['rows', 75, 9], ['track', 1, 0], ['track', 5, 0], ['track', 75, 0]] as const) {
+  const spots = places(scenery === 'track' ? 'tv' : 'grid', count, wide || undefined);
+  const hits = new Set<string>();
+  for (const maker of movesFor(scenery, count))
+    for (let car = 0; car < count; car++)
+      for (const side of [1, -1] as const) {
+        const move = makeMove(maker, spots, car, side);
+        for (let t = 0; t <= 1; t += 0.02) {
+          const { at: [x, y, z], look, fov } = move.at(t);
+          // 0.25 m of air, and on the track room for the cars to weave.
+          const [dx, dz] = scenery === 'track' ? [0.1, 0.35] : [0, 0];
+          if (y < 0.25 || !(fov > 4 && fov < 70) || ![x, y, z, ...look].every(Number.isFinite) || spots.some((s) => y < 1.65 + 0.25 && Math.abs(x - s[0]) < 1 + 0.25 + dx && Math.abs(z - s[1]) < 2.45 + 0.25 + dz)) hits.add(maker.name);
+        }
+      }
+  check(`no cinematic camera goes through a car: ${scenery}, ${count}`, !hits.size, [...hits]);
+}
+{
+  const spots = places('grid', 25, 5);
+  const film = programme('rows', spots);
+  const starts = Array.from({ length: 60 }, () => film.next().value);
+  check('the cinematic view goes on and on', starts.every((m) => m.seconds >= 4 && m.seconds <= 10));
+}
+
+// The pictures on the page with every car.
+const made = JSON.parse(readFileSync(MADE, 'utf8')) as Record<string, string>;
+const cars = everyCar();
+const old = cars.filter(({ car, mark }) => made[car.key] !== mark).map(({ car }) => car.key);
+check('the pictures of all cars are up to date (npm run pictures)', !old.length && Object.keys(made).length === cars.length, old);
+const drawn = readdirSync(PICTURES, { recursive: true }).map(String).filter((f) => f.endsWith('.webp')).map((f) => f.replaceAll('\\', '/')).sort();
+check('every car has its three pictures, and there are no others', drawn.join() === cars.flatMap(({ car }) => Object.keys(VIEWS).map((v) => `${car.key}-${v}.webp`)).sort().join(), drawn.length);
 
 const folder = new URL('../liveries/', import.meta.url);
 const { liveries } = JSON.parse(readFileSync(new URL('liveries.json', folder), 'utf8')) as { liveries: Entry[] };
