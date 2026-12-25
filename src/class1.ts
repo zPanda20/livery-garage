@@ -272,7 +272,8 @@ export const CLASS1: Class1Car[] = [
   }),
   // In the grille stands a trident of its own. The badge is on the bonnet.
   car('maserati', 'Maserati', {
-    door: [0.864, 0.55, 0.03],
+    liveries: [1, 2, 3].map((n) => ({ id: `maserati-corse-${n}`, name: 'Maserati Corse' })),
+    door: [0.866, 0.55, -0.42], // At the rear of the door: the name fills the rest of it.
     lean: -0.08,
     roof: [0, 1.146, -0.58],
     slope: -0.019,
