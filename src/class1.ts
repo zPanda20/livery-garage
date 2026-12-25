@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -77,6 +77,8 @@ const VOLVO_BODY: Omit<Own, 'badge'> = {
   slope: -0.045,
   oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
 };
+/** MG and Wuling share a body, so everything but the badge stands in the same place. */
+const MG_WULING = { door: [0.864, 0.55, -0.03], lean: -0.08, roof: [0, 1.146, -0.56], slope: -0.024, oil: { front: [0.765, 0.2], rear: [0.69, 0.425] } } satisfies Omit<Own, 'badge'>;
 
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
@@ -156,4 +158,19 @@ export const CLASS1: Class1Car[] = [
       oil: { front: [0.765, 0.2], rear: [0.7, 0.43] },
     }),
   ),
+  // MG and Wuling: the same again.
+  car('mg', 'MG', {
+    ...MG_WULING,
+    badge: [
+      { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.17, height: 0.17 },
+      { center: [0, 0.57, -2.2], normal: [0, 0, -1], width: 0.12, height: 0.12 },
+    ],
+  }),
+  car('wuling', 'Wuling', {
+    ...MG_WULING,
+    badge: [
+      { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.25, height: 0.145 },
+      { center: [0, 0.65, -2.2], normal: [0, 0, -1], width: 0.24, height: 0.139 },
+    ],
+  }),
 ];

@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, and of Renault and Alpine. Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, and of MG and Wuling. Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -69,6 +69,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `peugeot.ts` is a good file to copy for a new make. `SPEC` holds the lines along the car (`[z, value]`, front to rear), the columns of nose and tail (`[x, y, z]`, bottom to top, from the middle outwards), the roof and the windscreen. The function below it cuts glass, face, tail and vents with `cut`, `glass`, `windscreen` and `vent`. `shell.ts`, `chassis.ts`, `fittings.ts` and `views.ts` belong to every make: a change there changes all of them.
 - **Shared bodies (Luke's choice):** Volvo, Polestar and Lynk & Co are one body in `volvo.ts`. Only `FACES` (the lights) and the badge differ, plus Volvo's bar across the grille, which belongs to its badge. Change the body and all three change.
 - Renault and Alpine share one body, in `renaultAlpine.ts`: only `lights` and the badge differ (Luke's choice). They have no factory livery yet, so the page shows them in plain paint.
+- MG and Wuling share one body, in `mg-wuling.ts`, in the same way: a coupe after the MG Cyberster. Wuling's lights are those of its RallyX car.
 - What makes a face work: a nose that leans back and comes to a point from above, swept corners, lights in pockets that go round the corner, and paint between the grille and the mouth. One tall flat grille looked blocky to Luke.
 - The bonnet has to stay above y 0.71 near x 0.63 over the front wheels (z 1.3 to 1.7), or the wheel well shows through. The oil space on the nose is at `[0.765, 0.2]` on every car so far: keep y 0.14 to 0.26 clear there.
 - Judge a car beside a photo through a long lens (about 11 degrees). The page's normal view makes the nose look too big.
