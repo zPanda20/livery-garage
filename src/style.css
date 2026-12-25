@@ -71,12 +71,12 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #export label { display: grid; }
 #export img { display: block; width: calc(100% - 24px); height: auto; border-radius: 4px; }
 #export-button { width: calc(100% - 24px); }
-#examples { display: flex; flex-wrap: wrap; gap: 6px; }
-#examples button { font-size: 14px; }
+#examples, #team { display: flex; flex-wrap: wrap; gap: 6px; }
+#examples button, #team button { font-size: 14px; }
 @media (max-width: 860px) {
   body { display: block; height: auto; }
   #picture { flex: none; height: 56vh; min-height: 300px; }
-  #modes { flex-wrap: nowrap; }
+  #modes:not(:has(:nth-child(6))) { flex-wrap: nowrap; } /* The Class 1 page has too many cars for one row. */
   #modes button { flex: 1 1 auto; }
   #views button { padding: 0 10px; font-size: 14px; }
   aside { overflow: visible; }
