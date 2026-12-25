@@ -73,9 +73,6 @@ const car = (id: Class1Id, name: string, { liveries = [], door, lean, roof, slop
   ],
 });
 
-/** A factory team's three cars. */
-const team = (id: string, name: string): FactoryLivery[] => [1, 2, 3].map((n) => ({ id: `${id}-${n}`, name }));
-
 /** What Volvo, Polestar and Lynk & Co have in common. */
 const VOLVO_BODY: Omit<Own, 'badge'> = {
   door: [0.864, 0.55, 0.0],
@@ -169,12 +166,12 @@ export const CLASS1: Class1Car[] = [
   // Renault and Alpine share a body and differ in their lights and badge.
   ...(
     [
-      ['renault', 'Renault', [0.105, 0.138], [] as FactoryLivery[]],
-      ['alpine', 'Alpine', [0.2, 0.116], team('alpine-racing', 'Alpine Racing')],
+      ['renault', 'Renault', [0.105, 0.138], [1, 2, 3].map((n) => ({ id: `renault-racing-${n}`, name: 'Renault Racing' }))],
+      ['alpine', 'Alpine', [0.2, 0.116], [1, 2, 3].map((n) => ({ id: `alpine-racing-${n}`, name: 'Alpine Racing' }))],
     ] as const
   ).map(([id, name, [width, height], liveries]) =>
     car(id, name, {
-      liveries,
+      liveries: [...liveries],
       door: [0.862, 0.55, 0.18],
       lean: -0.09,
       roof: [0, 1.146, -0.42],
