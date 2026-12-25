@@ -410,6 +410,7 @@ export const CLASS1: Class1Car[] = [
   }),
   // The F80 has its mesh on the corners, so the oil logo's space is above it, under the lamp. The shield is on the bumper and behind the front wheels.
   car('ferrari', 'Ferrari', {
+    liveries: [1, 2, 3].map((n) => ({ id: `scuderia-ferrari-${n}`, name: 'Scuderia Ferrari Works Racing' })),
     twoTone: true,
     door: [0.868, 0.58, 0.55],
     lean: -0.08,
