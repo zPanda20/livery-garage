@@ -78,9 +78,9 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     const ctx = canvas.getContext('2d')!;
     if (look === 'painting' && dropped?.car === car.id) ctx.drawImage(dropped.image, 0, 0, LAYOUT.width, LAYOUT.height);
     else if (look === 'factory') {
-      // No factory livery yet: plain paint.
+      // No factory livery yet: plain paint. Where the canvas stays empty, Paint and Paint2 show their own colours.
       ctx.fillStyle = coloursOf(car)[0];
-      ctx.fillRect(0, 0, LAYOUT.width, LAYOUT.height);
+      if (!car.twoTone) ctx.fillRect(0, 0, LAYOUT.width, LAYOUT.height);
     } else drawFallbackLivery(ctx, LAYOUT, ...coloursOf(car));
     return configureLiveryTexture(new THREE.CanvasTexture(canvas));
   }
@@ -183,7 +183,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
 
   for (const input of [colour1, colour2])
     input.oninput = () => {
-      if (look === 'factory' && (picked[0].liveries.length || input === colour2)) look = 'colours';
+      if (look === 'factory' && (picked[0].liveries.length || (input === colour2 && !picked[0].twoTone))) look = 'colours';
       void redress();
     };
   for (const input of [number, plate]) input.oninput = setNumbers;

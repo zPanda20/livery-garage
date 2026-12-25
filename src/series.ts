@@ -10,6 +10,8 @@ export interface SeriesCar<Id extends string = string> {
   spaces: Space[];
   /** The liveries of the teams that run the car, team by team and car 1 first, each a file in the class's folder in `liveries/`. A team is every livery with the same name. A car with none shows in plain paint. */
   liveries: FactoryLivery[];
+  /** The roof and other parts in `Paint2` are dark on the real car: plain paint shows them in the second colour. */
+  twoTone?: boolean;
 }
 
 /** Smooth paint that liveries leave clear, so that a game can put a partner's logo there. */
