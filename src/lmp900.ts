@@ -60,9 +60,9 @@ export const LMP900: Lmp900Car[] = [
   }),
   car('bmw', 'BMW V12 LMR', {
     side: [-0.1, 0.33],
-    top: { at: [0, 0.583, 1.55], slope: 0.28 },
+    top: { at: [0, 0.523, 1.55], slope: 0.35 },
     badge: [
-      { center: [0, 0.438, 2.02], normal: [0, 0.95, 0.31], width: 0.11, height: 0.11 },
+      { center: [0, 0.372, 1.97], normal: [0, 0.944, 0.33], width: 0.11, height: 0.11 },
       { center: [0, 0.541, -1.92], normal: [0, 0.987, -0.16], width: 0.12, height: 0.12 },
     ],
   }),
