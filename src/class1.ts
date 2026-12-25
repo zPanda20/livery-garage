@@ -25,15 +25,15 @@ export interface Class1Car {
   spec: CarSpec & { layout: LiveryLayout };
   badge: NonNullable<GameCar['badge']>['spots'];
   spaces: Space[];
-  /** The factory team's livery, painted for this car: a file in `liveries/class-1/`. */
-  livery: { id: string; name: string };
+  /** The factory team's livery, painted for this car: a file in `liveries/class-1/`. A car without one shows in plain paint. */
+  livery?: { id: string; name: string };
 }
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
 
 interface Own {
-  livery: Class1Car['livery'];
+  livery?: Class1Car['livery'];
   /** The middle of the left door's plate, and how far the door leans back. */
   door: Vec3;
   lean: number;

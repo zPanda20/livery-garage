@@ -107,6 +107,7 @@ for (const { id, name, spec, spaces, livery } of CLASS1) {
     const { width, height } = await loadImage(asset(`class-1/${file}`));
     check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
+  if (!livery) continue; // Not painted yet: the page shows it in plain paint.
   const painting = await loadImage(readFileSync(new URL(`../liveries/class-1/${livery.id}.webp`, import.meta.url)));
   check(`${livery.id} is 2048 x 1024`, painting.width === 2048 && painting.height === 1024, [painting.width, painting.height]);
   const ctx = createCanvas(painting.width, painting.height).getContext('2d');

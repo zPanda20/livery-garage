@@ -43,14 +43,16 @@ const alone = () => shown.length === 1;
 const coloursOf = ({ id }: Class1Car): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
 
 async function paint(car: Class1Car): Promise<THREE.Texture> {
-  if (look === 'factory' || look === 'test') {
-    const url = look === 'test' ? asset(`${car.id}-test.png`) : liveries[`../liveries/class-1/${car.livery.id}.webp`];
-    return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(url));
-  }
+  const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && car.livery ? liveries[`../liveries/class-1/${car.livery.id}.webp`] : undefined;
+  if (url) return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(url));
   const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width, height: LAYOUT.height });
   const ctx = canvas.getContext('2d')!;
   if (look === 'painting' && dropped?.car === car.id) ctx.drawImage(dropped.image, 0, 0, LAYOUT.width, LAYOUT.height);
-  else drawFallbackLivery(ctx, LAYOUT, ...coloursOf(car));
+  else if (look === 'factory') {
+    // No factory livery yet: plain paint.
+    ctx.fillStyle = coloursOf(car)[0];
+    ctx.fillRect(0, 0, LAYOUT.width, LAYOUT.height);
+  } else drawFallbackLivery(ctx, LAYOUT, ...coloursOf(car));
   return configureLiveryTexture(new THREE.CanvasTexture(canvas));
 }
 
@@ -68,6 +70,7 @@ async function dress(): Promise<void> {
   setNumbers();
   examples.forEach(([l, b]) => {
     b.setAttribute('aria-pressed', String(l === look));
+    if (l === 'factory') b.textContent = shown.some((c) => c.livery) ? 'Factory team' : 'Plain paint';
     if (l === 'painting') b.hidden = dropped?.car !== shown[0].id || !alone();
   });
 }
@@ -93,7 +96,7 @@ async function show(cars: Class1Car[]): Promise<void> {
     note.textContent = "The car couldn't be loaded. Reload the page to try again.";
     return;
   }
-  note.textContent = `${cars.map((c) => (look === 'factory' ? c.livery.name : c.name)).join(', ')}. Drag to turn, scroll or pinch to zoom.`;
+  note.textContent = `${cars.map((c) => ((look === 'factory' && c.livery?.name) || c.name)).join(', ')}. Drag to turn, scroll or pinch to zoom.`;
   carButtons.forEach(([list, b]) => b.setAttribute('aria-pressed', String(list.length === cars.length && list[0] === cars[0])));
   document.querySelector('figure')!.hidden = !alone();
   if (alone()) {
@@ -119,7 +122,7 @@ $('examples').append(...examples.map(([, b]) => b));
 
 for (const input of [colour1, colour2])
   input.oninput = () => {
-    if (look === 'factory') look = 'colours';
+    if (look === 'factory' && (shown[0].livery || input === colour2)) look = 'colours';
     void dress();
   };
 for (const input of [number, plate]) input.oninput = setNumbers;
