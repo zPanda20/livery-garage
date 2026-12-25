@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { buildCar, type Exhibit, type GameCar, loadGames } from './games';
 import { MOST } from './lineup';
 import { painting, tidy } from './paintings';
-import { arrange, button, setCars } from './scene';
+import { arrange, button, nameCars, setCars } from './scene';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -144,6 +144,7 @@ async function show(e: Exhibit | undefined): Promise<void> {
   tidy(addresses, worn);
   // A two-colour design is nobody's painting, so tidy() doesn't know it.
   for (const t of old) if (t instanceof THREE.CanvasTexture && !worn.includes(t)) t.dispose();
+  nameCars(results.flatMap((r, i) => (r.status === 'fulfilled' ? [[titleOf(wanted[i]), which(wanted[i]), carName(carOf(wanted[i]))].filter(Boolean).join(' · ')] : [])));
   arrange(whole ? 'grid' : 'one', dressed.length);
   const lost = wanted.length - dressed.length;
   const bare = dressed.filter((d) => d.missing).length;

@@ -3,7 +3,7 @@ import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateS
 import * as THREE from 'three';
 import { buildCar, type GameList } from './games';
 import { MOST } from './lineup';
-import { arrange, button, mark, onPick, setCars } from './scene';
+import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
 import { teamsOf, type FactoryLivery, type SeriesCar } from './series';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
@@ -79,7 +79,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
         return teams.flatMap((t) => t.map((livery, place) => ({ car: c, livery, place })).filter(({ place }) => seat === 'team' || place === seat));
       });
     }
-    if (seat !== 'team') return [{ car, livery: crew()[seat], place: 0 }];
+    if (seat !== 'team') return [{ car, livery: crew()[seat], place: seat }];
     return look === 'factory' ? crew().map((livery, place) => ({ car, livery, place })) : [{ car, place: 0 }];
   };
   /** The liveries of the team in the picture. */
@@ -125,6 +125,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     worn.forEach((t) => t.dispose());
     worn = textures;
     setNumbers();
+    nameCars(shown.map(titleOf));
     examples.forEach(([l, b]) => {
       b.setAttribute('aria-pressed', String(l === look));
       if (l === 'factory') b.textContent = !picked.some((c) => c.liveries.length) ? 'Plain paint' : picked.some((c) => teamsOf(c).length > 1) ? 'Race teams' : 'Factory team';
@@ -156,7 +157,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     // The cars of one team count on from the number in the form.
     const first = Number(number.value);
     const counts = number.value !== '' && Number.isInteger(first);
-    built.forEach((c, i) => c.setNumber(counts ? String(first + shown[i].place) : number.value, { plate: plate.value as PlateStyle }));
+    built.forEach((c, i) => c.setNumber(counts && built.length > 1 ? String(first + shown[i].place) : number.value, { plate: plate.value as PlateStyle }));
   }
   function describe(): string {
     if (!alone()) return `${title}: ${shown.length} cars`;
@@ -208,6 +209,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     arrange(track ? 'tv' : 'grid', shown.length, follow, seat === 'team' && look === 'factory' ? 3 : 1);
     if (track) choose(follow);
   }
+  const titleOf = ({ car, livery, place }: Entry) => (look === 'factory' && livery ? `${car.name} · ${livery.name}, car ${place + 1}` : car.name);
   /** Say which car was clicked, with a way to see it alone. */
   function choose(index: number | undefined): void {
     chosen = index;
@@ -217,7 +219,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     if (!entry) return;
     const { car, livery, place } = entry;
     $('chosen').replaceChildren(
-      Object.assign(document.createElement('span'), { textContent: look === 'factory' && livery ? `${car.name} · ${livery.name}, car ${place + 1}` : car.name }),
+      Object.assign(document.createElement('span'), { textContent: titleOf(entry) }),
       button('Open', () => void show([car], livery && look === 'factory' ? place : 0, livery ? teamsOf(car).findIndex(([l]) => l.name === livery.name) : 0)),
     );
   }

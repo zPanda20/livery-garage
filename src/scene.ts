@@ -2,7 +2,9 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { type CarTemplate, RaceCar } from 'race-manager-3d-engine/render';
+import { type Move, nearest, programme } from './cinema';
 import { type Mode, panes, type Place, places, TV } from './lineup';
+import { roadside } from './scenery';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 export const button = (text: string, onclick: () => void) => Object.assign(document.createElement('button'), { type: 'button', textContent: text, onclick });
@@ -34,7 +36,8 @@ track.add(flat(12, 4000, '#5c5f66', 0.02), flat(0.2, 4000, '#e8e8e4', 0.04, 5.8)
 const mat = new THREE.Mesh(new THREE.PlaneGeometry(2.5, 5.5).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: '#1b6cff' }));
 mat.position.y = 0.01;
 mat.visible = false;
-scene.add(mat, sun, sun.target, back, new THREE.HemisphereLight('#dfe9f5', '#6a6a60', 1.6), floor, track);
+const sky = new THREE.HemisphereLight('#dfe9f5', '#6a6a60', 1.6);
+scene.add(mat, sun, sun.target, back, sky, floor, track);
 
 const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
 const controls = new OrbitControls(camera, renderer.domElement);
@@ -71,8 +74,9 @@ function turn(on: boolean): void {
   controls.autoRotate = on;
   stand(null);
 }
+const film = Object.assign(button('▶ Cinematic', () => roll()), { className: 'film' });
 function listViews(): void {
-  $('views').replaceChildren(...Object.keys(viewsOf(mode)).map((name) => button(name, () => stand(name))), ...(mode === 'tv' ? [] : [spin]));
+  $('views').replaceChildren(...Object.keys(viewsOf(mode)).map((name) => button(name, () => stand(name))), ...(mode === 'tv' ? [] : [spin]), ...(mode === 'compare' ? [] : [film]));
 }
 
 /** The panes of the picture, in CSS pixels from its top left: one for each car when comparing. */
@@ -133,7 +137,7 @@ export function stand(name: string | null): void {
     controls.update();
   }
   camera.updateProjectionMatrix();
-  for (const b of $('views').children) if (b !== spin) b.setAttribute('aria-pressed', String(b.textContent === name));
+  for (const b of $('views').children) if (b !== spin && b !== film) b.setAttribute('aria-pressed', String(b.textContent === name));
   spin.setAttribute('aria-pressed', String(controls.autoRotate));
 }
 controls.addEventListener('start', () => stand(null));
@@ -203,6 +207,7 @@ export function onPick(pick: (index: number | undefined) => void): void {
 
 /** Put the first `count` cars in their places. `follow` is the one the race cameras show. With `team` the grid's rows get as wide as suits the picture, in steps of so many cars. */
 export function arrange(to: Mode, count: number, follow = 0, team?: number): void {
+  cut();
   const before = mode;
   [mode, shown, followed] = [to, count, Math.max(0, follow)];
   mark(undefined);
@@ -245,6 +250,199 @@ export function arrange(to: Mode, count: number, follow = 0, team?: number): voi
   } else stand(tv || mode === 'grid' ? (view ?? 'Angle') : view);
 }
 
+// The cinematic view: the picture fills the screen, and the camera goes from one move to the next.
+let names: string[] = [];
+/** What the cinematic view calls the cars, in the order they stand. */
+export function nameCars(to: string[]): void {
+  names = to;
+}
+interface Film {
+  moves: Generator<Move, never>;
+  move: Move;
+  /** When the move began, and when the film did (ms). */
+  since: number;
+  start: number;
+  /** Puts the light and the ground back. */
+  restore(): void;
+}
+let running: Film | undefined;
+let road: ReturnType<typeof roadside> | undefined;
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+/** How fast the cars drive in the film (m/s). */
+const SPEED = 42;
+
+const screenOf = $('picture');
+const caption = Object.assign(document.createElement('p'), { id: 'caption', hidden: true });
+const curtain = Object.assign(document.createElement('div'), { id: 'curtain', hidden: true });
+const remote = Object.assign(document.createElement('div'), { id: 'remote', hidden: true });
+remote.append(button('Next shot', () => next(performance.now())), button('Close', () => cut()));
+screenOf.append(curtain, caption, remote);
+
+let hiding = 0;
+/** The two buttons come up at a touch and go away again. */
+function showRemote(): void {
+  if (!running) return;
+  screenOf.classList.add('awake');
+  clearTimeout(hiding);
+  hiding = window.setTimeout(() => screenOf.classList.remove('awake'), 2600);
+}
+for (const event of ['pointermove', 'pointerdown', 'focusin']) screenOf.addEventListener(event, showRemote);
+addEventListener('keydown', (e) => {
+  if (!running) return;
+  if (e.key === 'Escape') cut();
+  else if (e.key === 'ArrowRight') next(performance.now());
+  else return;
+  e.stopImmediatePropagation();
+}, true);
+document.addEventListener('fullscreenchange', () => {
+  if (!document.fullscreenElement) cut();
+});
+
+/** Start the film. */
+function roll(): void {
+  if (running || !shown) return;
+  const driving = mode === 'tv';
+  const before = { background: (scene.background as THREE.Color).clone(), fog: fog.color.clone(), floor: floor.material.color.clone(), sun: sun.color.clone(), sunPower: sun.intensity, back: back.color.clone(), backPower: back.intensity, backAt: back.position.clone(), sky: sky.intensity, near: camera.near, far: camera.far };
+  mark(undefined);
+  // Evening light: a low, warm sun on one side and a cool rim on the other.
+  const [air, ground] = driving ? ['#d9b48f', '#59663f'] : ['#23272f', '#3a3e46'];
+  (scene.background as THREE.Color).set(air);
+  fog.color.set(air);
+  floor.material.color.set(ground);
+  sun.color.set('#ffd9a8');
+  sun.intensity = 3.1;
+  back.color.set('#a9c8ff');
+  back.intensity = 1.7;
+  sky.intensity = 1.35;
+  camera.near = driving ? 0.4 : 0.2;
+  floor.position.y = driving ? -0.1 : 0; // Clear of the road: they are hard to keep apart up close.
+  camera.far = 2500;
+  controls.enabled = controls.autoRotate = false;
+  if (driving) {
+    if (!road) {
+      road = roadside();
+      scene.add(road.group);
+    }
+    road.group.visible = true;
+  }
+  renderer.shadowMap.autoUpdate = driving;
+  const half = -sun.shadow.camera.left;
+  const moves = programme(driving ? 'track' : 'rows', spots);
+  const now = performance.now();
+  running = {
+    moves,
+    move: moves.next().value,
+    since: now,
+    start: now,
+    restore() {
+      (scene.background as THREE.Color).copy(before.background);
+      fog.color.copy(before.fog);
+      floor.material.color.copy(before.floor);
+      sun.color.copy(before.sun);
+      sun.intensity = before.sunPower;
+      sun.position.set(4, 8, 5).multiplyScalar(Math.max(1, half / 5)).add(sun.target.position.set(0, 0, driving ? spots[followed][1] : 0));
+      back.color.copy(before.back);
+      back.intensity = before.backPower;
+      back.position.copy(before.backAt);
+      sky.intensity = before.sky;
+      Object.assign(camera, { near: before.near, far: before.far });
+      camera.up.set(0, 1, 0);
+      floor.position.y = 0;
+      if (road) road.group.visible = false;
+      cars.slice(0, shown).forEach((c, i) => c.object.position.set(spots[i][0], 0, spots[i][1]));
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
+      controls.enabled = !driving;
+    },
+  };
+  light(running.move);
+  document.body.classList.add('cinema');
+  caption.hidden = curtain.hidden = remote.hidden = false;
+  fade();
+  showRemote();
+  // Where the browser can't fill the screen, the picture fills the page.
+  void screenOf.requestFullscreen?.({ navigationUI: 'hide' }).then(() => (screen.orientation as { lock?(to: string): Promise<void> }).lock?.('landscape')).catch(() => undefined);
+  void navigator.wakeLock?.request('screen').then((lock) => {
+    if (running) awake = lock;
+    else void lock.release();
+  }).catch(() => undefined);
+}
+let awake: WakeLockSentinel | undefined;
+/** Stop the film, if there is one. */
+function cut(): void {
+  if (!running) return;
+  const { restore } = running;
+  running = undefined;
+  restore();
+  document.body.classList.remove('cinema');
+  screenOf.classList.remove('awake');
+  caption.hidden = curtain.hidden = remote.hidden = true;
+  void awake?.release();
+  awake = undefined;
+  if (document.fullscreenElement) void document.exitFullscreen().catch(() => undefined);
+  if (mode !== 'tv') camera.fov = 32;
+  stand(view ?? Object.keys(viewsOf(mode))[0]);
+  film.focus({ preventScroll: true });
+}
+function fade(): void {
+  curtain.getAnimations().forEach((a) => a.cancel());
+  curtain.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, easing: 'ease-out' });
+}
+/** As on a film set, the sun moves with every shot: it always shines from beside the camera. */
+function light(move: Move): void {
+  const { at, look } = move.at(0.5);
+  const [x, z] = [at[0] - look[0], at[2] - look[2]];
+  const angle = Math.atan2(x, z) + (Math.hypot(x, z) < 0.5 ? 0.8 : x < 0 ? -0.85 : 0.85);
+  const far = 9 * Math.max(1, -sun.shadow.camera.left / 5);
+  sun.position.set(Math.sin(angle) * 0.8 * far, 0.6 * far, Math.cos(angle) * 0.8 * far).add(sun.target.position);
+  renderer.shadowMap.needsUpdate = true;
+}
+function next(now: number): void {
+  if (!running) return;
+  running.move = running.moves.next().value;
+  running.since = now;
+  light(running.move);
+  if (running.move.wide) fade();
+}
+/** Put the camera, the cars and the road where they are at this moment. */
+function shoot(now: number): void {
+  const f = running!;
+  if (now - f.since >= f.move.seconds * 1000) next(now);
+  const { move } = f;
+  const seconds = (now - f.start) / 1000;
+  // Someone who prefers little motion gets still pictures.
+  const { at, look, fov, up } = move.at(calm.matches ? 0.5 : (now - f.since) / 1000 / move.seconds);
+  // The moves are made for a wide picture; a narrow one looks through a wider lens.
+  camera.aspect = stage.clientWidth / stage.clientHeight;
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov / 2)) * Math.min(1.9, Math.max(1, 1.5 / camera.aspect))));
+  camera.up.set(...(up ?? [0, 1, 0]));
+  camera.position.set(...at);
+  if (!calm.matches) {
+    // As from a hand or a drone, never quite still.
+    const shake = Math.min(1, camera.position.distanceTo(new THREE.Vector3(...look)) / 8) * (mode === 'tv' ? 0.02 : 0.008);
+    camera.position.x += Math.sin(seconds * 2.1) * shake;
+    camera.position.y += Math.sin(seconds * 2.9 + 1) * shake;
+  }
+  camera.lookAt(...look);
+  camera.updateProjectionMatrix();
+  // The cool light comes from behind the cars, as the camera sees them.
+  back.position.set(look[0] - at[0], 5, look[2] - at[2]).normalize().multiplyScalar(8).setY(4);
+  if (mode === 'tv') {
+    const metres = calm.matches ? 0 : seconds * SPEED;
+    road!.drive(metres);
+    cars.slice(0, shown).forEach((c, i) => {
+      const { car, object } = c;
+      if (!calm.matches) object.position.set(spots[i][0] + 0.1 * Math.sin(seconds * 0.9 + i * 2.3), 0, spots[i][1] + 0.35 * Math.sin(seconds * 0.6 + i * 1.7));
+      for (const wheel of Object.values(car.wheels)) wheel.rotation.x = metres / car.wheelRadius;
+    });
+    sun.position.sub(sun.target.position);
+    sun.target.position.z = Math.min(at[2], look[2]) + Math.min(20, Math.abs(at[2] - look[2]) / 2);
+    sun.position.add(sun.target.position);
+  }
+  const name = move.wide ? '' : (names[nearest(spots, look)] ?? '');
+  if (caption.textContent !== name) caption.textContent = name;
+}
+
 /** Names over the panes when comparing. */
 export function label(names: string[]): void {
   const boxes = paneBoxes();
@@ -266,13 +464,14 @@ new ResizeObserver(() => {
 const drawn = new THREE.Matrix4();
 let idle = 0;
 renderer.setAnimationLoop(() => {
-  if (mode !== 'tv') controls.update();
+  if (running) shoot(performance.now());
+  else if (mode !== 'tv') controls.update();
   // A big field standing still is drawn a few times a second, to spare the battery.
   camera.updateMatrixWorld();
-  if (shown > 12 && drawn.equals(camera.matrixWorld) && ++idle % 12) return;
+  if (!running && shown > 12 && drawn.equals(camera.matrixWorld) && ++idle % 12) return;
   drawn.copy(camera.matrixWorld);
   const away = camera.position.distanceTo(controls.target);
-  [fog.near, fog.far] = mode === 'tv' ? [400, 1800] : mode === 'grid' ? [away + Math.max(14, reach + 6), away + Math.max(70, reach + 90)] : [16, 45];
+  [fog.near, fog.far] = running && mode !== 'tv' ? [reach + 12, reach * 3 + 70] : mode === 'tv' ? [400, 1800] : mode === 'grid' ? [away + Math.max(14, reach + 6), away + Math.max(70, reach + 90)] : [16, 45];
   const boxes = paneBoxes();
   renderer.setScissorTest(boxes.length > 1);
   boxes.forEach(({ x, y, width, height }, i) => {
