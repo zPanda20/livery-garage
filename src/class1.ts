@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -16,6 +16,7 @@ const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
 
 interface Own {
   liveries?: FactoryLivery[];
+  twoTone?: boolean;
   /** The middle of the left door's plate, and how far the door leans back. */
   door: Vec3;
   lean: number;
@@ -25,10 +26,11 @@ interface Own {
   /** The middle of the oil logo on the left front and left rear corner: [x, y]. */
   oil: { front: [number, number]; rear: [number, number] };
 }
-const car = (id: Class1Id, name: string, { liveries = [], door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
+const car = (id: Class1Id, name: string, { liveries = [], twoTone, door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
   id,
   name,
   liveries,
+  ...(twoTone && { twoTone }),
   badge,
   spec: {
     livery: { Paint: 1, Paint2: 2 },
@@ -322,7 +324,13 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.53] },
   }),
   car('ford', 'Ford', {
-    door: [0.864, 0.55, 0.0],
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `ford-performance-racing-${n}`, name: 'Ford Performance Racing' })),
+      // Specials, one car each.
+      { id: 'mustang-dark-horse', name: 'Mustang Dark Horse' },
+      { id: 'mustang-cobra-jet', name: 'Mustang Cobra Jet' },
+    ],
+    door: [0.88, 0.55, 0.73], // Behind the front wheel: the Mustang fills the door.
     lean: -0.08,
     roof: [0, 1.146, -0.6],
     slope: -0.01,
@@ -400,7 +408,33 @@ export const CLASS1: Class1Car[] = [
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
   }),
+  // The F80 has its mesh on the corners, so the oil logo's space is above it, under the lamp. The shield is on the bumper and behind the front wheels.
+  car('ferrari', 'Ferrari', {
+    twoTone: true,
+    door: [0.868, 0.58, 0.55],
+    lean: -0.08,
+    roof: [0, 1.146, -0.2],
+    slope: -0.02,
+    badge: [
+      { center: [0, 0.41, 2.494], normal: [0, 0, 1], width: 0.082, height: 0.11 },
+      { center: [0, 0.6, -2.178], normal: [0, 0.1, -0.995], width: 0.1, height: 0.134 },
+      ...both((s) => ({ center: [s * 0.872, 0.62, 0.86] as Vec3, normal: [s, -0.08, 0] as Vec3, width: 0.09, height: 0.121 })),
+    ],
+    oil: { front: [0.72, 0.42], rear: [0.69, 0.592] },
+  }),
+  car('mclaren', 'McLaren', {
+    twoTone: true,
+    door: [0.862, 0.55, 0.42], // In the dark door, ahead of the opening.
+    lean: -0.1,
+    roof: [0, 1.13, -0.44],
+    slope: -0.03,
+    badge: [
+      { center: [0, 0.515, 2.33], normal: [0, 0.89, 0.455], width: 0.2, height: 0.114 },
+      { center: [0, 0.43, -2.13], normal: [0, 0.1, -0.995], width: 0.2, height: 0.114 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.57] },
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const CLASS1_COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'], 'alfa-romeo': ['#a3101c', '#16181b'], 'aston-martin': ['#15506e', '#16181b'], 'dodge-viper': ['#b4b8bd', '#16181b'], ford: ['#1c4fb0', '#16181b'], porsche: ['#e3e6e8', '#1d6fc4'], audi: ['#12306b', '#16181b'], lancia: ['#2a86c8', '#16181b'], dacia: ['#b3191f', '#16181b'], lotus: ['#e0601a', '#16181b'], byd: ['#a8112a', '#16181b'] };
+export const CLASS1_COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'], 'alfa-romeo': ['#a3101c', '#16181b'], 'aston-martin': ['#15506e', '#16181b'], 'dodge-viper': ['#b4b8bd', '#16181b'], ford: ['#1c4fb0', '#16181b'], porsche: ['#e3e6e8', '#1d6fc4'], audi: ['#12306b', '#16181b'], lancia: ['#2a86c8', '#16181b'], dacia: ['#b3191f', '#16181b'], lotus: ['#e0601a', '#16181b'], byd: ['#a8112a', '#16181b'], ferrari: ['#c3131f', '#16181b'], mclaren: ['#f08a1c', '#16181b'] };

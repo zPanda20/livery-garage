@@ -52,7 +52,7 @@ function series(id: 'class-1' | 'lmp900', name: string, cars: SeriesCar[], colou
       name: liveries[0].name,
       cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}, car ${i + 1}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint, paint2, painting: `${id}/${l.id}.webp` })),
     }));
-    const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: paint };
+    const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: car.twoTone ? paint2 : paint };
     return { id: `${id}-${car.id}`, name: car.name, badge: `${id}/badges/${car.id}.png`, teams, plain };
   });
   return { id, name, makes };
