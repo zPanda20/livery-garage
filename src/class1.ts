@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'mg' | 'wuling';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -69,6 +69,14 @@ const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badg
   ],
 });
 
+/** What Volvo, Polestar and Lynk & Co have in common. */
+const VOLVO_BODY: Omit<Own, 'badge'> = {
+  door: [0.864, 0.55, 0.0],
+  lean: -0.08,
+  roof: [0, 1.133, -0.74],
+  slope: -0.045,
+  oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
+};
 /** MG and Wuling share a body, so everything but the badge stands in the same place. */
 const MG_WULING = { door: [0.864, 0.55, -0.03], lean: -0.08, roof: [0, 1.146, -0.56], slope: -0.024, oil: { front: [0.765, 0.2], rear: [0.69, 0.425] } } satisfies Omit<Own, 'badge'>;
 
@@ -109,6 +117,48 @@ export const CLASS1: Class1Car[] = [
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.418] },
   }),
+  // Three makes on one body: only the lights and the badge differ.
+  car('volvo', 'Volvo', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.19 },
+      { center: [0, 0.745, -2.196], normal: [0, 0.2, -0.98], width: 0.13, height: 0.13 },
+    ],
+  }),
+  car('polestar', 'Polestar', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.193 },
+      { center: [0, 0.77, -2.188], normal: [0, 0.2, -0.98], width: 0.1, height: 0.102 },
+    ],
+  }),
+  car('lynk-co', 'Lynk & Co', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.415, 2.5], normal: [0, 0, 1], width: 0.44, height: 0.103 },
+      { center: [0, 0.635, -2.22], normal: [0, 0, -1], width: 0.4, height: 0.094 },
+    ],
+  }),
+  // Renault and Alpine share a body and differ in their lights and badge.
+  ...(
+    [
+      ['renault', 'Renault', [0.105, 0.138]],
+      ['alpine', 'Alpine', [0.2, 0.116]],
+    ] as const
+  ).map(([id, name, [width, height]]) =>
+    car(id, name, {
+      door: [0.862, 0.55, 0.18],
+      lean: -0.09,
+      roof: [0, 1.146, -0.42],
+      slope: -0.04,
+      badge: [
+        { center: [0, 0.462, 2.492], normal: [0, 0.35, 0.94], width, height },
+        { center: [0, 0.672, -2.2], normal: [0, 0, -1], width: width * 0.85, height: height * 0.85 },
+      ],
+      oil: { front: [0.765, 0.2], rear: [0.7, 0.43] },
+    }),
+  ),
+  // MG and Wuling: the same again.
   car('mg', 'MG', {
     ...MG_WULING,
     badge: [
