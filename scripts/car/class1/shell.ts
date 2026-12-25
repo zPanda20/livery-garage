@@ -208,7 +208,7 @@ export class Shell {
   }
 
   /** The height of the bonnet at a point, as `body` builds it. */
-  private bonnet(x: number, z: number): number {
+  bonnet(x: number, z: number): number {
     const [ix, iy, mid] = [this.line.innerX(z), this.line.innerY(z), this.line.middleY(z)];
     const half = (iy + mid * 3) / 4;
     return x < ix / 2 ? mid + ((half - mid) * x) / (ix / 2) : half + ((iy - half) * (x - ix / 2)) / (ix / 2);

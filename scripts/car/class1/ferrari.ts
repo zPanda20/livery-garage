@@ -17,6 +17,32 @@ function bigPipe({ m }: Shell) {
   m.face('Dark', outline.map((p) => ring(p, 0.81, -2.19)), { dir: [0, 0, -1] });
 }
 
+/** The F80's one big opening in the bonnet: a dark slot right across behind the visor, and a painted floor that climbs out of it to the windscreen. */
+function hoodVent(b: Shell) {
+  const { m, near } = b;
+  const [z0, z1, z2] = [1.92, 1.6, 1.16];
+  const [w0, w2] = [0.51, 0.45];
+  const width = (z: number) => w0 + ((w2 - w0) * (z0 - z)) / (z0 - z2);
+  const zone = (p: P) => p[2] > 1.0 && p[1] > 0.55 && p[1] < 0.8;
+  if (!near) return m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0, z0], [w0, z0], [width(z1), z1], [0, z1]], zone });
+  const before = new Set(m.tris);
+  // The slot itself, dark all round, then the part with the floor in it, between walls of paint.
+  m.inlay({ axis: 1, mat: 'Dark', wall: 'Paint', depth: 0.14, shape: [[0, z1], [width(z1), z1], [w2, z2], [0, z2]], zone });
+  m.inlay({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.14, shape: [[0, z0], [w0, z0], [width(z1), z1], [0, z1]], zone });
+  // No walls across the hole where the two parts meet.
+  m.tris = m.tris.filter((t) => before.has(t) || (t.mat !== 'Paint' && t.mat !== 'Dark') || !t.p.every((p) => Math.abs(p[2] - z1) < 1e-6));
+  const low = 0.6;
+  const row = (z: number): P[] => {
+    const t = (z1 - z) / (z1 - z2);
+    return [0, 0.5, 1].map((k): P => [k * width(z), low + (b.bonnet(k * width(z2), z2) - low) * t, z]);
+  };
+  const [front, back] = [row(z1), row(z2)];
+  for (let k = 1; k < 3; k++) {
+    m.face('Paint', [front[k - 1], front[k], back[k], back[k - 1]], { dir: [0, 1, 0] });
+    m.face('Dark', [front[k - 1], front[k], [front[k][0], low - 0.1, z1], [front[k - 1][0], low - 0.1, z1]], { dir: [0, 0, 1] });
+  }
+}
+
 /** The F80 in Class 1 dress: a black visor across the whole nose, a small dark cabin far forward between high wings, a spine down the engine cover. */
 const SPEC: ShellSpec = {
   corner: 0.72,
@@ -87,7 +113,7 @@ export function ferrari(detail: Detail): Node[] {
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0, 0.36], [0.9, 0.36], [0.925, 0.5], [0, 0.5]] });
   if (near) b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.85, 0.13], [0.85, 0.34], [0.55, 0.34]] });
 
-  b.vent([[0.1, 1.84], [0.42, 1.78], [0.56, 1.22], [0.2, 1.36]]);
+  hoodVent(b);
   // The hollow in the sill.
   b.cut({ ...side, mat: 'Dark', depth: 0.05, shape: [[0.42, 0.37], [0.12, 0.5], [-0.1, 0.5], [-0.66, 0.37]], zone: low });
 
