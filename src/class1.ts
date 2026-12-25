@@ -264,7 +264,7 @@ export const CLASS1: Class1Car[] = [
   // The chevrons on the nose are part of the car: the bright lines of the grille run into them.
   car('citroen', 'Citroën', {
     liveries: [1, 2, 3].map((n) => ({ id: `citroen-racing-${n}`, name: 'Citroën Racing' })),
-    door: [0.864, 0.55, 0.55], // At the front of the door, on the first chevron: the name stands on the second.
+    door: [0.864, 0.55, 0.55], // At the front of the door: the name stands behind it.
     lean: -0.09,
     roof: [0, 1.131, -0.55],
     slope: -0.01,
