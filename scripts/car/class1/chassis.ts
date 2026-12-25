@@ -11,8 +11,8 @@ export const REAR = { z: -1.25, x: 0.805, radius: 0.355, halfWidth: 0.155, arch:
 export const FLOOR = 0.1;
 
 
-/** A wheel with its outside towards +X: a deep dish, ten thin spokes and a centre lock. */
-export function wheel(detail: Detail, { radius: R, halfWidth: w }: { radius: number; halfWidth: number }): Mesh {
+/** A wheel with its outside towards +X: a deep dish, thin spokes (ten on a Class 1 car) and a centre lock. */
+export function wheel(detail: Detail, { radius: R, halfWidth: w }: { radius: number; halfWidth: number }, spokes = 10): Mesh {
   const m = new Mesh();
   const near = detail === 'near';
   const n = near ? 20 : 8;
@@ -30,8 +30,8 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w }: { radius: num
     }
   }
   if (!near) return m;
-  for (let s = 0; s < 10; s++) {
-    const a = (2 * Math.PI * s) / 10;
+  for (let s = 0; s < spokes; s++) {
+    const a = (2 * Math.PI * s) / spokes;
     const p = (x: number, r: number, turn: number): P => [x, r * Math.cos(a + turn), r * Math.sin(a + turn)];
     const [i0, i1, o0, o1] = [p(0.075, 0.055, -0.22), p(0.075, 0.055, 0.22), p(w - 0.016, 0.228, -0.05), p(w - 0.016, 0.228, 0.05)];
     m.face('Rim', [i0, o0, o1, i1], { dir: [1, 0, 0] });
