@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -235,5 +235,38 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.63, -2.122], normal: [0, 0.1, -0.995], width: 0.3, height: 0.075 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.578] },
+  }),
+  car('bmw', 'BMW', {
+    door: [0.866, 0.55, 0.02],
+    lean: -0.09,
+    roof: [0, 1.146, -0.58],
+    slope: -0.014,
+    badge: [
+      { center: [0, 0.632, 2.424], normal: [0, 0.86, 0.51], width: 0.1, height: 0.1 },
+      { center: [0, 0.745, -2.108], normal: [0, 0.05, -0.999], width: 0.125, height: 0.125 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.553] },
+  }),
+  car('toyota', 'Toyota', {
+    door: [0.856, 0.55, 0.05],
+    lean: -0.08,
+    roof: [0, 1.146, -0.56],
+    slope: -0.006,
+    badge: [
+      { center: [0, 0.508, 2.483], normal: [0, 0.57, 0.82], width: 0.17, height: 0.116 },
+      { center: [0, 0.722, -2.1], normal: [0, 0.424, -0.906], width: 0.2, height: 0.136 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
+  }),
+  car('nissan', 'Nissan', {
+    door: [0.868, 0.55, 0.0],
+    lean: -0.08,
+    roof: [0, 1.146, -0.62],
+    slope: -0.004,
+    badge: [
+      { center: [0, 0.505, 2.486], normal: [0, 0, 1], width: 0.19, height: 0.163 },
+      { center: [0, 0.71, -2.112], normal: [0, 0.11, -0.994], width: 0.2, height: 0.171 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.55] },
   }),
 ];
