@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'kia';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -199,5 +199,16 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.25, height: 0.145 },
       { center: [0, 0.65, -2.2], normal: [0, 0, -1], width: 0.24, height: 0.139 },
     ],
+  }),
+  car('kia', 'Kia', {
+    door: [0.864, 0.55, 0.06],
+    lean: -0.08,
+    roof: [0, 1.148, -0.56],
+    slope: -0.01,
+    badge: [
+      { center: [0, 0.63, 2.408], normal: [0, 0.8, 0.6], width: 0.27, height: 0.068 },
+      { center: [0, 0.63, -2.122], normal: [0, 0.1, -0.995], width: 0.3, height: 0.075 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.578] },
   }),
 ];
