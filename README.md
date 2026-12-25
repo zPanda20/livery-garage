@@ -24,7 +24,7 @@ Leave the red boxes clear for race numbers, and the green ones for the logos of 
 
 ## The LMP900 cars
 
-Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi R8, the Panoz LMP-1 Roadster-S with its engine in front of the driver, and the closed Bentley Speed 8 of 2003. The Porsche LMP2000, which never raced, followed. They share size, wheels, floor and driver. Each has its own template, and the page works like the Class 1 page.
+Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi R8, the Panoz LMP-1 Roadster-S with its engine in front of the driver, and the closed Bentley Speed 8 of 2003. The Porsche LMP2000, which never raced, and the BMW V12 LMR of 1999 followed. They share size, wheels, floor and driver. Each has its own template, and the page works like the Class 1 page.
 
 ## The library
 

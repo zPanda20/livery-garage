@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Acura, Chrysler, Nissan). Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW). Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -84,7 +84,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The LMP900 cars
 
-- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003), Cadillac LMP-02 (2002), Toyota GT-One (1998), the Acura, the Chrysler LMP (2001), Nissan R391 and Porsche LMP2000, first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: BMW.
+- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003), Cadillac LMP-02 (2002), Toyota GT-One (1998), the Acura, the Chrysler LMP (2001), Nissan R391, Porsche LMP2000 and BMW V12 LMR (1999), first drafts in plain paint. **Decided (Luke):** ten makes in all, and all ten are built.
 - **Decided (Luke):** the same size, wheels and floor for all, like Class 1; close to the real cars but clearly LMP900. 4.65 m long, 2 m wide, 2.74 m between the axles (`scripts/car/lmp900/chassis.ts`).
 - They share one livery box, the size of the Class 1 cars' (`LMP900_BOX`), but each car has its own template. Once Luke has painted a livery for a car, don't change that car's shape in passing.
 - A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry in `src/lmp900.ts`, colours in `src/lmp900Page.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
@@ -93,6 +93,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Nissan (`nissan.ts`): Luke approved the shape. It is after his pictures of the R391, above all the plain gold test car: a flat nose with a slim spine, a square painted hoop across the whole cockpit with a fin behind the driver, who sits on the right. Its hoop is its own (`wideHoop`). Its lamps are Luke's choice: the climbing blades of the 2015 GT-R LM, with the thin line of light at their inner end, but with round lamps of about 2000 inside.
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
+- BMW: the V12 LMR of 1999, in `bmw.ts`, in plain paint; Luke approved the shape. **What makes it a BMW:** two tall kidneys at the tip of a nose that widens to the cockpit, a duct on either side, and the hoop, lamp and intake on the right. Its body stops short of the shared floor, as on the real car, so a black shelf closes the gap. **Keep the middle very flat (Luke, twice):** from wing to wing it is one flat sheet that rises in a straight line from a low lip to the cockpit. Only the kidneys stand 4 cm above it.
 - Acura: `acura.ts`, in plain paint; Luke approved the shape. There never was an Acura LMP900: it is the ARX-01 of 2007 moved back to about 2002. **What makes it an Acura:** the pointed nose with a dark shield for the badge, the wide mouth with upright fins, black ducts beside the nose, lamps in wedges that taper outwards, mirrors on the front wings and upright red lamps near the middle of the tail. What makes it LMP900: round, wide wings, one hoop, a low intake beside it.
 - Cadillac: the 2002 car. Its marks are two big lamps one above the other, a fin of an intake on each haunch, red blades of light down to a low square tail, and a dark band down the bonnet (`Paint2`, so only a livery shows it). The driver sits on the right.
 - Toyota (`toyota.ts`): the 1998 car, number 29, after Luke's pictures and race photos on Wikimedia Commons. It has no pylons under the wing: the big plates at the tail carry it. Their outside is `Paint`, their inside black. Its nose is painted down to the ground, with only a thin lip below.
