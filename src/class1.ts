@@ -167,7 +167,7 @@ export const CLASS1: Class1Car[] = [
   ...(
     [
       ['renault', 'Renault', [0.105, 0.138], [1, 2, 3].map((n) => ({ id: `renault-racing-${n}`, name: 'Renault Racing' }))],
-      ['alpine', 'Alpine', [0.2, 0.116], []],
+      ['alpine', 'Alpine', [0.2, 0.116], [1, 2, 3].map((n) => ({ id: `alpine-racing-${n}`, name: 'Alpine Racing' }))],
     ] as const
   ).map(([id, name, [width, height], liveries]) =>
     car(id, name, {
