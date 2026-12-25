@@ -96,5 +96,5 @@ export function bmw(detail: Detail): Node[] {
     mirrors(whole, [0.43, 0.95, 0.62], [0.43, 0.68, 0.62]);
     pipes(whole, detail, [[0.3, 0.38, -2.1], [0.41, 0.38, -2.1], [-0.3, 0.38, -2.1], [-0.41, 0.38, -2.1]], 0.036);
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'dark');
 }
