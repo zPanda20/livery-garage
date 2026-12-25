@@ -27,7 +27,7 @@ const LIST: GameList = {
 };
 
 /** Two colours to start with, after the pictures the cars were drawn from. */
-const COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'] };
+const COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'] };
 
 interface Entry {
   car: Class1Car;

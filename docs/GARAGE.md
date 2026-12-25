@@ -47,6 +47,7 @@ Added after the build order below. **Decided** by Luke:
 - Then the same for MG and Wuling, on a body of their own.
 - Then a first draft of the Mercedes, after the AMG GT Black Series, in plain paint until it gets liveries.
 - Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Plain paint, no factory team yet.
+- Then a first draft of the Kia, after the Stinger and the face of the K4, in plain paint until it gets liveries.
 
 ## Studio
 

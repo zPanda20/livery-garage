@@ -17,7 +17,7 @@ Leave out race numbers: the page adds them, in the red boxes. Where the PNG is t
 
 ## The Class 1 cars
 
-Twelve cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, and of Jaguar. Each but the Mercedes and the Jaguar, which are in plain paint, has a factory team of three cars with their own liveries. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
+Thirteen cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Each but the Mercedes, the Jaguar and the Kia, which are in plain paint, has a factory team of three cars with their own liveries. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
 
 Leave the red boxes clear for race numbers, and the green ones for the logos of tyre and oil partners. **Test livery** shows where they are on the car.
 
