@@ -64,7 +64,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('cadillac', 'Cadillac LMP-02', {
-    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2)],
+    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2)],
     side: [0.77, 0.36],
     top: { at: [0, 0.695, 1.14], slope: 0.25 },
     badge: [
