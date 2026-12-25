@@ -1,5 +1,5 @@
-import { type CarSpec, liveryLayout, type LiveryBox, type LiveryLayout, type PanelId, type PlateSpot } from 'race-manager-3d-engine/render';
-import type { GameCar } from './games';
+import { liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { FactoryLivery, SeriesCar, Space } from './series';
 
 /**
  * The Class 1 cars. They share a chassis, wheels and size, and so one livery box; each has its own body,
@@ -8,30 +8,8 @@ import type { GameCar } from './games';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-/** Smooth paint that liveries leave clear, so that a game can put a partner's logo there. */
-export interface Space {
-  kind: 'tyre' | 'oil';
-  panel: PanelId;
-  /** The middle, in metres: along the car (z) and up on the sides, across (x) and up at the front and rear. */
-  at: [number, number];
-  width: number;
-  height: number;
-}
-
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper';
-export interface Class1Car {
-  id: Class1Id;
-  name: string;
-  spec: CarSpec & { layout: LiveryLayout };
-  badge: NonNullable<GameCar['badge']>['spots'];
-  spaces: Space[];
-  /** The factory team's liveries: car 1, car 2 and car 3, each a file in `liveries/class-1/`. A car with none shows in plain paint. */
-  liveries: FactoryLivery[];
-}
-export interface FactoryLivery {
-  id: string;
-  name: string;
-}
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper';
+export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
@@ -235,6 +213,71 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.63, -2.122], normal: [0, 0.1, -0.995], width: 0.3, height: 0.075 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.578] },
+  }),
+  car('bmw', 'BMW', {
+    door: [0.866, 0.55, 0.02],
+    lean: -0.09,
+    roof: [0, 1.146, -0.58],
+    slope: -0.014,
+    badge: [
+      { center: [0, 0.632, 2.424], normal: [0, 0.86, 0.51], width: 0.1, height: 0.1 },
+      { center: [0, 0.745, -2.108], normal: [0, 0.05, -0.999], width: 0.125, height: 0.125 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.553] },
+  }),
+  car('toyota', 'Toyota', {
+    door: [0.856, 0.55, 0.05],
+    lean: -0.08,
+    roof: [0, 1.146, -0.56],
+    slope: -0.006,
+    badge: [
+      { center: [0, 0.508, 2.483], normal: [0, 0.57, 0.82], width: 0.17, height: 0.116 },
+      { center: [0, 0.712, -2.041], normal: [0, 0.447, -0.894], width: 0.2, height: 0.136 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
+  }),
+  car('nissan', 'Nissan', {
+    door: [0.868, 0.55, 0.0],
+    lean: -0.08,
+    roof: [0, 1.146, -0.62],
+    slope: -0.004,
+    badge: [
+      { center: [0, 0.505, 2.486], normal: [0, 0, 1], width: 0.19, height: 0.163 },
+      { center: [0, 0.71, -2.112], normal: [0, 0.11, -0.994], width: 0.2, height: 0.171 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.55] },
+  }),
+  car('honda', 'Honda', {
+    door: [0.864, 0.55, 0.04],
+    lean: -0.08,
+    roof: [0, 1.149, -0.54],
+    slope: -0.003,
+    badge: [
+      { center: [0, 0.586, 2.43], normal: [0, 0.914, 0.405], width: 0.15, height: 0.125 },
+      { center: [0, 0.65, -2.194], normal: [0, 0.23, -0.973], width: 0.13, height: 0.108 },
+    ],
+    oil: { front: [0.72, 0.405], rear: [0.69, 0.6] }, // Between the lamp and the mouth, where the Prelude GT has its own.
+  }),
+  // The chevrons on the nose are part of the car: the bright lines of the grille run into them.
+  car('citroen', 'Citroën', {
+    door: [0.864, 0.55, 0.21],
+    lean: -0.09,
+    roof: [0, 1.131, -0.55],
+    slope: -0.01,
+    badge: [{ center: [0, 0.6, -2.166], normal: [0, 0.08, -0.997], width: 0.19, height: 0.171 }],
+    oil: { front: [0.765, 0.2], rear: [0.815, 0.5] },
+  }),
+  // In the grille stands a trident of its own. The badge is on the bonnet.
+  car('maserati', 'Maserati', {
+    door: [0.864, 0.55, 0.03],
+    lean: -0.08,
+    roof: [0, 1.146, -0.58],
+    slope: -0.019,
+    badge: [
+      { center: [0, 0.553, 2.411], normal: [0, 0.83, 0.556], width: 0.085, height: 0.13 },
+      { center: [0, 0.745, -2.174], normal: [0, 0.346, -0.938], width: 0.088, height: 0.135 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
   car('alfa-romeo', 'Alfa Romeo', {
     door: [0.864, 0.56, 0.12],

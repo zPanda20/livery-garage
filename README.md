@@ -5,6 +5,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Studio: <https://zpanda20.github.io/livery-garage/>
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
+- LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
 
 ## Paint a livery
 
@@ -17,9 +18,13 @@ Leave out race numbers: the page adds them, in the red boxes. Where the PNG is t
 
 ## The Class 1 cars
 
-Sixteen cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, and of Alfa Romeo, Aston Martin and Dodge Viper. Each has a factory team of three cars with their own liveries, except the last three, which are in plain paint. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
+Twenty-two cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, and of Alfa Romeo, Aston Martin and Dodge Viper. The last nine are in plain paint. Each of the others has a factory team of three cars with their own liveries. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
 
 Leave the red boxes clear for race numbers, and the green ones for the logos of tyre and oil partners. **Test livery** shows where they are on the car.
+
+## The LMP900 cars
+
+Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi R8, the Panoz LMP-1 Roadster-S with its engine in front of the driver, and the closed Bentley Speed 8 of 2003. The Porsche LMP2000, which never raced, and the BMW V12 LMR of 1999 followed. They share size, wheels, floor and driver. Each has its own template, and the page works like the Class 1 page.
 
 ## The library
 
