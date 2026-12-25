@@ -1,5 +1,5 @@
-import { type CarSpec, liveryLayout, type LiveryBox, type LiveryLayout, type PanelId, type PlateSpot } from 'race-manager-3d-engine/render';
-import type { GameCar } from './games';
+import { liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { FactoryLivery, SeriesCar, Space } from './series';
 
 /**
  * The Class 1 cars. They share a chassis, wheels and size, and so one livery box; each has its own body,
@@ -8,30 +8,8 @@ import type { GameCar } from './games';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-/** Smooth paint that liveries leave clear, so that a game can put a partner's logo there. */
-export interface Space {
-  kind: 'tyre' | 'oil';
-  panel: PanelId;
-  /** The middle, in metres: along the car (z) and up on the sides, across (x) and up at the front and rear. */
-  at: [number, number];
-  width: number;
-  height: number;
-}
-
 export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'honda' | 'citroen' | 'maserati';
-export interface Class1Car {
-  id: Class1Id;
-  name: string;
-  spec: CarSpec & { layout: LiveryLayout };
-  badge: NonNullable<GameCar['badge']>['spots'];
-  spaces: Space[];
-  /** The factory team's liveries: car 1, car 2 and car 3, each a file in `liveries/class-1/`. A car with none shows in plain paint. */
-  liveries: FactoryLivery[];
-}
-export interface FactoryLivery {
-  id: string;
-  name: string;
-}
+export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
@@ -253,8 +231,8 @@ export const CLASS1: Class1Car[] = [
     lean: -0.09,
     roof: [0, 1.131, -0.55],
     slope: -0.01,
-    badge: [{ center: [0, 0.59, -2.112], normal: [0, 0, -1], width: 0.18, height: 0.165 }],
-    oil: { front: [0.765, 0.2], rear: [0.79, 0.5] },
+    badge: [{ center: [0, 0.6, -2.166], normal: [0, 0.08, -0.997], width: 0.19, height: 0.171 }],
+    oil: { front: [0.765, 0.2], rear: [0.815, 0.5] },
   }),
   // In the grille stands a trident of its own. The badge is on the bonnet.
   car('maserati', 'Maserati', {
@@ -263,7 +241,7 @@ export const CLASS1: Class1Car[] = [
     roof: [0, 1.146, -0.58],
     slope: -0.019,
     badge: [
-      { center: [0, 0.57, 2.404], normal: [0, 0.86, 0.51], width: 0.085, height: 0.13 },
+      { center: [0, 0.556, 2.412], normal: [0, 0.88, 0.475], width: 0.085, height: 0.13 },
       { center: [0, 0.745, -2.174], normal: [0, 0.346, -0.938], width: 0.088, height: 0.135 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },

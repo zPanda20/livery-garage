@@ -23,14 +23,14 @@ const SPEC: ShellSpec = {
     [[0.82, 0.075, 2.205], [0.82, 0.22, 2.21], [0.82, 0.42, 2.185], [0.8, 0.618, 2.095], [0.76, 0.7, 1.995]],
     [[0.95, 0.075, 2.05], [0.95, 0.22, 2.05], [0.95, 0.42, 2.035], [0.94, 0.668, 1.982], [0.87, 0.735, 1.948]],
   ],
-  // A pod of paint at each side, the lights set back between them, and one clean edge over the top.
+  // The GT's tail: a thin deck that flies over the lights, a bulging panel in the middle, and at each side a pod that stands out and curls in.
   tail: [
-    [[0, 0.36, -2.08], [0, 0.6, -2.12], [0, 0.68, -2.1], [0, 0.815, -2.06], [0, 0.918, -2.205]],
-    [[0.34, 0.36, -2.08], [0.34, 0.6, -2.12], [0.34, 0.68, -2.095], [0.34, 0.815, -2.055], [0.34, 0.918, -2.2]],
-    [[0.58, 0.36, -2.09], [0.58, 0.58, -2.15], [0.58, 0.68, -2.08], [0.58, 0.815, -2.035], [0.58, 0.916, -2.165]],
-    [[0.7, 0.3, -2.09], [0.7, 0.57, -2.17], [0.7, 0.68, -2.055], [0.69, 0.812, -2.01], [0.68, 0.912, -2.13]],
-    [[0.87, 0.14, -2.04], [0.87, 0.56, -2.1], [0.87, 0.68, -2.01], [0.86, 0.805, -1.975], [0.8, 0.9, -2.045]],
-    [[0.95, 0.13, -1.985], [0.95, 0.54, -2.01], [0.95, 0.67, -1.965], [0.938, 0.79, -1.948], [0.88, 0.885, -1.965]],
+    [[0, 0.36, -2.07], [0, 0.5, -2.15], [0, 0.69, -2.165], [0, 0.848, -2.075], [0, 0.9, -2.22]],
+    [[0.34, 0.36, -2.065], [0.34, 0.51, -2.14], [0.34, 0.69, -2.15], [0.34, 0.85, -2.065], [0.34, 0.904, -2.218]],
+    [[0.56, 0.36, -2.09], [0.56, 0.5, -2.15], [0.56, 0.68, -2.09], [0.56, 0.85, -2.03], [0.56, 0.908, -2.2]],
+    [[0.7, 0.3, -2.11], [0.7, 0.5, -2.195], [0.7, 0.68, -2.075], [0.69, 0.848, -2.0], [0.7, 0.91, -2.165]],
+    [[0.87, 0.14, -2.06], [0.87, 0.52, -2.135], [0.87, 0.68, -2.03], [0.86, 0.84, -1.965], [0.83, 0.9, -2.05]],
+    [[0.95, 0.13, -1.99], [0.95, 0.52, -2.02], [0.95, 0.67, -1.97], [0.938, 0.8, -1.945], [0.88, 0.885, -1.965]],
   ],
   roof: [
     [0.16, 0.56, 1.06, 1.093],
@@ -71,11 +71,20 @@ export function citroen(detail: Detail): Node[] {
   b.cut({ ...front, mat: 'Dark', depth: 0.09, shape: [[0, 0.085], [0.6, 0.085], [0.64, 0.18], [0.54, 0.345], [0, 0.36]] });
   b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.67, 0.285], [0.85, 0.28], [0.8, 0.36], [0.62, 0.385]] });
 
-  // The tail of the GT, tidied up: a black panel with slim lights in it, pods of paint beside it, one wide pipe in the middle.
-  b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: [[0, 0.675], [0.94, 0.675], [0.935, 0.8], [0, 0.802]] });
-  inside(b, rear, 'Taillight', [[[0.3, 0.748], [0.93, 0.762], [0.93, 0.788], [0.26, 0.778]], [[0.43, 0.7], [0.93, 0.694], [0.93, 0.718], [0.38, 0.73]]], 0.02);
-  b.cut({ ...rear, mat: 'Trim', wall: 'Dark', depth: 0.03, shape: [[0, 0.36], [0.62, 0.36], [0.655, 0.46], [0.6, 0.675], [0, 0.675]] });
+  // The tail of the GT, tidied up: a blade of red light each side that runs out round the corner, dark air between the panel in
+  // the middle and the pods, and an arm of paint that comes out of each pod and crosses it.
+  const [lamp, high, low]: Pt[][] = [
+    [[0.32, 0.758], [0.4, 0.704], [0.72, 0.692], [0.945, 0.735], [0.935, 0.795], [0.38, 0.814]],
+    [[0.35, 0.552], [0.665, 0.5], [0.745, 0.67], [0.415, 0.682]],
+    [[0.2, 0.36], [0.665, 0.36], [0.65, 0.445], [0.29, 0.503]],
+  ];
+  b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: lamp });
+  inside(b, rear, 'Taillight', [[[0.35, 0.756], [0.41, 0.716], [0.7, 0.706], [0.7, 0.744]], [[0.7, 0.706], [0.93, 0.745], [0.93, 0.762], [0.7, 0.744]], [[0.36, 0.768], [0.93, 0.773], [0.922, 0.785], [0.39, 0.802]]], 0.022);
+  for (const shape of [high, low]) b.cut({ ...rear, mat: 'Dark', wall: 'Dark', depth: 0.09, shape });
   if (near) b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.85, 0.13], [0.85, 0.34], [0.55, 0.34]] });
+
+  // Between the deck and the haunch the air goes under the skin.
+  b.cut({ axis: 1, mat: 'Dark', depth: 0.05, shape: [[0.6, -1.22], [0.7, -1.3], [0.77, -1.84], [0.64, -1.86]], zone: (p) => p[1] > 0.82 && p[2] > -1.95 });
 
   // Two long vents down the hollow of the bonnet.
   b.vent([[0.1, 1.62], [0.38, 1.66], [0.56, 1.1], [0.17, 1.16]]);
@@ -92,12 +101,18 @@ export function citroen(detail: Detail): Node[] {
       inside(b, front, 'Steel', [[[x - s, y], [x, y - s], [x + s, y], [x, y + s]]], 0.01);
       inside(b, front, 'Headlight', [[[x - s * 0.55, y], [x, y - s * 0.55], [x + s * 0.55, y], [x, y + s * 0.55]]], 0.016);
     }
-    // The pipe: a flat box, open to the rear.
-    const box = (x: number, h: number, z: number): P[] => [[0, 0.445 - h, z], [x, 0.445 - h, z], [x + 0.02, 0.445 + h, z], [0, 0.445 + h, z]];
-    m.hexa('Steel', [...box(0.13, 0.034, -2.05), ...box(0.13, 0.034, -2.135)]);
-    m.face('Dark', box(0.118, 0.024, -2.137), { dir: [0, 0, -1] });
-    // Slats beside it.
-    for (const y of [0.4, 0.44, 0.48]) m.sticker({ ...rear, on: ['Trim'], mat: 'Dark', depth: 0.004, shape: [[0.24, y], [0.56, y], [0.56, y + 0.016], [0.24, y + 0.016]] });
+    // The mesh in the dark air: slanting bars, a little inside.
+    for (let k = 0; k < 4; k++) {
+      const [x, y] = [0.4 + k * 0.075, 0.556 - k * 0.0125];
+      inside(b, rear, 'Trim', [[[x, y], [x + 0.012, y], [x + 0.058, 0.66], [x + 0.046, 0.66]]], 0.03);
+      inside(b, rear, 'Trim', [[[x - 0.1, 0.37], [x - 0.088, 0.37], [x - 0.065, 0.455], [x - 0.077, 0.455]]], 0.03);
+    }
+    // The black plate for the name, and the two struts of the diffuser under it.
+    m.sticker({ ...rear, mat: 'Trim', depth: 0.006, shape: [[0, 0.43], [0.15, 0.435], [0.165, 0.49], [0, 0.487]] });
+    m.plate('Steel', [[0.12, 0.43, -2.11], [0.136, 0.43, -2.11], [0.136, 0.36, -2.17], [0.12, 0.36, -2.17]], [0, 0.012, -0.008]);
+    // A sharp edge along the end of the deck, and the shadow line that lifts it off the tail.
+    m.sticker({ ...rear, mat: 'Dark', depth: 0.002, shape: [[0, 0.836], [0.69, 0.836], [0.72, 0.848], [0, 0.85]] });
+    m.plate('Trim', [[0, 0.899, -2.215], [0.56, 0.907, -2.195], [0.56, 0.907, -2.208], [0, 0.899, -2.222]], [0, 0.006, 0]);
     // Slats over the engine, behind the glass.
     for (const z of [-1.68, -1.76]) m.inlay({ axis: 1, mat: 'Dark', depth: 0.012, shape: [[0, z], [0.29, z + 0.02], [0.28, z - 0.02], [0, z - 0.04]], zone: (p) => p[1] > 0.87 && p[0] < 0.45 });
     // The slot behind the rear wheel, and two fins on each corner of the nose.

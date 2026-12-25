@@ -48,7 +48,11 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of the Mercedes, after the AMG GT Black Series. Its factory team, Merc Factory Motorsports, followed: a silver, a black and a teal car.
 - Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Its factory team, Jaguar Racing, followed: three black cars with turquoise bands, after Jaguar's Formula E car.
 - Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
-- Then first drafts of Honda (the Prelude GT), Citroën (the chevron front, with the GT by Citroën's tail made calmer) and Maserati (the oval grille, with the MC20's tail), after Luke's marked-up sheets. In plain paint for now.
+- Then first drafts of Honda (the Prelude GT), Citroën (the chevron front, with the GT by Citroën's tail made calmer) and Maserati (a mouth with a big trident, with the MC20's tail), after Luke's marked-up sheets. In plain paint for now.
+
+## The LMP900 cars
+
+**Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`.
 
 ## Studio
 
