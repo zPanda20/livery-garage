@@ -101,9 +101,13 @@ export function driver(m: Mesh, detail: Detail, { x, y, z }: Seat): void {
   m.hexa('Dark', [[x - 0.13, s - 0.19, z + 0.37], [x + 0.13, s - 0.19, z + 0.37], [x + 0.13, s - 0.18, z + 0.4], [x - 0.13, s - 0.18, z + 0.4], [x - 0.13, s - 0.05, z + 0.34], [x + 0.13, s - 0.05, z + 0.34], [x + 0.13, s - 0.04, z + 0.37], [x - 0.13, s - 0.04, z + 0.37]]);
 }
 
-/** The finished car: the whole body, and the four wheels in their shared places. */
-export function assemble(body: Mesh, detail: Detail): Node[] {
-  const [front, rear] = [wheel(detail, FRONT, 12), wheel(detail, REAR, 12)];
+/** The finished car: the whole body, and the four wheels in their shared places. The wheels are the same on every car, silver or dark. */
+export function assemble(body: Mesh, detail: Detail, rims: 'silver' | 'dark'): Node[] {
+  const [front, rear] = [FRONT, REAR].map((axle) => {
+    const m = wheel(detail, axle, 12);
+    if (rims === 'silver') for (const t of m.tris) if (t.mat === 'Rim') t.mat = 'Steel';
+    return m;
+  });
   return [
     { name: 'Body', mesh: body },
     { name: 'Wheel_FL', mesh: front, at: [FRONT.x, FRONT.radius, FRONT.z] },

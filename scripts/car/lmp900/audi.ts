@@ -74,5 +74,5 @@ export function audi(detail: Detail): Node[] {
     mirrors(whole, [0.5, 0.82, 0.78], [0.44, 0.6, 0.78]);
     pipes(whole, detail, [[0.17, 0.4, -2.29], [-0.17, 0.4, -2.29]]);
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'silver');
 }

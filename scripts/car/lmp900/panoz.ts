@@ -72,5 +72,5 @@ export function panoz(detail: Detail): Node[] {
     screen(whole, [at(0.43, -0.74), at(0.43, -0.57), at(0.35, -0.42), at(0, -0.4), at(-0.35, -0.42), at(-0.43, -0.57), at(-0.43, -0.74)], 0.06);
     mirrors(whole, [0.76, 0.84, 0.02], [0.76, 0.71, 0.02]);
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'silver');
 }
