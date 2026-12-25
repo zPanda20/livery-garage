@@ -148,6 +148,8 @@ export const CLASS1: Class1Car[] = [
   }),
   car('polestar', 'Polestar', {
     ...VOLVO_BODY,
+    liveries: [1, 2, 3].map((n) => ({ id: `polestar-factory-racing-${n}`, name: 'Polestar Factory Racing' })),
+    door: [0.864, 0.55, 0.745], // Further forward than its sisters', behind the front wheel: the name fills the door.
     badge: [
       { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.193 },
       { center: [0, 0.77, -2.188], normal: [0, 0.2, -0.98], width: 0.1, height: 0.102 },
