@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -246,5 +246,37 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.71, -2.112], normal: [0, 0.11, -0.994], width: 0.2, height: 0.171 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.55] },
+  }),
+  car('honda', 'Honda', {
+    door: [0.864, 0.55, 0.04],
+    lean: -0.08,
+    roof: [0, 1.149, -0.54],
+    slope: -0.003,
+    badge: [
+      { center: [0, 0.586, 2.43], normal: [0, 0.914, 0.405], width: 0.15, height: 0.125 },
+      { center: [0, 0.65, -2.194], normal: [0, 0.23, -0.973], width: 0.13, height: 0.108 },
+    ],
+    oil: { front: [0.72, 0.405], rear: [0.69, 0.6] }, // Between the lamp and the mouth, where the Prelude GT has its own.
+  }),
+  // The chevrons on the nose are part of the car: the bright lines of the grille run into them.
+  car('citroen', 'Citroën', {
+    door: [0.864, 0.55, 0.21],
+    lean: -0.09,
+    roof: [0, 1.131, -0.55],
+    slope: -0.01,
+    badge: [{ center: [0, 0.6, -2.166], normal: [0, 0.08, -0.997], width: 0.19, height: 0.171 }],
+    oil: { front: [0.765, 0.2], rear: [0.815, 0.5] },
+  }),
+  // In the grille stands a trident of its own. The badge is on the bonnet.
+  car('maserati', 'Maserati', {
+    door: [0.864, 0.55, 0.03],
+    lean: -0.08,
+    roof: [0, 1.146, -0.58],
+    slope: -0.019,
+    badge: [
+      { center: [0, 0.553, 2.411], normal: [0, 0.83, 0.556], width: 0.085, height: 0.13 },
+      { center: [0, 0.745, -2.174], normal: [0, 0.346, -0.938], width: 0.088, height: 0.135 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
 ];

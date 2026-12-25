@@ -49,6 +49,7 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Its factory team, Jaguar Racing, followed: three black cars with turquoise bands, after Jaguar's Formula E car.
 - Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
 - Then first drafts of BMW, Toyota and Nissan, each on its own body, after Luke's marked-up sheets: an M8, a Supra and a GT-R with the new Skyline's tail. Plain paint until they get liveries.
+- Then first drafts of Honda (the Prelude GT), Citroën (the chevron front, with the GT by Citroën's tail made calmer) and Maserati (a wide oval mouth with a trident, with the MC20's tail), after Luke's marked-up sheets. In plain paint for now.
 
 ## The LMP900 cars
 
