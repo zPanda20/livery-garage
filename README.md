@@ -17,7 +17,7 @@ Leave out race numbers: the page adds them, in the red boxes. Where the PNG is t
 
 ## The Class 1 cars
 
-Mazda, Lamborghini and Peugeot so far, each shown in its factory team's livery. Each has its own template, because each has its own body: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
+Mazda, Lamborghini and Peugeot so far, each shown in its factory team's livery, and a first draft of Volvo, Polestar and Lynk & Co in plain paint. Those three share one body and differ in lights and badge. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
 
 Leave the red boxes clear for race numbers, and the green ones for the logos of tyre and oil partners. **Test livery** shows where they are on the car.
 

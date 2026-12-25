@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -69,6 +69,15 @@ const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badg
   ],
 });
 
+/** What Volvo, Polestar and Lynk & Co have in common. */
+const VOLVO_BODY: Omit<Own, 'badge'> = {
+  door: [0.864, 0.55, 0.0],
+  lean: -0.08,
+  roof: [0, 1.133, -0.74],
+  slope: -0.045,
+  oil: { front: [0.765, 0.2], rear: [0.69, 0.575] },
+};
+
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
     livery: { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
@@ -105,5 +114,27 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.703, -2.178], normal: [0, 0, -1], width: 0.115, height: 0.125 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.418] },
+  }),
+  // Three makes on one body: only the lights and the badge differ.
+  car('volvo', 'Volvo', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.19 },
+      { center: [0, 0.745, -2.196], normal: [0, 0.2, -0.98], width: 0.13, height: 0.13 },
+    ],
+  }),
+  car('polestar', 'Polestar', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.193 },
+      { center: [0, 0.77, -2.188], normal: [0, 0.2, -0.98], width: 0.1, height: 0.102 },
+    ],
+  }),
+  car('lynk-co', 'Lynk & Co', {
+    ...VOLVO_BODY,
+    badge: [
+      { center: [0, 0.415, 2.5], normal: [0, 0, 1], width: 0.44, height: 0.103 },
+      { center: [0, 0.635, -2.22], normal: [0, 0, -1], width: 0.4, height: 0.094 },
+    ],
   }),
 ];
