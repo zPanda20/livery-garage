@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP900_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP900_LAYOUT = liveryLayout(LMP900_BOX);
 
-export type Lmp900Id = 'audi' | 'panoz' | 'bentley' | 'cadillac' | 'toyota' | 'acura' | 'chrysler' | 'nissan';
+export type Lmp900Id = 'audi' | 'panoz' | 'bentley' | 'cadillac' | 'toyota' | 'acura' | 'chrysler' | 'nissan' | 'porsche';
 export type Lmp900Car = SeriesCar<Lmp900Id>;
 type Vec3 = [number, number, number];
 
@@ -96,6 +96,14 @@ export const LMP900: Lmp900Car[] = [
     badge: [
       { center: [0, 0.4, 1.9], normal: [0, 0.92, 0.39], width: 0.17, height: 0.145 },
       { center: [0, 0.505, -2.303], normal: [0, 0, -1], width: 0.084, height: 0.072 },
+    ],
+  }),
+  car('porsche', 'Porsche LMP2000', {
+    side: [-0.28, 0.4],
+    top: { at: [0, 0.306, 1.79], slope: 0.33 },
+    badge: [
+      { center: [0, 0.387, 1.555], normal: [0, 0.91, 0.415], width: 0.12, height: 0.157 },
+      { center: [0, 0.458, -2.284], normal: [0, 0, -1], width: 0.03, height: 0.039 },
     ],
   }),
 ];

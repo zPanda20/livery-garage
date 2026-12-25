@@ -84,7 +84,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The LMP900 cars
 
-- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003), Cadillac LMP-02 (2002), Toyota GT-One (1998), the Acura, the Chrysler LMP (2001) and Nissan R391, first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: BMW and Porsche.
+- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003), Cadillac LMP-02 (2002), Toyota GT-One (1998), the Acura, the Chrysler LMP (2001), Nissan R391 and Porsche LMP2000, first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: BMW.
 - **Decided (Luke):** the same size, wheels and floor for all, like Class 1; close to the real cars but clearly LMP900. 4.65 m long, 2 m wide, 2.74 m between the axles (`scripts/car/lmp900/chassis.ts`).
 - They share one livery box, the size of the Class 1 cars' (`LMP900_BOX`), but each car has its own template. Once Luke has painted a livery for a car, don't change that car's shape in passing.
 - A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry in `src/lmp900.ts`, colours in `src/lmp900Page.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
@@ -98,6 +98,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Toyota (`toyota.ts`): the 1998 car, number 29, after Luke's pictures and race photos on Wikimedia Commons. It has no pylons under the wing: the big plates at the tail carry it. Their outside is `Paint`, their inside black. Its nose is painted down to the ground, with only a thin lip below.
 - Chrysler (`chrysler.ts`): Luke approved the shape. It is the 2001 car with the Mopar V8, before the Judd engine and the big wing plates. Its driver sits on the right. Its rear lights are a guess: no photo of the back of the 2001 car was found, so the tail follows the 2002 car.
 - `src/seriesPage.ts` is the page for both classes.
+- Porsche (`porsche.ts`): Luke approved the shape. It is the LMP2000 of 1999, after Luke's pictures and the car in Porsche's museum. From Luke's review: a bump in the middle of the nose and a second one in front of the driver, who sits on the right, and the lamps of a 911 GT3 R (an oval with four points of light) in place of the car's own. The tray and the open middle at the back follow Luke's picture; the red lights at its corners are made up, as the real car shows none.
 - Partner logos, factory teams and which cars run in which colours are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
 
