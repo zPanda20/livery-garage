@@ -20,7 +20,7 @@ interface Own {
   badge: Lmp900Car['badge'];
   liveries?: Lmp900Car['liveries'];
 }
-/** One team's liveries, from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
+/** One team's liveries, most of them from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
 const team = (id: string, name: string, cars: number): Lmp900Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
 const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = [] }: Own): Lmp900Car => {
   const spec: CarSpec = {
@@ -81,7 +81,8 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('acura', 'Acura LMP900', {
-    side: [-0.1, 0.33],
+    liveries: team('strakka-racing', 'Strakka Racing', 4),
+    side: [-2.0, 0.36],
     top: { at: [0, 0.655, 1.32], slope: 0.36 },
     badge: [
       { center: [0, 0.448, 1.93], normal: [0, 0.92, 0.39], width: 0.092, height: 0.091 },
@@ -89,6 +90,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('chrysler', 'Chrysler LMP', {
+    liveries: team('silver-bullet', 'Silver Bullet Racing', 3),
     side: [-0.46, 0.32],
     top: { at: [0, 0.635, 1.28], slope: 0.28 },
     badge: [
@@ -97,7 +99,8 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('nissan', 'Nissan R391', {
-    side: [-0.02, 0.36],
+    liveries: team('nismo', 'Nismo', 3),
+    side: [0.4, 0.35],
     top: { at: [0, 0.682, 1.08], slope: 0.28 },
     badge: [
       { center: [0, 0.4, 1.9], normal: [0, 0.92, 0.39], width: 0.17, height: 0.145 },
@@ -105,7 +108,8 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('porsche', 'Porsche LMP2000', {
-    side: [-0.28, 0.4],
+    liveries: team('porsche-motorsport', 'Porsche Motorsport', 3),
+    side: [0.3, 0.4],
     top: { at: [0, 0.306, 1.79], slope: 0.33 },
     badge: [
       { center: [0, 0.387, 1.555], normal: [0, 0.91, 0.415], width: 0.12, height: 0.157 },
