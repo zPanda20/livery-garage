@@ -25,15 +25,19 @@ export interface Class1Car {
   spec: CarSpec & { layout: LiveryLayout };
   badge: NonNullable<GameCar['badge']>['spots'];
   spaces: Space[];
-  /** The factory team's livery, painted for this car: a file in `liveries/class-1/`. A car without one shows in plain paint. */
-  livery?: { id: string; name: string };
+  /** The factory team's liveries: car 1, car 2 and car 3, each a file in `liveries/class-1/`. A car with none shows in plain paint. */
+  liveries: FactoryLivery[];
+}
+export interface FactoryLivery {
+  id: string;
+  name: string;
 }
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
 
 interface Own {
-  livery?: Class1Car['livery'];
+  liveries?: FactoryLivery[];
   /** The middle of the left door's plate, and how far the door leans back. */
   door: Vec3;
   lean: number;
@@ -43,10 +47,10 @@ interface Own {
   /** The middle of the oil logo on the left front and left rear corner: [x, y]. */
   oil: { front: [number, number]; rear: [number, number] };
 }
-const car = (id: Class1Id, name: string, { livery, door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
+const car = (id: Class1Id, name: string, { liveries = [], door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
   id,
   name,
-  livery,
+  liveries,
   badge,
   spec: {
     livery: { Paint: 1, Paint2: 2 },
@@ -82,7 +86,7 @@ const MG_WULING = { door: [0.864, 0.55, -0.03], lean: -0.08, roof: [0, 1.146, -0
 
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
-    livery: { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
+    liveries: [{ id: 'mazda-motorsports-1', name: 'Mazda Motorsports' }],
     door: [0.864, 0.56, 0.1],
     lean: -0.08,
     roof: [0, 1.146, -0.3],
@@ -94,7 +98,7 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.59] },
   }),
   car('lamborghini', 'Lamborghini', {
-    livery: { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
+    liveries: [{ id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' }],
     door: [0.866, 0.55, 0.32],
     lean: -0.11,
     roof: [0, 1.146, -0.26],
@@ -106,7 +110,7 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.68, 0.55] },
   }),
   car('peugeot', 'Peugeot', {
-    livery: { id: 'peugeot-sport-1', name: 'Peugeot Sport' },
+    liveries: [{ id: 'peugeot-sport-1', name: 'Peugeot Sport' }],
     door: [0.864, 0.55, 0.03],
     lean: -0.08,
     roof: [0, 1.146, -0.58],
