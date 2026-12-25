@@ -20,7 +20,7 @@ interface Own {
   badge: Lmp900Car['badge'];
   liveries?: Lmp900Car['liveries'];
 }
-/** One team's liveries, from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
+/** One team's liveries, from Luke's "LMP900 liveries" pages (Ironmile Racing comes from RallyX): `<id>-1.webp` and on, in `liveries/lmp900/`. */
 const team = (id: string, name: string, cars: number): Lmp900Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
 const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = [] }: Own): Lmp900Car => {
   const spec: CarSpec = {
@@ -64,7 +64,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('cadillac', 'Cadillac LMP-02', {
-    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2)],
+    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2), ...team('ironmile-racing', 'Ironmile Racing', 1)],
     side: [0.77, 0.36],
     top: { at: [0, 0.695, 1.14], slope: 0.25 },
     badge: [
