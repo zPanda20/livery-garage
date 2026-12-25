@@ -166,11 +166,12 @@ export const CLASS1: Class1Car[] = [
   // Renault and Alpine share a body and differ in their lights and badge.
   ...(
     [
-      ['renault', 'Renault', [0.105, 0.138]],
-      ['alpine', 'Alpine', [0.2, 0.116]],
+      ['renault', 'Renault', [0.105, 0.138], [1, 2, 3].map((n) => ({ id: `renault-racing-${n}`, name: 'Renault Racing' }))],
+      ['alpine', 'Alpine', [0.2, 0.116], []],
     ] as const
-  ).map(([id, name, [width, height]]) =>
+  ).map(([id, name, [width, height], liveries]) =>
     car(id, name, {
+      liveries: [...liveries],
       door: [0.862, 0.55, 0.18],
       lean: -0.09,
       roof: [0, 1.146, -0.42],
