@@ -51,7 +51,7 @@ Added after the build order below. **Decided** by Luke:
 - Then first drafts of BMW, Toyota and Nissan, each on its own body, after Luke's marked-up sheets: an M8, a Supra and a GT-R with the new Skyline's tail. Plain paint until they get liveries.
 - Then first drafts of Honda (the Prelude GT), Citroën (the chevron front, with the GT by Citroën's tail made calmer) and Maserati (a wide oval mouth with a trident, with the MC20's tail), after Luke's marked-up sheets. In plain paint for now.
 - Then first drafts of the Alfa Romeo, the Aston Martin and the Dodge Viper, each on its own body after Luke's marked-up sheets, in plain paint.
-- Then first drafts of Ford (the Mustang), Porsche (the 911) and Audi (the R8, with the tail of the RS3), each on its own body and after Luke's marked-up sheets, in plain paint until they get liveries. The Porsche has its factory team, Porsche Motorsport: a white, a red and a black car with giant cropped lettering, after the 919 Hybrids of 2015.
+- Then first drafts of Ford (the Mustang), Porsche (the 911) and Audi (the R8, with the tail of the RS3), each on its own body and after Luke's marked-up sheets, in plain paint. The Porsche has its factory team, Porsche Motorsport: a white, a red and a black car with giant cropped lettering, after the 919 Hybrids of 2015.
 
 ## The LMP900 cars
 
