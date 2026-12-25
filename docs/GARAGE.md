@@ -46,8 +46,8 @@ Added after the build order below. **Decided** by Luke:
 - Then the same for Renault and Alpine, on a body of their own. Renault has its three, after its turbo F1 cars: yellow with a black spear on the bonnet (1977 to 1979), yellow over white (1980 to 1982), and black with a yellow wedge on top (1983 to 1985). The Alpine has its three, after Luke's Alpine concepts: blue doors and a slanted break of light blue, white and red stripes, with a big A on the haunches. Car 1 is blue with a black tail, car 2 white at both ends, car 3 has a black nose and a red tail.
 - Then the same for MG and Wuling, on a body of their own.
 - Then a first draft of the Mercedes, after the AMG GT Black Series. Its factory team, Merc Factory Motorsports, followed: a silver, a black and a teal car.
-- Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Plain paint, no factory team yet.
-- Then a first draft of the Kia, after the Stinger and the face of the K4, in plain paint until it gets liveries.
+- Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Its factory team, Jaguar Racing, followed: three black cars with turquoise bands, after Jaguar's Formula E car.
+- Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
 
 ## Studio
 
