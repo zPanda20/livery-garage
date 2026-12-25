@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley). Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley, Nissan). Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -84,12 +84,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The LMP900 cars
 
-- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003), first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan R391, Toyota GT-One and Chrysler LMP.
+- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003) and Nissan R391, first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Toyota GT-One and Chrysler LMP.
 - **Decided (Luke):** the same size, wheels and floor for all, like Class 1; close to the real cars but clearly LMP900. 4.65 m long, 2 m wide, 2.74 m between the axles (`scripts/car/lmp900/chassis.ts`).
 - They share one livery box, the size of the Class 1 cars' (`LMP900_BOX`), but each car has its own template. Once Luke has painted a livery for a car, don't change that car's shape in passing.
 - A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry in `src/lmp900.ts`, colours in `src/lmp900Page.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
 - The body is ten smooth lines along the car (`Lines` in `body.ts`, `[z, value]`, front to rear): the side, the wing over the wheels, the valley beside it, and the middle with nose, cockpit and engine. A sudden step in `valley` is an air duct; colour it with `mat`. `at` says where the car is measured: the places round the wheels come by themselves, so a step has to stand on one of them or outside the arches.
 - Over a wheel, keep `crestY` at least 5 cm above the arch (0.675 front, 0.724 rear) and `wingX` above 0.63, or the wheel well shows through.
+- The Nissan is after Luke's pictures of the R391, above all the plain gold test car: a flat nose with a broad spine, teardrop lamps, a square painted hoop across the whole cockpit with a fin behind the driver, who sits on the right. Its hoop is its own (`wideHoop`).
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
 - `src/seriesPage.ts` is the page for both classes.
