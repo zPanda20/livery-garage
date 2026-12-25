@@ -207,8 +207,8 @@ export const CLASS1: Class1Car[] = [
     slope: -0.007,
     badge: [
       { center: [0, 0.415, 2.468], normal: [0, 0.1, 0.995], width: 0.34, height: 0.187 },
-      { center: [0, 0.71, -2.188], normal: [0, 0.15, -0.989], width: 0.34, height: 0.187 },
+      { center: [0, 0.732, -2.056], normal: [0, 0.27, -0.963], width: 0.3, height: 0.159 },
     ],
-    oil: { front: [0.765, 0.2], rear: [0.69, 0.47] },
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.46] },
   }),
 ];
