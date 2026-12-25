@@ -132,7 +132,7 @@ for (const { id, name, spec, spaces, liveries } of CLASS1) {
 
 // The LMP900 cars: one size, one set of wheels, one box.
 check('the LMP900 template is 190 px per metre', LMP900_LAYOUT.pxPerM === 190, LMP900_LAYOUT.pxPerM);
-for (const { id, name, spec } of LMP900) {
+for (const { id, name, spec, liveries } of LMP900) {
   for (const [end, detail, range] of [['', 'near', [4000, 7000]], ['-far', 'far', [700, 1400]]] as [string, Detail, [number, number]][]) {
     const file = `lmp900/${id}${end}`;
     const { root } = prepareCar(await load(file, name, lmp900[id], detail, range), spec);
@@ -146,6 +146,10 @@ for (const { id, name, spec } of LMP900) {
   for (const file of [`${id}-template.png`, `${id}-test.png`]) {
     const { width, height } = await loadImage(asset(`lmp900/${file}`));
     check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/lmp900/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
 

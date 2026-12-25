@@ -10,7 +10,7 @@ await seriesPage({
   name: 'Class 1',
   box: CLASS1_BOX,
   cars: CLASS1,
-  colours: { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'] },
+  colours: { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'] },
   asset: (name) => files[`../assets/class-1/${name}`],
   painting: (id) => liveries[`../liveries/class-1/${id}.webp`],
 });

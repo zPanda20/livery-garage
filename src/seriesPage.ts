@@ -1,9 +1,9 @@
-/** The page of a class of cars (Class 1, LMP900): pick a car, see it in its factory team's liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
+/** The page of a class of cars (Class 1, LMP900): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { buildCar, type GameList } from './games';
 import { arrange, button, setCars } from './scene';
-import type { SeriesCar } from './series';
+import { teamsOf, type FactoryLivery, type SeriesCar } from './series';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -26,7 +26,7 @@ export interface Series<Id extends string> {
 
 interface Entry {
   car: SeriesCar;
-  seat: number;
+  livery?: FactoryLivery;
 }
 type Seat = number | 'team';
 type Look = 'factory' | 'colours' | 'test' | 'painting';
@@ -50,6 +50,8 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The cars picked with the buttons, and which of a factory team's cars to show when that is one: its place in the list, or the whole team. */
   let picked: SeriesCar[] = [];
   let seat: Seat = 0;
+  /** Which of the car's teams, when more than one runs it: its place in the list. */
+  let team = 0;
   /** The cars in the picture. */
   let shown: Entry[] = [];
   let built: RaceCar[] = [];
@@ -61,14 +63,16 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The whole team stands together only in its own liveries: the other looks are the same on every car. */
   const entries = (): Entry[] => {
     const [car] = picked;
-    if (!alone()) return picked.map((c) => ({ car: c, seat: 0 }));
-    if (seat !== 'team') return [{ car, seat }];
-    return look === 'factory' ? car.liveries.map((_, i) => ({ car, seat: i })) : [{ car, seat: 0 }];
+    if (!alone()) return picked.map((c) => ({ car: c, livery: c.liveries[0] }));
+    if (seat !== 'team') return [{ car, livery: crew()[seat] }];
+    return look === 'factory' ? crew().map((livery) => ({ car, livery })) : [{ car }];
   };
+  /** The liveries of the team in the picture. */
+  const crew = (): FactoryLivery[] => teamsOf(picked[0])[team] ?? [];
   const coloursOf = ({ id }: SeriesCar): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
 
-  async function paint({ car, seat }: Entry): Promise<THREE.Texture> {
-    const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && car.liveries[seat] ? painting(car.liveries[seat].id) : undefined;
+  async function paint({ car, livery }: Entry): Promise<THREE.Texture> {
+    const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && livery ? painting(livery.id) : undefined;
     if (url) return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(url));
     const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width, height: LAYOUT.height });
     const ctx = canvas.getContext('2d')!;
@@ -95,35 +99,43 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     setNumbers();
     examples.forEach(([l, b]) => {
       b.setAttribute('aria-pressed', String(l === look));
-      if (l === 'factory') b.textContent = picked.some((c) => c.liveries.length) ? 'Factory team' : 'Plain paint';
+      if (l === 'factory') b.textContent = !picked.some((c) => c.liveries.length) ? 'Plain paint' : picked.some((c) => teamsOf(c).length > 1) ? 'Race teams' : 'Factory team';
       if (l === 'painting') b.hidden = dropped?.car !== picked[0].id || !alone();
     });
     teamButtons.forEach(([s, b]) => {
       b.setAttribute('aria-pressed', String(s === seat));
-      b.hidden = typeof s === 'number' && s >= picked[0].liveries.length;
+      b.hidden = typeof s === 'number' && s >= crew().length;
     });
-    $('team').hidden = !alone() || look !== 'factory' || picked[0].liveries.length < 2;
+    $('team').hidden = !alone() || look !== 'factory' || crew().length < 2;
+    const teams = teamsOf(picked[0]);
+    $('teams').hidden = !alone() || look !== 'factory' || teams.length < 2;
+    $('teams').replaceChildren(...teams.map(([{ name }], t) => {
+      const b = button(name, () => void show(picked, 0, t));
+      b.setAttribute('aria-pressed', String(t === team));
+      return b;
+    }));
     note.textContent = `${describe()}. Drag to turn, scroll or pinch to zoom.`;
   }
   function setNumbers(): void {
     // The cars of one team count on from the number in the form.
     const first = Number(number.value);
-    const team = alone() && built.length > 1 && number.value !== '' && Number.isInteger(first);
-    built.forEach((c, i) => c.setNumber(team ? String(first + i) : number.value, { plate: plate.value as PlateStyle }));
+    const together = alone() && built.length > 1 && number.value !== '' && Number.isInteger(first);
+    built.forEach((c, i) => c.setNumber(together ? String(first + i) : number.value, { plate: plate.value as PlateStyle }));
   }
   function describe(): string {
     if (!alone()) return shown.map(({ car }) => (look === 'factory' && car.liveries[0]?.name) || car.name).join(', ');
     const [car] = picked;
     if (look !== 'factory' || !car.liveries.length) return car.name;
-    if (seat === 'team') return `${car.liveries[0].name}, the whole team`;
-    return car.liveries.length > 1 ? `${car.liveries[seat].name}, car ${seat + 1}` : car.liveries[seat].name;
+    const [{ name }] = crew();
+    if (seat === 'team') return `${name}, the whole team`;
+    return crew().length > 1 ? `${name}, car ${seat + 1}` : name;
   }
 
   /** Show other cars, or the same ones when what stands in the picture may have changed. */
-  async function show(cars: SeriesCar[], which: Seat = 0): Promise<void> {
+  async function show(cars: SeriesCar[], which: Seat = 0, of = 0): Promise<void> {
     const mine = ++asked;
     const changed = cars.length !== picked.length || cars[0] !== picked[0];
-    [picked, seat] = [cars, which];
+    [picked, seat, team] = [cars, which, of];
     if (look === 'painting' && (!alone() || dropped?.car !== cars[0].id)) look = 'factory';
     const wanted = entries();
     note.textContent = 'Loading…';
@@ -149,7 +161,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
       Object.assign($<HTMLAnchorElement>('download'), { href: asset(`${id}-template.png`), download: `${id}-livery-template.png`, textContent: `Download the ${name} template` });
       $('file-label').textContent = `Show a PNG painted for the ${name}`;
     }
-    history.replaceState(null, '', alone() ? `#${cars[0].id}${seat === 'team' ? '/team' : seat ? `/${seat + 1}` : ''}` : '#all');
+    history.replaceState(null, '', alone() ? `#${cars[0].id}${team ? `/team-${team + 1}` : ''}${seat === 'team' ? '/team' : seat ? `/${seat + 1}` : ''}` : '#all');
   }
 
   const carButtons = [...all.map((c): SeriesCar[] => [c]), all as SeriesCar[]].map((list) => [list, button(list.length === 1 ? list[0].name : 'All', () => void show(list))] as const);
@@ -163,9 +175,9 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     return [l, b] as const;
   });
   /** After another look: the whole team may have to come in or go. */
-  const redress = () => (entries().length === shown.length ? dress() : show(picked, seat));
+  const redress = () => (entries().length === shown.length ? dress() : show(picked, seat, team));
   const TEAM: [Seat, string][] = [[0, 'Car 1'], [1, 'Car 2'], [2, 'Car 3'], ['team', 'Whole team']];
-  const teamButtons = TEAM.map(([s, name]) => [s, button(name, () => void show(picked, s))] as const);
+  const teamButtons = TEAM.map(([s, name]) => [s, button(name, () => void show(picked, s, team))] as const);
   $('team').append(...teamButtons.map(([, b]) => b));
   $('examples').append(...examples.map(([, b]) => b));
 
@@ -212,8 +224,13 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     void useFile(e.dataTransfer?.files[0]);
   });
 
-  const [name, place] = location.hash.slice(1).split('/');
+  // #mazda, #mazda/2 or #mazda/team, and for a car's second team #cadillac/team-2, #cadillac/team-2/2 or #cadillac/team-2/team.
+  const [name, ...rest] = location.hash.slice(1).split('/');
   const [start] = carButtons.find(([list]) => name === (list.length === 1 ? list[0].id : 'all')) ?? carButtons[0];
-  const count = start.length === 1 ? start[0].liveries.length : 0;
-  await show(start, place === 'team' && count > 1 ? 'team' : Number(place) >= 1 && Number(place) <= count ? Number(place) - 1 : 0);
+  const teams = start.length === 1 ? teamsOf(start[0]) : [];
+  const which = Number(/^team-(\d+)$/.exec(rest[0] ?? '')?.[1] ?? 1) - 1;
+  const of = teams[which] ? which : 0;
+  const place = rest[rest.length - 1];
+  const count = teams[of]?.length ?? 0;
+  await show(start, place === 'team' && count > 1 ? 'team' : Number(place) >= 1 && Number(place) <= count ? Number(place) - 1 : 0, of);
 }
