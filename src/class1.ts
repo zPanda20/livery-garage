@@ -296,7 +296,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.5] },
   }),
   car('aston-martin', 'Aston Martin', {
-    door: [0.864, 0.55, -0.1],
+    liveries: [1, 2, 3].map((n) => ({ id: `aston-martin-amr-${n}`, name: 'Aston Martin AMR' })),
+    door: [0.866, 0.545, 0.235], // Towards the front of the door: the livery's wings open behind it.
     lean: -0.08,
     roof: [0, 1.144, -0.58],
     slope: -0.027,
@@ -307,7 +308,8 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.49] },
   }),
   car('dodge-viper', 'Dodge Viper', {
-    door: [0.864, 0.56, 0.1],
+    liveries: [1, 2, 3].map((n) => ({ id: `dodge-motorsports-${n}`, name: 'Dodge Motorsports' })),
+    door: [0.864, 0.53, 0.48], // Behind the front wheel: the bars and the animal fill the rest of the door.
     lean: -0.08,
     roof: [0, 1.127, -0.64],
     slope: -0.028,
