@@ -59,7 +59,7 @@ export function nissan(detail: Detail): Node[] {
   b.cut({ ...nose, mat: 'Dark', depth: 0.03, shape: near ? cover : cover.filter((_, i) => i % 2 === 0) });
   for (const [x, y, r] of [[0.81, 0.32, 0.085], [0.785, 0.505, 0.06]]) {
     if (near) m.sticker({ ...nose, on: ['Dark'], mat: 'Steel', depth: 0.008, shape: disc(x, y, r) });
-    m.sticker({ ...nose, on: ['Dark'], mat: 'Headlight', depth: 0.016, shape: disc(x, y, r * 0.74, near ? 10 : 6) });
+    m.sticker({ ...nose, on: ['Dark'], mat: 'Headlight', depth: 0.016, shape: disc(x, y, r * 0.74, near ? 10 : 5) });
   }
   // The flank: a black recess behind the front wheel, and upright slots ahead of the rear one.
   b.flanks({ gap: [[0.99, 0.08], [0.62, 0.08], [0.62, 0.3], [0.9, 0.42], [0.975, 0.42]], lines: [[[0.6, 0.08], [0.6, 0.5]], [[-0.52, 0.08], [-0.52, 0.57]], [[0.6, 0.12], [-0.9, 0.12]]] });
