@@ -55,6 +55,7 @@ Added after the build order below. **Decided** by Luke:
 - Then first drafts of Lancia (the Stratos, with the front and back of a 037-style car) and Dacia (a 1300 coupe concept with today's Dacia lights), each on its own body and after Luke's sheets, in plain paint.
 - Then first drafts of Lotus (the Emira, with its louvred black engine cover) and BYD (the Yangwang U9), each on its own body and after Luke's sheets, in plain paint.
 - Then first drafts of Ferrari (the F80) and McLaren (the W1, with the maker's classic lamps), each on its own body and after Luke's marked-up sheets, in plain paint.
+- Then first drafts of Cupra (the face of Luke's race car picture on the Dark Rebel) and Mitsubishi (the Xforce's front on a 3000GT), each on its own body and after Luke's marked-up sheets, in plain paint.
 
 ## The LMP900 cars
 

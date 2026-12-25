@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren' | 'cupra' | 'mitsubishi';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -433,5 +433,27 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.43, -2.13], normal: [0, 0.1, -0.995], width: 0.2, height: 0.114 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.7, 0.57] },
+  }),
+  car('cupra', 'Cupra', {
+    door: [0.885, 0.55, 0.22], // On the panel that folds out of the arch, ahead of the hollow.
+    lean: -0.15,
+    roof: [0, 1.146, -0.46],
+    slope: -0.028,
+    badge: [
+      { center: [0, 0.418, 2.492], normal: [0, 0, 1], width: 0.14, height: 0.111 },
+      { center: [0, 0.76, -2.214], normal: [0, -0.3, -0.954], width: 0.095, height: 0.075 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('mitsubishi', 'Mitsubishi', {
+    door: [0.866, 0.55, 0.36], // In front of the scoop, which starts on the door.
+    lean: -0.09,
+    roof: [0, 1.146, -0.54],
+    slope: -0.007,
+    badge: [
+      { center: [0, 0.517, 2.49], normal: [0, 0, 1], width: 0.19, height: 0.166 },
+      { center: [0, 0.65, -2.19], normal: [0, 0.15, -0.989], width: 0.085, height: 0.074 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
   }),
 ];
