@@ -1,0 +1,54 @@
+/** Every car on the page with every car, with what is needed to draw it. For `npm run pictures`, and for the check that none is out of date. */
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
+import { createCanvas, loadImage } from '@napi-rs/canvas';
+import type { LiveryLayout } from 'race-manager-3d-engine/render';
+import { GT3, LAYOUT } from '../src/car';
+import { CLASS1 } from '../src/class1';
+import type { Entry } from '../src/library';
+import { LMP900 } from '../src/lmp900';
+import { carsOf, type Pictured, pictured } from '../src/pictures';
+import type { SeriesCar } from '../src/series';
+import { class1 } from './car/class1';
+import { gt3 } from './car/gt3';
+import { lmp900 } from './car/lmp900';
+import type { Node } from './car/mesh';
+import type { Wear } from './picture';
+
+export const PICTURES = new URL('../assets/pictures/', import.meta.url);
+/** What each picture was drawn from. */
+export const MADE = new URL('made.json', PICTURES);
+
+export interface Drawn {
+  car: Pictured;
+  model: string;
+  nodes(): Node[];
+  spec: Wear['spec'];
+  painting?: URL;
+  badge?: { file: URL; spots: SeriesCar['badge'] };
+  /** Changes when the car, its livery, or what is put on it changes. */
+  mark: string;
+}
+
+export async function pixelsOf(file: URL, { width, height }: LiveryLayout): Promise<Uint8ClampedArray> {
+  const ctx = createCanvas(width, height).getContext('2d');
+  ctx.drawImage(await loadImage(readFileSync(file)), 0, 0, width, height);
+  return ctx.getImageData(0, 0, width, height).data;
+}
+
+export function everyCar(): Drawn[] {
+  const { liveries } = JSON.parse(readFileSync(new URL('../liveries/liveries.json', import.meta.url), 'utf8')) as { liveries: Entry[] };
+  const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 } };
+  return pictured(liveries).flatMap(({ id, makes }) =>
+    makes.flatMap(carsOf).map((car): Drawn => {
+      const own = series[id]?.cars.find((c) => c.id === car.car);
+      const model = own ? `${id}/${car.car}` : 'gt3';
+      const spec = own?.spec ?? { ...GT3, layout: LAYOUT };
+      const badge = own && { file: new URL(`../assets/${id}/badges/${own.id}.png`, import.meta.url), spots: own.badge };
+      const painting = car.painting ? new URL(`../liveries/${car.painting}`, import.meta.url) : undefined;
+      const hash = createHash('sha256').update(JSON.stringify([car.number, car.paint, car.paint2, spec.livery, spec.plates, badge?.spots]));
+      for (const file of [new URL(`../assets/${model}.glb`, import.meta.url), badge?.file, painting]) if (file) hash.update(readFileSync(file));
+      return { car, model, nodes: () => (own ? series[id].nodes[own.id]('near') : gt3('near')), spec, badge, painting, mark: hash.digest('hex').slice(0, 16) };
+    }),
+  );
+}

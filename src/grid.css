@@ -1,0 +1,47 @@
+/* The page with every car. After the RallyX grid Luke liked: badges and side views on top, then a card for each team. */
+.pictures-page { --page: max(16px, calc(50vw - 640px)); --tile: light-dark(#ffffff, #c4cbcd); --card: light-dark(#ffffff, #222428); display: block; height: auto; overflow-x: clip; }
+.pictures-page header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px var(--page) 8px; }
+.pictures-page nav { flex: 0 1 460px; }
+#filters { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 8px var(--page); background: var(--bg); border-bottom: 1px solid var(--line); }
+#filters > div { display: flex; gap: 6px; }
+#filters button { background: none; border: 1px solid var(--line); font-weight: 700; }
+#filters button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+.pictures-page section { display: block; padding: 24px var(--page) 32px; border: 0; }
+.pictures-page section + section { border-top: 1px solid var(--line); }
+.pictures-page p { margin: 0; opacity: 0.8; font-size: 15px; }
+.title { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 4px 24px; margin-bottom: 12px; }
+.title h2 { font-size: 30px; line-height: 1.1; }
+.title a { min-height: 44px; display: grid; align-items: center; font-weight: 700; }
+.pictures-page img { display: block; width: 100%; height: auto; }
+.pictures-page .badge { width: 52px; height: 40px; padding: 3px 5px; object-fit: contain; border-radius: 6px; background: var(--tile); }
+.overview { columns: 2; column-gap: 40px; margin-bottom: 28px; }
+.line { display: grid; grid-template-columns: 190px 1fr; gap: 12px; align-items: center; break-inside: avoid; padding: 6px 0; border-bottom: 1px solid var(--line); }
+.who { display: flex; align-items: center; gap: 10px; line-height: 1.15; }
+.who .badge { flex: none; }
+.minis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
+@media (min-width: 561px) { .minis.many { grid-template-columns: repeat(5, 1fr); } }
+.minis a { padding: 5px 4px; border-radius: 6px; background: var(--tile); }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 16px; }
+article { display: flex; flex-direction: column; padding: 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); }
+article.found { outline: 3px solid #1b6cff; }
+article.wide { grid-column: 1 / -1; }
+.head { display: flex; align-items: center; gap: 12px; min-height: 44px; margin-bottom: 10px; }
+.head .badge { width: 64px; height: 44px; flex: none; }
+h3 { margin: 0; font-size: 19px; line-height: 1.15; }
+.cars { flex: 1; align-content: center; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.cars a { display: block; padding: 4px; border-radius: 6px; background: var(--tile); color: #17181b; text-decoration: none; }
+/* An odd car out goes on top, twice as big. From the side all three fit under each other. */
+article:not(.wide) .cars a:first-child:nth-last-child(odd), [data-view='side'] article:not(.wide) .cars a { grid-column: 1 / -1; }
+/* Two stand under each other, together as high as three. */
+[data-view]:not([data-view='side']) article:not(.wide) .cars:has(> :nth-child(2):last-child) a { grid-column: 1 / -1; width: 75%; justify-self: center; }
+.wide .cars { grid-template-columns: repeat(auto-fill, minmax(min(46%, 220px), 1fr)); }
+.cars small { display: block; padding: 2px 4px 4px; font-size: 14px; line-height: 1.25; }
+@media (hover: hover) { .cars a:hover, .minis a:hover { outline: 2px solid #1b6cff; } }
+@media (max-width: 1000px) { .overview { columns: 1; } }
+@media (max-width: 560px) {
+  #filters { padding-block: 6px; }
+  #filters > div { flex: 1 1 100%; }
+  #filters button { flex: 1 1 auto; padding: 0 8px; min-height: 40px; }
+  .line { grid-template-columns: 104px 1fr; gap: 8px; }
+  .who { flex-direction: column; align-items: start; gap: 2px; font-size: 14px; }
+}

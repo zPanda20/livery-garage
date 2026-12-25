@@ -357,3 +357,6 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
 ];
+
+/** Two colours for each car to start with, after the pictures the cars were drawn from. */
+export const CLASS1_COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'], 'alfa-romeo': ['#a3101c', '#16181b'], 'aston-martin': ['#15506e', '#16181b'], 'dodge-viper': ['#b4b8bd', '#16181b'], ford: ['#1c4fb0', '#16181b'], porsche: ['#e3e6e8', '#1d6fc4'], audi: ['#12306b', '#16181b'] };

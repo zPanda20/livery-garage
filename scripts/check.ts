@@ -11,6 +11,7 @@ import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { MOST, MOST_COMPARED, panes, places, TV } from '../src/lineup';
+import { VIEWS } from '../src/pictures';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
@@ -18,6 +19,7 @@ import { class1 } from './car/class1';
 import { FRONT, REAR, SIZE } from './car/class1/chassis';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
+import { everyCar, MADE, PICTURES } from './pictured';
 
 let failed = 0;
 function check(what: string, ok: boolean, found: unknown = '') {
@@ -152,6 +154,14 @@ for (const { id, name, spec, liveries } of LMP900) {
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
+
+// The pictures on the page with every car.
+const made = JSON.parse(readFileSync(MADE, 'utf8')) as Record<string, string>;
+const cars = everyCar();
+const old = cars.filter(({ car, mark }) => made[car.key] !== mark).map(({ car }) => car.key);
+check('the pictures of all cars are up to date (npm run pictures)', !old.length && Object.keys(made).length === cars.length, old);
+const drawn = readdirSync(PICTURES, { recursive: true }).map(String).filter((f) => f.endsWith('.webp')).map((f) => f.replaceAll('\\', '/')).sort();
+check('every car has its three pictures, and there are no others', drawn.join() === cars.flatMap(({ car }) => Object.keys(VIEWS).map((v) => `${car.key}-${v}.webp`)).sort().join(), drawn.length);
 
 const folder = new URL('../liveries/', import.meta.url);
 const { liveries } = JSON.parse(readFileSync(new URL('liveries.json', folder), 'utf8')) as { liveries: Entry[] };

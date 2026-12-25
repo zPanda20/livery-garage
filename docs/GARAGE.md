@@ -57,6 +57,10 @@ Added after the build order below. **Decided** by Luke:
 
 **Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`. Eight race teams run the first four cars, 20 liveries in all, after Luke's PDF "LMP900 liveries": two teams for each car, in `liveries/lmp900/`.
 
+## All cars on one page
+
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900 and GT3 car as a picture on `grid.html`, by make and team. The Class 1 and LMP900 pages also show a whole class together in 3D, in rows or on the track.
+
 ## Studio
 
 - **Drop a PNG** and see it on the car at once. Drop several to add several.

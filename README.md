@@ -3,9 +3,16 @@
 A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); its whole build order is done: the car with its preview, the library, the views for several liveries, the garage, and exporting to a game.
 
 - Studio: <https://zpanda20.github.io/livery-garage/>
+- All cars: <https://zpanda20.github.io/livery-garage/grid.html>
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
+
+## All cars on one page
+
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900 or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+
+To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
 ## Paint a livery
 
@@ -83,9 +90,10 @@ npm run dev
 | `npm run add -- <folder>` | Adds a folder of paintings to the library |
 | `npm run car` | Makes the cars in `assets/`, each with a far version. Use Node 24 |
 | `npm run template` | Draws each car's template |
+| `npm run pictures` | Draws the pictures for the page with all cars, only of cars that changed |
 | `npm run test-livery` | Draws each car's test livery over its template |
 
-After changing the car, run `car`, `template`, `test-livery` and `check`, in that order.
+After changing the car, run `car`, `template`, `test-livery`, `pictures` and `check`, in that order.
 
 ## Moving a livery between this car and RallyX
 
