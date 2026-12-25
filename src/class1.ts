@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -361,5 +361,49 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.73, -2.128], normal: [0, 0.2, -0.98], width: 0.25, height: 0.096 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('lancia', 'Lancia', {
+    door: [0.866, 0.55, 0.24],
+    lean: -0.09,
+    roof: [0, 1.146, -0.24],
+    slope: -0.024,
+    badge: [
+      { center: [0, 0.505, 2.456], normal: [0, 0.22, 0.975], width: 0.128, height: 0.13 },
+      { center: [0, 0.645, -2.108], normal: [0, 0.09, -0.996], width: 0.138, height: 0.14 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.745, 0.43] },
+  }),
+  car('dacia', 'Dacia', {
+    door: [0.864, 0.55, 0.0],
+    lean: -0.08,
+    roof: [0, 1.146, -0.6],
+    slope: 0,
+    badge: [
+      { center: [0, 0.547, 2.442], normal: [0, 0.14, 0.99], width: 0.29, height: 0.103 },
+      { center: [0, 0.706, -2.114], normal: [0, 0.33, -0.944], width: 0.2, height: 0.071 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.735, 0.43] },
+  }),
+  car('lotus', 'Lotus', {
+    door: [0.864, 0.55, 0.22],
+    lean: -0.09,
+    roof: [0, 1.146, -0.3],
+    slope: -0.03,
+    badge: [
+      { center: [0, 0.515, 2.36], normal: [0, 0.878, 0.478], width: 0.13, height: 0.13 },
+      { center: [0, 0.63, -2.204], normal: [0, 0.05, -0.999], width: 0.13, height: 0.13 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.67, 0.605] },
+  }),
+  car('byd', 'BYD', {
+    door: [0.864, 0.55, 0.35],
+    lean: -0.1,
+    roof: [0, 1.146, -0.24],
+    slope: -0.035,
+    badge: [
+      { center: [0, 0.462, 2.424], normal: [0, 0.86, 0.51], width: 0.26, height: 0.066 },
+      { center: [0, 0.772, -2.196], normal: [0, -0.32, -0.947], width: 0.32, height: 0.081 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
   }),
 ];
