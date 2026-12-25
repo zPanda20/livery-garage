@@ -37,8 +37,8 @@ const SPEC: ShellSpec = {
     [-0.46, 0.6, 1.108, 1.144],
     [-0.84, 0.585, 1.088, 1.132],
     [-1.2, 0.54, 1.026, 1.078],
-    [-1.56, 0.48, 0.95, 1.0],
-    [-1.92, 0.42, 0.874, 0.912],
+    [-1.56, 0.48, 0.945, 0.985],
+    [-1.92, 0.42, 0.858, 0.868],
   ],
   screen: { foot: [[0, 0.776, 0.68], [0.4, 0.77, 0.62], [0.72, 0.745, 0.42]], pillar: 0.24 },
   hidden: [0.4, -1.0],
@@ -87,7 +87,7 @@ const lamp = (b: Shell, view: typeof front | typeof rear, shape: Pt[], proud = 0
 /**
  * After the Cyberster and MG's own coupe of it, the Cyber GTS concept: teardrop lamps with a blade of light along the
  * top and two round ones below it. At the back a thin bar of light across the whole car that turns down at its ends
- * like a staple, and inside each end a thick arrow that points outwards.
+ * like a staple, and a thinner one inside each end.
  */
 export const mg = (detail: Detail) =>
   body(detail, (b) => {
@@ -102,10 +102,9 @@ export const mg = (detail: Detail) =>
     lamp(b, rear, [[0, 0.766], [0.6, 0.762], [0.6, 0.79], [0, 0.794]]);
     lamp(b, rear, [[0.6, 0.762], [0.928, 0.746], [0.93, 0.776], [0.6, 0.79]]);
     lamp(b, rear, stroke([0.917, 0.755], [0.905, 0.53], 0.028));
-    // The arrow: a thick shaft and a broad head with a notch.
-    lamp(b, rear, [[0.4, 0.655], [0.74, 0.625], [0.74, 0.675], [0.4, 0.688]]);
-    lamp(b, rear, [[0.64, 0.738], [0.725, 0.734], [0.872, 0.642], [0.76, 0.647]]);
-    lamp(b, rear, [[0.64, 0.545], [0.725, 0.542], [0.872, 0.642], [0.76, 0.647]]);
+    // Inside each end the same bracket again, thinner: the real car has an arrow here, which looked goofy to Luke.
+    lamp(b, rear, [[0.5, 0.704], [0.86, 0.692], [0.862, 0.714], [0.5, 0.726]]);
+    lamp(b, rear, stroke([0.85, 0.7], [0.842, 0.545], 0.022));
   });
 
 /** Its RallyX car's lights: two square lamps stacked at each corner with a thin line of light between them, and three square blocks up each side of the tail. */
