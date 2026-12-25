@@ -18,7 +18,7 @@ export interface Space {
   height: number;
 }
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'honda' | 'citroen' | 'maserati';
 export interface Class1Car {
   id: Class1Id;
   name: string;
@@ -235,5 +235,37 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.63, -2.122], normal: [0, 0.1, -0.995], width: 0.3, height: 0.075 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.578] },
+  }),
+  car('honda', 'Honda', {
+    door: [0.864, 0.55, 0.04],
+    lean: -0.08,
+    roof: [0, 1.149, -0.54],
+    slope: -0.003,
+    badge: [
+      { center: [0, 0.586, 2.43], normal: [0, 0.914, 0.405], width: 0.15, height: 0.125 },
+      { center: [0, 0.65, -2.194], normal: [0, 0.23, -0.973], width: 0.13, height: 0.108 },
+    ],
+    oil: { front: [0.72, 0.405], rear: [0.69, 0.6] }, // Between the lamp and the mouth, where the Prelude GT has its own.
+  }),
+  // The chevrons on the nose are part of the car: the bright lines of the grille run into them.
+  car('citroen', 'Citroën', {
+    door: [0.864, 0.55, 0.21],
+    lean: -0.09,
+    roof: [0, 1.131, -0.55],
+    slope: -0.01,
+    badge: [{ center: [0, 0.59, -2.112], normal: [0, 0, -1], width: 0.18, height: 0.165 }],
+    oil: { front: [0.765, 0.2], rear: [0.79, 0.5] },
+  }),
+  // In the grille stands a trident of its own. The badge is on the bonnet.
+  car('maserati', 'Maserati', {
+    door: [0.864, 0.55, 0.03],
+    lean: -0.08,
+    roof: [0, 1.146, -0.58],
+    slope: -0.019,
+    badge: [
+      { center: [0, 0.57, 2.404], normal: [0, 0.86, 0.51], width: 0.085, height: 0.13 },
+      { center: [0, 0.745, -2.174], normal: [0, 0.346, -0.938], width: 0.088, height: 0.135 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
   }),
 ];
