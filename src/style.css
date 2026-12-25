@@ -92,7 +92,7 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #export-button { width: calc(100% - 24px); }
 #examples, #team, #teams { display: flex; flex-wrap: wrap; gap: 6px; }
 #examples button, #team button, #teams button { font-size: 14px; }
-@media (max-width: 860px) {
+@media (max-width: 860px), (max-height: 600px) {
   body { display: block; height: auto; }
   #picture { flex: none; height: 56vh; min-height: 300px; }
   #modes:not(:has(:nth-child(6))) { flex-wrap: nowrap; } /* The Class 1 page has too many cars for one row. */

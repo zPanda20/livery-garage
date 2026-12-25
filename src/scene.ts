@@ -211,7 +211,7 @@ export function arrange(to: Mode, count: number, follow = 0, team?: number): voi
   const before = mode;
   [mode, shown, followed] = [to, count, Math.max(0, follow)];
   mark(undefined);
-  camera.aspect = stage.clientWidth / stage.clientHeight;
+  camera.aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
   if (mode !== 'tv') camera.fov = 32;
   settle(places(mode, count));
   if (mode === 'grid' && team) settle(bestRows(count, team));
@@ -413,8 +413,8 @@ function shoot(now: number): void {
   // Someone who prefers little motion gets still pictures.
   const { at, look, fov, up } = move.at(calm.matches ? 0.5 : (now - f.since) / 1000 / move.seconds);
   // The moves are made for a wide picture; a narrow one looks through a wider lens.
-  camera.aspect = stage.clientWidth / stage.clientHeight;
-  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov / 2)) * Math.min(1.9, Math.max(1, 1.5 / camera.aspect))));
+  camera.aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
+  camera.fov = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fov / 2)) * Math.min(2.4, Math.max(1, 1.5 / camera.aspect))));
   camera.up.set(...(up ?? [0, 1, 0]));
   camera.position.set(...at);
   if (!calm.matches) {
