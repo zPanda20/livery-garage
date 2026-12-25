@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW) and eight race teams for four of them. Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia, and Lotus and BYD. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW) and eight race teams for four of them. Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -29,6 +29,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/seriesPage.ts` | What the Class 1 and LMP900 pages do. `src/class1Page.ts` and `src/lmp900Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/` |
+| `src/cinema.ts` | The camera moves of the cinematic view, only numbers. `src/scene.ts` runs them (light, full screen, names), `src/scenery.ts` is what passes by on the track |
 | `src/car.ts` | What the engine needs to know about the GT3: painted materials, number plates, lamps |
 | `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
@@ -57,6 +58,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **After any change to a car, a badge, a number plate or a livery: `npm run pictures`, and commit `assets/pictures/`.** It only draws what changed. `npm run check` fails if a picture is out of date. After a change to `scripts/picture.ts` itself: `npm run pictures -- all`.
 - A new GT3 team has to be named in `studio()` in `src/pictures.ts`, or its liveries stand under "Other liveries".
 - On the Class 1 and LMP900 pages, **All together** shows car 1, 2 or 3 of each team or every car, in rows or on the track. A field of more than 26 cars (8 on a phone) gets its paintings at half size, to spare the graphics card.
+
+## The cinematic view
+
+- **▶ Cinematic** stands with the cameras on every page. It works for one car, for rows and for the track, where the cars drive and the road passes by. Luke asked for it: camera changes and sweeps that look cool.
+- To add a move, write a `Maker` in `src/cinema.ts` and put it in `ALONE`, `ROWS` or `TRACK`. The first round plays in that order, so put the best first. `npm run check` flies every move around every car and fails if a camera goes through one.
+- The sun moves with every shot (`light` in `src/scene.ts`), so that the cars are never seen from their dark side.
 
 ## The garage
 
@@ -99,6 +106,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Porsche has a factory team, Porsche Motorsport, after the 919 Hybrids of Le Mans 2015 (Luke's pictures): a white, a red and a black car, one look. The words Porsche Intelligent Performance lie over the car in giant letters, like a cloth from the front bumper to the tail, and the edges cut them off. The flanks stay plain, with the same words in three small lines behind the number plate, which stands at the front of the door.
 - Audi has a factory team, Audi Sport, after Luke's pictures of the S1 Hoonitron and of a Le Mans and a Formula 1 Audi: blocks of colour cut on one slant, rows of slanted bars where they meet, a red frame round the grille and the four rings on the door. Nose and tail tell the cars apart (grey and red, black and white, white and black). The number plate stands at the front of the door, to leave room for the rings.
 - Lancia and Dacia each have a body of their own (`lancia.ts`, `dacia.ts`), after Luke's sheets, in plain paint and not yet reviewed by Luke. Lancia: the Stratos's body (flat wedge, short cabin far forward with black pillars like a visor, louvres), with the front and back Luke circled on a brown 037-style car: four round lamps in a slim black band, and a black panel with round lamps under a wall of a spoiler. Dacia: the body of the red and black concept (creased bonnet, one long bow over the windows with a bright fork at the end), with the lights and grille of today's Dacias: a Y on its side, white bars beside the badge, and at the back a bar with a leg under it.
+- Lotus and BYD each have a body of their own (`lotus.ts`, `byd.ts`), after Luke's sheets, in plain paint and not yet reviewed by Luke. Lotus: the Emira he pointed at: a low beak over a wide mouth, slim lamps that lie along the wings with a vent beside each, a scoop high on the hip that leans back. **Its rear is the one Luke circled:** a black engine cover with three wide louvres. BYD: the Yangwang U9: a thick hook of light round each front corner (over the lamp, down, and back in), no grille above the mouth, open buttresses behind the windows, a black panel leaning across the foot of the door, one band of light from corner to corner with the badge in it, and a tall finned diffuser.
 - What makes a face work: a nose that leans back and comes to a point from above, swept corners, lights in pockets that go round the corner, and paint between the grille and the mouth. One tall flat grille looked blocky to Luke.
 - The bonnet has to stay above y 0.71 near x 0.63 over the front wheels (z 1.3 to 1.7), or the wheel well shows through. The oil space on the nose is at `[0.765, 0.2]` on every car but the Honda: keep y 0.14 to 0.26 clear there.
 - Judge a car beside a photo through a long lens (about 11 degrees). The page's normal view makes the nose look too big.

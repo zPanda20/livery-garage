@@ -123,12 +123,14 @@ const tails: Maker = (f, [x], side) => {
   };
 };
 const roofs: Maker = (f, [x, z], side) => {
-  const [a, b] = stretch(f.back - 3, f.front + 9, z, 34);
+  const [a, b] = stretch(f.back + 2.5, f.front + 9, z, 34);
+  // On the inner side of the car, so that there are cars on both sides.
+  const inward = Math.sign((f.left + f.right) / 2 - x) || side;
   return {
     seconds: 7,
     at(t) {
       const along = mix(b, a, soft(t));
-      return { at: [x + 1.45 * side, 2.5 + 0.5 * Math.sin(t * Math.PI), along], look: [x + mix(1.2, 0, t) * side, 0.3, along - 6], fov: 52 };
+      return { at: [x + 1.45 * inward, 2.5 + 0.5 * Math.sin(t * Math.PI), along], look: [x + mix(2.4, 1.2, t) * inward, 0.3, along - 6], fov: 52 };
     },
   };
 };

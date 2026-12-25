@@ -14,6 +14,8 @@ Every make with its badge and a side view of each car, then a card for each team
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
+**▶ Cinematic**, beside the cameras on every page, fills the screen and lets the camera sweep around the cars from shot to shot. On the track the cars drive. Move the mouse or tap for **Next shot** and **Close**; the right arrow key and Escape do the same.
+
 ## Paint a livery
 
 1. Download the template from the page, or take [assets/livery-template.png](assets/livery-template.png).
@@ -25,7 +27,7 @@ Leave out race numbers: the page adds them, in the red boxes. Where the PNG is t
 
 ## The Class 1 cars
 
-Twenty-seven cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Lancia and Dacia are the newest, first drafts in plain paint. The twelve before them are in plain paint, but for the Nissan, the Toyota, the Alfa Romeo, the Porsche, the Honda, the Dodge, the Aston Martin, the Maserati, the Citroën and the BMW. Those ten and each of the others have a factory team of three cars with their own liveries. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
+Twenty-nine cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Lancia and Dacia, and Lotus and BYD, are the newest, first drafts in plain paint. The twelve before them are in plain paint, but for the Nissan, the Toyota, the Alfa Romeo, the Porsche, the Honda, the Dodge, the Aston Martin, the Maserati, the Citroën and the BMW. Those ten and each of the others have a factory team of three cars with their own liveries. Volvo, Polestar and Lynk & Co share one body and differ in lights and badge, and so do Renault and Alpine, and MG and Wuling. Each car has its own template: download it from the car's page, paint over it, and drop the PNG on the page to see it. The page shows the PNG but doesn't keep it.
 
 Leave the red boxes clear for race numbers, and the green ones for the logos of tyre and oil partners. **Test livery** shows where they are on the car.
 
