@@ -9,18 +9,18 @@ const SPEC: ShellSpec = {
   corner: 0.7,
   lines: {
     crestX: [[1.93, 0.86], [1.62, 0.83], [1.04, 0.8], [0.7, 0.8], [-0.58, 0.82], [-0.95, 0.85], [-1.5, 0.86], [-1.93, 0.86]],
-    crestY: [[1.93, 0.728], [1.76, 0.798], [1.62, 0.822], [1.3, 0.824], [1.04, 0.782], [0.2, 0.742], [-0.58, 0.79], [-0.95, 0.872], [-1.2, 0.892], [-1.5, 0.888], [-1.93, 0.86]],
+    crestY: [[1.93, 0.738], [1.76, 0.814], [1.62, 0.842], [1.3, 0.84], [1.04, 0.786], [0.2, 0.742], [-0.58, 0.79], [-0.95, 0.872], [-1.2, 0.892], [-1.5, 0.888], [-1.93, 0.86]],
     innerX: [[1.93, 0.5], [1.62, 0.52], [1.3, 0.57], [1.04, 0.65], [0.8, 0.745], [0.4, 0.775], [-0.45, 0.768], [-0.95, 0.68], [-1.5, 0.56], [-1.93, 0.5]],
     innerY: [[1.93, 0.652], [1.62, 0.706], [1.3, 0.734], [1.04, 0.744], [0.75, 0.742], [0.2, 0.75], [-0.58, 0.798], [-1.0, 0.836], [-1.93, 0.862]],
     middleY: [[1.93, 0.664], [1.62, 0.718], [1.3, 0.752], [1.04, 0.766], [0.75, 0.768], [-1.0, 0.844], [-1.93, 0.872]],
   },
   door: { x: [[1.02, 0.875], [-0.58, 0.885]], y: [[1.02, 0.73], [0.2, 0.718], [-0.58, 0.754]], hem: 0.84 },
   nose: [
-    [[0, 0.075, 2.43], [0, 0.2, 2.462], [0, 0.38, 2.484], [0, 0.54, 2.43], [0, 0.6, 2.29]],
-    [[0.3, 0.075, 2.395], [0.3, 0.2, 2.425], [0.3, 0.38, 2.444], [0.3, 0.542, 2.386], [0.28, 0.604, 2.245]],
-    [[0.58, 0.075, 2.31], [0.58, 0.2, 2.335], [0.58, 0.38, 2.338], [0.56, 0.545, 2.275], [0.53, 0.622, 2.14]],
-    [[0.83, 0.075, 2.2], [0.83, 0.21, 2.21], [0.83, 0.41, 2.195], [0.815, 0.585, 2.115], [0.76, 0.672, 2.0]],
-    [[0.95, 0.075, 2.05], [0.95, 0.22, 2.05], [0.95, 0.42, 2.04], [0.94, 0.64, 1.995], [0.865, 0.705, 1.955]],
+    [[0, 0.075, 2.44], [0, 0.2, 2.468], [0, 0.38, 2.482], [0, 0.532, 2.442], [0, 0.606, 2.28]],
+    [[0.3, 0.075, 2.412], [0.3, 0.2, 2.438], [0.3, 0.38, 2.45], [0.3, 0.532, 2.406], [0.28, 0.61, 2.24]],
+    [[0.52, 0.075, 2.345], [0.52, 0.2, 2.368], [0.52, 0.38, 2.374], [0.515, 0.535, 2.318], [0.49, 0.622, 2.16]],
+    [[0.83, 0.075, 2.2], [0.83, 0.21, 2.212], [0.83, 0.41, 2.2], [0.82, 0.565, 2.135], [0.77, 0.684, 2.0]],
+    [[0.95, 0.075, 2.05], [0.95, 0.22, 2.05], [0.95, 0.42, 2.04], [0.94, 0.63, 2.0], [0.87, 0.712, 1.955]],
   ],
   // After the RS3: a thin lip, a hollow panel with the lights, and a bumper that stands out.
   tail: [
@@ -42,8 +42,16 @@ const SPEC: ShellSpec = {
   hidden: [0.75, -1.0],
 };
 
-/** Half of the grille's outline, bottom to top. */
-const GRILLE: Pt[] = [[0, 0.115], [0.47, 0.115], [0.592, 0.385], [0.53, 0.505], [0, 0.512]];
+/** Half of the single frame, bottom to top: widest near its top, a short slant to a flat upper edge, and sides that run in towards the splitter. */
+const GRILLE: Pt[] = [[0, 0.112], [0.4, 0.112], [0.505, 0.455], [0.435, 0.516], [0, 0.522]];
+/** The duct under each lamp: it leans outwards with the lamp. */
+const DUCT: Pt[] = [[0.66, 0.277], [0.8, 0.277], [0.932, 0.478], [0.742, 0.45]];
+/** Whether a point is at least `margin` inside a convex shape that goes round anticlockwise. The middle of the car is not an edge. */
+const inside = (shape: Pt[], margin: number) => ([x, y]: Pt) =>
+  shape.every(([x0, y0], i) => {
+    const [x1, y1] = shape[(i + 1) % shape.length];
+    return (x0 === 0 && x1 === 0) || ((x1 - x0) * (y - y0) - (y1 - y0) * (x - x0)) / Math.hypot(x1 - x0, y1 - y0) >= margin;
+  });
 
 export function audi(detail: Detail): Node[] {
   const b = new Shell(SPEC, detail);
@@ -56,10 +64,10 @@ export function audi(detail: Detail): Node[] {
   b.cut({ ...side, mat: 'Trim', shape: [[-0.49, 0.812], [-0.39, 1.072], [-0.52, 1.062], [-0.68, 0.832]], zone: inCabin });
   b.glass({ axis: 1, shape: [[0, -0.66], [0.48, -0.7], [0.36, -1.6], [0, -1.63]], zone: (p) => p[1] > 0.87 && p[0] < 0.56 });
 
-  /** Honeycomb: rows of zigzag lines, joined by short uprights, inside `inside`. */
-  const honeycomb = (view: typeof front | typeof rear, [x0, x1]: Pt, [y0, y1]: Pt, inside: (p: Pt) => boolean, depth: number, h: number) => {
-    const [w, t] = [h * 1.72, 0.0075];
-    const line = (p: Pt, q: Pt) => inside(p) && inside(q) && m.sticker({ ...view, on: ['Dark'], mat: 'Rim', depth, shape: stroke(p, q, t) });
+  /** Honeycomb: rows of zigzag lines, joined by short uprights, wherever one end is `within`. The edge of the opening cuts them off. */
+  const honeycomb = (view: typeof front | typeof rear, mat: 'Steel' | 'Rim', [x0, x1]: Pt, [y0, y1]: Pt, within: (p: Pt) => boolean, depth: number, h: number) => {
+    const [w, t] = [h * 1.72, 0.0065];
+    const line = (p: Pt, q: Pt) => (within(p) || within(q)) && m.sticker({ ...view, on: ['Dark'], mat, depth, shape: stroke(p, q, t) });
     for (let row = 0, y = y0; y < y1; row++, y += h * 3)
       for (let k = 0, x = x0; x < x1; k++, x += w) {
         const up = (k + row) % 2;
@@ -68,19 +76,24 @@ export function audi(detail: Detail): Node[] {
       }
   };
 
-  // The single frame, edged in black, with a duct at each side.
-  const grown = GRILLE.map(([x, y]): Pt => [x ? x + 0.013 : 0, y < 0.2 ? y - 0.012 : y > 0.45 ? y + 0.014 : y]);
-  b.cut({ ...front, mat: 'Trim', shape: grown });
-  b.cut({ ...front, on: ['Trim'], mat: 'Dark', depth: 0.05, shape: GRILLE });
-  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.67, 0.285], [0.88, 0.285], [0.925, 0.445], [0.7, 0.415], [0.645, 0.34]] });
+  // The single frame, with a thin bright edge all round.
+  b.cut({ ...front, mat: 'Steel', shape: [[0, 0.101], [0.408, 0.101], [0.518, 0.458], [0.44, 0.527], [0, 0.533]] });
+  b.cut({ ...front, on: ['Steel'], mat: 'Dark', depth: 0.045, shape: GRILLE });
+  // The R8's slot between the grille and the edge of the bonnet, in three parts.
+  b.cut({ ...front, mat: 'Dark', depth: 0.015, shape: [[0, 0.542], [0.135, 0.542], [0.13, 0.557], [0, 0.557]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.015, shape: [[0.15, 0.542], [0.415, 0.542], [0.375, 0.557], [0.145, 0.557]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: DUCT });
 
-  // Flat lamps that come to a point beside the grille. The light runs along the lower edge and up the outside.
-  b.cut({ ...front, mat: 'Dark', depth: 0.022, shape: [[0.55, 0.515], [0.7, 0.475], [0.9, 0.49], [0.945, 0.56], [0.94, 0.655], [0.8, 0.612], [0.6, 0.556]] });
-  const light = (shape: Pt[], proud = 0.014) => m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: near ? proud : 0.006, shape });
-  light([[0.575, 0.516], [0.7, 0.483], [0.7, 0.505], [0.59, 0.533]]);
-  light([[0.7, 0.483], [0.888, 0.497], [0.9, 0.522], [0.7, 0.505]]);
-  light([[0.888, 0.497], [0.938, 0.562], [0.932, 0.646], [0.908, 0.638], [0.9, 0.522]]);
-  if (near) for (const x of [0.72, 0.785, 0.85]) light([[x, 0.53], [x + 0.042, 0.534], [x + 0.046, 0.592 + (x - 0.72) * 0.3], [x + 0.008, 0.58 + (x - 0.72) * 0.3]], 0.008);
+  // The lamps: a sharp point beside the grille, a flat lower edge, and a top that climbs to a high square end over the wheel.
+  b.cut({ ...front, mat: 'Dark', depth: 0.02, shape: [[0.535, 0.549], [0.615, 0.497], [0.935, 0.527], [0.945, 0.665], [0.9, 0.662]] });
+  const light = (shape: Pt[]) => m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: near ? 0.013 : 0.006, shape });
+  // One bright line round it, thick below, and at the outside two strokes that lean the same way.
+  light([[0.547, 0.548], [0.618, 0.502], [0.622, 0.522], [0.573, 0.553]]);
+  light([[0.618, 0.502], [0.93, 0.531], [0.931, 0.55], [0.622, 0.522]]);
+  if (near) light([[0.547, 0.548], [0.573, 0.553], [0.81, 0.624], [0.81, 0.633]]);
+  light([[0.772, 0.53], [0.8, 0.533], [0.838, 0.64], [0.81, 0.632]]);
+  light([[0.885, 0.542], [0.93, 0.546], [0.94, 0.66], [0.905, 0.658]]);
+  light([[0.81, 0.615], [0.935, 0.637], [0.94, 0.66], [0.9, 0.658], [0.81, 0.632]]);
 
   // The tail: wedge-shaped lights with three teeth, then a band of honeycomb across the bumper.
   b.cut({ ...rear, mat: 'Dark', depth: 0.018, shape: [[0.36, 0.735], [0.58, 0.668], [0.946, 0.662], [0.936, 0.785], [0.58, 0.796]] });
@@ -91,16 +104,20 @@ export function audi(detail: Detail): Node[] {
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0, 0.36], [0.86, 0.36], [0.8, 0.43], [0, 0.43]] });
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.85, 0.13], [0.85, 0.34], [0.55, 0.34]] });
 
-  b.vent([[0.14, 1.6], [0.44, 1.68], [0.56, 1.14], [0.15, 1.22]], 2);
+  // The bonnet: one wide opening across the middle, and a small hooked one beside it on each side.
+  b.vent([[0, 1.5], [0.36, 1.46], [0.4, 1.1], [0, 1.14]], 2);
+  if (near) m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: [[0.43, 1.74], [0.53, 1.58], [0.55, 1.44], [0.45, 1.56]], zone: (p) => p[1] > 0.6 });
 
   // The blade behind the door, and the opening it feeds.
   b.cut({ ...side, mat: 'Trim', shape: [[-0.3, 0.74], [-0.42, 0.4], [-0.73, 0.4], [-0.73, 0.765], [-0.5, 0.75]], zone: low });
   b.cut({ ...side, on: ['Trim'], mat: 'Dark', depth: 0.06, shape: [[-0.56, 0.71], [-0.62, 0.43], [-0.725, 0.43], [-0.725, 0.73]], zone: (p) => low(p) && p[1] > 0.4 });
 
   if (near) {
-    const within = ([x, y]: Pt) => y > 0.125 && y < 0.5 && x >= 0 && x < (y < 0.385 ? 0.47 + ((y - 0.115) / 0.27) * 0.122 : 0.592 - ((y - 0.385) / 0.12) * 0.062) - 0.012;
-    honeycomb(front, [0, 0.6], [0.13, 0.5], within, 0.035, 0.0227);
-    honeycomb(rear, [0, 0.9], [0.456, 0.53], ([x, y]) => y < 0.538 && x < 0.75, 0.02, 0.02);
+    honeycomb(front, 'Steel', [0, 0.6], [0.118, 0.52], inside(GRILLE, 0.014), 0.03, 0.0288);
+    honeycomb(front, 'Steel', [0.64, 0.94], [0.262, 0.48], inside(DUCT, 0.012), 0.03, 0.024);
+    // Slats over the front wheels.
+    for (const z of [1.62, 1.52, 1.42]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: [[0.74, z], [0.88, z + 0.02], [0.88, z - 0.035], [0.74, z - 0.055]], zone: (p) => p[1] > 0.77 });
+    honeycomb(rear, 'Rim', [0, 0.9], [0.456, 0.53], ([x, y]) => y < 0.538 && x < 0.72, 0.02, 0.02);
     // One wide oval pipe in each corner of the diffuser.
     const pipe = (r: number, z: number): P[] => Array.from({ length: 8 }, (_, k): P => [0.6 + r * 1.75 * Math.cos(((k + 0.5) * Math.PI) / 4), 0.402 + r * Math.sin(((k + 0.5) * Math.PI) / 4), z]);
     const [outer, inner, root] = [pipe(0.052, -2.215), pipe(0.041, -2.215), pipe(0.052, -2.09)];
