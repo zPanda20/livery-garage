@@ -1,5 +1,5 @@
 import type { Detail, Node, P, Pt } from '../mesh';
-import { front, rear, side, stroke } from './views';
+import { front, side, stroke } from './views';
 import { assemble } from './chassis';
 import { disc, joined, pipe } from './details';
 import { fittings } from './fittings';
@@ -27,13 +27,14 @@ const SPEC: ShellSpec = {
     [[0.82, 0.075, 2.2], [0.82, 0.24, 2.21], [0.82, 0.42, 2.185], [0.8, 0.595, 2.09], [0.75, 0.68, 1.99]],
     [[0.95, 0.075, 2.05], [0.95, 0.22, 2.05], [0.95, 0.42, 2.035], [0.94, 0.64, 1.985], [0.865, 0.712, 1.95]],
   ],
-  // The bumper bulges, the lights lie in a hollow above it, and the ducktail kicks up over them.
+  // Deep in section: a bumper that stands out like a shelf, the lights far in under a wide ducktail that hangs over them, and
+  // corners that go in behind the arches, so that the arches stand free of the body.
   tail: [
-    [[0, 0.36, -2.12], [0, 0.52, -2.19], [0, 0.64, -2.13], [0, 0.8, -2.055], [0, 0.965, -2.215]],
-    [[0.32, 0.36, -2.115], [0.32, 0.52, -2.18], [0.32, 0.64, -2.115], [0.32, 0.8, -2.04], [0.32, 0.955, -2.2]],
-    [[0.58, 0.36, -2.09], [0.58, 0.52, -2.15], [0.58, 0.63, -2.08], [0.58, 0.79, -2.0], [0.56, 0.925, -2.15]],
-    [[0.84, 0.14, -2.05], [0.84, 0.5, -2.1], [0.84, 0.62, -2.03], [0.82, 0.77, -1.96], [0.76, 0.874, -2.04]],
-    [[0.95, 0.13, -1.98], [0.95, 0.47, -2.0], [0.95, 0.61, -1.975], [0.925, 0.76, -1.945], [0.85, 0.838, -1.96]],
+    [[0, 0.36, -2.06], [0, 0.47, -2.216], [0, 0.63, -2.07], [0, 0.8, -1.985], [0, 0.94, -2.06]],
+    [[0.34, 0.36, -2.055], [0.34, 0.47, -2.205], [0.34, 0.63, -2.055], [0.34, 0.8, -1.97], [0.34, 0.933, -2.045]],
+    [[0.6, 0.36, -2.02], [0.6, 0.47, -2.155], [0.6, 0.628, -1.99], [0.6, 0.79, -1.91], [0.58, 0.908, -1.995]],
+    [[0.8, 0.14, -1.98], [0.8, 0.465, -2.07], [0.8, 0.62, -1.9], [0.8, 0.775, -1.845], [0.75, 0.87, -1.955]],
+    [[0.9, 0.13, -1.95], [0.9, 0.455, -1.98], [0.9, 0.61, -1.82], [0.9, 0.755, -1.8], [0.85, 0.838, -1.945]],
   ],
   roof: [
     [-0.12, 0.575, 1.078, 1.112],
@@ -50,6 +51,8 @@ const SPEC: ShellSpec = {
 export function toyota(detail: Detail): Node[] {
   const b = new Shell(SPEC, detail);
   const { m, near } = b;
+  // The corners of the tail go in behind the arches: close the gap over them, seen from the rear.
+  m.tri('Paint', [0.9, 0.755, -1.8], [0.9644, 0.782, -1.93], [0.85, 0.838, -1.945], { dir: [0, 0, -1] });
   // The double bubble: a valley down the middle of the roof and the rear window.
   const valley = (p: P): P => (p[0] < 1e-6 && p[1] > 0.95 && p[2] < -0.3 && p[2] > -1.6 ? [0, p[1] - 0.026, p[2]] : p);
   m.tris = m.tris.map(({ mat, p }) => ({ mat, p: p.map(valley) as [P, P, P] }));
@@ -77,19 +80,19 @@ export function toyota(detail: Detail): Node[] {
   for (const [x, y] of near ? [[0.62, 0.494], [0.7, 0.51], [0.78, 0.528]] : [[0.7, 0.51]]) lens(x, y);
   if (near) for (const [x, y] of [[0.73, 0.572], [0.81, 0.59]]) light([[x, y], [x + 0.05, y + 0.008], [x + 0.052, y + 0.034], [x + 0.008, y + 0.024]], 0.016);
 
-  // The tail lights: long wedges that point inwards, in a hollow each, with a bright line round a dark heart.
-  b.cut({ ...rear, mat: 'Dark', depth: 0.04, shape: [[0.33, 0.688], [0.42, 0.652], [0.82, 0.645], [0.937, 0.685], [0.93, 0.752], [0.74, 0.772], [0.45, 0.735]] });
-  const wedge = (e: number): Pt[] => [[0.385 + e * 3.2, 0.69], [0.45 + e * 1.5, 0.667 + e], [0.815 - e, 0.66 + e], [0.92 - e * 1.4, 0.697 + e * 0.4], [0.915 - e * 1.4, 0.74 - e * 0.5], [0.74, 0.757 - e], [0.47 + e, 0.723 - e]];
-  const red = (shape: Pt[], proud = 0.03) => m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: near ? proud : 0.008, shape });
-  red(wedge(0));
+  // The tail lights: long wedges that point inwards, deep in the hollow under the ducktail, with a bright line round a dark heart.
+  const hollow = { axis: 2 as const, from: -1 as const, zone: (p: P) => p[2] < -1.76 };
+  b.cut({ ...hollow, mat: 'Dark', depth: 0.05, shape: [[0.3, 0.7], [0.4, 0.655], [0.8, 0.64], [0.89, 0.65], [0.89, 0.735], [0.74, 0.76], [0.45, 0.745]] });
+  const wedge = (e: number): Pt[] => [[0.35 + e * 3.2, 0.701], [0.42 + e * 1.5, 0.672 + e], [0.8 - e, 0.654 + e], [0.872 - e * 1.2, 0.665 + e * 0.8], [0.872 - e * 1.2, 0.727 - e * 0.7], [0.74, 0.746 - e], [0.46 + e, 0.732 - e]];
+  m.sticker({ ...hollow, on: ['Dark'], mat: 'Taillight', depth: near ? 0.035 : 0.008, shape: wedge(0) });
   if (near) {
-    m.sticker({ ...rear, on: ['Taillight'], mat: 'Dark', depth: 0.003, shape: wedge(0.019) });
-    m.sticker({ ...rear, on: ['Taillight'], mat: 'Taillight', depth: 0.008, shape: [[0.55, 0.704], [0.8, 0.704], [0.86, 0.712], [0.8, 0.722], [0.55, 0.716]] });
+    m.sticker({ ...hollow, on: ['Taillight'], mat: 'Dark', depth: 0.003, shape: wedge(0.019) });
+    m.sticker({ ...hollow, on: ['Taillight'], mat: 'Taillight', depth: 0.008, shape: [[0.55, 0.696], [0.79, 0.687], [0.83, 0.695], [0.79, 0.706], [0.55, 0.712]] });
   }
-  // A black panel across the bumper that opens downwards, and the corners cut away.
-  b.cut({ ...rear, mat: 'Trim', wall: 'Dark', depth: 0.05, shape: [[0, 0.36], [0.56, 0.36], [0.47, 0.47], [0, 0.47]] });
-  b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.835, 0.13], [0.835, 0.34], [0.55, 0.34]] });
-  b.cut({ ...rear, mat: 'Dark', depth: 0.05, shape: [[0.835, 0.36], [0.91, 0.36], [0.935, 0.55], [0.9, 0.585]] });
+  // A wide black opening under the bumper, and the corners cut away.
+  b.cut({ ...hollow, mat: 'Trim', wall: 'Dark', depth: 0.09, shape: [[0, 0.36], [0.6, 0.36], [0.54, 0.442], [0, 0.442]] });
+  b.cut({ ...hollow, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.79, 0.13], [0.79, 0.34], [0.55, 0.34]] });
+  b.cut({ ...hollow, mat: 'Dark', depth: 0.05, shape: [[0.825, 0.34], [0.885, 0.34], [0.895, 0.52], [0.86, 0.5]] });
 
   // Two long triangular vents that point forward, as on the GT500 car.
   b.vent([[0.36, 1.5], [0.42, 1.52], [0.58, 0.78], [0.18, 0.88]], 2);
@@ -98,13 +101,29 @@ export function toyota(detail: Detail): Node[] {
     // Bars in the mouths, and the ledge below the badge.
     for (const y of [0.18, 0.27]) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.05, shape: [[0, y], [0.7, y], [0.7, y + 0.013], [0, y + 0.013]] });
     m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.05, shape: stroke([0.13, 0.09], [0.11, 0.36], 0.013) });
-    // The ducktail's own blade.
-    for (const [p, q] of [[[0, 0.965, -2.21], [0.32, 0.955, -2.195]], [[0.32, 0.955, -2.195], [0.56, 0.925, -2.145]], [[0.56, 0.925, -2.145], [0.76, 0.874, -2.035]]] as [P, P][])
-      m.hexa('Paint2', [[p[0], p[1] - 0.012, p[2] + 0.12], [p[0], p[1] - 0.006, p[2] + 0.12], [p[0], p[1] + 0.03, p[2] - 0.008], [p[0], p[1] + 0.006, p[2] - 0.008], [q[0], q[1] - 0.012, q[2] + 0.12], [q[0], q[1] - 0.006, q[2] + 0.12], [q[0], q[1] + 0.03, q[2] - 0.008], [q[0], q[1] + 0.006, q[2] - 0.008]]);
-    // The boot's edge, and the rain light.
-    for (const [p, q] of [[[0.44, 0.65], [0.38, 0.555]], [[0.38, 0.555], [0, 0.555]]] as [Pt, Pt][]) m.sticker({ ...rear, on: ['Paint'], mat: 'Dark', depth: 0.003, shape: stroke(p, q, 0.009) });
-    m.sticker({ ...rear, on: ['Trim'], mat: 'Taillight', depth: 0.006, shape: [[0, 0.385], [0.05, 0.385], [0.05, 0.412], [0, 0.412]] });
-    for (const x of [0.3, 0.41]) pipe(b, disc([x, 0.415], 0.044, 8), -2.17);
+    // The ducktail: a blade of its own that stands far out over the lights, black underneath.
+    const blade: [root: P, tip: P][] = [
+      [[0, 0.93, -2.0], [0, 0.985, -2.218]],
+      [[0.34, 0.923, -1.985], [0.34, 0.978, -2.205]],
+      [[0.6, 0.897, -1.94], [0.6, 0.95, -2.155]],
+      [[0.78, 0.858, -1.9], [0.8, 0.905, -2.07]],
+      [[0.87, 0.832, -1.86], [0.9, 0.868, -1.975]],
+    ];
+    const up = ([x, y, z]: P, by: number): P => [x, y + by, z];
+    for (let i = 1; i < blade.length; i++) {
+      const [[r0, t0], [r1, t1]] = [blade[i - 1], blade[i]];
+      m.face('Paint', [up(r0, 0.012), up(r1, 0.012), up(t1, 0.012), up(t0, 0.012)], { dir: [0, 1, 0] });
+      m.face('Trim', [r0, r1, up(t1, -0.012), up(t0, -0.012)], { dir: [0, -1, 0] });
+      m.face('Paint', [up(t0, 0.012), up(t1, 0.012), up(t1, -0.012), up(t0, -0.012)], { dir: [0, 0, -1] });
+    }
+    const [root, tip] = blade[blade.length - 1];
+    m.face('Paint', [root, up(root, 0.012), up(tip, 0.012), up(tip, -0.012)], { dir: [1, 0, 0] });
+    // The boot lid's plate, sunk into the body between the lights and down to the bumper.
+    m.inlay({ ...hollow, mat: 'Paint', wall: 'Trim', depth: 0.05, shape: [[0, 0.488], [0.46, 0.488], [0.42, 0.606], [0, 0.61]] });
+    m.sticker({ ...hollow, on: ['Trim'], mat: 'Taillight', depth: 0.03, shape: [[0, 0.38], [0.05, 0.38], [0.05, 0.405], [0, 0.405]] });
+    for (const x of [0.32, 0.43]) pipe(b, disc([x, 0.402], 0.038, 8), -2.16, 0.16);
+    // A black fin at the end of each arch.
+    m.plate('Trim', [[0.955, 0.1, -1.9], [0.955, 0.42, -1.9], [0.955, 0.4, -2.12], [0.955, 0.1, -2.15]], [0.014, 0, 0]);
     // The deep hollow that runs up the back of the door into the haunch, the Supra's own line.
     const low = (p: P) => p[1] < 0.8;
     m.inlay({ ...side, mat: 'Dark', depth: 0.05, shape: [[-0.42, 0.37], [-0.725, 0.37], [-0.725, 0.72], [-0.655, 0.72], [-0.58, 0.56]], zone: low });
