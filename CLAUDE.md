@@ -92,6 +92,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Over a wheel, keep `crestY` at least 5 cm above the arch (0.675 front, 0.724 rear) and `wingX` above 0.63, or the wheel well shows through.
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
+- Acura: `acura.ts`, a first draft in plain paint. There never was an Acura LMP900: it is the ARX-01 of 2007 moved back to about 2002. **What makes it an Acura:** the pointed nose with a dark shield for the badge, the wide mouth with upright fins, black ducts beside the nose, lamps in wedges that taper outwards, mirrors on the front wings and upright red lamps near the middle of the tail. What makes it LMP900: round, wide wings, one hoop, a low intake beside it.
 - `src/seriesPage.ts` is the page for both classes.
 - Partner logos, factory teams and which cars run in which colours are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.

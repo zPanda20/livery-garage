@@ -34,8 +34,8 @@ export function acura(detail: Detail): Node[] {
   const { m, near } = b;
   const nose = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 };
   // The mouth is highest in the middle, under the point of the nose, and has upright fins in it.
-  b.cut({ ...nose, mat: 'Dark', depth: 0.07, shape: [[0, 0.08], [0.47, 0.08], [0.42, 0.13], [0.2, 0.15], [0.12, 0.195], [0, 0.2]] });
-  if (near) for (const x of [0.075, 0.2]) m.plate('Paint', [[x, 0.08, 2.235], [x, 0.08, 2.17], [x, 0.18 - x * 0.15, 2.17], [x, 0.18 - x * 0.15, 2.215]], [0.014, 0, 0]);
+  b.cut({ ...nose, mat: 'Dark', depth: 0.07, shape: [[0, 0.08], [0.64, 0.08], [0.56, 0.14], [0.22, 0.155], [0.12, 0.205], [0, 0.21]] });
+  if (near) for (const [x, top] of [[0.08, 0.205], [0.2, 0.165], [0.36, 0.15]]) m.plate('Paint', [[x, 0.08, 2.232 - x * 0.09], [x, 0.08, 2.17 - x * 0.09], [x, top, 2.17 - x * 0.09], [x, top, 2.225 - x * 0.09]], [0.014, 0, 0]);
   // Lamps: a clear wedge, wide at the top and narrow at the outer bottom corner, with two round ones side by side.
   b.cut({ ...nose, mat: 'Dark', depth: 0.03, shape: [[0.85, 0.27], [0.935, 0.27], [0.96, 0.36], [0.955, 0.54], [0.9, 0.565], [0.68, 0.555], [0.655, 0.52], [0.72, 0.4]] });
   for (const [x, y, r] of [[0.89, 0.465, 0.056], [0.77, 0.475, 0.05]]) {
@@ -43,8 +43,10 @@ export function acura(detail: Detail): Node[] {
     m.sticker({ ...nose, on: ['Dark'], mat: 'Headlight', depth: 0.016, shape: disc(x, y, r * 0.74, near ? 10 : 6) });
   }
   if (near) m.sticker({ ...nose, on: ['Dark'], mat: 'Steel', depth: 0.008, shape: [[0.86, 0.3], [0.92, 0.3], [0.93, 0.36], [0.82, 0.36]] });
+  // A slim dark shield on the point of the nose carries the badge, so that it shows on any paint.
+  m.sticker({ axis: 1, mat: 'Trim', depth: 0.004, shape: [[0, 2.17], [0.035, 2.15], [0.062, 2.02], [0.066, 1.88], [0.04, 1.8], [0, 1.78]], zone: (p) => p[2] > 1.7 && p[0] < 0.25 && p[1] > 0.3 });
   // Two small dive planes on each corner, and a slot beside the nose.
-  if (near) for (const [y, d] of [[0.2, 0], [0.33, -0.09]]) m.plate('Trim', [[0.93, y, 2.05 + d], [1.0, y + 0.01, 2.02 + d], [1.0, y + 0.075, 1.8 + d], [0.96, y + 0.075, 1.8 + d]], [0, 0.012, 0]);
+  if (near) for (const [y, d] of [[0.2, 0], [0.33, -0.09]]) m.plate('Trim', [[0.93, y, 2.05 + d], [0.992, y + 0.01, 2.02 + d], [0.992, y + 0.075, 1.8 + d], [0.96, y + 0.075, 1.8 + d]], [0, 0.012, 0]);
   b.cut({ axis: 1, mat: 'Dark', depth: 0.03, shape: [[0.33, 1.78], [0.47, 1.83], [0.49, 1.76], [0.36, 1.7]], zone: (p) => p[1] < 0.4 && p[1] > 0.15 });
   b.louvres([0.67, 0.93], [1.64, 1.08], 9);
   b.louvres([0.69, 0.92], [-1.16, -1.5], 4);
@@ -79,7 +81,7 @@ export function acura(detail: Detail): Node[] {
     { z: -0.3, x: x * 0.95, foot: 0.27, shoulder: 0.13, base: 0.61, top: 0.95 },
     { z: -0.65, x: x * 0.75, foot: 0.33, shoulder: 0.17, base: 0.6, top: 0.89 },
     { z: -1.1, x: x * 0.4, foot: 0.33, shoulder: 0.15, base: 0.58, top: 0.79 },
-    { z: -1.95, x: 0, foot: 0.16, shoulder: 0.07, base: 0.49, top: 0.55 },
+    { z: -1.95, x: 0, foot: 0.16, shoulder: 0.07, base: 0.45, top: 0.52 },
   ]);
   hump(whole, detail, [
     { z: 0.0, x: 0.17, foot: 0.13, shoulder: 0.085, base: 0.65, top: 0.955 },
@@ -93,7 +95,7 @@ export function acura(detail: Detail): Node[] {
     screen(whole, [at(0.39, 0.4), at(0.39, 0.56), at(0.3, 0.7), at(0, 0.73), at(-0.3, 0.7), at(-0.39, 0.56), at(-0.39, 0.4)], 0.06);
     // The mirrors stand on the wings.
     mirrors(whole, [0.74, 0.88, 0.86], [0.7, 0.67, 0.86]);
-    pipes(whole, detail, [[0.42, 0.46, -2.2], [-0.42, 0.46, -2.2]], 0.036);
+    pipes(whole, detail, [[0.41, 0.385, -2.25], [-0.41, 0.385, -2.25]], 0.04);
   }
   return assemble(whole, detail, 'silver');
 }
