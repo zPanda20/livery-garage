@@ -68,24 +68,26 @@ export function nissan(detail: Detail): Node[] {
   // Two slanted blades in the body's second colour at each end of the radiator, from the white car.
   for (const x of near ? [0.43, 0.5] : [0.47]) m.sticker({ ...on, mat: 'Paint2', depth: near ? 0.068 : 0.006, shape: [[x + 0.02, 0.1], [x + 0.055, 0.1], [x + 0.03, waist - 0.01], [x - 0.005, waist - 0.01]] });
 
-  // The lamps lie on top: a long blade from a point beside the grille, back over the edge of the nose and far up the bonnet.
-  const above = { axis: 1 as const, zone: (p: P) => p[1] > 0.58 && p[2] > 1.5 };
-  b.cut({ ...above, mat: 'Dark', depth: 0.014, shape: [[0.455, 2.31], [0.74, 2.185], [0.87, 2.065], [0.918, 1.97], [0.905, 1.78], [0.865, 1.56], [0.775, 1.73], [0.6, 2.04]] });
-  const lit = (shape: Pt[], proud = 0.012) => m.sticker({ ...above, on: ['Dark'], mat: 'Headlight', depth: near ? proud : 0.004, shape });
-  // A line of light along the front edge, one far up along the bonnet, and three lenses in a row between them.
-  lit([[0.485, 2.288], [0.735, 2.176], [0.727, 2.142], [0.53, 2.215]]);
-  lit([[0.735, 2.176], [0.86, 2.058], [0.838, 2.034], [0.727, 2.142]]);
-  lit([[0.86, 2.058], [0.905, 1.968], [0.88, 1.962], [0.838, 2.034]]);
-  lit([[0.53, 2.215], [0.555, 2.205], [0.868, 1.61], [0.86, 1.58], [0.778, 1.733], [0.605, 2.045]]);
-  for (const [z, long] of near ? [[2.06, 0.095], [1.94, 0.095], [1.82, 0.08]] : []) {
-    const inner = (at: number) => 0.548 + (2.3 - at) * 0.525;
-    const outer = (at: number) => (at > 1.97 ? 0.868 - (at - 1.97) * 0.62 : 0.868);
-    lit([[inner(z), z], [outer(z - 0.03), z - 0.03], [outer(z - long - 0.02), z - long - 0.02], [inner(z - long), z - long]], 0.009);
-  }
-  // Under its edge a small dark lamp with a line of light along its foot, and right below that a tall black duct down the corner.
-  b.cut({ ...front, mat: 'Dark', depth: 0.03, shape: [[0.63, 0.572], [0.72, 0.525], [0.9, 0.525], [0.945, 0.56], [0.945, 0.64], [0.8, 0.632]] });
-  m.sticker({ ...on, mat: 'Headlight', depth: near ? 0.024 : 0.006, shape: [[0.65, 0.573], [0.725, 0.535], [0.89, 0.535], [0.885, 0.551], [0.73, 0.551]] });
-  if (near) m.sticker({ ...on, mat: 'Headlight', depth: 0.022, shape: [[0.79, 0.575], [0.83, 0.575], [0.835, 0.608], [0.795, 0.605]] });
+  // The lamps lie on top, shaped like a tick: a sharp blade far up the bonnet, and a thin spike that runs in along the front
+  // edge of the nose towards the grille.
+  const above = { axis: 1 as const, zone: (p: P) => p[1] > 0.58 && p[2] > 1.45 };
+  joined(b, { ...above, mat: 'Dark', depth: 0.014 }, [[[0.43, 2.363], [0.74, 2.167], [0.74, 2.085]], [[0.74, 2.167], [0.8, 2.121], [0.9, 2.026], [0.918, 1.955], [0.874, 1.5], [0.74, 2.085]]], 0, [0.74]);
+  const lit = (shape: Pt[], proud = 0.014) => m.sticker({ ...above, on: ['Dark'], mat: 'Headlight', depth: near ? proud : 0.004, shape });
+  // The spike and the front edge are one line of light, which goes on round the corner.
+  lit([[0.45, 2.35], [0.74, 2.16], [0.74, 2.118]], 0.018);
+  lit([[0.74, 2.16], [0.8, 2.114], [0.788, 2.074], [0.74, 2.118]], 0.018);
+  lit([[0.8, 2.114], [0.893, 2.024], [0.872, 1.994], [0.788, 2.074]], 0.018);
+  // Behind it long shards of light, each cut off at a slant, down to the point of the blade.
+  if (near) {
+    lit([[0.758, 2.065], [0.775, 2.056], [0.884, 1.58], [0.8735, 1.535]]);
+    lit([[0.8, 2.03], [0.868, 1.967], [0.888, 1.925], [0.826, 1.93]]);
+    lit([[0.833, 1.9], [0.89, 1.893], [0.888, 1.81], [0.853, 1.812]]);
+    lit([[0.86, 1.782], [0.887, 1.78], [0.885, 1.69], [0.88, 1.69]]);
+  } else lit([[0.79, 2.03], [0.878, 1.95], [0.884, 1.75], [0.874, 1.58]]);
+  // Under the corner a small dark lamp with a line of light along its foot, and right below that a tall black duct.
+  b.cut({ ...front, mat: 'Dark', depth: 0.03, shape: [[0.67, 0.585], [0.79, 0.525], [0.9, 0.525], [0.945, 0.56], [0.945, 0.64], [0.8, 0.62]] });
+  m.sticker({ ...on, mat: 'Headlight', depth: near ? 0.024 : 0.006, shape: [[0.69, 0.583], [0.793, 0.533], [0.895, 0.533], [0.888, 0.547], [0.797, 0.547]] });
+  if (near) m.sticker({ ...on, mat: 'Headlight', depth: 0.022, shape: [[0.82, 0.57], [0.862, 0.57], [0.866, 0.602], [0.824, 0.6]] });
   b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0.785, 0.28], [0.9, 0.28], [0.915, 0.512], [0.79, 0.512]] });
 
   // The tail: two round lights on each side in a black panel that narrows towards the badge.
