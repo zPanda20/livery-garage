@@ -27,7 +27,7 @@ const LIST: GameList = {
 };
 
 /** Two colours to start with, after the pictures the cars were drawn from. */
-const COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'] };
+const COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'] };
 
 type Look = 'factory' | 'colours' | 'test' | 'painting';
 let look: Look = 'factory';
