@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley). Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, and of Kia. Then the first LMP900 cars (Audi, Panoz, Bentley, Cadillac) and eight race teams for them. Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -84,7 +84,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The LMP900 cars
 
-- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003) and Cadillac LMP-02 (2002), first drafts in plain paint. **Decided (Luke):** ten makes in all. Still to come: BMW, Porsche, an Acura modified to run as an LMP900, Nissan R391, Toyota GT-One and Chrysler LMP.
+- Le Mans prototypes of about 1999 to 2003, on a page of their own (`lmp900.html`). Built: Audi R8, Panoz LMP-1 Roadster-S, Bentley Speed 8 (2003) and Cadillac LMP-02 (2002), first drafts. **Decided (Luke):** ten makes in all. Still to come: BMW, Porsche, an Acura modified to run as an LMP900, Nissan R391, Toyota GT-One and Chrysler LMP.
 - **Decided (Luke):** the same size, wheels and floor for all, like Class 1; close to the real cars but clearly LMP900. 4.65 m long, 2 m wide, 2.74 m between the axles (`scripts/car/lmp900/chassis.ts`).
 - They share one livery box, the size of the Class 1 cars' (`LMP900_BOX`), but each car has its own template. Once Luke has painted a livery for a car, don't change that car's shape in passing.
 - A new make: a file in `scripts/car/lmp900/`, a line in its `index.ts`, an entry in `src/lmp900.ts`, colours in `src/lmp900Page.ts` and a badge in `assets/lmp900/badges/`. Copy `audi.ts` for an open car, `panoz.ts` for one with the engine in front, `bentley.ts` for a closed one.
@@ -94,7 +94,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
 - Cadillac: the 2002 car. Its marks are two big lamps one above the other, a fin of an intake on each haunch, red blades of light down to a low square tail, and a dark band down the bonnet (`Paint2`, so only a livery shows it). The driver sits on the right.
 - `src/seriesPage.ts` is the page for both classes.
-- Partner logos, factory teams and which cars run in which colours are not decided for these cars.
+- **Race teams** come from Luke's PDF "LMP900 liveries": one page per team, with its car, how many cars it runs, pictures of model robots for the colours, and its sponsors. Two teams share each of the first four cars: Hornet Sports (3) and Blackwing (2) on the Cadillac, KLM Jumbo (2) and Street Breed (3) on the Audi, ICI Paris XL (3) and Gulfstream (2) on the Panoz, Talon (3) and Starbucks (2) on the Bentley. Only Hornet Sports is a name of Luke's: the others are working names. The other makes have no page yet, so they stay in plain paint.
+- Their look: armour in blocks with thin panel lines. Each team has one motif: stripes and a skull, a thin bar beside a thick blade (Luke's sketch), feathers and two slashes, three claws, a four-pointed star, a green visor with light from below, a blue blade, splinters and hooks.
+- A team is every livery in `src/lmp900.ts` with the same name, car 1 first (`team(id, name, cars)`), in `liveries/lmp900/<id>-<car>.webp` (quality 92). Addresses: `lmp900.html#cadillac/2`, `#cadillac/team`, and for the second team `#cadillac/team-2/2`, `#cadillac/team-2/team`.
+- The number plate stands behind the front wheel, so that the door has room for the main sponsor.
+- The tail under the wing takes its paint from the same part of TOP as the wing, so a name on the wing shows there again.
+- Partner logos (tyre, oil) are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
 
 ## The GT3

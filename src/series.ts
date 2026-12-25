@@ -8,7 +8,7 @@ export interface SeriesCar<Id extends string = string> {
   spec: CarSpec & { layout: LiveryLayout };
   badge: NonNullable<GameCar['badge']>['spots'];
   spaces: Space[];
-  /** The factory team's liveries: car 1, car 2 and car 3, each a file in the class's folder in `liveries/`. A car with none shows in plain paint. */
+  /** The liveries of the teams that run the car, team by team and car 1 first, each a file in the class's folder in `liveries/`. A team is every livery with the same name. A car with none shows in plain paint. */
   liveries: FactoryLivery[];
 }
 
@@ -26,3 +26,6 @@ export interface FactoryLivery {
   id: string;
   name: string;
 }
+
+/** A car's liveries, team by team, in the order they are listed. */
+export const teamsOf = ({ liveries }: Pick<SeriesCar, 'liveries'>): FactoryLivery[][] => [...new Set(liveries.map((l) => l.name))].map((name) => liveries.filter((l) => l.name === name));
