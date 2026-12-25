@@ -154,6 +154,7 @@ export const CLASS1: Class1Car[] = [
     ],
   }),
   car('lynk-co', 'Lynk & Co', {
+    liveries: [1, 2, 3].map((n) => ({ id: `lynk-co-racing-${n}`, name: 'Lynk & Co Racing' })),
     ...VOLVO_BODY,
     badge: [
       { center: [0, 0.415, 2.5], normal: [0, 0, 1], width: 0.44, height: 0.103 },

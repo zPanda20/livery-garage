@@ -42,7 +42,7 @@ Added after the build order below. **Decided** by Luke:
 - A livery template for each car. Liveries are drawn for the car they are for.
 - Every livery leaves room for a tyre partner above the wheels and an oil partner on the bumper corners. The bumper corners are a trial.
 - First three: Mazda, Lamborghini and Peugeot, from the pictures Luke circled. They are on a page of their own, `class-1.html`. Each has a factory team livery in `liveries/class-1/`, shown on that page. The MG has a factory team too, MG Works: three cars after the blue and white number 110 MG Midget, with a big octagon on the bonnet and the doors. Car 1 has a blue roof and wing, car 2 red, car 3 green. These liveries aren't part of the library, which is for the GT3.
-- Then a first draft of Volvo, Polestar and Lynk & Co: one body, with their own lights and badges, in plain paint until they get liveries. Volvo has its three: cyan with thin, cut VOLVO lettering, after Cyan Racing's touring cars. Each car has its second colour in another place: yellow on the haunch, navy with a yellow edge on the doors, yellow on the front wings with a black rear wing.
+- Then a first draft of Volvo, Polestar and Lynk & Co: one body, with their own lights and badges, in plain paint until they get liveries. Volvo has its three: cyan with thin, cut VOLVO lettering, after Cyan Racing's touring cars. Each car has its second colour in another place: yellow on the haunch, navy with a yellow edge on the doors, yellow on the front wings with a black rear wing. Lynk & Co has its three: blue on blue, one bright, one dark and one pale.
 - Then the same for Renault and Alpine, on a body of their own.
 - Then the same for MG and Wuling, on a body of their own.
 
