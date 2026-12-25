@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
+import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
@@ -15,6 +16,8 @@ import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
 import { class1 } from './car/class1';
 import { FRONT, REAR, SIZE } from './car/class1/chassis';
+import { lmp900 } from './car/lmp900';
+import * as LMP from './car/lmp900/chassis';
 
 let failed = 0;
 function check(what: string, ok: boolean, found: unknown = '') {
@@ -124,6 +127,25 @@ for (const { id, name, spec, spaces, liveries } of CLASS1) {
       for (let i = 0; i < data.length; i += 4) if ([0, 1, 2].every((k) => Math.abs(data[i + k] - data[middle + k]) < 24)) same++;
       check(`${livery.id} leaves the ${kind} logo's space on the ${panel}, at ${u}, plain`, same / (w * h) > 0.95, same / (w * h));
     }
+  }
+}
+
+// The LMP900 cars: one size, one set of wheels, one box.
+check('the LMP900 template is 190 px per metre', LMP900_LAYOUT.pxPerM === 190, LMP900_LAYOUT.pxPerM);
+for (const { id, name, spec } of LMP900) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7000]], ['-far', 'far', [700, 1400]]] as [string, Detail, [number, number]][]) {
+    const file = `lmp900/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, lmp900[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { nose, tail, half, height } = LMP.SIZE;
+    check(`${file} is the shared size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - tail) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [LMP.FRONT, LMP.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`lmp900/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
 

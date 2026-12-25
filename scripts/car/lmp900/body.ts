@@ -110,7 +110,7 @@ export class Body {
       [bx, v],
       [ux, uy],
       ...(near ? [[ux * 0.87, uy + (mid - uy) * 0.5] as Pt] : []),
-      [ux * 0.52, uy + (mid - uy) * 0.86],
+      [ux * 0.52, uy + (mid - uy) * 0.9],
       [0, mid],
     ];
     // The sweep of the nose and the tail bends the rows, and is gone where the wheel arches begin.
@@ -152,11 +152,15 @@ export class Body {
     const [first, last] = [this.row(rows[0][0], rows[0][1]), this.row(rows[rows.length - 1][0], rows[rows.length - 1][1])];
     const down = (row: P[], y: number) => row.map((p): P => [p[0], Math.min(p[1], y), p[2]]);
     const [foot, lip, low] = [down(first, FLOOR), last.map((p): P => [p[0], Math.max(p[1] - 0.045, hem(-2.3)), p[2]]), down(last, 0.3)];
+    /** The back of the car is open: the panel under the edge of the deck lies deeper. */
+    const deep = ([x, y, z]: P): P => [x, y, z + 0.08];
     for (let k = 1; k < first.length; k++) {
       m.face(spec.mat?.(cols[k - 1], rows[0][0]) ?? 'Paint', [foot[k - 1], foot[k], first[k], first[k - 1]], { dir: [0, 0, 1] });
       m.face('Paint', [lip[k - 1], lip[k], last[k], last[k - 1]], { dir: [0, 0, -1] });
-      m.face('Dark', [low[k - 1], low[k], lip[k], lip[k - 1]].map((p): P => [p[0], p[1], p[2] + 0.015]), { dir: [0, 0, -1] });
+      m.face('Dark', [low[k - 1], low[k], lip[k], lip[k - 1]].map(deep), { dir: [0, 0, -1] });
+      m.face('Trim', [lip[k - 1], lip[k], deep(lip[k]), deep(lip[k - 1])], { dir: [0, -1, 0] });
     }
+    m.face('Dark', [low[0], lip[0], deep(lip[0]), deep(low[0])], { dir: [-1, 0, 0] });
 
     // The wells. Their roof comes down a little towards the inside, to stay under the wing.
     for (const { z: cz, radius, arch: r, flat } of arches) {
