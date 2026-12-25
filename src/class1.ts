@@ -163,7 +163,7 @@ export const CLASS1: Class1Car[] = [
     ...MG_WULING,
     badge: [
       { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.17, height: 0.17 },
-      { center: [0, 0.57, -2.2], normal: [0, 0, -1], width: 0.12, height: 0.12 },
+      { center: [0, 0.63, -2.2], normal: [0, 0, -1], width: 0.13, height: 0.13 },
     ],
   }),
   car('wuling', 'Wuling', {
