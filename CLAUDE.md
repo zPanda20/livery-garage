@@ -92,7 +92,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Over a wheel, keep `crestY` at least 5 cm above the arch (0.675 front, 0.724 rear) and `wingX` above 0.63, or the wheel well shows through.
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
-- BMW: the V12 LMR of 1999, in `bmw.ts`, a first draft in plain paint. **What makes it a BMW:** two tall kidneys at the tip of a nose that widens to the cockpit, a hollow with a duct on either side, and the hoop, lamp and intake on the right. Its body stops short of the shared floor, as on the real car, so a black shelf closes the gap.
+- BMW: the V12 LMR of 1999, in `bmw.ts`, a first draft in plain paint. **What makes it a BMW:** two tall kidneys at the tip of a nose that widens to the cockpit, a shallow hollow with a duct on either side, and the hoop, lamp and intake on the right. Its body stops short of the shared floor, as on the real car, so a black shelf closes the gap. **Keep the middle flat (Luke):** the nose stands only a few centimetres above the hollows.
 - `src/seriesPage.ts` is the page for both classes.
 - Partner logos, factory teams and which cars run in which colours are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.

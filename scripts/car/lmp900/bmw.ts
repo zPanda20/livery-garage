@@ -34,11 +34,11 @@ export function bmw(detail: Detail): Node[] {
   const b = new Body(SPEC, detail);
   const { m, near } = b;
   const nose = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 };
-  // The kidneys: two tall openings with a bright edge and upright bars. On either side a long slot under the nose.
+  // The kidneys: two tall openings with a metal edge and upright bars. On either side a long slot under the nose.
   const kidney = (g: number): Pt[] => [[0.05 + g, 0.125 + g], [0.105 - g, 0.125 + g], [0.13 - g, 0.16 + g], [0.142 - g, 0.27], [0.128 - g, 0.36 - g], [0.1 - g, 0.385 - g], [0.045 + g, 0.385 - g], [0.018 + g, 0.36 - g], [0.012 + g, 0.27], [0.02 + g, 0.16 + g]];
-  if (near) m.sticker({ ...nose, mat: 'Steel', depth: 0.008, shape: kidney(0) });
-  b.cut({ ...nose, on: ['Steel', 'Paint'], mat: 'Dark', depth: 0.03, shape: kidney(near ? 0.011 : 0) });
-  if (near) for (const x of [0.045, 0.066, 0.088, 0.109]) m.sticker({ ...nose, on: ['Dark'], mat: 'Rim', depth: 0.012, shape: [[x - 0.004, 0.14], [x + 0.004, 0.14], [x + 0.004, 0.37], [x - 0.004, 0.37]] });
+  if (near) m.sticker({ ...nose, mat: 'Rim', depth: 0.008, shape: kidney(0) });
+  b.cut({ ...nose, on: ['Rim', 'Paint'], mat: 'Dark', depth: 0.03, shape: kidney(near ? 0.011 : 0) });
+  if (near) for (const x of [0.045, 0.066, 0.088, 0.109]) m.sticker({ ...nose, on: ['Dark'], mat: 'Trim', depth: 0.012, shape: [[x - 0.004, 0.14], [x + 0.004, 0.14], [x + 0.004, 0.37], [x - 0.004, 0.37]] });
   b.cut({ ...nose, on: ['Paint'], mat: 'Dark', depth: 0.06, shape: [[0.22, 0.075], [0.74, 0.075], [0.66, 0.145], [0.28, 0.155]] });
   // Wide lamps behind a clear cover that follows the corner: two round ones side by side, and an amber light between them.
   b.cut({ ...nose, mat: 'Dark', depth: 0.03, shape: [[0.7, 0.35], [0.93, 0.335], [0.965, 0.38], [0.965, 0.47], [0.93, 0.505], [0.76, 0.515], [0.69, 0.49], [0.665, 0.42]] });
