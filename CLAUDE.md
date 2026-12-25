@@ -66,6 +66,10 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Factory liveries** are `liveries/class-1/<id>.webp` (quality 92), named in `src/class1.ts`. They carry the maker's own names only: main sponsors come later. `npm run add` and the library don't touch them. `npm run check` fails if one paints over a partner's space.
 - A new make: a file in `scripts/car/class1/`, a line in its `index.ts`, an entry and a livery in `src/class1.ts`, colours in `src/class1Page.ts` and a badge in `assets/class-1/badges/`.
 - **Decided (Luke, December 2026):** the look of the DTM cars of 2019-20 and of GT500: a believable road coupe of its make on top, a black racing floor below, deep vents in the bonnet, a strip across the windscreen. The makes differ in silhouette, face and tail.
+- `peugeot.ts` is a good file to copy for a new make. `SPEC` holds the lines along the car (`[z, value]`, front to rear), the columns of nose and tail (`[x, y, z]`, bottom to top, from the middle outwards), the roof and the windscreen. The function below it cuts glass, face, tail and vents with `cut`, `glass`, `windscreen` and `vent`. `shell.ts`, `chassis.ts`, `fittings.ts` and `views.ts` belong to every make: a change there changes all of them.
+- What makes a face work: a nose that leans back and comes to a point from above, swept corners, lights in pockets that go round the corner, and paint between the grille and the mouth. One tall flat grille looked blocky to Luke.
+- The bonnet has to stay above y 0.71 near x 0.63 over the front wheels (z 1.3 to 1.7), or the wheel well shows through. The oil space on the nose is at `[0.765, 0.2]` on every car so far: keep y 0.14 to 0.26 clear there.
+- Judge a car beside a photo through a long lens (about 11 degrees). The page's normal view makes the nose look too big.
 - A badge is a picture on a small plane at the nose and tail. It belongs to the car, not to the livery.
 - 4,000 to 7,000 triangles near, about 1,000 far.
 - Make the .glb files with Node 24 (`.nvmrc`). Node 22 rounds a colour differently, and the check in the pull request then fails.
