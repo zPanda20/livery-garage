@@ -136,7 +136,7 @@ for (const { id, name, spec, spaces, liveries } of CLASS1) {
 // The LMP900 cars: one size, one set of wheels, one box.
 check('the LMP900 template is 190 px per metre', LMP900_LAYOUT.pxPerM === 190, LMP900_LAYOUT.pxPerM);
 for (const { id, name, spec, liveries } of LMP900) {
-  for (const [end, detail, range] of [['', 'near', [4000, 7000]], ['-far', 'far', [700, 1400]]] as [string, Detail, [number, number]][]) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
     const file = `lmp900/${id}${end}`;
     const { root } = prepareCar(await load(file, name, lmp900[id], detail, range), spec);
     const box = new THREE.Box3().setFromObject(root, true);
