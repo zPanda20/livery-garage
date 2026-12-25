@@ -89,6 +89,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('chrysler', 'Chrysler LMP', {
+    liveries: team('silver-bullet', 'Silver Bullet Racing', 3),
     side: [-0.46, 0.32],
     top: { at: [0, 0.635, 1.28], slope: 0.28 },
     badge: [
