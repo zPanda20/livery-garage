@@ -4,6 +4,7 @@ import { audi } from './audi';
 import { bentley } from './bentley';
 import { cadillac } from './cadillac';
 import { panoz } from './panoz';
+import { toyota } from './toyota';
 
 /** Every LMP900 car's generator. What the engine needs to know about each is in src/lmp900.ts. */
-export const lmp900: Record<Lmp900Id, (detail: Detail) => Node[]> = { audi, panoz, bentley, cadillac };
+export const lmp900: Record<Lmp900Id, (detail: Detail) => Node[]> = { audi, panoz, bentley, cadillac, toyota };
