@@ -36,9 +36,9 @@ const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = 
 export const LMP900: Lmp900Car[] = [
   car('audi', 'Audi R8', {
     side: [-0.02, 0.33],
-    top: { at: [0, 0.655, 1.24], slope: 0.27 },
+    top: { at: [0, 0.63, 1.24], slope: 0.3 },
     badge: [
-      { center: [0, 0.425, 1.965], normal: [0, 0.89, 0.45], width: 0.3, height: 0.124 },
+      { center: [0, 0.369, 2.06], normal: [0, 0.945, 0.33], width: 0.33, height: 0.137 },
       { center: [0, 0.579, -2.284], normal: [0, 0, -1], width: 0.09, height: 0.037 },
     ],
   }),
