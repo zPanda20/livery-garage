@@ -92,6 +92,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Over a wheel, keep `crestY` at least 5 cm above the arch (0.675 front, 0.724 rear) and `wingX` above 0.63, or the wheel well shows through.
 - `chassis.ts`, `body.ts` and `parts.ts` belong to every make: a change there changes all of them.
 - The driver sits left or right of the middle, as in the real cars, so the cockpit, the roll hoop and the fairing are made on the whole car, after mirroring. The helmet has a material of its own, `Helmet`, so that a game can give each driver a colour.
+- The Chrysler LMP (`chrysler.ts`) is the 2001 car with the Mopar V8, before the Judd engine and the big wing plates. Its driver sits on the right. Its rear lights are a guess: no photo of the back of the 2001 car was found, so the tail follows the 2002 car.
 - `src/seriesPage.ts` is the page for both classes.
 - Partner logos, factory teams and which cars run in which colours are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.

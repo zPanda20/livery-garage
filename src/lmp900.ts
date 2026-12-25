@@ -62,8 +62,8 @@ export const LMP900: Lmp900Car[] = [
     side: [-0.46, 0.32],
     top: { at: [0, 0.635, 1.28], slope: 0.28 },
     badge: [
-      { center: [0, 0.43, 1.83], normal: [0, 0.89, 0.45], width: 0.32, height: 0.08 },
-      { center: [0, 0.4, -2.17], normal: [0, 0, -1], width: 0.16, height: 0.04 },
+      { center: [0, 0.417, 1.83], normal: [0, 0.86, 0.51], width: 0.28, height: 0.07 },
+      { center: [0, 0.408, -2.164], normal: [0, 0, -1], width: 0.16, height: 0.04 },
     ],
   }),
 ];
