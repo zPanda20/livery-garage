@@ -86,7 +86,11 @@ const MG_WULING = { door: [0.864, 0.55, -0.03], lean: -0.08, roof: [0, 1.146, -0
 
 export const CLASS1: Class1Car[] = [
   car('mazda', 'Mazda', {
-    liveries: [{ id: 'mazda-motorsports-1', name: 'Mazda Motorsports' }],
+    liveries: [
+      { id: 'mazda-motorsports-1', name: 'Mazda Motorsports' },
+      { id: 'mazda-motorsports-2', name: 'Mazda Motorsports' },
+      { id: 'mazda-motorsports-3', name: 'Mazda Motorsports' },
+    ],
     door: [0.864, 0.56, 0.1],
     lean: -0.08,
     roof: [0, 1.146, -0.3],
@@ -98,7 +102,11 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.59] },
   }),
   car('lamborghini', 'Lamborghini', {
-    liveries: [{ id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' }],
+    liveries: [
+      { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
+      { id: 'lamborghini-squadra-corse-2', name: 'Lamborghini Squadra Corse' },
+      { id: 'lamborghini-squadra-corse-3', name: 'Lamborghini Squadra Corse' },
+    ],
     door: [0.866, 0.55, 0.32],
     lean: -0.11,
     roof: [0, 1.146, -0.26],
@@ -110,7 +118,11 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.68, 0.55] },
   }),
   car('peugeot', 'Peugeot', {
-    liveries: [{ id: 'peugeot-sport-1', name: 'Peugeot Sport' }],
+    liveries: [
+      { id: 'peugeot-sport-1', name: 'Peugeot Sport' },
+      { id: 'peugeot-sport-2', name: 'Peugeot Sport' },
+      { id: 'peugeot-sport-3', name: 'Peugeot Sport' },
+    ],
     door: [0.864, 0.55, 0.03],
     lean: -0.08,
     roof: [0, 1.146, -0.58],
