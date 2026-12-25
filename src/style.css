@@ -71,8 +71,8 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #export label { display: grid; }
 #export img { display: block; width: calc(100% - 24px); height: auto; border-radius: 4px; }
 #export-button { width: calc(100% - 24px); }
-#examples, #team { display: flex; flex-wrap: wrap; gap: 6px; }
-#examples button, #team button { font-size: 14px; }
+#examples, #team, #teams { display: flex; flex-wrap: wrap; gap: 6px; }
+#examples button, #team button, #teams button { font-size: 14px; }
 @media (max-width: 860px) {
   body { display: block; height: auto; }
   #picture { flex: none; height: 56vh; min-height: 300px; }
