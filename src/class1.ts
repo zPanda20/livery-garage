@@ -101,7 +101,7 @@ export const CLASS1: Class1Car[] = [
     roof: [0, 1.146, -0.58],
     slope: -0.024,
     badge: [
-      { center: [0, 0.42, 2.468], normal: [0, 0, 1], width: 0.2, height: 0.217 },
+      { center: [0, 0.42, 2.472], normal: [0, 0.3, 0.954], width: 0.2, height: 0.217 },
       { center: [0, 0.703, -2.178], normal: [0, 0, -1], width: 0.115, height: 0.125 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.418] },
