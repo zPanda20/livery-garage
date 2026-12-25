@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren' | 'cupra' | 'mitsubishi';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -434,7 +434,29 @@ export const CLASS1: Class1Car[] = [
     ],
     oil: { front: [0.765, 0.2], rear: [0.7, 0.57] },
   }),
+  car('cupra', 'Cupra', {
+    door: [0.885, 0.55, 0.22], // On the panel that folds out of the arch, ahead of the hollow.
+    lean: -0.15,
+    roof: [0, 1.146, -0.46],
+    slope: -0.028,
+    badge: [
+      { center: [0, 0.418, 2.492], normal: [0, 0, 1], width: 0.14, height: 0.111 },
+      { center: [0, 0.76, -2.214], normal: [0, -0.3, -0.954], width: 0.095, height: 0.075 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('mitsubishi', 'Mitsubishi', {
+    door: [0.866, 0.55, 0.36], // In front of the scoop, which starts on the door.
+    lean: -0.09,
+    roof: [0, 1.146, -0.54],
+    slope: -0.007,
+    badge: [
+      { center: [0, 0.517, 2.49], normal: [0, 0, 1], width: 0.19, height: 0.166 },
+      { center: [0, 0.65, -2.19], normal: [0, 0.15, -0.989], width: 0.085, height: 0.074 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const CLASS1_COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'], 'alfa-romeo': ['#a3101c', '#16181b'], 'aston-martin': ['#15506e', '#16181b'], 'dodge-viper': ['#b4b8bd', '#16181b'], ford: ['#1c4fb0', '#16181b'], porsche: ['#e3e6e8', '#1d6fc4'], audi: ['#12306b', '#16181b'], lancia: ['#2a86c8', '#16181b'], dacia: ['#b3191f', '#16181b'], lotus: ['#e0601a', '#16181b'], byd: ['#a8112a', '#16181b'], ferrari: ['#c3131f', '#16181b'], mclaren: ['#f08a1c', '#16181b'] };
+export const CLASS1_COLOURS: Record<Class1Id, [string, string]> = { mazda: ['#1f55b5', '#e9e7e0'], lamborghini: ['#6fae1c', '#16181b'], peugeot: ['#1c2f63', '#e9e7e0'], volvo: ['#1b57a6', '#16181b'], polestar: ['#d3d6d8', '#16181b'], 'lynk-co': ['#2a86ee', '#0a1a3a'], renault: ['#f2b705', '#16181b'], alpine: ['#1673c9', '#e9e7e0'], mg: ['#1b57bd', '#f5f5f3'], wuling: ['#1fa893', '#e9e7e0'], mercedes: ['#e4501c', '#16181b'], jaguar: ['#12707a', '#16181b'], kia: ['#b5121f', '#16181b'], bmw: ['#1b3a8f', '#16181b'], toyota: ['#c3131f', '#16181b'], nissan: ['#1f56a8', '#16181b'], honda: ['#d3202a', '#16181b'], citroen: ['#eceae4', '#3c5f8f'], maserati: ['#1c3fae', '#16181b'], 'alfa-romeo': ['#a3101c', '#16181b'], 'aston-martin': ['#15506e', '#16181b'], 'dodge-viper': ['#b4b8bd', '#16181b'], ford: ['#1c4fb0', '#16181b'], porsche: ['#e3e6e8', '#1d6fc4'], audi: ['#12306b', '#16181b'], lancia: ['#2a86c8', '#16181b'], dacia: ['#b3191f', '#16181b'], lotus: ['#e0601a', '#16181b'], byd: ['#a8112a', '#16181b'], ferrari: ['#c3131f', '#16181b'], mclaren: ['#f08a1c', '#16181b'], cupra: ['#2b3a5e', '#16181b'], mitsubishi: ['#c01a20', '#16181b'] };
