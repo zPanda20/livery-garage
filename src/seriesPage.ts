@@ -245,7 +245,9 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     });
     return [l, b] as const;
   });
-  const WHO: [Seat, string][] = [[0, 'Car 1 of each team'], [1, 'Car 2'], [2, 'Car 3'], ['team', 'Every car']];
+  /** A button for each car of the class's largest team. */
+  const seats = Array.from({ length: Math.max(3, ...all.flatMap((c) => teamsOf(c).map((t) => t.length))) }, (_, i): [Seat, string] => [i, `Car ${i + 1}`]);
+  const WHO: [Seat, string][] = [[0, 'Car 1 of each team'], ...seats.slice(1), ['team', 'Every car']];
   const whoButtons = WHO.map(([s, name]) => [s, button(name, () => void show(picked, s))] as const);
   const LAYOUTS: [boolean, string][] = [[false, 'In rows'], [true, 'On the track']];
   const layoutButtons = LAYOUTS.map(([t, name]) => [t, button(name, () => {
@@ -261,7 +263,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   }));
   /** After another look: the whole team may have to come in or go. */
   const redress = () => (entries().length === shown.length ? dress() : show(picked, seat, team));
-  const TEAM: [Seat, string][] = [[0, 'Car 1'], [1, 'Car 2'], [2, 'Car 3'], ['team', 'Whole team']];
+  const TEAM: [Seat, string][] = [...seats, ['team', 'Whole team']];
   const teamButtons = TEAM.map(([s, name]) => [s, button(name, () => void show(picked, s, team))] as const);
   $('team').append(...teamButtons.map(([, b]) => b));
   $('examples').append(...examples.map(([, b]) => b));
@@ -319,7 +321,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   const count = teams[of]?.length ?? 0;
   if (start.length > 1) {
     track = place === 'track';
-    return show(start, rest[0] === 'every' ? 'team' : rest[0] === '2' ? 1 : rest[0] === '3' ? 2 : 0);
+    return show(start, rest[0] === 'every' ? 'team' : seats[Number(rest[0]) - 1]?.[0] ?? 0);
   }
   await show(start, place === 'team' && count > 1 ? 'team' : Number(place) >= 1 && Number(place) <= count ? Number(place) - 1 : 0, of);
 }
