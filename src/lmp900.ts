@@ -37,7 +37,7 @@ const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = 
 
 export const LMP900: Lmp900Car[] = [
   car('audi', 'Audi R8', {
-    liveries: [...team('klm-jumbo', 'KLM Jumbo', 2), ...team('street-breed', 'Street Breed', 3)],
+    liveries: [...team('klm-jumbo', 'KLM Jumbo', 2), ...team('street-breed', 'Street Breed', 3), ...team('joest-racing', 'Joest Racing', 3)],
     side: [-2.0, 0.36],
     top: { at: [0, 0.63, 1.24], slope: 0.3 },
     badge: [
