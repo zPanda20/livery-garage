@@ -124,6 +124,11 @@ export const CLASS1: Class1Car[] = [
   // Three makes on one body: only the lights and the badge differ.
   car('volvo', 'Volvo', {
     ...VOLVO_BODY,
+    liveries: [
+      { id: 'volvo-motorsport-1', name: 'Volvo Motorsport' },
+      { id: 'volvo-motorsport-2', name: 'Volvo Motorsport' },
+      { id: 'volvo-motorsport-3', name: 'Volvo Motorsport' },
+    ],
     badge: [
       { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.19 },
       { center: [0, 0.745, -2.196], normal: [0, 0.2, -0.98], width: 0.13, height: 0.13 },
