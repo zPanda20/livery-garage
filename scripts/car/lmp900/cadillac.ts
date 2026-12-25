@@ -108,5 +108,5 @@ export function cadillac(detail: Detail): Node[] {
     mirrors(whole, [0.52, 0.86, 0.74], [0.47, 0.62, 0.74]);
     pipes(whole, detail, [[0.5, 0.36, -2.29], [-0.5, 0.36, -2.29]], 0.05);
   }
-  return assemble(whole, detail);
+  return assemble(whole, detail, 'silver');
 }
