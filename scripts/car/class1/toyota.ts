@@ -118,8 +118,8 @@ export function toyota(detail: Detail): Node[] {
     }
     const [root, tip] = blade[blade.length - 1];
     m.face('Paint', [root, up(root, 0.012), up(tip, 0.012), up(tip, -0.012)], { dir: [1, 0, 0] });
-    // The boot lid's plate, sunk into the body between the lights and down to the bumper.
-    m.inlay({ ...hollow, mat: 'Paint', wall: 'Trim', depth: 0.05, shape: [[0, 0.488], [0.46, 0.488], [0.42, 0.606], [0, 0.61]] });
+    // A black panel, sunk into the body between the lights and the bumper.
+    m.inlay({ ...hollow, mat: 'Trim', wall: 'Dark', depth: 0.05, shape: [[0, 0.492], [0.44, 0.492], [0.37, 0.612], [0, 0.618]] });
     m.sticker({ ...hollow, on: ['Trim'], mat: 'Taillight', depth: 0.03, shape: [[0, 0.38], [0.05, 0.38], [0.05, 0.405], [0, 0.405]] });
     for (const x of [0.32, 0.43]) pipe(b, disc([x, 0.402], 0.038, 8), -2.16, 0.16);
     // A black fin at the end of each arch.

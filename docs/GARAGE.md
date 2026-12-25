@@ -50,6 +50,10 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
 - Then first drafts of BMW, Toyota and Nissan, each on its own body, after Luke's marked-up sheets: an M8, a Supra and a GT-R with the new Skyline's tail. Plain paint until they get liveries.
 
+## The LMP900 cars
+
+**Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`.
+
 ## Studio
 
 - **Drop a PNG** and see it on the car at once. Drop several to add several.

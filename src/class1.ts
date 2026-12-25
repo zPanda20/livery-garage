@@ -1,5 +1,5 @@
-import { type CarSpec, liveryLayout, type LiveryBox, type LiveryLayout, type PanelId, type PlateSpot } from 'race-manager-3d-engine/render';
-import type { GameCar } from './games';
+import { liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { FactoryLivery, SeriesCar, Space } from './series';
 
 /**
  * The Class 1 cars. They share a chassis, wheels and size, and so one livery box; each has its own body,
@@ -8,30 +8,8 @@ import type { GameCar } from './games';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-/** Smooth paint that liveries leave clear, so that a game can put a partner's logo there. */
-export interface Space {
-  kind: 'tyre' | 'oil';
-  panel: PanelId;
-  /** The middle, in metres: along the car (z) and up on the sides, across (x) and up at the front and rear. */
-  at: [number, number];
-  width: number;
-  height: number;
-}
-
 export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan';
-export interface Class1Car {
-  id: Class1Id;
-  name: string;
-  spec: CarSpec & { layout: LiveryLayout };
-  badge: NonNullable<GameCar['badge']>['spots'];
-  spaces: Space[];
-  /** The factory team's liveries: car 1, car 2 and car 3, each a file in `liveries/class-1/`. A car with none shows in plain paint. */
-  liveries: FactoryLivery[];
-}
-export interface FactoryLivery {
-  id: string;
-  name: string;
-}
+export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
 const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
