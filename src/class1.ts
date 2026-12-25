@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'cupra' | 'mitsubishi';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -355,5 +355,27 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.73, -2.128], normal: [0, 0.2, -0.98], width: 0.25, height: 0.096 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('cupra', 'Cupra', {
+    door: [0.864, 0.55, -0.1],
+    lean: -0.09,
+    roof: [0, 1.147, -0.56],
+    slope: -0.002,
+    badge: [
+      { center: [0, 0.468, 2.492], normal: [0, 0, 1], width: 0.15, height: 0.119 },
+      { center: [0, 0.76, -2.214], normal: [0, -0.3, -0.954], width: 0.095, height: 0.075 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+  }),
+  car('mitsubishi', 'Mitsubishi', {
+    door: [0.866, 0.55, 0.36], // In front of the scoop, which starts on the door.
+    lean: -0.09,
+    roof: [0, 1.146, -0.54],
+    slope: -0.007,
+    badge: [
+      { center: [0, 0.545, 2.49], normal: [0, 0, 1], width: 0.19, height: 0.166 },
+      { center: [0, 0.65, -2.19], normal: [0, 0.15, -0.989], width: 0.085, height: 0.074 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
   }),
 ];
