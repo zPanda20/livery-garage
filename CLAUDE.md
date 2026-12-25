@@ -76,7 +76,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Alfa Romeo, Aston Martin and Dodge Viper each have a body of their own (`alfaRomeo.ts`, `astonMartin.ts`, `dodgeViper.ts`), after Luke's marked-up sheets. They have no factory team yet.
   - Alfa Romeo: a long-bonneted coupe with the upright shield down to the splitter, three hooks of light in slim lamps, and the 4C's round tail lamps and ducktail.
   - Aston Martin: the Vulcan's outline and wide mouth with dipped shoulders, and the Valiant's tail: a black slot with three pairs of dashes at each end, and four pipes. The corners of its rear bumper are paint, not black as on the Valiant, to keep the oil spaces.
-  - Dodge Viper: the ACR: crosshair mouth, scoop and louvres in the bonnet, the hollow behind the front wheel, two bubbles in the roof. The roof is lower in the middle for them, and so is its number plate.
+  - Dodge Viper: the ACR: crosshair mouth, a scoop between the deep C1 vents in the bonnet (Luke asked for those instead of the ACR's louvres), the hollow behind the front wheel, two bubbles in the roof. The roof is lower in the middle for them, and so is its number plate.
 - What makes a face work: a nose that leans back and comes to a point from above, swept corners, lights in pockets that go round the corner, and paint between the grille and the mouth. One tall flat grille looked blocky to Luke.
 - The bonnet has to stay above y 0.71 near x 0.63 over the front wheels (z 1.3 to 1.7), or the wheel well shows through. The oil space on the nose is at `[0.765, 0.2]` on every car so far: keep y 0.14 to 0.26 clear there.
 - Judge a car beside a photo through a long lens (about 11 degrees). The page's normal view makes the nose look too big.

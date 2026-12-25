@@ -5,7 +5,7 @@ import { fittings } from './fittings';
 import { Shell, underside, type ShellSpec } from './shell';
 
 /**
- * The Dodge Viper ACR in Class 1 dress: an endless bonnet with a scoop and louvres, round wings, a wide mouth with the
+ * The Dodge Viper ACR in Class 1 dress: an endless bonnet with a scoop and deep vents, round wings, a wide mouth with the
  * crosshair, the big hollow behind the front wheel, and a short cabin with two bubbles in its roof, far back.
  */
 const SPEC: ShellSpec = {
@@ -14,8 +14,8 @@ const SPEC: ShellSpec = {
     crestX: [[1.93, 0.84], [1.62, 0.8], [1.04, 0.78], [0.7, 0.785], [-0.5, 0.795], [-0.95, 0.83], [-1.5, 0.83], [-1.93, 0.81]],
     crestY: [[1.93, 0.766], [1.76, 0.834], [1.62, 0.862], [1.3, 0.862], [1.04, 0.808], [0.2, 0.752], [-0.5, 0.784], [-0.95, 0.886], [-1.2, 0.918], [-1.5, 0.912], [-1.93, 0.86]],
     innerX: [[1.93, 0.4], [1.62, 0.46], [1.3, 0.52], [1.04, 0.58], [0.6, 0.67], [0.2, 0.76], [-0.75, 0.76], [-1.1, 0.69], [-1.6, 0.6], [-1.93, 0.56]],
-    innerY: [[1.93, 0.7], [1.62, 0.758], [1.3, 0.782], [1.04, 0.784], [0.6, 0.772], [0.2, 0.764], [-0.58, 0.79], [-1.0, 0.83], [-1.6, 0.85], [-1.93, 0.87]],
-    middleY: [[1.93, 0.722], [1.62, 0.79], [1.3, 0.818], [1.04, 0.822], [0.6, 0.806], [-1.0, 0.838], [-1.6, 0.858], [-1.93, 0.882]],
+    innerY: [[1.93, 0.7], [1.62, 0.75], [1.3, 0.77], [1.04, 0.774], [0.6, 0.768], [0.2, 0.764], [-0.58, 0.79], [-1.0, 0.83], [-1.6, 0.85], [-1.93, 0.87]],
+    middleY: [[1.93, 0.722], [1.62, 0.775], [1.3, 0.796], [1.04, 0.8], [0.6, 0.794], [-1.0, 0.838], [-1.6, 0.858], [-1.93, 0.882]],
   },
   door: { x: [[1.02, 0.865], [-0.58, 0.885]], y: [[1.02, 0.742], [0.2, 0.722], [-0.58, 0.756]], hem: 0.84 },
   // A low round snout: it comes out at the lip under the mouth and leans far back above it.
@@ -42,7 +42,7 @@ const SPEC: ShellSpec = {
     [-1.5, 0.445, 0.932, 0.984],
     [-1.84, 0.39, 0.866, 0.888],
   ],
-  screen: { foot: [[0, 0.803, 0.64], [0.4, 0.79, 0.57], [0.71, 0.748, 0.36]], pillar: 0.18 },
+  screen: { foot: [[0, 0.79, 0.64], [0.4, 0.78, 0.57], [0.71, 0.748, 0.36]], pillar: 0.18 },
   hidden: [0.35, -1.0],
 };
 
@@ -89,19 +89,13 @@ export function dodgeViper(detail: Detail): Node[] {
   b.cut({ ...rear, mat: 'Trim', depth: 0.04, shape: [[0, 0.36], [0.56, 0.36], [0.44, 0.44], [0, 0.455]] });
   b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.82, 0.13], [0.82, 0.34], [0.55, 0.34]] });
 
-  // Three deep louvres on each side of the bonnet, which run back and out.
-  for (const z of [1.62, 1.42, 1.22]) {
-    const out = (1.62 - z) * 0.2;
-    const shape: Pt[] = [[0.2 + out / 2, z - 0.03], [0.41 + out, z], [0.44 + out, z - 0.11], [0.21 + out / 2, z - 0.125]];
-    const zone = (p: P) => p[1] > 0.6 && p[1] < 0.87;
-    if (near) m.inlay({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.07, shape, zone });
-    else m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape, zone });
-  }
+  // The deep vents of every Class 1 car, on both sides of the scoop.
+  b.vent([[0.2, 1.5], [0.44, 1.6], [0.6, 0.82], [0.23, 0.9]], 3);
 
   if (near) {
     // The scoop in the middle of the bonnet.
-    m.hexa('Paint', [[0, 0.74, 1.86], [0.15, 0.735, 1.82], [0.13, 0.808, 1.76], [0, 0.815, 1.79], [0, 0.78, 1.2], [0.1, 0.78, 1.2], [0.09, 0.812, 1.2], [0, 0.817, 1.2]]);
-    m.face('Dark', [[0, 0.752, 1.861], [0.132, 0.747, 1.829], [0.12, 0.796, 1.783], [0, 0.803, 1.808]], { dir: [0, 0.3, 1] });
+    m.hexa('Paint', [[0, 0.725, 1.86], [0.15, 0.72, 1.82], [0.13, 0.798, 1.76], [0, 0.805, 1.79], [0, 0.76, 1.2], [0.1, 0.76, 1.2], [0.09, 0.793, 1.2], [0, 0.798, 1.2]]);
+    m.face('Dark', [[0, 0.742, 1.861], [0.132, 0.737, 1.829], [0.12, 0.786, 1.783], [0, 0.793, 1.808]], { dir: [0, 0.3, 1] });
     // Slits over the front wheels.
     for (const z of [1.3, 1.24, 1.18, 1.12]) m.sticker({ axis: 1, on: ['Paint'], mat: 'Dark', depth: 0.003, shape: [[0.68, z], [0.82, z - 0.02], [0.82, z - 0.045], [0.68, z - 0.025]], zone: (p) => p[1] > 0.76 });
     // The two bubbles of the roof.
