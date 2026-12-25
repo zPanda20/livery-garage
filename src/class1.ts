@@ -8,7 +8,7 @@ import type { FactoryLivery, SeriesCar, Space } from './series';
 export const CLASS1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const CLASS1_LAYOUT = liveryLayout(CLASS1_BOX);
 
-export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd';
+export type Class1Id = 'mazda' | 'lamborghini' | 'peugeot' | 'volvo' | 'polestar' | 'lynk-co' | 'renault' | 'alpine' | 'mg' | 'wuling' | 'mercedes' | 'jaguar' | 'kia' | 'bmw' | 'toyota' | 'nissan' | 'honda' | 'citroen' | 'maserati' | 'alfa-romeo' | 'aston-martin' | 'dodge-viper' | 'ford' | 'porsche' | 'audi' | 'lancia' | 'dacia' | 'lotus' | 'byd' | 'ferrari' | 'mclaren';
 export type Class1Car = SeriesCar<Class1Id>;
 
 type Vec3 = [number, number, number];
@@ -16,6 +16,7 @@ const both = <T>(make: (side: 1 | -1) => T): T[] => [make(1), make(-1)];
 
 interface Own {
   liveries?: FactoryLivery[];
+  twoTone?: boolean;
   /** The middle of the left door's plate, and how far the door leans back. */
   door: Vec3;
   lean: number;
@@ -25,10 +26,11 @@ interface Own {
   /** The middle of the oil logo on the left front and left rear corner: [x, y]. */
   oil: { front: [number, number]; rear: [number, number] };
 }
-const car = (id: Class1Id, name: string, { liveries = [], door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
+const car = (id: Class1Id, name: string, { liveries = [], twoTone, door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
   id,
   name,
   liveries,
+  ...(twoTone && { twoTone }),
   badge,
   spec: {
     livery: { Paint: 1, Paint2: 2 },
@@ -399,5 +401,31 @@ export const CLASS1: Class1Car[] = [
       { center: [0, 0.772, -2.196], normal: [0, -0.32, -0.947], width: 0.32, height: 0.081 },
     ],
     oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
+  }),
+  // The F80 has its mesh on the corners, so the oil logo's space is above it, under the lamp. The shield is on the bumper and behind the front wheels.
+  car('ferrari', 'Ferrari', {
+    twoTone: true,
+    door: [0.868, 0.58, 0.55],
+    lean: -0.08,
+    roof: [0, 1.146, -0.2],
+    slope: -0.02,
+    badge: [
+      { center: [0, 0.41, 2.494], normal: [0, 0, 1], width: 0.082, height: 0.11 },
+      { center: [0, 0.6, -2.178], normal: [0, 0.1, -0.995], width: 0.1, height: 0.134 },
+      ...both((s) => ({ center: [s * 0.872, 0.62, 0.86] as Vec3, normal: [s, -0.08, 0] as Vec3, width: 0.09, height: 0.121 })),
+    ],
+    oil: { front: [0.72, 0.42], rear: [0.69, 0.592] },
+  }),
+  car('mclaren', 'McLaren', {
+    twoTone: true,
+    door: [0.862, 0.55, 0.42], // In the dark door, ahead of the opening.
+    lean: -0.1,
+    roof: [0, 1.13, -0.44],
+    slope: -0.03,
+    badge: [
+      { center: [0, 0.515, 2.33], normal: [0, 0.89, 0.455], width: 0.2, height: 0.114 },
+      { center: [0, 0.43, -2.13], normal: [0, 0.1, -0.995], width: 0.2, height: 0.114 },
+    ],
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.57] },
   }),
 ];

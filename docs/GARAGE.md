@@ -54,6 +54,7 @@ Added after the build order below. **Decided** by Luke:
 - Then first drafts of Ford (the Mustang), Porsche (the 911) and Audi (the R8, with the tail of the RS3), each on its own body and after Luke's marked-up sheets, in plain paint. The Porsche has its factory team, Porsche Motorsport: a white, a red and a black car with giant cropped lettering, after the 919 Hybrids of 2015.
 - Then first drafts of Lancia (the Stratos, with the front and back of a 037-style car) and Dacia (a 1300 coupe concept with today's Dacia lights), each on its own body and after Luke's sheets, in plain paint.
 - Then first drafts of Lotus (the Emira, with its louvred black engine cover) and BYD (the Yangwang U9), each on its own body and after Luke's sheets, in plain paint.
+- Then first drafts of Ferrari (the F80) and McLaren (the W1, with the maker's classic lamps), each on its own body and after Luke's marked-up sheets, in plain paint.
 
 ## The LMP900 cars
 
