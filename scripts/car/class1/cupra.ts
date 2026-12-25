@@ -8,7 +8,7 @@ import { Shell, underside, type ShellSpec } from './shell';
 /**
  * The Cupra in Class 1 dress, after Luke's sheet: the face of the circled race car (a wide slim grille under a sharp bonnet and
  * lamps drawn as a triangle of light) on the middle of the Dark Rebel: a roof in one falling bow, windows that run to a
- * point, high haunches and a door whose lower half folds out towards the front wheel. The tail is the Dark Rebel's too.
+ * point, high haunches and a door that folds out towards the front wheel. The tail is the Dark Rebel's too.
  */
 const SPEC: ShellSpec = {
   corner: 0.645,
@@ -101,12 +101,12 @@ export function cupra(detail: Detail): Node[] {
 
   // The door, as on the Dark Rebel: a panel comes out of the arch behind the front wheel and folds back into the door, and where it
   // ends the black hollow in front of the rear wheel begins, on the same slant.
-  const [start, end, hem]: [Pt, Pt, Pt] = [[0.98, 0.6], [-0.56, 0.575], [0.06, 0.353]];
-  b.cut({ ...side, mat: 'Dark', depth: 0.05, shape: [[hem[0], 0.365], [-0.73, 0.365], [-0.73, 0.69], [-0.66, 0.665], end], zone: low });
-  const edge: P = [0.868, end[1], end[0]];
+  const [start, end, hem]: [Pt, Pt, Pt] = [[0.98, 0.67], [-0.58, 0.64], [0.06, 0.353]];
+  b.cut({ ...side, mat: 'Dark', depth: 0.05, shape: [[hem[0], 0.365], [-0.73, 0.365], [-0.73, 0.705], [-0.66, 0.69], end], zone: low });
+  const edge: P = [0.874, end[1], end[0]];
   const fold: P = [0.918, start[1], start[0]];
   const sill: P = [0.848, 0.353, start[0]];
-  const brow: P = [0.868, 0.7, start[0]];
+  const brow: P = [0.872, 0.728, start[0]];
   m.tri('Paint', brow, fold, edge, { dir: [1, 0.4, 0] });
   m.face('Paint', [fold, sill, [0.843, hem[1], hem[0]], edge], { dir: [1, -0.4, 0] });
   m.face('Dark', [brow, fold, sill, [0.8, 0.5, start[0]]], { dir: [0, 0, 1] });
