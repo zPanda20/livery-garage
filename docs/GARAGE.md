@@ -45,6 +45,7 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of Volvo, Polestar and Lynk & Co: one body, with their own lights and badges, in plain paint until they get liveries. Volvo has its three: cyan with thin, cut VOLVO lettering, after Cyan Racing's touring cars. Each car has its second colour in another place: yellow on the haunch, navy with a yellow edge on the doors, yellow on the front wings with a black rear wing. Lynk & Co has its three: blue on blue, one bright, one dark and one pale. The Polestar has its three: after its ice race cars, white behind a yellow, a Geely blue and a black nose.
 - Then the same for Renault and Alpine, on a body of their own. Renault has its three, after its turbo F1 cars: yellow with a black spear on the bonnet (1977 to 1979), yellow over white (1980 to 1982), and black with a yellow wedge on top (1983 to 1985). The Alpine has its three, after Luke's Alpine concepts: blue doors and a slanted break of light blue, white and red stripes, with a big A on the haunches. Car 1 is blue with a black tail, car 2 white at both ends, car 3 has a black nose and a red tail.
 - Then the same for MG and Wuling, on a body of their own.
+- Then a first draft of the Mercedes, after the AMG GT Black Series, in plain paint until it gets liveries.
 
 ## Studio
 
