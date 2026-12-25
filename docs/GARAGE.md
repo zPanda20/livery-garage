@@ -48,6 +48,7 @@ Added after the build order below. **Decided** by Luke:
 - Then a first draft of the Mercedes, after the AMG GT Black Series. Its factory team, Merc Factory Motorsports, followed: a silver, a black and a teal car.
 - Then a first draft of Jaguar, on its own body after the I-Pace in Luke's PDF. Its factory team, Jaguar Racing, followed: three black cars with turquoise bands, after Jaguar's Formula E car.
 - Then a first draft of the Kia, after the Stinger and the face of the K4, now with a factory team, Kia Racing: three cars in red, white and black.
+- Then first drafts of Ford (the Mustang), Porsche (the 911) and Audi (the R8, with the tail of the RS3), each on its own body and after Luke's marked-up sheets, in plain paint until they get liveries.
 
 ## Studio
 

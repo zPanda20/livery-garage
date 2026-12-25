@@ -1,0 +1,120 @@
+import type { Detail, Node, P, Pt } from '../mesh';
+import { front, rear, side, stroke } from './views';
+import { assemble } from './chassis';
+import { fittings } from './fittings';
+import { Shell, underside, type ShellSpec } from './shell';
+
+/** The R8 in Class 1 dress: the big six-sided grille low in a wide nose, the cabin far forward, dark blades behind the doors, and the tail of the RS3. */
+const SPEC: ShellSpec = {
+  corner: 0.7,
+  lines: {
+    crestX: [[1.93, 0.86], [1.62, 0.83], [1.04, 0.8], [0.7, 0.8], [-0.58, 0.82], [-0.95, 0.85], [-1.5, 0.86], [-1.93, 0.86]],
+    crestY: [[1.93, 0.728], [1.76, 0.798], [1.62, 0.822], [1.3, 0.824], [1.04, 0.782], [0.2, 0.742], [-0.58, 0.79], [-0.95, 0.872], [-1.2, 0.892], [-1.5, 0.888], [-1.93, 0.86]],
+    innerX: [[1.93, 0.5], [1.62, 0.52], [1.3, 0.57], [1.04, 0.65], [0.8, 0.745], [0.4, 0.775], [-0.45, 0.768], [-0.95, 0.68], [-1.5, 0.56], [-1.93, 0.5]],
+    innerY: [[1.93, 0.652], [1.62, 0.706], [1.3, 0.734], [1.04, 0.744], [0.75, 0.742], [0.2, 0.75], [-0.58, 0.798], [-1.0, 0.836], [-1.93, 0.862]],
+    middleY: [[1.93, 0.664], [1.62, 0.718], [1.3, 0.752], [1.04, 0.766], [0.75, 0.768], [-1.0, 0.844], [-1.93, 0.872]],
+  },
+  door: { x: [[1.02, 0.875], [-0.58, 0.885]], y: [[1.02, 0.73], [0.2, 0.718], [-0.58, 0.754]], hem: 0.84 },
+  nose: [
+    [[0, 0.075, 2.43], [0, 0.2, 2.462], [0, 0.38, 2.484], [0, 0.54, 2.43], [0, 0.6, 2.29]],
+    [[0.3, 0.075, 2.395], [0.3, 0.2, 2.425], [0.3, 0.38, 2.444], [0.3, 0.542, 2.386], [0.28, 0.604, 2.245]],
+    [[0.58, 0.075, 2.31], [0.58, 0.2, 2.335], [0.58, 0.38, 2.338], [0.56, 0.545, 2.275], [0.53, 0.622, 2.14]],
+    [[0.83, 0.075, 2.2], [0.83, 0.21, 2.21], [0.83, 0.41, 2.195], [0.815, 0.585, 2.115], [0.76, 0.672, 2.0]],
+    [[0.95, 0.075, 2.05], [0.95, 0.22, 2.05], [0.95, 0.42, 2.04], [0.94, 0.64, 1.995], [0.865, 0.705, 1.955]],
+  ],
+  // After the RS3: a thin lip, a hollow panel with the lights, and a bumper that stands out.
+  tail: [
+    [[0, 0.36, -2.155], [0, 0.5, -2.212], [0, 0.655, -2.14], [0, 0.805, -2.105], [0, 0.898, -2.21]],
+    [[0.34, 0.36, -2.15], [0.34, 0.5, -2.206], [0.34, 0.655, -2.134], [0.34, 0.805, -2.098], [0.34, 0.895, -2.2]],
+    [[0.62, 0.36, -2.13], [0.62, 0.5, -2.18], [0.62, 0.655, -2.11], [0.62, 0.803, -2.072], [0.61, 0.885, -2.16]],
+    [[0.86, 0.14, -2.07], [0.86, 0.49, -2.11], [0.86, 0.65, -2.055], [0.85, 0.797, -2.02], [0.8, 0.87, -2.07]],
+    [[0.95, 0.13, -1.99], [0.95, 0.48, -2.005], [0.95, 0.645, -1.99], [0.935, 0.785, -1.968], [0.88, 0.845, -1.98]],
+  ],
+  roof: [
+    [0.2, 0.56, 1.068, 1.1],
+    [-0.14, 0.58, 1.096, 1.13], // Lower than its sisters', because the scoop stands on it.
+    [-0.52, 0.565, 1.08, 1.122],
+    [-0.94, 0.51, 1.02, 1.068],
+    [-1.36, 0.445, 0.94, 0.978],
+    [-1.78, 0.38, 0.874, 0.892],
+  ],
+  screen: { foot: [[0, 0.766, 1.06], [0.4, 0.758, 1.0], [0.72, 0.736, 0.78]], pillar: 0.58 },
+  hidden: [0.75, -1.0],
+};
+
+/** Half of the grille's outline, bottom to top. */
+const GRILLE: Pt[] = [[0, 0.115], [0.47, 0.115], [0.592, 0.385], [0.53, 0.505], [0, 0.512]];
+
+export function audi(detail: Detail): Node[] {
+  const b = new Shell(SPEC, detail);
+  const { m, near } = b;
+  const inCabin = (p: P) => p[1] > 0.745 && p[0] < 0.79;
+  const low = (p: P) => p[1] < 0.8;
+  b.windscreen();
+  b.glass({ ...side, shape: [[0.62, 0.772], [0.17, 1.05], [-0.14, 1.076], [-0.36, 1.078], [-0.46, 0.806]], zone: inCabin });
+  // The blade goes on up the pillar behind the window.
+  b.cut({ ...side, mat: 'Trim', shape: [[-0.49, 0.812], [-0.39, 1.072], [-0.52, 1.062], [-0.68, 0.832]], zone: inCabin });
+  b.glass({ axis: 1, shape: [[0, -0.66], [0.48, -0.7], [0.36, -1.6], [0, -1.63]], zone: (p) => p[1] > 0.87 && p[0] < 0.56 });
+
+  /** Honeycomb: rows of zigzag lines, joined by short uprights, inside `inside`. */
+  const honeycomb = (view: typeof front | typeof rear, [x0, x1]: Pt, [y0, y1]: Pt, inside: (p: Pt) => boolean, depth: number, h: number) => {
+    const [w, t] = [h * 1.72, 0.0075];
+    const line = (p: Pt, q: Pt) => inside(p) && inside(q) && m.sticker({ ...view, on: ['Dark'], mat: 'Rim', depth, shape: stroke(p, q, t) });
+    for (let row = 0, y = y0; y < y1; row++, y += h * 3)
+      for (let k = 0, x = x0; x < x1; k++, x += w) {
+        const up = (k + row) % 2;
+        line([x, y + (up ? h : 0)], [x + w, y + (up ? 0 : h)]);
+        if (up) line([x, y + h], [x, y + h * 3]);
+      }
+  };
+
+  // The single frame, edged in black, with a duct at each side.
+  const grown = GRILLE.map(([x, y]): Pt => [x ? x + 0.013 : 0, y < 0.2 ? y - 0.012 : y > 0.45 ? y + 0.014 : y]);
+  b.cut({ ...front, mat: 'Trim', shape: grown });
+  b.cut({ ...front, on: ['Trim'], mat: 'Dark', depth: 0.05, shape: GRILLE });
+  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.67, 0.285], [0.88, 0.285], [0.925, 0.445], [0.7, 0.415], [0.645, 0.34]] });
+
+  // Flat lamps that come to a point beside the grille. The light runs along the lower edge and up the outside.
+  b.cut({ ...front, mat: 'Dark', depth: 0.022, shape: [[0.55, 0.515], [0.7, 0.475], [0.9, 0.49], [0.945, 0.56], [0.94, 0.655], [0.8, 0.612], [0.6, 0.556]] });
+  const light = (shape: Pt[], proud = 0.014) => m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: near ? proud : 0.006, shape });
+  light([[0.575, 0.516], [0.7, 0.483], [0.7, 0.505], [0.59, 0.533]]);
+  light([[0.7, 0.483], [0.888, 0.497], [0.9, 0.522], [0.7, 0.505]]);
+  light([[0.888, 0.497], [0.938, 0.562], [0.932, 0.646], [0.908, 0.638], [0.9, 0.522]]);
+  if (near) for (const x of [0.72, 0.785, 0.85]) light([[x, 0.53], [x + 0.042, 0.534], [x + 0.046, 0.592 + (x - 0.72) * 0.3], [x + 0.008, 0.58 + (x - 0.72) * 0.3]], 0.008);
+
+  // The tail: wedge-shaped lights with three teeth, then a band of honeycomb across the bumper.
+  b.cut({ ...rear, mat: 'Dark', depth: 0.018, shape: [[0.36, 0.735], [0.58, 0.668], [0.946, 0.662], [0.936, 0.785], [0.58, 0.796]] });
+  const red = (shape: Pt[]) => m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: 0.008, shape });
+  red([[0.39, 0.737], [0.58, 0.748], [0.938, 0.742], [0.934, 0.777], [0.58, 0.786]]);
+  for (const x of [0.6, 0.715, 0.83]) red([[x - 0.035, 0.682], [x + 0.055, 0.679], [x + 0.095, 0.732], [x + 0.005, 0.735]]);
+  b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: [[0, 0.45], [0.85, 0.45], [0.932, 0.49], [0.932, 0.54], [0, 0.54]] });
+  b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0, 0.36], [0.86, 0.36], [0.8, 0.43], [0, 0.43]] });
+  b.cut({ ...rear, mat: 'Trim', depth: 0.03, shape: [[0.55, 0.13], [0.85, 0.13], [0.85, 0.34], [0.55, 0.34]] });
+
+  b.vent([[0.14, 1.6], [0.44, 1.68], [0.56, 1.14], [0.15, 1.22]], 2);
+
+  // The blade behind the door, and the opening it feeds.
+  b.cut({ ...side, mat: 'Trim', shape: [[-0.3, 0.74], [-0.42, 0.4], [-0.73, 0.4], [-0.73, 0.765], [-0.5, 0.75]], zone: low });
+  b.cut({ ...side, on: ['Trim'], mat: 'Dark', depth: 0.06, shape: [[-0.56, 0.71], [-0.62, 0.43], [-0.725, 0.43], [-0.725, 0.73]], zone: (p) => low(p) && p[1] > 0.4 });
+
+  if (near) {
+    const within = ([x, y]: Pt) => y > 0.125 && y < 0.5 && x >= 0 && x < (y < 0.385 ? 0.47 + ((y - 0.115) / 0.27) * 0.122 : 0.592 - ((y - 0.385) / 0.12) * 0.062) - 0.012;
+    honeycomb(front, [0, 0.6], [0.13, 0.5], within, 0.035, 0.0227);
+    honeycomb(rear, [0, 0.9], [0.456, 0.53], ([x, y]) => y < 0.538 && x < 0.75, 0.02, 0.02);
+    // One wide oval pipe in each corner of the diffuser.
+    const pipe = (r: number, z: number): P[] => Array.from({ length: 8 }, (_, k): P => [0.6 + r * 1.75 * Math.cos(((k + 0.5) * Math.PI) / 4), 0.402 + r * Math.sin(((k + 0.5) * Math.PI) / 4), z]);
+    const [outer, inner, root] = [pipe(0.052, -2.215), pipe(0.041, -2.215), pipe(0.052, -2.09)];
+    for (let k = 0; k < 8; k++) {
+      const q = (k + 1) % 8;
+      m.face('Steel', [outer[k], outer[q], root[q], root[k]], { from: [0.6, 0.402, -2.15] });
+      m.face('Steel', [outer[k], outer[q], inner[q], inner[k]], { dir: [0, 0, -1] });
+    }
+    m.face('Dark', pipe(0.042, -2.2), { dir: [0, 0, -1] });
+    // Vents beside the engine's window.
+    for (const z of [-1.04, -1.2]) m.inlay({ axis: 1, mat: 'Dark', depth: 0.03, shape: [[0.6, z], [0.74, z - 0.03], [0.74, z - 0.09], [0.58, z - 0.06]], zone: (p) => p[1] > 0.8 && p[0] > 0.52 });
+    for (const y of [0.29, 0.45]) m.plate('Trim', [[0.935, y - 0.02, 2.06], [0.965, y - 0.015, 2.02], [0.972, y + 0.035, 1.9], [0.955, y + 0.035, 1.9]], [0, 0.012, 0]);
+    fittings(b, { door: { front: 0.7, rear: -0.26, low: 0.4, high: 0.705 }, mirror: 0.54, outlet: [[0.9, 0.42], [0.82, 0.42], [0.8, 0.62], [0.87, 0.62]], scoop: true });
+  }
+  underside(m, detail, { z: -1.8, y: 0.85 });
+  return assemble(m, detail);
+}
