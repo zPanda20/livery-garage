@@ -57,7 +57,7 @@ function body(detail: Detail, lights: Lights): Node[] {
   b.glass({ axis: 1, shape: [[0, -0.92], [0.47, -0.95], [0.4, -1.66], [0, -1.66]], zone: (p) => p[1] > 0.87 && p[0] < 0.55 });
 
   // The face: a wide mouth low down, painted above it up to the badge, and a slot for the brakes beside it.
-  b.cut({ ...front, mat: 'Dark', depth: 0.1, shape: [[0, 0.09], [0.635, 0.09], [0.6, 0.2], [0.46, 0.325], [0, 0.325]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.1, shape: [[0, 0.076], [0.64, 0.076], [0.61, 0.2], [0.49, 0.362], [0, 0.362]] });
   b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0.66, 0.285], [0.9, 0.285], [0.885, 0.375], [0.575, 0.395]] });
 
   // Two long vents that follow the creases of the bonnet.
@@ -70,7 +70,7 @@ function body(detail: Detail, lights: Lights): Node[] {
 
   if (near) {
     // Slats in the mouth.
-    for (const y of [0.15, 0.21, 0.27]) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.03, shape: [[0, y], [0.5, y], [0.5, y + 0.014], [0, y + 0.014]] });
+    for (const y of [0.14, 0.21, 0.28]) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.03, shape: [[0, y], [0.5, y], [0.5, y + 0.014], [0, y + 0.014]] });
     // The scoop in front of the rear wheel, and the crease that climbs to it.
     m.inlay({ ...side, mat: 'Dark', depth: 0.05, shape: [[-0.595, 0.4], [-0.725, 0.37], [-0.725, 0.7], [-0.61, 0.62]], zone: (p) => p[1] < 0.8 });
     // Two fins on each corner of the nose.

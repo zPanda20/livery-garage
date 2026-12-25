@@ -112,14 +112,14 @@ export const CLASS1: Class1Car[] = [
   car('mg', 'MG', {
     ...MG_WULING,
     badge: [
-      { center: [0, 0.445, 2.49], normal: [0, 0.14, 0.99], width: 0.17, height: 0.17 },
+      { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.17, height: 0.17 },
       { center: [0, 0.57, -2.2], normal: [0, 0, -1], width: 0.12, height: 0.12 },
     ],
   }),
   car('wuling', 'Wuling', {
     ...MG_WULING,
     badge: [
-      { center: [0, 0.455, 2.49], normal: [0, 0.14, 0.99], width: 0.25, height: 0.145 },
+      { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.25, height: 0.145 },
       { center: [0, 0.65, -2.2], normal: [0, 0, -1], width: 0.24, height: 0.139 },
     ],
   }),
