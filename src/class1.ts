@@ -292,7 +292,7 @@ export const CLASS1: Class1Car[] = [
   }),
   car('aston-martin', 'Aston Martin', {
     liveries: [1, 2, 3].map((n) => ({ id: `aston-martin-amr-${n}`, name: 'Aston Martin AMR' })),
-    door: [0.866, 0.545, 0.195], // Towards the front of the door: the livery's wings open behind it.
+    door: [0.866, 0.545, 0.235], // Towards the front of the door: the livery's wings open behind it.
     lean: -0.08,
     roof: [0, 1.144, -0.58],
     slope: -0.027,
