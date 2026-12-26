@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', crest: 'Crest' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', crest: 'Crest' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -106,6 +106,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
     // With hard corners on its left, or this round it reads as an S.
     digits: { 5: { lines: [[[1.06, 0], [-0.13, 0]], [[0.04, 0], [0.04, 0.42]], [[-0.13, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.8]]] } },
   },
+  // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
+  cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
   // Cadillac Racing.
   crest: { lean: 0.16, round: 0, thick: 0.25, wide: 0.64, join: 'miter', digits: CREST },
 };
