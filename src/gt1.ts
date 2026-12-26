@@ -62,17 +62,17 @@ export const GT1: Gt1Car[] = [
   }),
   car('ferrari', 'Ferrari 550 GTS', {
     side: [0.918, 0.42, 0.15],
-    top: { at: [0, 0.752, 1.6], slope: 0.24, width: 0.32 },
+    top: { at: [0, 0.697, 1.6], slope: 0.3, width: 0.32 },
     badge: [
-      { center: [0, 0.61, 2.03], normal: [0, 0.93, 0.37], width: 0.075, height: 0.101 },
+      { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
       { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
     ],
   }),
   car('lister', 'Lister Storm', {
     side: [0.902, 0.44, 0.05],
-    top: { at: [0, 0.79, 1.3], slope: 0.2 },
+    top: { at: [0, 0.692, 1.3], slope: 0.248 },
     badge: [
-      { center: [0, 0.55, 2.05], normal: [0, 0.9, 0.436], width: 0.11, height: 0.11 },
+      { center: [0, 0.503, 2.05], normal: [0, 0.968, 0.252], width: 0.11, height: 0.11 },
       { center: [0, 0.682, -2.258], normal: [0, 0, -1], width: 0.085, height: 0.085 },
     ],
   }),
@@ -86,35 +86,35 @@ export const GT1: Gt1Car[] = [
   }),
   car('ford', 'Ford GT', {
     side: [0.936, 0.42, 0.25],
-    top: { at: [0, 0.652, 1.84], slope: 0.34, width: 0.3 },
+    top: { at: [0, 0.606, 1.84], slope: 0.224, width: 0.3 },
     badge: [
-      { center: [0, 0.551, 2.05], normal: [0, 0.896, 0.444], width: 0.17, height: 0.064 },
+      { center: [0, 0.558, 2.05], normal: [0, 0.974, 0.226], width: 0.17, height: 0.064 },
       { center: [0, 0.825, -2.246], normal: [0, 0, -1], width: 0.1, height: 0.038 },
     ],
   }),
   car('lamborghini', 'Lamborghini Murciélago R-SV', {
     side: [0.936, 0.42, 0.25],
-    top: { at: [0, 0.67, 1.7], slope: 0.31, width: 0.34 },
+    top: { at: [0, 0.613, 1.7], slope: 0.312, width: 0.34 },
     badge: [
-      { center: [0, 0.528, 2.09], normal: [0, 0.933, 0.36], width: 0.09, height: 0.103 },
+      { center: [0, 0.483, 2.09], normal: [0, 0.944, 0.33], width: 0.09, height: 0.103 },
       { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
     ],
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
     side: [0.923, 0.45, 0.28],
-    top: { at: [0, 0.784, 1.45], slope: 0.17 },
+    top: { at: [0, 0.693, 1.45], slope: 0.26 },
     badge: [
-      { center: [0, 0.619, 2.0], normal: [0, 0.91, 0.41], width: 0.07, height: 0.098 },
+      { center: [0, 0.542, 2.0], normal: [0, 0.963, 0.27], width: 0.07, height: 0.098 },
       { center: [0, 0.74, -2.206], normal: [0, 0, -1], width: 0.05, height: 0.07 },
     ],
     liveries: team('talon-koenigsegg', 'Talon', 3),
   }),
   car('saleen', 'Saleen S7-R', {
     side: [0.942, 0.4, 0.2],
-    top: { at: [0, 0.69, 1.62], slope: 0.23, width: 0.34 },
+    top: { at: [0, 0.609, 1.62], slope: 0.242, width: 0.34 },
     badge: [
-      { center: [0, 0.543, 2.04], normal: [0, 0.908, 0.418], width: 0.1, height: 0.076 },
-      { center: [0, 0.772, -2.302], normal: [0, 0, -1], width: 0.075, height: 0.057 },
+      { center: [0, 0.496, 2.04], normal: [0, 0.96, 0.281], width: 0.1, height: 0.076 },
+      { center: [0, 0.748, -2.298], normal: [0, 0, -1], width: 0.075, height: 0.057 },
     ],
   }),
 ];
