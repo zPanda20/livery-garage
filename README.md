@@ -43,7 +43,7 @@ Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi 
 
 ## The GT1 cars
 
-GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars Luke picked. They share size, wheels and floor. Each has its own template, and the page works like the Class 1 page.
+GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars Luke picked: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550 GTS, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. They share size, wheels and floor. Each has its own template, and the page works like the Class 1 page.
 
 ## The library
 

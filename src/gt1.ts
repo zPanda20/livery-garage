@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const GT1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const GT1_LAYOUT = liveryLayout(GT1_BOX);
 
-export type Gt1Id = 'viper' | 'maserati' | 'porsche';
+export type Gt1Id = 'viper' | 'maserati' | 'porsche' | 'ferrari' | 'lister' | 'nissan' | 'ford' | 'lamborghini' | 'koenigsegg' | 'saleen';
 export type Gt1Car = SeriesCar<Gt1Id>;
 type Vec3 = [number, number, number];
 
@@ -62,7 +62,63 @@ export const GT1: Gt1Car[] = [
       { center: [0, 0.612, -2.246], normal: [0, 0.3, -0.95], width: 0.055, height: 0.072 },
     ],
   }),
+  car('ferrari', 'Ferrari 550 GTS', {
+    side: [0.918, 0.42, 0.15],
+    top: { at: [0, 0.697, 1.6], slope: 0.3, width: 0.32 },
+    badge: [
+      { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
+      { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
+    ],
+  }),
+  car('lister', 'Lister Storm', {
+    side: [0.902, 0.44, 0.05],
+    top: { at: [0, 0.692, 1.3], slope: 0.248 },
+    badge: [
+      { center: [0, 0.503, 2.05], normal: [0, 0.968, 0.252], width: 0.11, height: 0.11 },
+      { center: [0, 0.682, -2.258], normal: [0, 0, -1], width: 0.085, height: 0.085 },
+    ],
+  }),
+  car('nissan', 'Nissan GT-R', {
+    side: [0.904, 0.42, 0.17],
+    top: { at: [0, 1.172, -0.33], slope: 0 },
+    badge: [
+      { center: [0, 0.685, 2.2], normal: [0, 0.93, 0.37], width: 0.105, height: 0.09 },
+      { center: [0, 0.86, -2.246], normal: [0, 0, -1], width: 0.09, height: 0.077 },
+    ],
+  }),
+  car('ford', 'Ford GT', {
+    side: [0.936, 0.42, 0.25],
+    top: { at: [0, 0.579, 1.84], slope: 0.261, width: 0.3 },
+    badge: [
+      { center: [0, 0.522, 2.05], normal: [0, 0.964, 0.267], width: 0.17, height: 0.064 },
+      { center: [0, 0.825, -2.246], normal: [0, 0, -1], width: 0.1, height: 0.038 },
+    ],
+  }),
+  car('lamborghini', 'Lamborghini Murciélago R-SV', {
+    side: [0.936, 0.42, 0.25],
+    top: { at: [0, 0.613, 1.7], slope: 0.312, width: 0.34 },
+    badge: [
+      { center: [0, 0.496, 2.09], normal: [0, 0.959, 0.285], width: 0.09, height: 0.103 },
+      { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
+    ],
+  }),
+  car('koenigsegg', 'Koenigsegg CCGT', {
+    side: [0.923, 0.45, 0.28],
+    top: { at: [0, 0.784, 1.45], slope: 0.17 },
+    badge: [
+      { center: [0, 0.619, 2.0], normal: [0, 0.91, 0.41], width: 0.07, height: 0.098 },
+      { center: [0, 0.74, -2.206], normal: [0, 0, -1], width: 0.05, height: 0.07 },
+    ],
+  }),
+  car('saleen', 'Saleen S7-R', {
+    side: [0.942, 0.4, 0.2],
+    top: { at: [0, 0.609, 1.62], slope: 0.242, width: 0.34 },
+    badge: [
+      { center: [0, 0.496, 2.04], normal: [0, 0.96, 0.281], width: 0.1, height: 0.076 },
+      { center: [0, 0.748, -2.298], normal: [0, 0, -1], width: 0.075, height: 0.057 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const GT1_COLOURS: Record<Gt1Id, [string, string]> = { viper: ['#c8161d', '#f1f1ee'], maserati: ['#1b3f94', '#eceef0'], porsche: ['#eceef0', '#e2551c'] };
+export const GT1_COLOURS: Record<Gt1Id, [string, string]> = { viper: ['#c8161d', '#f1f1ee'], maserati: ['#1b3f94', '#eceef0'], porsche: ['#eceef0', '#e2551c'], ferrari: ['#cc1517', '#f1f1ee'], lister: ['#f0cd1c', '#1d6b3c'], nissan: ['#eceef0', '#1d1f23'], ford: ['#dfe3e6', '#24366f'], lamborghini: ['#4a4e56', '#e2551c'], koenigsegg: ['#f1f1ee', '#1d1f23'], saleen: ['#b9bec4', '#1d1f23'] };
