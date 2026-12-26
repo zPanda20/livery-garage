@@ -6,10 +6,12 @@ import type { LiveryLayout } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import type { Entry } from '../src/library';
+import { GT1 } from '../src/gt1';
 import { LMP900 } from '../src/lmp900';
 import { carsOf, type Pictured, pictured } from '../src/pictures';
 import type { SeriesCar } from '../src/series';
 import { class1 } from './car/class1';
+import { gt1 } from './car/gt1';
 import { gt3 } from './car/gt3';
 import { lmp900 } from './car/lmp900';
 import type { Node } from './car/mesh';
@@ -38,7 +40,7 @@ export async function pixelsOf(file: URL, { width, height }: LiveryLayout): Prom
 
 export function everyCar(): Drawn[] {
   const { liveries } = JSON.parse(readFileSync(new URL('../liveries/liveries.json', import.meta.url), 'utf8')) as { liveries: Entry[] };
-  const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 } };
+  const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 }, gt1: { cars: GT1, nodes: gt1 } };
   return pictured(liveries).flatMap(({ id, makes }) =>
     makes.flatMap(carsOf).map((car): Drawn => {
       const own = series[id]?.cars.find((c) => c.id === car.car);

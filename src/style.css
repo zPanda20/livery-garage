@@ -9,6 +9,9 @@ body { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 400px; ba
 #note { position: absolute; left: 12px; top: 12px; max-width: calc(100% - 24px); margin: 0; padding: 6px 10px; border-radius: 6px; background: #f3f1eae6; color: #17181b; overflow-wrap: anywhere; pointer-events: none; }
 #bar { display: grid; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--line); }
 #modes, #views { display: flex; flex-wrap: wrap; gap: 6px; }
+#trying { display: flex; gap: 6px; max-width: 100%; }
+#trying button { min-width: 0; }
+#trying select { width: 240px; }
 #together { display: flex; flex-wrap: wrap; gap: 6px 18px; }
 #together div { display: flex; flex-wrap: wrap; gap: 6px; }
 #together button { font-size: 14px; }
@@ -79,8 +82,8 @@ aside button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 #grid span { overflow-wrap: anywhere; margin-top: 4px; }
 #grid.all { max-height: none; overflow: visible; }
 #grid h3 { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
-nav { flex-shrink: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-nav a { display: grid; place-items: center; min-height: 44px; font-size: 14px; text-align: center; text-decoration: none; }
+nav { flex-shrink: 0; display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+nav a { flex: 1 0 auto; padding: 0 10px; display: grid; place-items: center; min-height: 44px; font-size: 14px; text-align: center; text-decoration: none; }
 nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #problem { margin: 0; padding: 8px 10px; border: 1px solid #c8372d; border-radius: 6px; font-size: 14px; }
 #team-colours { display: flex; gap: 6px; }
@@ -100,6 +103,10 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
   #modes button { flex: 1 1 auto; min-width: 0; }
   #stage:has(#helmets) #modes { flex-wrap: wrap; } /* Long names, on as many rows as they need. */
   #stage:has(#helmets) #modes button { flex: 1 1 auto; min-width: max-content; }
+  #modes:has(#trying) { flex-wrap: wrap; }
+  #trying { flex: 1 1 100%; }
+  #trying button { flex: none; }
+  #trying select { flex: 1; }
   #views button { padding: 0 10px; font-size: 14px; }
   aside { overflow: visible; }
 }
