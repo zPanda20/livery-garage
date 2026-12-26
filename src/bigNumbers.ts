@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -60,6 +60,18 @@ const STINGER: Digits = {
   8: { closed: true, lines: [[[0.05, 0.47], [0, 0.6], [0, 0.82], [0.3, 1], [0.7, 1], [1, 0.82], [1, 0.6], [0.95, 0.47]], [[0.08, 0.47], [0.08, 0.18], [0.36, 0], [0.64, 0], [0.92, 0.18], [0.92, 0.47]]] },
   9: { lines: [[[0, 1], [0.66, 1], [1, 0.8], [1, 0], [0.34, 0], [0, 0.2], [0, 0.54], [1, 0.54]]] },
 };
+/** 23XI Racing's digits: broad, with every corner cut off a little, and a 4 whose front is one long slant. */
+const FLIGHT: Digits = {
+  0: { closed: true, lines: [[[0.16, 0], [0.84, 0], [1, 0.12], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.12]]] },
+  2: { lines: [[[0, 0.24], [0, 0.12], [0.16, 0], [0.84, 0], [1, 0.12], [1, 0.4], [0.84, 0.52], [0.16, 0.52], [0, 0.64], [0, 1], [1.12, 1]]] },
+  3: { lines: [[[0, 0.22], [0, 0.12], [0.16, 0], [0.84, 0], [1, 0.12], [1, 0.38], [0.86, 0.5], [0.34, 0.5]], [[0.34, 0.5], [0.86, 0.5], [1, 0.62], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.78]]] },
+  4: { lines: [[[0.72, -0.02], [0.6, -0.02], [0, 0.58], [0, 0.72], [1.16, 0.72]], [[0.8, -0.145], [0.8, 1.13]]] },
+  5: { lines: [[[1.1, 0], [0, 0], [0, 0.45], [0.84, 0.45], [1, 0.57], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.77]]] },
+  6: { lines: [[[1, 0.22], [1, 0.12], [0.84, 0], [0.16, 0], [0, 0.12], [0, 0.88], [0.16, 1], [0.84, 1], [1, 0.88], [1, 0.6], [0.84, 0.48], [0, 0.48]]] },
+  7: { lines: [[[-0.08, 0], [1, 0], [1, 0.24], [0.42, 0.8], [0.42, 1.13]]] },
+  8: { closed: true, lines: [[[0.16, 0], [0.84, 0], [1, 0.12], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.12]], [[0, 0.49], [1, 0.49], [1, 0.5], [0, 0.5]]] },
+  9: { lines: [[[0, 0.78], [0, 0.88], [0.16, 1], [0.84, 1], [1, 0.88], [1, 0.12], [0.84, 0], [0.16, 0], [0, 0.12], [0, 0.4], [0.16, 0.52], [1, 0.52]]] },
+};
 /** Digits made of half circles and straight bars. A second point right beside a corner keeps that corner sharp. */
 const ROUND_DIGITS: Digits = {
   1: { narrow: 0.35, lines: [[[-0.4, 0], [1.099, 0], [1.1, 0], [1.1, 0.001], [1.1, 1.135]]] },
@@ -92,6 +104,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   mustang: { lean: 0.27, round: 0, thick: 0.27, wide: 0.7, join: 'miter', digits: MUSTANG },
   // Hornet Sports.
   stinger: { lean: 0.26, round: 0, thick: 0.25, wide: 0.62, join: 'miter', digits: STINGER },
+  // 23XI Racing, after the numbers on its real cars.
+  flight: { lean: 0.27, round: 0, thick: 0.27, wide: 0.66, join: 'miter', digits: FLIGHT },
   // Mobil 1 Racing's: upright, with whole half circles, like the letters of the maker's name.
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
   // Chaparral: the round digits with straight tails of its Konica Minolta cars, with their shadow above them.
