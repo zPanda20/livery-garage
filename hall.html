@@ -2,43 +2,14 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>The race show · Livery garage</title>
-    <meta name="description" content="Walk through a hall with every Class 1 car, stand by stand." />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#dfe3e6" />
-    <link rel="icon" href="data:," />
-    <link rel="stylesheet" href="./src/hall.css" />
+    <title>Livery garage</title>
+    <!-- The race show's address before it became the front page. -->
+    <script>
+      location.replace('./index.html' + location.hash);
+    </script>
+    <meta http-equiv="refresh" content="1; url=./index.html" />
   </head>
-  <body data-mode="walk">
-    <main id="show">
-      <canvas id="hall" tabindex="0" aria-label="The Class 1 hall in 3D. Up and down arrows walk, left and right arrows stop at the stands."></canvas>
-      <p id="status" role="status">Opening the hall…</p>
-      <header>
-        <h1>Livery garage</h1>
-        <nav aria-label="Pages"><a href="./hall.html" aria-current="page">Cars</a><a href="./teams.html">Teams</a><a href="./index.html">Studio</a></nav>
-        <button type="button" class="search" data-plan="search"></button>
-        <button type="button" class="dark" data-plan="plan"></button>
-      </header>
-      <div id="top"></div>
-      <div id="actions"></div>
-      <div id="strip">
-        <button type="button" id="back"></button>
-        <div id="scroller"><div id="tiles" role="group" aria-label="The stands in this hall"></div></div>
-        <button type="button" id="on" class="dark"></button>
-      </div>
-      <div id="card" hidden></div>
-    </main>
-    <nav id="tabs" aria-label="Pages"></nav>
-    <dialog id="plan" aria-labelledby="plan-title">
-      <div id="find">
-        <h2 id="plan-title" tabindex="-1">Find a car</h2>
-        <button type="button" id="close" class="dark">Close the plan</button>
-        <label id="field"><input type="search" id="words" placeholder="A car, make or team" aria-label="Find a car, make or team" autocomplete="off" enterkeyhint="go" /></label>
-        <p id="found" role="status"></p>
-        <div id="results"></div>
-      </div>
-      <div id="map"><svg id="route" aria-hidden="true"><path /></svg></div>
-    </dialog>
-    <script type="module" src="./src/hallPage.ts"></script>
+  <body>
+    <a href="./index.html">The race show</a>
   </body>
 </html>

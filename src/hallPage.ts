@@ -440,7 +440,7 @@ document.querySelector('header .dark')!.append(icon('map'), 'Floor plan');
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-plan]')) b.onclick = openPlan;
 const cars = button([icon('car'), 'Cars'], () => go(ENTRANCE));
 cars.setAttribute('aria-current', 'page');
-$('tabs').append(cars, button([icon('map'), 'Find'], openPlan), link([icon('flag'), 'Teams'], './teams.html'), link([icon('brush'), 'Studio'], './index.html'));
+$('tabs').append(cars, button([icon('map'), 'Find'], openPlan), link([icon('flag'), 'Teams'], './teams.html'), link([icon('brush'), 'Studio'], './studio.html'));
 
 addEventListener('keydown', (e) => {
   if (plan.open || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;

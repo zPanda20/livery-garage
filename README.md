@@ -2,7 +2,8 @@
 
 A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is in [docs/GARAGE.md](docs/GARAGE.md); its whole build order is done: the car with its preview, the library, the views for several liveries, the garage, and exporting to a game.
 
-- Studio: <https://zpanda20.github.io/livery-garage/>
+- The race show, with every car: <https://zpanda20.github.io/livery-garage/>
+- Studio: <https://zpanda20.github.io/livery-garage/studio.html>
 - All cars: <https://zpanda20.github.io/livery-garage/grid.html>
 - Teams, each with its cars from every series: <https://zpanda20.github.io/livery-garage/teams.html>
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
@@ -21,7 +22,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-`hall.html` is the garage's new look: an entrance, and a hall each for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves. It is on trial, so no other page links to it yet.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -31,7 +32,7 @@ A card opens the team: all its cars together in 3D, a row for each series, or as
 
 ## Paint a livery
 
-1. Download the template from the page, or take [assets/livery-template.png](assets/livery-template.png).
+1. Download the template from the [studio](https://zpanda20.github.io/livery-garage/studio.html), or take [assets/livery-template.png](assets/livery-template.png).
 2. Paint over it on a new layer. Each panel shows the car as you'd see it standing on that side, so text you can read on the panel reads the right way round on the car.
 3. Save it as a PNG, 2048 × 1024, without the template's lines.
 4. Drop it on the page. You can drop several at once.
