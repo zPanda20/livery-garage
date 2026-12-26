@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Teams · Livery garage</title>
+    <meta name="description" content="Every team with its cars from every series, on one page." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/grid.css" />
+    <link rel="stylesheet" href="./src/teams.css" />
+  </head>
+  <body class="pictures-page">
+    <header>
+      <h1>Livery garage</h1>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html">Class 1</a><a href="./lmp900.html">LMP900</a><a href="./gt1.html">GT1</a><a href="./helmets.html">Helmets</a><a href="./grid.html">All cars</a><a href="./teams.html" aria-current="page">Teams</a></nav>
+    </header>
+    <div id="filters">
+      <div id="series" role="group" aria-label="Series"></div>
+      <input type="search" id="words" placeholder="Find a team or a car" aria-label="Find a team or a car" autocomplete="off" />
+    </div>
+    <main>
+      <p id="problem" role="alert" hidden></p>
+      <p id="status" role="status">Loading the teams…</p>
+      <div id="teams-shown"></div>
+    </main>
+    <script type="module" src="./src/teamsPage.ts"></script>
+  </body>
+</html>

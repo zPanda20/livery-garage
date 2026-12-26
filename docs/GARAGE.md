@@ -75,6 +75,10 @@ Asked for by Luke (December 2026): paint schemes for the driver's helmet, after 
 
 Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, GT1 and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900 and GT1 pages also show a whole class together in 3D, in rows or on the track.
 
+## Team hub
+
+Asked for by Luke (December 2026): many teams have cars in several series, and Luke wants to see each team's cars together. `teams.html` has every team, and `team.html` shows one team's cars from every series in 3D. **Default:** the teams of RallyX and Parc Fermé are there too, and a team is the same team if its name or its id is the same.
+
 ## Studio
 
 - **Drop a PNG** and see it on the car at once. Drop several to add several.

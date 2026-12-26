@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Team · Livery garage</title>
+    <meta name="description" content="One team's cars from every series, together in 3D." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+    <link rel="stylesheet" href="./src/teams.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="picture">
+        <canvas id="car" aria-label="The team's cars in 3D"></canvas>
+        <div id="labels"></div>
+        <p id="note" role="status">Loading the team…</p>
+        <div id="chosen" role="status" hidden></div>
+      </div>
+      <div id="bar">
+        <div id="together">
+          <div id="which" role="group" aria-label="Series"></div>
+          <div id="layout" role="group" aria-label="How they stand"></div>
+        </div>
+        <div id="views" role="group" aria-label="Cameras"></div>
+      </div>
+    </main>
+    <aside>
+      <h1>Livery garage</h1>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html">Class 1</a><a href="./lmp900.html">LMP900</a><a href="./gt1.html">GT1</a><a href="./helmets.html">Helmets</a><a href="./grid.html">All cars</a><a href="./teams.html" aria-current="true">Teams</a></nav>
+      <a class="pictures" href="./teams.html">All teams</a>
+      <p id="problem" role="alert" hidden></p>
+      <div id="pick"><select id="by-team" aria-label="Team"></select></div>
+      <div id="team-top">
+        <div id="logo"></div>
+        <h2 id="team-name"></h2>
+        <p id="facts" class="hint"></p>
+      </div>
+      <div id="cars"></div>
+    </aside>
+    <script type="module" src="./src/teamPage.ts"></script>
+  </body>
+</html>

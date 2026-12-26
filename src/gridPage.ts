@@ -2,6 +2,7 @@
 import saved from '../liveries/liveries.json';
 import type { Entry } from './library';
 import { carsOf, type ClassId, type Pictured, pictured, type PicturedClass, type PicturedMake, type PicturedTeam, VIEWS, type View } from './pictures';
+import { teamIdOf } from './teams';
 
 const files = import.meta.glob<string>('../assets/pictures/**/*.webp', { eager: true, query: '?url&no-inline', import: 'default' });
 const badges = import.meta.glob<string>('../assets/{class-1,lmp900,gt1}/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' });
@@ -58,7 +59,8 @@ function card(m: PicturedMake, team?: PicturedTeam): HTMLElement {
     // A team's cars are told apart by the number on the door; the GT3's liveries each have a name.
     return make('a', { href: car.link }, img, ...(car.number || m.plain ? [] : [make('small', {}, car.name)]));
   });
-  const under = m.plain ? 'Plain paint' : team!.name === m.name ? count(cars.length, 'car') : team!.name;
+  const other = m.id === 'gt3-other-liveries';
+  const under = m.plain ? 'Plain paint' : other ? count(cars.length, 'car') : make('a', { href: `./team.html#${teamIdOf(team!.name)}` }, team!.name === m.name ? 'The whole team' : team!.name);
   return make('article', { id: team?.id ?? m.id, className: cars.length > 3 ? 'wide' : '' },
     make('div', { className: 'head' }, ...badgeOf(m), make('div', {}, make('h3', {}, m.name), make('p', {}, under))),
     make('div', { className: 'cars' }, ...tiles));

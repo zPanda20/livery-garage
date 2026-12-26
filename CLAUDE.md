@@ -38,7 +38,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
 | `src/lineup.ts` | Where the cars and the race cameras stand |
 | `src/garage.ts` | The garage page (`garage.html`): filters, list, one car or a whole team |
-| `src/games.ts` | Reads each game's `garage.json` and builds its cars |
+| `src/games.ts` | Builds the games' cars. `src/lists.ts` reads each game's `garage.json` |
+| `src/teams.ts` | The teams with their cars from every series and game. `src/teamsPage.ts` is the page with all of them, `src/teamPage.ts` the page of one |
 | `src/paintings.ts` | The full paintings in memory, for both pages |
 | `src/exporter.ts` | "Export to a game" in the studio. `src/export.ts` has the line and the to-do list, `src/snapshot.ts` the picture, `src/zip.ts` the zip |
 | `src/library.ts` | A livery's details, its colours, and the search |
@@ -62,6 +63,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - A new GT3 team has to be named in `studio()` in `src/pictures.ts`, or its liveries stand under "Other liveries".
 - On the Class 1, LMP900 and GT1 pages, **All together** shows car 1, 2, 3 or (LMP900) 4 of each team or every car, in rows or on the track. A field of more than 26 cars (8 on a phone) gets its paintings at half size, to spare the graphics card.
 
+## The team hub
+
+- `teams.html` is every team, `team.html#talon` one of them with all its cars in 3D (also `#talon/gt1`, `#talon/gt1/2`, `#talon/track`). Luke asked for it: teams run cars in several series.
+- `src/teams.ts` joins the lists of `src/pictures.ts` with the games' `garage.json`, so a new car or team appears by itself. A team is found by its name: **give a team exactly the same name in every class.** A GT3 team also has to be named in `studio()` in `src/pictures.ts`. If a game calls a team something else, add it to `ALSO`.
+- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the one in RallyX or Parc Fermé (linked, not copied), else the maker's badge for the factory teams in `FACTORY`. A team without any just shows its name. Talon has none.
+- `src/lists.ts` fetches the games' lists without the 3D code.
+
 ## The cinematic view
 
 - **▶ Cinematic** stands with the cameras on every page. It works for one car, for rows and for the track, where the cars drive and the road passes by. Luke asked for it: camera changes and sweeps that look cool.
@@ -70,7 +78,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The garage
 
-- Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/games.ts` is the format; a change that old pages can't read needs a new `format` number.
+- Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/lists.ts` is the format; a change that old pages can't read needs a new `format` number.
 - **Every car**, **‹ Car** and **Car ›** try a livery on the game's other cars (Luke, December 2026: to find liveries that need a touch-up). The cars share one painting, so 26 of them cost no more memory than one.
 - The garage only shows. Cars, liveries and pictures stay in the game repositories.
 - What is special about a game's cars goes in its `garage.json`, not in code here. To add a game, add its address to `GAMES`.

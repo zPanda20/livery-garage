@@ -2,10 +2,10 @@
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { wearHelmet } from './helmetPaint';
-import { buildCar, type GameList } from './games';
-import { MOST } from './lineup';
+import { buildCar } from './games';
+import { load, sizeFor } from './paintings';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
-import { teamsOf, type FactoryLivery, type SeriesCar } from './series';
+import { listOf, teamsOf, type FactoryLivery, type SeriesCar } from './series';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -39,16 +39,7 @@ type Look = 'factory' | 'colours' | 'test' | 'painting';
 export async function seriesPage<Id extends string>({ id: series, name: title, box, cars: all, colours, asset, painting, helmets = [] }: Series<Id>): Promise<void> {
   const COLOURS: Record<string, [string, string]> = colours;
   const { layout: LAYOUT } = all[0].spec;
-  /** In the same form as a game's list, so that the garage's own code can build the cars. */
-  const LIST: GameList = {
-    format: 1,
-    game: { id: series, name: title },
-    files: location.href,
-    template: box,
-    cars: all.map(({ id, name, spec, badge }) => ({ id, name, file: asset(`${id}.glb`), livery: spec.livery, plates: spec.plates, lamps: spec.lamps, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
-    teams: [],
-    liveries: [],
-  };
+  const LIST = listOf(series, title, box, all, asset);
 
   let look: Look = 'factory';
   /** The PNG from outside, and the car it was dropped on: a livery is for one car. */
@@ -111,17 +102,11 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
 
   async function paint({ car, livery }: Entry): Promise<THREE.Texture> {
     const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && livery ? painting(livery.id) : undefined;
-    // A big field at full size would fill the graphics card: half the size is a quarter of the memory.
-    const size = shown.length > (matchMedia('(pointer: coarse)').matches ? 8 : MOST + 2) ? 0.5 : 1;
-    if (url && size === 1) return configureLiveryTexture(await new THREE.TextureLoader().loadAsync(url));
+    const size = sizeFor(shown.length);
+    if (url) return load(url, size);
     const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width * size, height: LAYOUT.height * size });
     const ctx = canvas.getContext('2d')!;
     ctx.scale(size, size);
-    if (url) {
-      ctx.imageSmoothingQuality = 'high';
-      ctx.drawImage(await new THREE.ImageLoader().loadAsync(url), 0, 0, LAYOUT.width, LAYOUT.height);
-      return configureLiveryTexture(new THREE.CanvasTexture(canvas));
-    }
     if (look === 'painting' && dropped?.car === car.id) ctx.drawImage(dropped.image, 0, 0, LAYOUT.width, LAYOUT.height);
     else if (look === 'factory') {
       // No factory livery yet: plain paint. Where the canvas stays empty, Paint and Paint2 show their own colours.
