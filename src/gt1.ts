@@ -46,12 +46,13 @@ export const GT1: Gt1Car[] = [
     liveries: team('dodge-motorsports', 'Dodge Motorsports', 3),
   }),
   car('maserati', 'Maserati MC12', {
-    side: [0.957, 0.4, 0.1],
-    top: { at: [0, 0.662, 1.45], slope: 0.23 },
+    side: [0.985, 0.45, -1.93],
+    top: { at: [0, 0.516, 1.99], slope: 0.33 },
     badge: [
       { center: [0, 0.246, 2.312], normal: [0, 0, 1], width: 0.112, height: 0.17 },
       { center: [0, 0.62, -2.222], normal: [0, 0, -1], width: 0.09, height: 0.137 },
     ],
+    liveries: team('maserati-corse', 'Maserati Corse', 3),
   }),
   car('porsche', 'Porsche 911 GT3 RSR', {
     side: [0.9, 0.44, 0.17],
