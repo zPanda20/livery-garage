@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', hrc: 'HRC' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', hrc: 'HRC' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -22,6 +22,11 @@ export interface BigNumberStyle {
 export const PLAIN_NUMBER: BigNumberStyle = { design: 'slanted', colour: '#ffffff', outline: '#111214' };
 
 type Pt = [x: number, y: number];
+/** Point `far` away from `a` on the way to `b`. */
+const towards = (a: Pt, b: Pt, far: number): Pt => {
+  const t = far / Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+};
 type Digits = Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number }>;
 /** The middle line of every digit, 1 wide and 1 high, y downwards. The first word says whether the lines are rings. */
 const DIGITS: Digits = {
@@ -91,6 +96,21 @@ const HRC: Digits = {
   8: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 0.49], [1, 0.49], [1, 0.51], [0, 0.51]]] },
   9: { lines: [[[-0.12, 1], [1, 1], [1, 0], [0, 0], [0, 0.5], [1, 0.5]]] },
 };
+/** Corner `at`, kept sharp on a line whose other corners are round: a second point stands right beside it, on the way to `next`. */
+const sharp = ([x, y]: Pt, next: Pt): Pt[] => [[x, y], towards([x, y], next, 0.001)];
+/** Hyundai's digits, after the N of its own logo: every line swings round at the upper right and the lower left, and turns sharply at the other corners. */
+const WAVE: Digits = {
+  0: { closed: true, lines: [[...sharp([0, 0], [1, 0]), [1, 0], ...sharp([1, 1], [0, 1]), [0, 1]]] },
+  1: { narrow: 0.5, lines: [[[-0.35, 0], ...sharp([0.8, 0], [0.8, 1]), [0.8, 1.125]]] },
+  2: { lines: [[[-0.1, 0], [1, 0], [1, 0.48], [0, 0.48], ...sharp([0, 1], [1, 1]), [1.12, 1]]] },
+  3: { lines: [[[-0.1, 0], [1, 0], ...sharp([1, 0.48], [1, 1]), ...sharp([1, 1], [0, 1]), [-0.1, 1]], [[0.3, 0.48], [0.95, 0.48]]] },
+  4: { lines: [[[0, -0.125], [0, 0.62], [1.2, 0.62]], [[0.78, 0.1], [0.78, 1.125]]] },
+  5: { lines: [[[1.1, 0], ...sharp([0, 0], [0, 0.44]), ...sharp([0, 0.44], [1, 0.44]), [1, 0.44], [1, 1], [-0.1, 1]]] },
+  6: { lines: [[[1.05, 0], ...sharp([0, 0], [0, 1]), [0, 1], ...sharp([1, 1], [1, 0.46]), [1, 0.46], [0, 0.46]]] },
+  7: { lines: [[[-0.1, 0], [1, 0], [0.42, 1.09]]] },
+  8: { closed: true, lines: [[...sharp([0, 0], [1, 0]), [1, 0], ...sharp([1, 1], [0, 1]), [0, 1]], [[0, 0.48], [1, 0.48], [1, 0.49], [0, 0.49]]] },
+  9: { lines: [[[-0.05, 1], ...sharp([1, 1], [1, 0]), [1, 0], ...sharp([0, 0], [0, 0.54]), [0, 0.54], [1, 0.54]]] },
+};
 /** Lexus Racing's digits: one side of each bends in to a waist, as the frame of Lexus's grille does. */
 const SPINDLE: Digits = {
   0: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]]] },
@@ -103,9 +123,10 @@ const SPINDLE: Digits = {
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
- * Or all its digits are filled outlines (`filled`) in place of lines. `falls` says where its shadow lies: right and down are 1.
+ * Or all its digits are filled outlines (`filled`) in place of lines. `falls` says where its shadow lies: right and down are 1,
+ * and `deep` how far it falls, if not the usual way.
  */
-const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits; filled?: typeof SLAB; falls?: Pt }> = {
+const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits; filled?: typeof SLAB; falls?: Pt; deep?: number }> = {
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
@@ -132,17 +153,14 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
   // Mugen Power: very heavy, wide and leaning like Honda's HRC lettering, round outside, with narrow square slits inside.
   hrc: { lean: 0.24, round: 0.17, thick: 0.31, wide: 0.76, join: 'miter', digits: HRC },
+  // Hyundai N Motorsport's: with the N's deep shadow.
+  wave: { lean: 0.3, round: 0.36, thick: 0.27, wide: 0.6, join: 'miter', digits: WAVE, deep: 0.14 },
   // Lexus Racing's: wide like the maker's lettering.
   spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
   // Ironmile Racing: heavy and narrow with round corners, like the letters of the team's name.
   ironmile: { lean: 0.2, round: 0.2, thick: 0.285, wide: 0.6, join: 'bevel' },
 };
 
-/** Point `far` away from `a` on the way to `b`. */
-const towards = (a: Pt, b: Pt, far: number): Pt => {
-  const t = far / Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-};
 /** Adds a line with round corners to the path: a ring, or an open line that goes on for `beyond` at both ends. */
 function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: number, beyond: number): void {
   const n = pts.length;
@@ -164,11 +182,11 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
 export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, last, outline, rim, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
-  const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1] } = SHAPES[design];
+  const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1], deep = 0.07 } = SHAPES[design];
   const drawn = { ...DIGITS, ...own };
   const digits = [...number].filter((d) => d in drawn);
   if (!digits.length) return;
-  const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? 0.07 : 0];
+  const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? deep : 0];
   const out = edge + second;
   const widths = digits.map((d) => filled ? filled.digits[d][0] / filled.height : wide * (drawn[d].narrow ?? 1));
   const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
