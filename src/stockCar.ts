@@ -21,7 +21,7 @@ const NUMBERS: PlateSpot[] = [
  * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
  * numbers (Luke: every team has its own) and its two colours under the painting.
  */
-export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
+export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours' | 'oneOff'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
 const car = (id: StockId, name: string, badge: { nose: [width: number, height: number]; tail: [width: number, height: number]; y?: number }, liveries: StockCar['liveries'] = []): StockCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2, Wheel: 2 },
@@ -56,6 +56,16 @@ const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
 ];
 
+/** 23XI Racing for Jordan: two cars for each of its three numbers. The second is a one-off that appears often (Luke). */
+const TWENTY_THREE_XI: Pick<FactoryLivery, 'race' | 'number' | 'colours' | 'oneOff'>[] = [
+  { race: '23', number: { design: 'flight', colour: '#121315', outline: '#ffffff' }, colours: ['#d11f2b', '#121315'] },
+  { race: '23', number: { design: 'flight', colour: '#ffffff', outline: '#d11f2b' }, colours: ['#1a1b1e', '#d11f2b'], oneOff: 'often' },
+  { race: '45', number: { design: 'flight', colour: '#ffffff', outline: '#121315' }, colours: ['#6fb1de', '#121315'] },
+  { race: '45', number: { design: 'flight', colour: '#121315', outline: '#ffffff', rim: '#121315' }, colours: ['#f3f3f1', '#121315'], oneOff: 'often' },
+  { race: '67', number: { design: 'flight', colour: '#ffffff', outline: '#14122b', rim: '#8a35e0' }, colours: ['#14122b', '#8a35e0'] },
+  { race: '67', number: { design: 'flight', colour: '#d11f2b', outline: '#ffffff' }, colours: ['#a9adb3', '#121315'], oneOff: 'often' },
+];
+
 /** Mobil 1 Racing: a navy and a white car. */
 const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '12', number: { design: 'round', colour: '#ffffff', outline: '#0c1f4f', rim: '#e40010' }, colours: ['#0c1f4f', '#e40010'] },
@@ -78,11 +88,24 @@ const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
 ];
 
+/** Hyundai N Motorsport: white with torn red, black pixels over sky blue, navy and red waves, slanted stripes. */
+const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '26', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#f3f5f7', '#e2231a'] },
+  { race: '73', number: { design: 'wave', colour: '#ffffff', outline: '#15171b', shadow: '#e2231a' }, colours: ['#a3c4e0', '#15171b'] },
+  { race: '74', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#e2231a' }, colours: ['#a3c4e0', '#14264a'] },
+  { race: '89', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#a3c4e0', '#14264a'] },
+];
+
 /** Ironmile Racing: silver over black, and the inverse. */
 const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '8', number: { design: 'ironmile', colour: '#ffffff', outline: '#c9202f', rim: '#111318' }, colours: ['#bdc4cd', '#111318'] },
   { race: '88', number: { design: 'ironmile', colour: '#111318', outline: '#ffffff', rim: '#c9202f' }, colours: ['#111318', '#bdc4cd'] },
 ];
+
+/** BMW Works Racing: white cars, told apart by the colour that leads: red, blue, black, dark blue. */
+const BMW_WORKS = ([['7', '#e22718'], ['25', '#0a6dc2'], ['36', '#141519'], ['56', '#0b3a78']] as const).map(
+  ([race, lead]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'works', colour: '#141519', outline: '#f5f5f3', rim: race === '36' ? '#0a6dc2' : lead }, colours: ['#f5f5f3', lead] }),
+);
 
 /** Cadillac Racing: a gold, a silver and a black and red car, and the Blackwing edition, black on black. */
 const CADILLAC_RACING: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
@@ -101,16 +124,16 @@ export const STOCK: StockCar[] = [
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
   ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1), ...team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
-  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
+  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, [...team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
     { race: '18', number: { design: 'gazoo', colour: '#f4f4f2', last: '#cf1220', outline: '#141519', rim: '#f4f4f2' }, colours: ['#141519', '#cf1220'] },
     { race: '20', number: { design: 'gazoo', colour: '#f4f4f2', last: '#141519', outline: '#cf1220', rim: '#f4f4f2' }, colours: ['#cf1220', '#f4f4f2'] },
     { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
-  ])),
+  ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
-  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
-  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
+  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS)),
   car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING)),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
 ];
