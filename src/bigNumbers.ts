@@ -5,9 +5,10 @@
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
+import { NISMO } from './nismoDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', nismo: 'Nismo' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -85,6 +86,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
   // Chaparral: the round digits with straight tails of its Konica Minolta cars, with their shadow above them.
   chaparral: { lean: 0, round: 0, thick: 0, wide: 0, join: 'miter', filled: CHAPARRAL_DIGITS, falls: [1, -1] },
+  // Nismo's, after the letters of its name.
+  nismo: { lean: 0.14, round: 0, thick: 0, wide: 0, join: 'round', filled: NISMO },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
