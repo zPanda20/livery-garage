@@ -174,7 +174,10 @@ export const CLASS1: Class1Car[] = [
   // MG and Wuling: the same again.
   car('mg', 'MG', {
     ...MG_WULING,
-    liveries: [1, 2, 3].map((n) => ({ id: `mg-works-${n}`, name: 'MG Works' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `mg-works-${n}`, name: 'MG Works' })),
+      ...[1, 2].map((n) => ({ id: `hesketh-${n}`, name: 'Hesketh' })),
+    ],
     badge: [
       { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.17, height: 0.17 },
       { center: [0, 0.63, -2.2], normal: [0, 0, -1], width: 0.13, height: 0.13 },
