@@ -62,6 +62,11 @@ const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
 ];
 
+/** Lexus Racing's cars: an orange, a black and a white one, and one that is orange in front and black behind. */
+const LEXUS_RACING = ([['22', '#141518', '#f4f4f1', '#ff6414', '#ff6414', '#f4f4f1'], ['37', '#f4f4f1', '#141518', undefined, '#141518', '#ff6414'], ['39', '#ff6414', '#141518', '#f4f4f1', '#f4f4f1', '#141518'], ['50', '#f4f4f1', '#141518', '#ff6414', '#ff6414', '#141518']] as const).map(
+  ([race, colour, outline, rim, ...colours]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'spindle', colour, outline, rim }, colours }),
+);
+
 /** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
 const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
   ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
@@ -93,7 +98,7 @@ export const STOCK: StockCar[] = [
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
-  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }),
+  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
