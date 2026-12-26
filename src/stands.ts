@@ -140,7 +140,7 @@ const TEAMS: Record<string, Palette> = {
   'mustang-dark-horse': ['#1d1f22', '#c9ced2', ['#3b3f45', '#7b828a', '#3b3f45']],
   'mustang-cobra-jet': ['#6d8399', W, ['#d8121f', W, '#d8121f']],
   'manthey-racing': ['#e6f01f', '#0a6b34', ['#0f9a48', '#7a3fd0', '#0f9a48']],
-  talon: ['#f0b83a', K, ['#6a3fc0', C, K]],
+  'phantom-talon': ['#f0b83a', K, ['#6a3fc0', C, K]],
   'hornet-sports': ['#ffd21f', K, [K, W, K]],
   blackwing: ['#1d1f22', W, ['#c9ced2', '#e3232c', '#c9ced2']],
   'danseker-racing': ['#1f9fe0', W, ['#ffd21f', K, '#ffd21f']],
