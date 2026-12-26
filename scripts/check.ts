@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
+import { HELMET_BOX, HELMETS, helmetLayout } from '../src/helmets';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { makeMove, movesFor, programme } from '../src/cinema';
 import { fits, plan, raceNumber, wearers } from '../src/export';
@@ -18,6 +19,7 @@ import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
 import { class1 } from './car/class1';
 import { FRONT, REAR, SIZE } from './car/class1/chassis';
+import { helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
 import { everyCar, MADE, PICTURES } from './pictured';
@@ -154,6 +156,28 @@ for (const { id, name, spec, liveries } of LMP900) {
     const { width, height } = await loadImage(readFileSync(new URL(`../liveries/lmp900/${livery.id}.webp`, import.meta.url)));
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
+}
+
+// The driver's helmet: one template, and in every open car it lies on the helmet.
+check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);
+for (const { id, helmet } of LMP900)
+  for (const detail of ['near', 'far'] as const) {
+    const points = lmp900[id](detail).flatMap(({ mesh }) => mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p));
+    const alone = helmetAlone(detail)[0].mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p);
+    const box = (of: number[][]) => new THREE.Box3().setFromPoints(of.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
+    const [found, own] = [box(points), box(alone)];
+    if (helmet) own.translate(new THREE.Vector3(...helmet));
+    check(`${id} ${detail} says where its driver's helmet is`, helmet ? found.min.distanceTo(own.min) + found.max.distanceTo(own.max) < 1e-3 : !points.length, [helmet, found, own]);
+  }
+for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
+  check(`helmet${end}.glb is up to date`, asset(`helmet${end}.glb`).equals(writeGlb('Helmet', helmetAlone(detail))));
+  const { length, width, height } = HELMET_BOX;
+  const fits = helmetAlone(detail)[0].mesh.tris.every(({ p }) => p.every(([x, y, z]) => Math.abs(x) < width / 2 && Math.abs(y) < height / 2 && Math.abs(z) < length / 2));
+  check(`helmet${end} stays inside its box`, fits);
+}
+for (const file of ['../assets/helmet-template.png', ...HELMETS.map(({ id }) => `../liveries/helmets/${id}.webp`)]) {
+  const { width, height } = await loadImage(readFileSync(new URL(file, import.meta.url)));
+  check(`${file.slice(3)} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
 }
 
 // The cinematic view: fly every move around every car and stay out of the cars. The GT3 is the highest and its wing the widest.

@@ -7,6 +7,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
+- The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
