@@ -65,12 +65,13 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('ferrari', 'Ferrari 550 GTS', {
-    side: [0.918, 0.42, 0.15],
+    side: [0.925, 0.43, 0.29],
     top: { at: [0, 0.697, 1.6], slope: 0.3, width: 0.32 },
     badge: [
       { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
       { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
     ],
+    liveries: team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3),
   }),
   car('lister', 'Lister Storm', {
     side: [0.902, 0.44, 0.05],
