@@ -71,9 +71,9 @@ Added after the build order below. **Decided** by Luke:
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
 
-The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC followed. Of those, only the Honda, the Hyundai, the BMW, the Nissan and the Lexus have liveries so far. Luke approved all ten.
+The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC followed. All ten have their factory liveries. Luke approved all ten.
 
-The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, slab, drawn for Silver Bullet Racing, stinger, drawn for Hornet Sports, round, drawn for Mobil 1 Racing, hrc, drawn for Mugen Power, chaparral, drawn for Chaparral, cobra, drawn for Mustang Cobra Jet, nismo, drawn for Nismo, spindle, drawn for Lexus Racing, and works, drawn for BMW Works Racing. The number on the roof reads from the car's left.
+The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, slab, drawn for Silver Bullet Racing, stinger, drawn for Hornet Sports, crest, drawn for Cadillac Racing, round, drawn for Mobil 1 Racing, hrc, drawn for Mugen Power, chaparral, drawn for Chaparral, cobra, drawn for Mustang Cobra Jet, nismo, drawn for Nismo, spindle, drawn for Lexus Racing, and works, drawn for BMW Works Racing. The number on the roof reads from the car's left.
 
 ## The drivers' helmets
 
