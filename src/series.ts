@@ -36,6 +36,8 @@ export interface FactoryLivery {
   name: string;
   /** The team's own race numbers, on cars with big ones. */
   number?: BigNumberStyle;
+  /** The number it races with, if the team has given it one. Without it the page counts. */
+  race?: string;
   /** The car's own two colours under the painting. They show where the painting is transparent, and a little on the front corners. */
   colours?: [string, string];
 }
