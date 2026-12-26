@@ -876,6 +876,86 @@
         "pink"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "iron-dames-black",
+      "name": "Iron Dames black",
+      "tags": [
+        "iron dames",
+        "gt3",
+        "claws",
+        "pink"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the Iron Dames' black and pink Ferraris: the same drawing as the black Iron Lynx, in pink with white and yellow hairlines.",
+      "status": "idea",
+      "paint": "#0c0c0f",
+      "paint2": "#ec0a82",
+      "colours": [
+        "black",
+        "pink"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "iron-dames-pink",
+      "name": "Iron Dames pink",
+      "tags": [
+        "iron dames",
+        "gt3",
+        "claws",
+        "pink"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the Iron Dames' pink Porsche and Lamborghinis: the same drawing as the green Iron Lynx, in pink with yellow mirrors.",
+      "status": "idea",
+      "paint": "#ec0a82",
+      "paint2": "#0c0c0f",
+      "colours": [
+        "pink",
+        "black"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "iron-lynx-black",
+      "name": "Iron Lynx black",
+      "tags": [
+        "iron lynx",
+        "gt3",
+        "claws",
+        "yellow"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's black Ferrari 488s: torn yellow blades with a white and a red hairline, and the lynx's face on the bonnet.",
+      "status": "idea",
+      "paint": "#0c0c0f",
+      "paint2": "#f2e60c",
+      "colours": [
+        "black",
+        "yellow"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "iron-lynx-green",
+      "name": "Iron Lynx green",
+      "tags": [
+        "iron lynx",
+        "gt3",
+        "claws",
+        "lamborghini"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's green Lamborghini number 63: black claws with a white and an orange hairline.",
+      "status": "idea",
+      "paint": "#1fc432",
+      "paint2": "#0c0c0f",
+      "colours": [
+        "green",
+        "black"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
