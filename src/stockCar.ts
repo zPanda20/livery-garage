@@ -8,7 +8,7 @@ import { PAINT_FROM, STOCK_BOX, STOCK_LAYOUT } from './stockWheel';
  */
 export { STOCK_BOX, STOCK_LAYOUT };
 
-export type StockId = 'chevrolet' | 'ford' | 'dodge' | 'toyota';
+export type StockId = 'chevrolet' | 'ford' | 'dodge' | 'toyota' | 'honda' | 'nissan' | 'hyundai' | 'bmw' | 'cadillac' | 'lexus';
 export type StockCar = SeriesCar<StockId>;
 type Vec3 = [number, number, number];
 
@@ -88,7 +88,24 @@ export const STOCK: StockCar[] = [
     { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ])),
+  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
+  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
+  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
+  car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
+  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
-export const STOCK_COLOURS: Record<StockId, [string, string]> = { chevrolet: ['#c8202a', '#1b1c1f'], ford: ['#1f57b0', '#1b1c1f'], dodge: ['#eaa41c', '#1b1c1f'], toyota: ['#5f6d7a', '#1b1c1f'] };
+export const STOCK_COLOURS: Record<StockId, [string, string]> = {
+  chevrolet: ['#c8202a', '#1b1c1f'],
+  ford: ['#1f57b0', '#1b1c1f'],
+  dodge: ['#eaa41c', '#1b1c1f'],
+  toyota: ['#5f6d7a', '#1b1c1f'],
+  honda: ['#3b84b5', '#1b1c1f'],
+  nissan: ['#d9601c', '#1b1c1f'],
+  hyundai: ['#8a6f52', '#1b1c1f'],
+  bmw: ['#1f6a48', '#1b1c1f'],
+  cadillac: ['#5c1f33', '#1b1c1f'],
+  lexus: ['#3a3fae', '#1b1c1f'],
+};

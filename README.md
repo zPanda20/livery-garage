@@ -60,7 +60,7 @@ GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars
 
 ## The Stock Cars
 
-Cars for the ovals, in the style of NASCAR's fourth generation (about 2003) but with the faces of today's models. The first four are the Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, first drafts in plain paint. They share one body and the same wheels; only the face, the lamps, the name and the badge differ. Each has its own template. The Charger has two teams of four cars: Dodge Motorsports, and Silver Bullet Racing in silver with a red, blue or black band.
+Cars for the ovals, in the style of NASCAR's fourth generation (about 2003) but with the faces of today's models. There are ten: Chevrolet Camaro, Ford Mustang, Dodge Charger, Toyota Camry, Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC. They share one body and the same wheels; only the face, the lamps, the name and the badge differ. Each has its own template. The Charger has two teams of four cars: Dodge Motorsports, and Silver Bullet Racing in silver with a red, blue or black band.
 
 Two things work differently here. The **wheels take paint**: paint the round picture of a wheel at the bottom left of the template, and all four wheels wear it. And the **race numbers are big and have no plate**: choose their design, colour and outline on the page. Keep the part of the door marked on the template calm enough to read a number on.
 
