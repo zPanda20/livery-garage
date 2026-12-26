@@ -71,8 +71,8 @@ const LEXUS_RACING = ([['22', '#141518', '#f4f4f1', '#ff6414', '#ff6414', '#f4f4
 const NISMO: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '32', number: { design: 'nismo', colour: '#f3f3f1', outline: '#131418', rim: '#cf1026' }, colours: ['#1a50b8', '#cf1026'] },
   { race: '33', number: { design: 'nismo', colour: '#1a50b8', outline: '#f3f3f1', rim: '#cf1026' }, colours: ['#f3f3f1', '#1a50b8'] },
-  { race: '46', number: { design: 'nismo', colour: '#f3f3f1', outline: '#1a50b8', rim: '#cf1026' }, colours: ['#f2c80f', '#1a50b8'] },
-  { race: '47', number: { design: 'nismo', colour: '#f3f3f1', outline: '#0e3530', rim: '#cf1026' }, colours: ['#86b29b', '#0e3530'] },
+  { race: '46', number: { design: 'nismo', colour: '#1b2480', outline: '#f3f3f1', rim: '#cf1026' }, colours: ['#f3f3f1', '#cf1026'] },
+  { race: '47', number: { design: 'nismo', colour: '#f3f3f1', outline: '#0c1b52', rim: '#f47a1c' }, colours: ['#1a6ae0', '#f47a1c'] },
 ];
 
 /** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
