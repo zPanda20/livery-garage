@@ -92,7 +92,7 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
   const widths = digits.map((d) => wide * (drawn[d].narrow ?? 1));
   const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
   // As big as fits, with its outline.
-  const size = Math.min(h / (1 + thick + 2 * out + fall), w / (across + 2 * out + fall + lean));
+  const size = Math.min(h / (1 + thick + 2 * out + fall), w / (across + 2 * out + fall + lean * (1 + thick + 2 * out)));
   ctx.save();
   ctx.translate(w / 2, h / 2);
   ctx.scale(size, size);
