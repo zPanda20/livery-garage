@@ -56,6 +56,16 @@ const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
 ];
 
+/** 23XI Racing for Jordan: two cars for each of its three numbers. */
+const TWENTY_THREE_XI: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '23', number: { design: 'flight', colour: '#121315', outline: '#ffffff' }, colours: ['#d11f2b', '#121315'] },
+  { race: '23', number: { design: 'flight', colour: '#ffffff', outline: '#d11f2b' }, colours: ['#1a1b1e', '#d11f2b'] },
+  { race: '45', number: { design: 'flight', colour: '#ffffff', outline: '#121315' }, colours: ['#6fb1de', '#121315'] },
+  { race: '45', number: { design: 'flight', colour: '#121315', outline: '#ffffff', rim: '#121315' }, colours: ['#f3f3f1', '#121315'] },
+  { race: '67', number: { design: 'flight', colour: '#ffffff', outline: '#14122b', rim: '#8a35e0' }, colours: ['#14122b', '#8a35e0'] },
+  { race: '67', number: { design: 'flight', colour: '#d11f2b', outline: '#ffffff' }, colours: ['#a9adb3', '#121315'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -65,7 +75,7 @@ export const STOCK: StockCar[] = [
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
   ])),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
-  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
+  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
