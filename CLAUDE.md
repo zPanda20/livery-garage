@@ -200,6 +200,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Viper has its factory team, Dodge Motorsports (Luke asked for sets like the Class 1 teams'): the team of the Class 1 Viper, drawn new for this car, with the same colours and animals: red demon, purple Hellcat, blue mammoth. The coloured line follows the wave of the flank, over the front wheel and down into the door, and the cross in the mouth has the car's colour. The snake in its shield fills the bonnet in its real shape, so the top number plate lies between it and the windscreen, and the side plate at the front of the door leaves room for the bars and the animal. The top of the mirrors is black, because the door's shoulder shares its paint.
 
 ## The drivers' helmets
 
