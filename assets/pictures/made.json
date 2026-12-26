@@ -111,6 +111,8 @@
  "class-1/lexus-racing-2": "5616fc4a07693153",
  "class-1/lexus-racing-3": "dce77f0a55fb8ecf",
  "class-1/subaru": "ab30c763ed83c1bf",
+ "class-1/volkswagen": "6d0d0115a65173f8",
+ "class-1/hyundai": "76eab488bd5384bf",
  "lmp900/klm-jumbo-1": "84817a60c66a1f98",
  "lmp900/klm-jumbo-2": "9459a710646502f0",
  "lmp900/street-breed-1": "d6979775e543fd6f",
@@ -188,5 +190,6 @@
  "gt3/proton-competition-black": "6ae464f220de4a84",
  "gt3/proton-competition-chequer": "0845ecb03e059485",
  "gt3/proton-competition-orange": "370e8d89a034d65c",
- "gt3/barcode": "118bf0d3aaeda2f9"
+ "gt3/barcode": "118bf0d3aaeda2f9",
+ "gt3/yuengling": "86df645fc2c5eb41"
 }

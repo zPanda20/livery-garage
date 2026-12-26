@@ -57,6 +57,7 @@ Added after the build order below. **Decided** by Luke:
 - Then first drafts of Ferrari (the F80) and McLaren (the W1, with the maker's classic lamps), each on its own body and after Luke's marked-up sheets, in plain paint. The Ferrari has its factory team, Scuderia Ferrari Works Racing: three cars in rosso corsa with Italian stripes, after AF Corse's cars of 2014, 2016 and 2018.
 - Then first drafts of Cupra (the face of Luke's race car picture on the Dark Rebel) and Mitsubishi (the Xforce's front on a 3000GT), each on its own body and after Luke's marked-up sheets. The Cupra has its factory team, Cupra Racing: a copper and petrol, a blue and white and a slate blue car, each with a giant piece of the badge on the door. The Mitsubishi has its factory team, Mitsubishi Motorsports: a red, a white and a red-to-white car, after RallyX's Ralliart but without its branding.
 - Then first drafts of Lexus (the new LFA, to Class 1 rules) and Subaru (a WRC STI: the face and tail of the STI hatchback on a low coupe body with a short, falling roof), each on its own body and after Luke's sheets, in plain paint. The Lexus has its factory team, Lexus Racing: an orange, a black and a white car with Lexus's grille painted on as a honeycomb.
+- Then first drafts of Volkswagen (the blue ID.R style race cars, with the tail of the GTI Roadster) and Hyundai (the Elantra N's face on a coupe with the Ioniq 6's roof and tail), each on its own body and after Luke's sheets, in plain paint.
 
 ## The LMP900 cars
 
