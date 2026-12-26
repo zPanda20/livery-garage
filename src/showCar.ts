@@ -1,7 +1,7 @@
 /** A car for the race show. Its parts are joined by material, so that a hall full of cars is quick to draw, also on a phone. */
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
-import { numberMaterial, numberShape, PLAIN_NUMBER } from './bigNumbers';
+import { type BigNumberStyle, numberMaterial, numberShape, PLAIN_NUMBER } from './bigNumbers';
 import { madeFrom, takePaintFrom } from './games';
 import { type CarTemplate, configureLiveryTexture, createLiveryMaterial, NumberPlates, setLiveryTexture } from 'race-manager-3d-engine/render';
 
@@ -59,12 +59,12 @@ export function forgetModels(): void {
   baked.clear();
 }
 
-/** The plates with a number are the same on every car. */
+/** The plates with a number are the same on every car, and big numbers of one style too. */
 const numbers = new Map<string, THREE.Material>();
-function plateWith(number: string, big: boolean): THREE.Material {
-  const key = `${big ? 'big ' : ''}${number}`;
+function plateWith(number: string, big?: BigNumberStyle): THREE.Material {
+  const key = `${big ? JSON.stringify(big) : ''}${number}`;
   let material = numbers.get(key);
-  if (!material && big) numbers.set(key, (material = numberMaterial(number, PLAIN_NUMBER)));
+  if (!material && big) numbers.set(key, (material = numberMaterial(number, big)));
   if (!material) {
     const plates = new NumberPlates([{ name: 'one', center: [0, 0, 0], normal: [0, 0, 1], up: [0, 1, 0], width: 1 }]);
     plates.set(number, { plate: 'white' });
@@ -77,7 +77,7 @@ function plateWith(number: string, big: boolean): THREE.Material {
 export class ShowCar {
   readonly object = new THREE.Group();
   private readonly own: THREE.Material[] = [];
-  constructor(template: CarTemplate, far: boolean, [paint, paint2]: [string, string], number: string, private readonly painting: THREE.Texture | undefined) {
+  constructor(template: CarTemplate, far: boolean, [paint, paint2]: [string, string], number: string, private readonly painting: THREE.Texture | undefined, style = PLAIN_NUMBER) {
     const { shared, livery, plates } = bake(template, far);
     for (const { geometry, material } of shared) this.object.add(new THREE.Mesh(geometry, material));
     for (const { geometry, material, slot } of livery) {
@@ -89,7 +89,7 @@ export class ShowCar {
       this.own.push(own);
       this.object.add(new THREE.Mesh(geometry, own));
     }
-    this.object.add(new THREE.Mesh(plates, plateWith(number, !!madeFrom.get(template)?.bigNumbers)));
+    this.object.add(new THREE.Mesh(plates, plateWith(number, madeFrom.get(template)?.bigNumbers ? style : undefined)));
   }
   dispose(): void {
     for (const material of this.own) material.dispose();

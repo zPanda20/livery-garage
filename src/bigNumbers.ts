@@ -10,12 +10,17 @@ export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
   outline: string;
+  /** A second outline round the first. */
+  rim?: string;
+  /** A hard shadow, down and to the right. */
+  shadow?: string;
 }
 export const PLAIN_NUMBER: BigNumberStyle = { design: 'slanted', colour: '#ffffff', outline: '#111214' };
 
 type Pt = [x: number, y: number];
+type Digits = Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number }>;
 /** The middle line of every digit, 1 wide and 1 high, y downwards. The first word says whether the lines are rings. */
-const DIGITS: Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number }> = {
+const DIGITS: Digits = {
   0: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]]] },
   1: { narrow: 0.62, lines: [[[0, 0.13], [0.55, -0.07], [0.55, 1]], [[0, 1], [1.1, 1]]] },
   2: { lines: [[[0, 0.24], [0, 0], [1, 0], [1, 0.4], [0, 1], [1.04, 1]]] },
@@ -27,8 +32,11 @@ const DIGITS: Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number 
   8: { closed: true, lines: [[[0, 0.46], [0, 1], [1, 1], [1, 0.46]], [[0.07, 0.46], [0.07, 0], [0.93, 0], [0.93, 0.46]]] },
   9: { lines: [[[0, 0.78], [0, 1], [1, 1], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
 };
-/** For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of the middle line. */
-const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin }> = {
+/**
+ * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
+ * the middle line. A design can bring digits of its own, for those it draws differently.
+ */
+const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits }> = {
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
@@ -57,28 +65,32 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
   else ctx.lineTo(...towards(pts[n - 1], pts[n - 2], -beyond));
 }
 
-export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, outline }: BigNumberStyle): void {
+export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, outline, rim, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
-  const digits = [...number].filter((d) => d in DIGITS);
+  const { lean, round, thick, wide, join, digits: own } = SHAPES[design];
+  const drawn = { ...DIGITS, ...own };
+  const digits = [...number].filter((d) => d in drawn);
   if (!digits.length) return;
-  const { lean, round, thick, wide, join } = SHAPES[design];
-  const [edge, gap] = [0.05, 0.075];
-  const widths = digits.map((d) => wide * (DIGITS[d].narrow ?? 1));
+  const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? 0.07 : 0];
+  const out = edge + second;
+  const widths = digits.map((d) => wide * (drawn[d].narrow ?? 1));
   const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
   // As big as fits, with its outline.
-  const size = Math.min(h / (1 + thick + 2 * edge), w / (across + 2 * edge + lean));
+  const size = Math.min(h / (1 + thick + 2 * out + fall), w / (across + 2 * out + fall + lean));
   ctx.save();
   ctx.translate(w / 2, h / 2);
   ctx.scale(size, size);
-  ctx.transform(1, 0, -lean, 1, 0, 0);
   ctx.lineJoin = join;
-  // First the outline, which also goes round the ends of the lines, then the digits.
-  for (const [style, beyond] of [[outline, edge], [colour, 0]] as const) {
+  // From the bottom up. An outline also goes round the ends of the lines.
+  for (const [style, beyond, off] of [[shadow, out, fall / 2], [rim, out, -fall / 2], [outline, edge, -fall / 2], [colour, 0, -fall / 2]] as const) {
+    if (!style) continue;
+    ctx.save();
+    ctx.transform(1, 0, -lean, 1, off, off);
     ctx.beginPath();
     let x = -across / 2 + thick / 2;
     digits.forEach((d, i) => {
-      const { lines, closed = false } = DIGITS[d];
+      const { lines, closed = false } = drawn[d];
       const s = widths[i] / (d === '1' ? 1.1 : 1);
       for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
       x += widths[i] + thick + gap;
@@ -86,6 +98,7 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
     ctx.strokeStyle = style;
     ctx.lineWidth = thick + 2 * beyond;
     ctx.stroke();
+    ctx.restore();
   }
   ctx.restore();
 }

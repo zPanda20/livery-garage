@@ -1,4 +1,5 @@
 /** One team: its cars from every series together in 3D, a row for each series, or one car alone. */
+import { setBigNumber } from './bigNumbers';
 import { drawFallbackLivery, liveryLayout, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import saved from '../liveries/liveries.json';
@@ -74,7 +75,8 @@ async function build(shown: Shown, size: number): Promise<{ shown: Shown; car: R
   const { texture, bare } = await paint(shown, size);
   built.setColours(car.paint, car.paint2);
   built.setLiveryTexture(texture);
-  built.setNumber(car.number.value, car.number);
+  if (car.numberStyle) setBigNumber(built, car.number.value, car.numberStyle);
+  else built.setNumber(car.number.value, car.number);
   return { shown, car: built, texture, bare };
 }
 

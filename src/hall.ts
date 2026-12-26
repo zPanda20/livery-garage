@@ -315,7 +315,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     try {
       const [template, painting] = await Promise.all([files.template(slot.car, distant), file ? loadPainting(file, distant ? (coarse ? 512 : 1024) : coarse ? 1024 : 2048) : undefined]);
       if (slot.wants !== wanted || !places.includes(place) || !place.slots.includes(slot)) return void painting?.dispose();
-      const car = new ShowCar(template, distant, [slot.car.paint, slot.car.paint2], String(slot.car.number), painting);
+      const car = new ShowCar(template, distant, [slot.car.paint, slot.car.paint2], String(slot.car.number), painting, slot.car.numberStyle);
       if (!coarse || !distant) mirrored(car.object);
       const old = slot.model;
       slot.model = car;
@@ -841,7 +841,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
       const place = places[i];
       const ask = ++asked;
       const own = place.stand.teams[team];
-      const { paint, paint2, number } = own.cars[n];
+      const { paint, paint2, number, numberStyle } = own.cars[n];
       const file = files.painting(own.cars[n]);
       const [template, painting] = await Promise.all([files.template(own.cars[n], false), file ? loadPainting(file, 2048) : undefined]);
       const palette = own.palette ?? (await coloursOf(own.cars[n], painting));
@@ -849,7 +849,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
       shown?.car.dispose();
       if (shown) table.remove(shown.car.object);
       shown?.frames.forEach((t) => t.dispose());
-      const car = new ShowCar(template, false, [paint, paint2], String(number), painting);
+      const car = new ShowCar(template, false, [paint, paint2], String(number), painting, numberStyle);
       mirrored(car.object);
       table.add(car.object);
       const fresh = mode !== 'car';

@@ -1,5 +1,5 @@
 import type { CarSpec, PlateSpot } from 'race-manager-3d-engine/render';
-import type { SeriesCar } from './series';
+import type { FactoryLivery, SeriesCar } from './series';
 import { PAINT_FROM, STOCK_BOX, STOCK_LAYOUT } from './stockWheel';
 
 /**
@@ -14,11 +14,14 @@ type Vec3 = [number, number, number];
 
 /** Big numbers without a plate: on both doors, and on the roof to be read from the car's left. The body is the same on every car, so they are too. */
 const NUMBERS: PlateSpot[] = [
-  ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * 0.93, 0.505, 0.1], normal: [s, 0.12, 0], up: [0, 1, 0], width: 0.9 })),
-  { name: 'roof', center: [0, 1.3, -0.3], normal: [0, 1, 0], up: [-1, 0, 0], width: 1.08 },
+  ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * 0.93, 0.51, 0.1], normal: [s, 0.12, 0], up: [0, 1, 0], width: 1.08 })),
+  { name: 'roof', center: [0, 1.3, -0.32], normal: [0, 1, 0], up: [-1, 0, 0], width: 1.18 },
 ];
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. */
-export const team = (id: string, name: string, cars: number): StockCar['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/**
+ * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
+ * numbers (Luke: every team has its own) and its two colours under the painting.
+ */
+export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
 const car = (id: StockId, name: string, badge: { nose: [width: number, height: number]; tail: [width: number, height: number]; y?: number }, liveries: StockCar['liveries'] = []): StockCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2, Wheel: 2 },

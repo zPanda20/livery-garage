@@ -1,3 +1,4 @@
+import type { BigNumberStyle } from './bigNumbers';
 import type { CarSpec, LiveryBox, LiveryLayout, PanelId } from 'race-manager-3d-engine/render';
 import type { GameCar, GameList } from './lists';
 
@@ -33,6 +34,10 @@ export interface Space {
 export interface FactoryLivery {
   id: string;
   name: string;
+  /** The team's own race numbers, on cars with big ones. */
+  number?: BigNumberStyle;
+  /** The car's own two colours under the painting. They show where the painting is transparent, and a little on the front corners. */
+  colours?: [string, string];
 }
 
 /** A car's liveries, team by team, in the order they are listed. */

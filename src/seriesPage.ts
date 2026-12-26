@@ -2,7 +2,7 @@
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { wearHelmet } from './helmetPaint';
-import { type BigNumberStyle, setBigNumber } from './bigNumbers';
+import { type BigNumberStyle, DESIGNS, PLAIN_NUMBER, setBigNumber } from './bigNumbers';
 import { buildCar } from './games';
 import { load, sizeFor } from './paintings';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
@@ -14,6 +14,7 @@ const [colour1, colour2, number] = [$<HTMLInputElement>('colour1'), $<HTMLInputE
 const plate = $<HTMLSelectElement>('plate');
 /** Only on the page of cars with big numbers. There `plate` is their design. */
 const [numberColour, numberOutline] = ['#number-colour', '#number-outline'].map((id) => document.querySelector<HTMLInputElement>(id));
+if (numberColour) plate.replaceChildren(...Object.entries(DESIGNS).map(([id, name]) => new Option(name, id)));
 const picker = $<HTMLInputElement>('file');
 
 export interface Series<Id extends string> {
@@ -82,6 +83,10 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The liveries of the team in the picture. */
   const crew = (): FactoryLivery[] => teamsOf(picked[0])[team] ?? [];
   const coloursOf = ({ id }: SeriesCar): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
+  /** The team's own numbers on a car in the picture, as long as it wears the team's livery. */
+  const styleOf = ({ livery }: Entry): BigNumberStyle | undefined => (look === 'factory' ? livery?.number : undefined);
+  /** The livery the form's number fields were last set for. */
+  let styled: string | undefined;
 
   // The drivers' helmets: all plain white, all one paint, or another paint for each car. The paints are loaded once and kept.
   const helmet = document.querySelector<HTMLSelectElement>('#helmet');
@@ -130,11 +135,12 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     }
     if (mine !== asked) return textures.forEach((t) => t.dispose());
     built.forEach((c, i) => {
-      c.setColours(...coloursOf(shown[i].car));
+      c.setColours(...((look === 'factory' && shown[i].livery?.colours) || coloursOf(shown[i].car)));
       c.setLiveryTexture(textures[i]);
     });
     worn.forEach((t) => t.dispose());
     worn = textures;
+    styleForm();
     setNumbers();
     nameCars(shown.map(titleOf));
     examples.forEach(([l, b]) => {
@@ -164,13 +170,26 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     }));
     note.textContent = alone() ? `${describe()}. Drag to turn, scroll or pinch to zoom.` : `${describe()}. ${track ? 'Tap a car and the cameras follow it.' : 'Tap a car to see which it is.'}`;
   }
+  /** The form shows the team's own number style when one of its cars comes into the picture. After that it can be changed there. */
+  function styleForm(): void {
+    if (!numberColour || !numberOutline) return;
+    const livery = alone() && look === 'factory' ? shown[0]?.livery?.id : undefined;
+    if (livery === styled) return;
+    styled = livery;
+    const { design, colour, outline } = (shown[0] && alone() && styleOf(shown[0])) || PLAIN_NUMBER;
+    [plate.value, numberColour.value, numberOutline.value] = [design, colour, outline];
+  }
   function setNumbers(): void {
     // The cars of one team count on from the number in the form.
     const first = Number(number.value);
     const counts = number.value !== '' && Number.isInteger(first);
     built.forEach((c, i) => {
       const value = counts && built.length > 1 ? String(first + shown[i].place) : number.value;
-      if (numberColour && numberOutline) setBigNumber(c, value, { design: plate.value as BigNumberStyle['design'], colour: numberColour.value, outline: numberOutline.value });
+      if (numberColour && numberOutline) {
+        const own = styleOf(shown[i]);
+        const chosen = { design: plate.value as BigNumberStyle['design'], colour: numberColour.value, outline: numberOutline.value };
+        setBigNumber(c, value, own ? { ...own, ...(alone() && chosen) } : chosen);
+      }
       else c.setNumber(value, { plate: plate.value as PlateStyle });
     });
   }

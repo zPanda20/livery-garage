@@ -20,7 +20,7 @@ const stale = cars.filter(({ car, mark }) => before[car.key] !== mark || !files(
 for (const group of Map.groupBy(stale, ({ model }: Drawn) => model).values()) {
   const seen = views.map((v) => look(group[0].nodes(), v));
   for (const { car, spec, badge, painting } of group) {
-    const wear = { spec, paint: car.paint, paint2: car.paint2, number: car.number ? String(car.number) : undefined, painting: painting && (await pixelsOf(painting, spec.layout)), badge: badge && { image: await loadImage(readFileSync(badge.file)), spots: badge.spots } };
+    const wear = { spec, paint: car.paint, paint2: car.paint2, number: car.number ? String(car.number) : undefined, numberStyle: car.numberStyle, painting: painting && (await pixelsOf(painting, spec.layout)), badge: badge && { image: await loadImage(readFileSync(badge.file)), spots: badge.spots } };
     for (const [i, file] of files(car).entries()) {
       mkdirSync(new URL('.', file), { recursive: true });
       writeFileSync(file, await draw(seen[i], wear).encode('webp', 82));

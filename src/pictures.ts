@@ -1,6 +1,7 @@
 /** The small pictures on the page with every car: which there are and what their files are called. `npm run pictures` draws them. */
 import { CLASS1, CLASS1_COLOURS } from './class1';
 import { GT1, GT1_COLOURS } from './gt1';
+import type { BigNumberStyle } from './bigNumbers';
 import type { Entry } from './library';
 import { LMP900, LMP900_COLOURS } from './lmp900';
 import { type SeriesCar, teamsOf } from './series';
@@ -17,6 +18,8 @@ export interface Pictured {
   name: string;
   /** Its place in the team, which is also the number on its doors. */
   number?: number;
+  /** The team's own style for it, on cars with big numbers. */
+  numberStyle?: BigNumberStyle;
   /** The page that shows it in 3D. */
   link: string;
   car: string;
@@ -52,7 +55,7 @@ function series(id: Exclude<ClassId, 'gt3'>, name: string, cars: SeriesCar[], co
     const teams = teamsOf(car).map((liveries, t): PicturedTeam => ({
       id: `${id}-${liveries[0].id.replace(/-1$/, '')}`,
       name: liveries[0].name,
-      cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}, car ${i + 1}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint, paint2, painting: `${id}/${l.id}.webp` })),
+      cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}, car ${i + 1}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint: l.colours?.[0] ?? paint, paint2: l.colours?.[1] ?? paint2, numberStyle: l.number, painting: `${id}/${l.id}.webp` })),
     }));
     const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: car.twoTone ? paint2 : paint };
     return { id: `${id}-${car.id}`, name: car.name, badge: `${id}/badges/${car.id}.png`, teams, plain };
