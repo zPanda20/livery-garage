@@ -74,7 +74,8 @@ export const GT1: Gt1Car[] = [
     liveries: team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3),
   }),
   car('lister', 'Lister Storm', {
-    side: [0.902, 0.44, 0.05],
+    liveries: team('kingswood-motorsport-gt1', 'Kingswood Motorsport', 2),
+    side: [0.905, 0.4, 0.33],
     top: { at: [0, 0.692, 1.3], slope: 0.248 },
     badge: [
       { center: [0, 0.503, 2.05], normal: [0, 0.968, 0.252], width: 0.11, height: 0.11 },
@@ -91,20 +92,23 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('ford', 'Ford GT', {
-    side: [0.936, 0.42, 0.25],
+    // Behind the front wheel, so that the big GT has the door.
+    side: [0.945, 0.44, 0.62],
     top: { at: [0, 0.606, 1.84], slope: 0.224, width: 0.3 },
     badge: [
       { center: [0, 0.558, 2.05], normal: [0, 0.974, 0.226], width: 0.17, height: 0.064 },
       { center: [0, 0.825, -2.246], normal: [0, 0, -1], width: 0.1, height: 0.038 },
     ],
+    liveries: team('ford-performance-gt1', 'Ford Performance Racing', 3),
   }),
   car('lamborghini', 'Lamborghini Murciélago R-SV', {
-    side: [0.936, 0.42, 0.25],
+    side: [0.945, 0.5, 0.33],
     top: { at: [0, 0.613, 1.7], slope: 0.312, width: 0.34 },
     badge: [
       { center: [0, 0.483, 2.09], normal: [0, 0.944, 0.33], width: 0.09, height: 0.103 },
       { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
     ],
+    liveries: team('lamborghini-squadra-corse', 'Lamborghini Squadra Corse', 3),
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
     // Above the maker's name on the door, and on the roof, so that the shield on the bonnet stays whole.
