@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', crest: 'Crest' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', crest: 'Crest' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -67,6 +67,15 @@ const ROUND_DIGITS: Digits = {
   5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
   7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
 };
+/** Lexus Racing's digits: one side of each bends in to a waist, as the frame of Lexus's grille does. */
+const SPINDLE: Digits = {
+  0: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]]] },
+  2: { lines: [[[-0.14, 0], [1, 0], [1, 0.3], [0, 0.72], [0, 1], [1.14, 1]]] },
+  3: { lines: [[[-0.14, 0], [1, 0], [1, 0.27], [0.76, 0.48], [1, 0.69], [1, 1], [-0.14, 1]], [[0.2, 0.48], [0.76, 0.48]]] },
+  5: { lines: [[[1.14, 0], [0, 0], [0, 0.42], [0.8, 0.42], [1, 0.6], [1, 1], [-0.14, 1]]] },
+  7: { lines: [[[-0.14, 0], [1, 0], [1, 0.27], [0.42, 0.7], [0.42, 1.12]]] },
+  9: { lines: [[[-0.1, 1], [1, 1], [1, 0], [0, 0], [0, 0.4], [0.2, 0.56], [1, 0.56]]] },
+};
 /** Cadillac Racing's: sharp, and round digits end in a point at the foot, like the shield in the maker's crest. */
 const CREST: Digits = {
   0: { closed: true, lines: [[[0, 0], [1, 0], [1, 0.84], [0.5, 1.04], [0, 0.84]]] },
@@ -108,6 +117,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   },
   // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
+  // Lexus Racing's: wide like the maker's lettering.
+  spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
   // Cadillac Racing.
   crest: { lean: 0.16, round: 0, thick: 0.25, wide: 0.64, join: 'miter', digits: CREST },
 };
