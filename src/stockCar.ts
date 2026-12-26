@@ -126,6 +126,18 @@ const JAEGERMEISTER: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '77', number: { design: 'fraktur', colour: '#f37021', outline: '#f4efe2' }, colours: ['#121314', '#f37021'] },
 ];
 
+/** Oakspeed: a brown car with an amber front, and the inverse. */
+const OAKSPEED: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '51', number: { design: 'varsity', colour: '#f2b744', outline: '#2b1c17', rim: '#f4e8cf' }, colours: ['#4a3630', '#f2b744'] },
+  { race: '52', number: { design: 'varsity', colour: '#4a3630', outline: '#f4e8cf', rim: '#4a3630' }, colours: ['#f2b744', '#4a3630'] },
+];
+
+/** Raven Shadows: ember that burns out to black, and the inverse, with the numbers of the team's cars 1 and 2 in RallyX. */
+const RAVEN_SHADOWS: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '13', number: { design: 'raven', colour: '#ffffff', outline: '#0d0708', rim: '#ff2a08' }, colours: ['#ff2a08', '#0d0708'] },
+  { race: '80', number: { design: 'raven', colour: '#ff2a08', outline: '#0d0708', rim: '#ffffff' }, colours: ['#140a0b', '#ff2a08'] },
+];
+
 /** Ironmile Racing: silver over black, and the inverse. */
 const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '8', number: { design: 'ironmile', colour: '#ffffff', outline: '#c9202f', rim: '#111318' }, colours: ['#bdc4cd', '#111318'] },
@@ -145,6 +157,12 @@ const CADILLAC_RACING: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '35', number: { design: 'crest', colour: '#bcc2c7', outline: '#0b0c0f', rim: '#5d6167' }, colours: ['#131418', '#0b0c0f'] },
 ];
 
+/** Escudería Grifo: a navy car with a cream sash, and a cream one with a navy tail, after the team's cars 1 and 2 in RallyX. */
+const ESCUDERIA_GRIFO: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '31', number: { design: 'grifo', colour: '#14296b', outline: '#f2b632' }, colours: ['#14296b', '#f2b632'] },
+  { race: '34', number: { design: 'grifo', colour: '#f2b632', outline: '#14296b' }, colours: ['#f9f6ef', '#14296b'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL), ...team('ironmile-stock-car', 'Ironmile Racing', IRONMILE)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -161,11 +179,11 @@ export const STOCK: StockCar[] = [
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
-  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, team('nismo-stock-car', 'Nismo', NISMO)),
+  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, [...team('nismo-stock-car', 'Nismo', NISMO), ...team('raven-shadows-stock-car', 'Raven Shadows', RAVEN_SHADOWS)]),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, [...team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N), ...team('shadow-racing-stock-car', 'Shadow Racing', SHADOW)]),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, [...team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS), ...team('jagermeister-racing-stock-car', 'Jägermeister Racing', JAEGERMEISTER)]),
-  car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING)),
-  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
+  car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, [...team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING), ...team('escuderia-grifo-stock-car', 'Escudería Grifo', ESCUDERIA_GRIFO)]),
+  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, [...team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING), ...team('oakspeed-stock-car', 'Oakspeed', OAKSPEED)]),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
