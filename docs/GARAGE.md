@@ -73,7 +73,7 @@ Added after the build order below. **Decided** by Luke:
 
 The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC followed, in plain paint so far. Luke approved all ten.
 
-The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, slab, drawn for Silver Bullet Racing, stinger, drawn for Hornet Sports, round, drawn for Mobil 1 Racing, and chaparral, drawn for Chaparral. The number on the roof reads from the car's left.
+The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, slab, drawn for Silver Bullet Racing, stinger, drawn for Hornet Sports, round, drawn for Mobil 1 Racing, chaparral, drawn for Chaparral, and cobra, drawn for Mustang Cobra Jet. The number on the roof reads from the car's left.
 
 ## The drivers' helmets
 
