@@ -137,6 +137,21 @@ export class StockCar extends Shell {
     for (const { y, mat = 'Trim', thick = 0.01 } of bars) this.m.sticker({ ...front, on: ['Dark'], mat, depth: depth * 0.6, shape: clipped(shape, y, thick, wide) });
   }
 
+  /** A mesh of diamonds in a grille, `step` wide. `rows` are the heights where they meet. */
+  mesh(shape: Pt[], rows: number[], step: number, depth = 0.03) {
+    if (!this.near) return;
+    const bar = 0.006;
+    for (const [i, [low, high]] of rows.slice(1).map((y, k): Pt => [rows[k], y]).entries()) {
+      const end = Math.min(reachAt(shape, low + 0.002), reachAt(shape, high - 0.002)) - 0.006;
+      // Every other bar leans the other way, and every other row starts with the other one.
+      for (let k = 0; (k + 1) * (step / 2) < end; k++) {
+        const [x0, x1] = [k * (step / 2), (k + 1) * (step / 2)];
+        const [a, b] = (k + i) % 2 ? [x1, x0] : [x0, x1];
+        this.m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: depth * 0.6, shape: ([[a - bar, low], [a + bar, low], [b + bar, high], [b - bar, high]] as Pt[]).map(([x, y]): Pt => [Math.max(0, x), y]) });
+      }
+    }
+  }
+
   /** The whole car, with what isn't the same on both sides: the driver's window net, the fuel filler, and the name on the nose. */
   finish(name: { text: string; y: number; height: number; wide?: number }): Node[] {
     const { near, detail } = this;
@@ -150,20 +165,22 @@ export class StockCar extends Shell {
       m.sticker({ ...side, mat: 'Steel', depth: 0.004, shape: filler(0.052), zone: (p) => p[0] > 0.7 });
       m.sticker({ ...side, on: ['Steel'], mat: 'Trim', depth: 0.002, shape: filler(0.034), zone: (p) => p[0] > 0.7 });
       // Seen from the front, the car's left is on the right: so the word reads from there.
-      for (const shape of word(name.text, name.height, name.wide)) m.sticker({ ...front, mat: 'Name', depth: 0.004, shape: shape.map(([x, y]): Pt => [x, y + name.y]) });
+      for (const shape of word(name.text, name.height, name.wide)) m.sticker({ ...front, on: ['Paint', 'Dark'], mat: 'Name', depth: 0.004, shape: shape.map(([x, y]): Pt => [x, y + name.y]) });
     }
     return assemble(m, detail);
   }
 }
 
+/** How far from the middle a shape goes at one height. */
+function reachAt(shape: Pt[], h: number): number {
+  const xs = shape.flatMap(([x0, y0], i) => {
+    const [x1, y1] = shape[(i + 1) % shape.length];
+    return (y0 - h) * (y1 - h) <= 0 && y0 !== y1 ? [x0 + ((x1 - x0) * (h - y0)) / (y1 - y0)] : [];
+  });
+  return Math.max(...xs);
+}
 /** A bar at one height, as long as the opening is there. */
 function clipped(shape: Pt[], y: number, thick: number, wide: number): Pt[] {
-  const reach = (h: number) => {
-    const xs = shape.flatMap(([x0, y0], i) => {
-      const [x1, y1] = shape[(i + 1) % shape.length];
-      return (y0 - h) * (y1 - h) <= 0 && y0 !== y1 ? [x0 + ((x1 - x0) * (h - y0)) / (y1 - y0)] : [];
-    });
-    return Math.min(wide, Math.max(...xs)) - 0.004;
-  };
+  const reach = (h: number) => Math.min(wide, reachAt(shape, h)) - 0.004;
   return [[0, y], [reach(y), y], [reach(y + thick), y + thick], [0, y + thick]];
 }

@@ -45,4 +45,4 @@ export const STOCK: StockCar[] = [
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
-export const STOCK_COLOURS: Record<StockId, [string, string]> = { chevrolet: ['#c8202a', '#1b1c1f'], ford: ['#1f57b0', '#1b1c1f'], dodge: ['#eaa41c', '#1b1c1f'], toyota: ['#eceef0', '#1b1c1f'] };
+export const STOCK_COLOURS: Record<StockId, [string, string]> = { chevrolet: ['#c8202a', '#1b1c1f'], ford: ['#1f57b0', '#1b1c1f'], dodge: ['#eaa41c', '#1b1c1f'], toyota: ['#5f6d7a', '#1b1c1f'] };
