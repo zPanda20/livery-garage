@@ -73,12 +73,12 @@ const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
 ];
 
-/** Mugen Power, Honda's factory team: the three colours, Autobacs, the Japanese lettering, and the eagle. Numbers like brush strokes. */
+/** Mugen Power, Honda's factory team: the three colours, Autobacs, the Japanese lettering, and the eagle. Numbers like Honda's HRC lettering. */
 const MUGEN_POWER: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
-  { race: '5', number: { design: 'brush', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#b49b62'] },
-  { race: '16', number: { design: 'brush', colour: '#f5f4f0', outline: '#141519', rim: '#ee5a14' }, colours: ['#141519', '#ee5a14'] },
-  { race: '30', number: { design: 'brush', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#f5f4f0'] },
-  { race: '55', number: { design: 'brush', colour: '#c91f22', outline: '#f5f4f0', rim: '#141519' }, colours: ['#f5f4f0', '#141519'] },
+  { race: '5', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#b49b62'] },
+  { race: '16', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#ee5a14' }, colours: ['#141519', '#ee5a14'] },
+  { race: '30', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#f5f4f0'] },
+  { race: '55', number: { design: 'hrc', colour: '#c91f22', outline: '#f5f4f0', rim: '#141519' }, colours: ['#f5f4f0', '#141519'] },
 ];
 
 export const STOCK: StockCar[] = [

@@ -4,11 +4,10 @@
  */
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
-import { BRUSH } from './brushDigits';
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', brush: 'Brush' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', hrc: 'HRC' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -68,6 +67,18 @@ const ROUND_DIGITS: Digits = {
   5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
   7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
 };
+/** Mugen Power's digits. Round where a letter of HRC is round, sharp on the side where its H and R are straight. */
+const HRC: Digits = {
+  1: { narrow: 0.5, lines: [[[-0.35, 0], [0.899, 0], [0.9, 0], [0.9, 0.001], [0.9, 1.155]]] },
+  2: { lines: [[[-0.12, 0], [1, 0], [1, 0.5], [0, 0.5], [0, 0.999], [0, 1], [0.001, 1], [1.14, 1]]] },
+  3: { lines: [[[-0.14, 0], [1, 0], [1, 1], [-0.14, 1]], [[0.24, 0.5], [0.96, 0.5]]] },
+  4: { lines: [[[0, -0.155], [0, 0.599], [0, 0.6], [0.001, 0.6], [1.2, 0.6]], [[0.82, -0.155], [0.82, 1.155]]] },
+  5: { lines: [[[1.12, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.499], [0, 0.5], [0.001, 0.5], [1, 0.5], [1, 1], [-0.16, 1]]] },
+  6: { lines: [[[1.12, 0], [0, 0], [0, 1], [1, 1], [1, 0.5], [0, 0.5]]] },
+  7: { lines: [[[-0.14, 0], [0.919, 0], [0.92, 0], [0.9195, 0.001], [0.44, 1.13]]] },
+  8: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 0.49], [1, 0.49], [1, 0.51], [0, 0.51]]] },
+  9: { lines: [[[-0.12, 1], [1, 1], [1, 0], [0, 0], [0, 0.5], [1, 0.5]]] },
+};
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
@@ -96,8 +107,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   },
   // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
-  // Mugen Power's: heavy strokes of a brush, like the two characters of its name in their cloud.
-  brush: { lean: 0.1, round: 0, thick: 0, wide: 0, join: 'round', filled: BRUSH },
+  // Mugen Power: very heavy, wide and leaning like Honda's HRC lettering, round outside, with narrow square slits inside.
+  hrc: { lean: 0.24, round: 0.17, thick: 0.31, wide: 0.76, join: 'miter', digits: HRC },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
