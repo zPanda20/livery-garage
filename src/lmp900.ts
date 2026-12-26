@@ -87,7 +87,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('acura', 'Acura LMP900', {
-    liveries: team('strakka-racing', 'Strakka Racing', 4),
+    liveries: [...team('strakka-racing', 'Strakka Racing', 4), ...team('extreme-speed-lmp900', 'Extreme Speed Motorsports', 2)],
     side: [-2.0, 0.36],
     top: { at: [0, 0.655, 1.32], slope: 0.36 },
     helmet: [-0.17, 0.84, 0.28],
