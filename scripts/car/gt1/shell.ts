@@ -41,6 +41,8 @@ export interface GtSpec {
   roof: RoofRow[];
   /** Between these the bonnet and the boot are under the cabin, and left out. */
   hidden: [from: number, to: number];
+  /** Straight planes and hard creases between the lines, for a car that looks folded, not blown up. */
+  crisp?: boolean;
   /** How far the skirt of the arch stands out of the side: 0 for a smooth car. */
   flare?: { front: number; rear: number };
 }
@@ -83,8 +85,8 @@ export class Shell {
     const x = (y: number) => {
       const [[x0, a], [x1, b], [x2, c]] = profile;
       // Two soft curves: hollow under the crease, round above it.
-      if (y <= b) return x1 + (x0 - x1) * ((b - y) / (b - a)) ** 1.5;
-      return x1 + (x2 - x1) * ((y - b) / (c - b)) ** 1.7;
+      if (y <= b) return x1 + (x0 - x1) * ((b - y) / (b - a)) ** (spec.crisp ? 1.1 : 1.5);
+      return x1 + (x2 - x1) * ((y - b) / (c - b)) ** (spec.crisp ? 1.15 : 1.7);
     };
     const split = Math.max(y1, bottom + (y2 - bottom) * 0.35);
     return [bottom, (bottom + split) / 2, split, split + (y2 - split) * 0.6, y2].map((y): P => [Math.min(0.995, x(y) + skirt(y)), y, z]);
@@ -92,16 +94,16 @@ export class Shell {
 
   /** Over the top at one place, from the side's edge to the middle. */
   private top(z: number): P[] {
-    const { line: l, near } = this;
+    const { line: l, near, spec: { crisp } } = this;
     const [ex, ey, cx, ix, iy, mid] = [l.edge(z), l.edgeY(z), l.crestX(z), l.innerX(z), l.innerY(z), l.middle(z)];
     const cy = Math.max(l.crestY(z), ey + 0.006);
     const row: Pt[] = [
       [ex, ey],
-      ...(near ? [[ex + (cx - ex) * 0.34, ey + (cy - ey) * 0.72] as Pt] : []),
+      ...(near ? [[ex + (cx - ex) * 0.34, ey + (cy - ey) * (crisp ? 0.5 : 0.72)] as Pt] : []),
       [cx, cy],
-      ...(near ? [[cx + (ix - cx) * 0.45, cy + (iy - cy) * 0.3] as Pt] : []),
+      ...(near ? [[cx + (ix - cx) * 0.45, cy + (iy - cy) * (crisp ? 0.42 : 0.3)] as Pt] : []),
       [ix, iy],
-      ...(near ? [[ix * 0.55, iy + (mid - iy) * 0.72] as Pt] : []),
+      ...(near ? [[ix * 0.55, iy + (mid - iy) * (crisp ? 0.5 : 0.72)] as Pt] : []),
       [0, mid],
     ];
     return row.map(([x, y]): P => [x, y, z]);
@@ -175,6 +177,11 @@ export class Shell {
 
   /** Fill between the top edge of a bumper and the first row of the bonnet or boot, whatever their numbers of points. */
   private join(edge: P[], row: P[]) {
+    // As many points on both: point to point, which keeps the creases of the bonnet straight.
+    if (this.spec.crisp && edge.length === row.length) {
+      for (let i = 1; i < row.length; i++) this.quadUp(edge[i - 1], edge[i], row[i], row[i - 1]);
+      return;
+    }
     let [i, k] = [0, 0];
     while (i < edge.length - 1 || k < row.length - 1) {
       const onEdge = i < edge.length - 1 && (k === row.length - 1 || edge[i + 1][0] <= row[k + 1][0] + 1e-6);
@@ -209,6 +216,13 @@ export class Shell {
     // From the pillar back to the first row of the roof.
     const outer = rows[0].slice(n - 1);
     for (let k = 1; k < outer.length; k++) m.tri('Paint', foot[n - 1], outer[k], outer[k - 1], { dir: [1, 0.2, 0] });
+  }
+
+  /** Four corners of the bonnet, folded so that it stands out, never in. */
+  private quadUp(a: P, b: P, c: P, d: P) {
+    const up = (p: P, q: P) => (p[1] + q[1]) / 2;
+    const tris: [P, P, P][] = up(a, c) >= up(b, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+    for (const t of tris) this.m.tri('Paint', ...t, UP);
   }
 
   /** Four corners in order, folded along the shorter diagonal. */
