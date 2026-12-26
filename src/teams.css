@@ -1,0 +1,23 @@
+/* The page with every team: a card for each, with a line for each series. */
+#filters #words { flex: 0 1 280px; }
+#filters #series { flex-wrap: wrap; }
+#status, .pictures-page #problem { margin: 16px var(--page) 0; }
+.team-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
+.team-card { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; }
+.team-card h3 { margin-bottom: 2px; }
+.team-line { margin-top: 10px; }
+.team-line b { display: block; margin-bottom: 4px; font-size: 14px; }
+.team-line div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
+.team-line img { aspect-ratio: 16 / 9; object-fit: contain; padding: 3px; border-radius: 6px; background: var(--tile); }
+@media (hover: hover) { .team-card:hover { outline: 2px solid #1b6cff; } }
+/* One team. */
+#pick { display: flex; gap: 6px; }
+#pick button { flex: none; }
+#facts { margin: 4px 0 0; }
+#cars { display: grid; gap: 14px; }
+#cars h3 { margin: 0 0 6px; font-size: 16px; }
+#cars section > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+#cars button { padding: 6px; font-size: 14px; line-height: 1.25; text-align: left; }
+#cars img { display: block; width: 100%; height: auto; margin-bottom: 4px; aspect-ratio: 16 / 9; object-fit: contain; border-radius: 4px; background: light-dark(#ffffff, #c4cbcd); }
+#chosen a { flex: none; display: grid; place-items: center; min-height: 44px; padding: 0 14px; border-radius: 6px; background: #1b6cff; color: #fff; font-weight: 700; text-decoration: none; }
+@media (max-width: 560px) { #filters #words { flex: 1 1 100%; } }

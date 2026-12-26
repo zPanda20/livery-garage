@@ -1,7 +1,7 @@
 /* The page with every car. After the RallyX grid Luke liked: badges and side views on top, then a card for each team. */
 .pictures-page { --page: max(16px, calc(50vw - 640px)); --tile: light-dark(#ffffff, #c4cbcd); --card: light-dark(#ffffff, #222428); display: block; height: auto; overflow-x: clip; }
 .pictures-page header { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 16px var(--page) 8px; }
-.pictures-page nav { flex: 0 1 460px; }
+.pictures-page nav { flex: 0 1 580px; }
 #filters { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; padding: 8px var(--page); background: var(--bg); border-bottom: 1px solid var(--line); }
 #filters > div { display: flex; gap: 6px; }
 #filters button { background: none; border: 1px solid var(--line); font-weight: 700; }

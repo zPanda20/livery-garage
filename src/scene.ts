@@ -205,8 +205,8 @@ export function onPick(pick: (index: number | undefined) => void): void {
   });
 }
 
-/** Put the first `count` cars in their places. `follow` is the one the race cameras show. With `team` the grid's rows get as wide as suits the picture, in steps of so many cars. */
-export function arrange(to: Mode, count: number, follow = 0, team?: number): void {
+/** Put the first `count` cars in their places. `follow` is the one the race cameras show. With `team` the grid's rows get as wide as suits the picture, in steps of so many cars; or give the places themselves. */
+export function arrange(to: Mode, count: number, follow = 0, team?: number | Place[]): void {
   cut();
   const before = mode;
   [mode, shown, followed] = [to, count, Math.max(0, follow)];
@@ -214,7 +214,7 @@ export function arrange(to: Mode, count: number, follow = 0, team?: number): voi
   camera.aspect = stage.clientWidth / Math.max(1, stage.clientHeight);
   if (mode !== 'tv') camera.fov = 32;
   settle(places(mode, count));
-  if (mode === 'grid' && team) settle(bestRows(count, team));
+  if (mode === 'grid' && team) settle(typeof team === 'number' ? bestRows(count, team) : team);
   cars.forEach((c, i) => {
     c.object.visible = i < count;
     if (i < count) c.object.position.set(spots[i][0], 0, spots[i][1]);

@@ -4,6 +4,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 
 - Studio: <https://zpanda20.github.io/livery-garage/>
 - All cars: <https://zpanda20.github.io/livery-garage/grid.html>
+- Teams, each with its cars from every series: <https://zpanda20.github.io/livery-garage/teams.html>
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
@@ -17,6 +18,12 @@ Every make with its badge and a side view of each car, then a card for each team
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
 **▶ Cinematic**, beside the cameras on every page, fills the screen and lets the camera sweep around the cars from shot to shot. On the track the cars drive. Move the mouse or tap for **Next shot** and **Close**; the right arrow key and Escape do the same.
+
+## Teams
+
+The Teams page has a card for every team, with its cars from Class 1, LMP900, GT1, GT3, RallyX Manager and Parc Fermé. Teams in the most series come first. Choose a series, or search for a team or a car.
+
+A card opens the team: all its cars together in 3D, a row for each series, or as a pack on the track. Show one series, or tap a car to see it alone.
 
 ## Paint a livery
 

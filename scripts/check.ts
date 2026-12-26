@@ -13,8 +13,9 @@ import { makeMove, movesFor, programme } from '../src/cinema';
 import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
-import { MOST, MOST_COMPARED, panes, places, TV } from '../src/lineup';
-import { VIEWS } from '../src/pictures';
+import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
+import { pictured, VIEWS } from '../src/pictures';
+import { teamsFrom } from '../src/teams';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
@@ -207,8 +208,8 @@ for (const file of ['../assets/helmet-template.png', ...HELMETS.map(({ id }) => 
 }
 
 // The cinematic view: fly every move around every car and stay out of the cars. The GT3 is the highest and its wing the widest.
-for (const [scenery, count, wide] of [['rows', 1, 1], ['rows', 2, 2], ['rows', 3, 3], ['rows', 25, 6], ['rows', 75, 9], ['track', 1, 0], ['track', 5, 0], ['track', 75, 0]] as const) {
-  const spots = places(scenery === 'track' ? 'tv' : 'grid', count, wide || undefined);
+for (const [scenery, count, wide] of [['rows', 1, 1], ['rows', 2, 2], ['rows', 3, 3], ['rows', 25, 6], ['rows', 75, 9], ['rows', 7, [3, 2, 2]], ['rows', 10, [2, 1, 7]], ['track', 1, 0], ['track', 5, 0], ['track', 75, 0]] as const) {
+  const spots = typeof wide === 'object' ? groupedRows([...wide]) : places(scenery === 'track' ? 'tv' : 'grid', count, wide || undefined);
   const hits = new Set<string>();
   for (const maker of movesFor(scenery, count))
     for (let car = 0; car < count; car++)
@@ -221,7 +222,7 @@ for (const [scenery, count, wide] of [['rows', 1, 1], ['rows', 2, 2], ['rows', 3
           if (y < 0.25 || !(fov > 4 && fov < 70) || ![x, y, z, ...look].every(Number.isFinite) || spots.some((s) => y < 1.65 + 0.25 && Math.abs(x - s[0]) < 1 + 0.25 + dx && Math.abs(z - s[1]) < 2.45 + 0.25 + dz)) hits.add(maker.name);
         }
       }
-  check(`no cinematic camera goes through a car: ${scenery}, ${count}`, !hits.size, [...hits]);
+  check(`no cinematic camera goes through a car: ${scenery}, ${wide || count}`, !hits.size, [...hits]);
 }
 {
   const spots = places('grid', 25, 5);
@@ -253,15 +254,26 @@ for (const l of liveries) {
   const { width, height } = await loadImage(readFileSync(new URL(`${l.id}.webp`, folder)));
   check(`${l.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
 }
+// The team hub: every team's cars are on it once, and a team is one team in every series.
+{
+  const classes = pictured(liveries);
+  const game = (id: string, teams: GameList['teams']): GameList => ({ format: 1, game: { id, name: id }, files: 'https://example.com/', template: { length: 1, width: 1, height: 1 }, cars: [{ id: 'car', name: 'Car', file: 'car.glb', livery: {}, plates: [] }], teams, liveries: teams.map(({ id: team }) => ({ id: `${team}-1`, team, seat: 1, image: 'a.webp', picture: 'a.webp', paint: '#000000', paint2: '#ffffff' })) });
+  const teams = teamsFrom(classes, [game('one', [{ id: 'nvidia-racing', name: 'Midnight Pack', colours: [] }, { id: 'ctic-team', name: 'CTIC Team', colours: [] }, { id: 'veyra', name: 'Veyra Korvex', colours: [] }]), game('two', [{ id: 'veyra', name: 'Veyra Motorsport', colours: [] }])]);
+  const cars = classes.flatMap((c) => c.makes).flatMap((m) => m.teams).filter((t) => t.id !== 'gt3-other-liveries-cars').flatMap((t) => t.cars.map((l) => l.key));
+  check('the team hub has every car of every team once', teams.flatMap((t) => t.series).flatMap((s) => s.cars).flatMap((c) => c.key ?? []).sort().join() === cars.sort().join());
+  check('every team has its own address', new Set(teams.map((t) => t.id)).size === teams.length && teams.every((t) => /^[a-z0-9-]+$/.test(t.id)), teams.map((t) => t.id));
+  const seriesOf = (id: string) => teams.find((t) => t.id === id)?.series.map((s) => s.id).join();
+  check('a team is one team in every series and game', seriesOf('extreme-speed-motorsports') === 'lmp900,gt1,gt3' && seriesOf('midnight-pack') === 'class-1,one' && seriesOf('ctic-racing') === 'class-1,one' && seriesOf('veyra') === 'one,two');
+}
 const all = { words: '', tag: '', colour: '', status: '', rating: 0 };
 const one = { ...{ name: 'Night Owl', tags: ['dark'], rating: 3, notes: 'gold lines', status: 'good' as const, paint: '#000000', paint2: '#ffffff' }, colours: ['black' as const] };
 check('search finds words in any order, in any field', matches(one, { ...all, words: 'LINES owl' }) && !matches(one, { ...all, words: 'owl day' }));
 check('filters work together', matches(one, { ...all, tag: 'dark', colour: 'black', status: 'good', rating: 3 }) && !matches(one, { ...all, tag: 'dark', rating: 4 }));
-const apart = (mode: 'grid' | 'tv', n: number) => {
-  const p = places(mode, n);
+const apart = (mode: 'grid' | 'tv', n: number, p: Place[] = places(mode, n)) => {
   return p.length === n && p.every(([x, z], i) => p.every(([u, v], j) => i === j || Math.abs(x - u) > 2.2 || Math.abs(z - v) > 4.8));
 };
 check('no two cars touch, from 1 to 24', Array.from({ length: MOST }, (_, i) => i + 1).every((n) => apart('grid', n) && apart('tv', n)));
+check('nor in rows by series', [[3, 2, 2], [1, 12], [2, 1, 7]].every((groups) => apart('grid', groups.reduce((a, b) => a + b), groupedRows(groups))));
 check('comparing always has a pane for each car', [2, 3, MOST_COMPARED].every((n) => [[1100, 700], [400, 500]].every(([w, h]) => { const [c, r] = panes(n, w, h); return c * r >= n; })));
 check('race cameras have a sensible zoom', Object.values(TV).every((shot) => { const p = places('tv', MOST); const { fov } = shot(p[5], p.filter((_, i) => i !== 5)); return fov >= 13 && fov <= 58; }));
 

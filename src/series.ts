@@ -1,5 +1,5 @@
-import type { CarSpec, LiveryLayout, PanelId } from 'race-manager-3d-engine/render';
-import type { GameCar } from './games';
+import type { CarSpec, LiveryBox, LiveryLayout, PanelId } from 'race-manager-3d-engine/render';
+import type { GameCar, GameList } from './lists';
 
 /** What a set of cars of one class (Class 1, LMP900, GT1) tells the page and the scripts about each car. */
 export interface SeriesCar<Id extends string = string> {
@@ -33,3 +33,14 @@ export interface FactoryLivery {
 
 /** A car's liveries, team by team, in the order they are listed. */
 export const teamsOf = ({ liveries }: Pick<SeriesCar, 'liveries'>): FactoryLivery[][] => [...new Set(liveries.map((l) => l.name))].map((name) => liveries.filter((l) => l.name === name));
+
+/** A class in the same form as a game's list, so that the garage's own code can build its cars. `asset` gives the address of a file of the class. */
+export const listOf = (id: string, name: string, template: LiveryBox, cars: SeriesCar[], asset: (name: string) => string): GameList => ({
+  format: 1,
+  game: { id, name },
+  files: location.href,
+  template,
+  cars: cars.map(({ id, name, spec, badge }) => ({ id, name, file: asset(`${id}.glb`), livery: spec.livery, plates: spec.plates, lamps: spec.lamps, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
+  teams: [],
+  liveries: [],
+});

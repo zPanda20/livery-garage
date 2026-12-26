@@ -1,54 +1,14 @@
 /** What the garage shows: the lists the games publish (garage.json) and the studio's own liveries. */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { type CarSpec, type CarTemplate, type LiveryBox, liveryLayout, type NumberStyle, type PlateSpot, prepareCar, RaceCar } from 'race-manager-3d-engine/render';
+import { type CarTemplate, liveryLayout, prepareCar, RaceCar } from 'race-manager-3d-engine/render';
 import gt3Url from '../assets/gt3.glb?url';
 import saved from '../liveries/liveries.json';
 import { GT3 } from './car';
 import type { Entry as StudioLivery } from './library';
+import { type GameCar, type GameList, loadLists } from './lists';
 
-/** One car model of a game. Everything the garage has to know to show it is here, so a new game needs no code. */
-export interface GameCar {
-  id: string;
-  /** The manufacturer, if the game has them. */
-  make?: string;
-  name: string;
-  /** The model's address, from the list's `files`. */
-  file: string;
-  livery: CarSpec['livery'];
-  plates: PlateSpot[];
-  lamps?: CarSpec['lamps'];
-  /** Attributes in the model that say where a corner takes its paint from, when that isn't where it is. */
-  paintFrom?: { position?: string; normal?: string };
-  /** A picture on the bodywork that belongs to the car, not to the livery. */
-  badge?: { image: string; spots: { center: [number, number, number]; normal: [number, number, number]; width: number; height: number }[] };
-}
-export interface GameList {
-  format: 1;
-  game: { id: string; name: string };
-  /** Where the cars and paintings are. Pictures are next to garage.json. */
-  files: string;
-  /** The box the livery template covers (m). */
-  template: LiveryBox;
-  cars: GameCar[];
-  /** A team with a car of its own drives only that one. */
-  teams: { id: string; name: string; colours: string[]; car?: string }[];
-  liveries: {
-    id: string;
-    /** Only the studio's liveries have a name, and no team. */
-    name?: string;
-    team?: string;
-    /** Which of the team's cars wears it. Without one, it is the team's standard livery. */
-    seat?: number;
-    /** For single events. */
-    oneOff?: boolean;
-    image: string;
-    picture: string;
-    paint: string;
-    paint2: string;
-    number?: NumberStyle & { value?: string };
-  }[];
-}
+export { type GameCar, type GameList, loadLists } from './lists';
 
 /** A livery in the garage, with addresses that work from here. */
 export interface Exhibit {
@@ -61,13 +21,6 @@ export interface Exhibit {
   image: string;
   picture: string;
 }
-
-/** Add a game here once it publishes a garage.json. */
-const HOME: string = import.meta.env.VITE_GAMES ?? 'https://zpanda20.github.io/';
-const GAMES = [
-  { name: 'RallyX Manager', url: `${HOME}RallyX-manager/garage.json` },
-  { name: 'Parc Fermé', url: `${HOME}parc-ferme/garage.json` },
-];
 
 function exhibits(list: GameList): Exhibit[] {
   return list.liveries.map((livery) => {
@@ -89,28 +42,6 @@ export const STUDIO: GameList = {
   liveries: (saved as { liveries: StudioLivery[] }).liveries.map(({ id, name, paint, paint2 }) => ({ id, name, paint, paint2, image: pictures[`../liveries/${id}.webp`], picture: pictures[`../liveries/thumbs/${id}.webp`], number: { value: '27' } })),
 };
 
-/** The games' lists, and the names of the games that couldn't be reached. */
-export async function loadLists(): Promise<{ lists: GameList[]; missing: string[] }> {
-  const missing: string[] = [];
-  const lists = await Promise.all(
-    GAMES.map(async ({ name, url }) => {
-      try {
-        const answer = await fetch(url);
-        if (!answer.ok) throw new Error(`${url}: ${answer.status}`);
-        const list = (await answer.json()) as GameList;
-        if (list.format !== 1) throw new Error(`${url} has format ${list.format}, which this page doesn't know`);
-        // Pictures are next to the list.
-        for (const l of list.liveries) l.picture = new URL(l.picture, url).href;
-        return [list];
-      } catch (error) {
-        console.warn(error);
-        missing.push(name);
-        return [];
-      }
-    }),
-  );
-  return { lists: lists.flat(), missing };
-}
 /** Everything there is to see. */
 export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }> {
   const { lists, missing } = await loadLists();

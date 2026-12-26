@@ -20,6 +20,15 @@ export function places(mode: Mode, count: number, wide = count <= 4 ? count : co
   });
 }
 
+/** A row for each group of cars, the first in front, and more rows for a group of over `most`. In the order of the cars, group by group. */
+export function groupedRows(groups: number[], most = 6): Place[] {
+  const rows = groups.flatMap((n) => {
+    const parts = Math.ceil(n / most);
+    return Array.from({ length: parts }, (_, i) => Math.floor((n + i) / parts)).reverse();
+  });
+  return rows.flatMap((n, row) => Array.from({ length: n }, (_, i): Place => [(i - (n - 1) / 2) * 2.9, ((rows.length - 1) / 2 - row) * 6.2]));
+}
+
 /** Columns and rows of equal panes in which a car, about 1.45 times as wide as high, is shown largest. */
 export function panes(count: number, width: number, height: number): [columns: number, rows: number] {
   let best: [number, number] = [1, count];
