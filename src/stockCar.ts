@@ -96,11 +96,32 @@ const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
 ];
 
+/** Mugen Power, Honda's factory team: the three colours, Autobacs, the Japanese lettering, and the eagle. Numbers like Honda's HRC lettering. */
+const MUGEN_POWER: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '5', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#b49b62'] },
+  { race: '16', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#ee5a14' }, colours: ['#141519', '#ee5a14'] },
+  { race: '30', number: { design: 'hrc', colour: '#f5f4f0', outline: '#141519', rim: '#b49b62' }, colours: ['#c91f22', '#f5f4f0'] },
+  { race: '55', number: { design: 'hrc', colour: '#c91f22', outline: '#f5f4f0', rim: '#141519' }, colours: ['#f5f4f0', '#141519'] },
+];
+
+/** Hyundai N Motorsport: white with torn red, black pixels over sky blue, navy and red waves, slanted stripes. */
+const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '26', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#f3f5f7', '#e2231a'] },
+  { race: '73', number: { design: 'wave', colour: '#ffffff', outline: '#15171b', shadow: '#e2231a' }, colours: ['#a3c4e0', '#15171b'] },
+  { race: '74', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#e2231a' }, colours: ['#a3c4e0', '#14264a'] },
+  { race: '89', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#a3c4e0', '#14264a'] },
+];
+
 /** Ironmile Racing: silver over black, and the inverse. */
 const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '8', number: { design: 'ironmile', colour: '#ffffff', outline: '#c9202f', rim: '#111318' }, colours: ['#bdc4cd', '#111318'] },
   { race: '88', number: { design: 'ironmile', colour: '#111318', outline: '#ffffff', rim: '#c9202f' }, colours: ['#111318', '#bdc4cd'] },
 ];
+
+/** BMW Works Racing: white cars, told apart by the colour that leads: red, blue, black, dark blue. */
+const BMW_WORKS = ([['7', '#e22718'], ['25', '#0a6dc2'], ['36', '#141519'], ['56', '#0b3a78']] as const).map(
+  ([race, lead]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'works', colour: '#141519', outline: '#f5f5f3', rim: race === '36' ? '#0a6dc2' : lead }, colours: ['#f5f5f3', lead] }),
+);
 
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL), ...team('ironmile-stock-car', 'Ironmile Racing', IRONMILE)]),
@@ -117,10 +138,10 @@ export const STOCK: StockCar[] = [
     { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
-  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
+  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, team('nismo-stock-car', 'Nismo', NISMO)),
-  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
-  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
+  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS)),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
 ];
