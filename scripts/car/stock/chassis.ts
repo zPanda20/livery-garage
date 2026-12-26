@@ -6,9 +6,9 @@ import { word } from './letters';
  * What every Stock Car shares: everything but the face, the lamps and the badges. The size is that of a NASCAR Cup car of about
  * 2003 (the fourth generation): 5.08 m long, 1.9 m wide, 1.3 m high and 2.79 m between the axles.
  */
-export const SIZE = { nose: 2.55, tail: -2.55, half: 0.96, height: 1.31 };
-export const FRONT = { z: 1.56, x: 0.79, radius: 0.355, halfWidth: 0.145, arch: 0.385 };
-export const REAR = { z: -1.234, x: 0.79, radius: 0.355, halfWidth: 0.145, arch: 0.385 };
+export const SIZE = { nose: 2.6, tail: -2.55, half: 0.96, height: 1.25 };
+export const FRONT = { z: 1.5, x: 0.79, radius: 0.355, halfWidth: 0.145, arch: 0.385 };
+export const REAR = { z: -1.25, x: 0.79, radius: 0.355, halfWidth: 0.145, arch: 0.385 };
 
 /** The rim's outside edge, where the paint of the livery's wheel picture ends. */
 const RIM = 0.212;

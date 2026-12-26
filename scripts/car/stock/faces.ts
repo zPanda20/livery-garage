@@ -59,21 +59,21 @@ export function ford(detail: Detail): Node[] {
 export function dodge(detail: Detail): Node[] {
   // The Charger: a black band from corner to corner with the lamps in its ends, and a mouth that narrows upwards.
   const c = new StockCar(detail);
-  c.sticker(front, 'Dark', [[0.3, 0.45], [0.68, 0.445], [0.81, 0.485], [0.812, 0.563], [0.68, 0.597], [0.3, 0.565]]);
+  c.sticker(front, 'Dark', [[0.3, 0.382], [0.68, 0.378], [0.81, 0.411], [0.812, 0.475], [0.68, 0.503], [0.3, 0.477]]);
   // A line of light runs round each lamp like a hook.
-  c.sticker(front, 'Headlight', [[0.49, 0.462], [0.68, 0.46], [0.79, 0.493], [0.79, 0.553], [0.68, 0.581], [0.49, 0.565]], ['Dark']);
+  c.sticker(front, 'Headlight', [[0.49, 0.392], [0.68, 0.391], [0.79, 0.418], [0.79, 0.467], [0.68, 0.49], [0.49, 0.477]], ['Dark']);
   if (c.near) {
-    c.sticker(front, 'Dark', [[0.48, 0.48], [0.68, 0.479], [0.768, 0.505], [0.768, 0.543], [0.675, 0.565], [0.48, 0.549]], ['Headlight']);
-    for (const x of [0.57, 0.685]) c.sticker(front, 'Steel', round(x, 0.521, 0.026), ['Dark'], 0.004);
+    c.sticker(front, 'Dark', [[0.48, 0.407], [0.68, 0.406], [0.768, 0.427], [0.768, 0.459], [0.675, 0.477], [0.48, 0.464]], ['Headlight']);
+    for (const x of [0.57, 0.685]) c.sticker(front, 'Steel', round(x, 0.441, 0.022), ['Dark'], 0.004);
   }
-  c.mouth([[0, 0.452], [0.42, 0.456], [0.42, 0.56], [0, 0.56]], [{ y: 0.483 }, { y: 0.517 }]);
-  c.mouth([[0, 0.17], [0.5, 0.17], [0.56, 0.215], [0.42, 0.315], [0, 0.315]], [{ y: 0.205 }, { y: 0.24 }, { y: 0.275 }]);
-  c.sticker(front, 'Dark', [[0.66, 0.195], [0.77, 0.205], [0.77, 0.3], [0.7, 0.29]]);
+  c.mouth([[0, 0.384], [0.42, 0.387], [0.42, 0.473], [0, 0.473]], [{ y: 0.409 }, { y: 0.437 }]);
+  c.mouth([[0, 0.153], [0.5, 0.153], [0.56, 0.19], [0.42, 0.272], [0, 0.272]], [{ y: 0.181 }, { y: 0.21 }, { y: 0.239 }]);
+  c.sticker(front, 'Dark', [[0.66, 0.173], [0.77, 0.181], [0.77, 0.259], [0.7, 0.251]]);
   // One long ring of light right across the tail.
-  c.sticker(rear, 'Dark', [[0, 0.635], [0.76, 0.635], [0.82, 0.69], [0.8, 0.775], [0.73, 0.81], [0, 0.81]]);
-  c.sticker(rear, 'Taillight', [[0, 0.655], [0.745, 0.655], [0.795, 0.697], [0.778, 0.766], [0.72, 0.79], [0, 0.79]], ['Dark']);
-  c.sticker(rear, 'Dark', [[0, 0.685], [0.73, 0.685], [0.758, 0.71], [0.748, 0.748], [0.71, 0.76], [0, 0.76]], ['Taillight']);
-  return c.finish({ text: 'CHARGER', y: 0.383, height: 0.06, wide: 1.25 });
+  c.sticker(rear, 'Dark', [[0, 0.61], [0.76, 0.61], [0.82, 0.66], [0.8, 0.739], [0.73, 0.771], [0, 0.771]]);
+  c.sticker(rear, 'Taillight', [[0, 0.628], [0.745, 0.628], [0.795, 0.667], [0.778, 0.73], [0.72, 0.752], [0, 0.752]], ['Dark']);
+  c.sticker(rear, 'Dark', [[0, 0.656], [0.73, 0.656], [0.758, 0.679], [0.748, 0.714], [0.71, 0.725], [0, 0.725]], ['Taillight']);
+  return c.finish({ text: 'CHARGER', y: 0.327, height: 0.05, wide: 1.45 });
 }
 
 export function toyota(detail: Detail): Node[] {
