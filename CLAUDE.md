@@ -32,6 +32,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/` |
+| `src/hallPage.ts` | The race show (`hall.html`). `src/hall.ts` is its 3D, `src/stands.ts` who stands where, `src/posters.ts` the posters, `src/showCar.ts` its cars |
 | `src/cinema.ts` | The camera moves of the cinematic view, only numbers. `src/scene.ts` runs them (light, full screen, names), `src/scenery.ts` is what passes by on the track |
 | `src/car.ts` | What the engine needs to know about the GT3: painted materials, number plates, lamps |
 | `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
@@ -55,6 +56,14 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - A livery's id is its file name. Don't rename the files.
 - Never put test liveries or other games' liveries in `liveries/`. `LIVERIES=<folder>` makes `npm run add` write somewhere else.
 - If the car's shape changes, the thumbnails don't follow by themselves.
+
+## The race show
+
+- `hall.html`: walk through a hall past a stand for every Class 1 make, stop at a stand, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** The first hall is on trial: no other page links to it yet. Then come the halls of the other classes and an entrance.
+- **The flair Luke chose:** the name on the poster flickers in magenta and cyan when a car opens; a thin glowing magenta line on the floor; pixel letters only for car and stand numbers; the striped sunset at the end of the hall; and a surprise: a click on that sun puts the lights out. There is no button or hint for it, so don't add one. No hard shadows.
+- `src/stands.ts` has the order of the stands and the poster colours of makes and teams. A new make stands at the end by itself, in its own two colours; give it a line there. Posters and signs are drawn in `src/posters.ts`, the 3D is `src/hall.ts`, and the buttons, addresses and floor plan are in `src/hallPage.ts`.
+- Addresses: `hall.html#mazda`, `#porsche-manthey-racing` (a stand with another team), `#manthey-racing-1` (a car, by its livery).
+- **Keep it light for a phone:** only the stands in sight have cars. Those near the camera have the full model, the others `-far.glb` and a small painting. `src/showCar.ts` joins a car's parts by material. There is no shadow map, and nothing is drawn while nothing moves: set `dirty` when the picture changes. `hall.info()` in the console counts draws and textures.
 
 ## The page with every car
 

@@ -19,6 +19,10 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 **▶ Cinematic**, beside the cameras on every page, fills the screen and lets the camera sweep around the cars from shot to shot. On the track the cars drive. Move the mouse or tap for **Next shot** and **Close**; the right arrow key and Escape do the same.
 
+## The race show
+
+`hall.html` is a first hall of the garage's new look: walk past a stand for every Class 1 make, stop at one, see a car up close, or find any car on the floor plan. It is on trial, so no other page links to it yet.
+
 ## Teams
 
 The Teams page has a card for every team, with its cars from Class 1, LMP900, GT1, GT3, RallyX Manager and Parc Fermé. Teams in the most series come first. Choose a series, or search for a team or a car.

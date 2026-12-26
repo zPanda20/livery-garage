@@ -15,6 +15,7 @@ import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
 import { pictured, VIEWS } from '../src/pictures';
+import { STANDS } from '../src/stands';
 import { teamsFrom } from '../src/teams';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
@@ -299,4 +300,7 @@ check('another template means a repaint, and one-offs only where the game has th
 check('the number is that of the car that wears it', raceNumber(game, 'owls', 2) === '8' && raceNumber(game, 'owls', 1) === '7' && raceNumber(game, 'owls', 'one-off') === '7');
 const packed = zip({ 'a.txt': new TextEncoder().encode('123456789') });
 check('a zip has the right checksum and size', new DataView(packed.buffer).getUint32(14, true) === 0xcbf43926 && packed.length === 30 + 5 + 9 + 46 + 5 + 22, packed.length);
+// The race show: an address in the hall is a stand, a stand with a team, or a livery, so they all have to differ.
+const spots = STANDS.flatMap((s) => [s.id, ...s.teams.flatMap((t) => [`${s.id}-${t.id}`, ...t.cars.map((c) => c.id)])]);
+check('every Class 1 car has one stand in the hall, with its own address', STANDS.length === CLASS1.length && STANDS.every((s, i) => s.number === i + 1 && s.teams.length) && new Set(spots).size === spots.length, spots.filter((s, i) => spots.indexOf(s) !== i));
 if (failed) process.exit(1);
