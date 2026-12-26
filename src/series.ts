@@ -40,6 +40,8 @@ export interface FactoryLivery {
   race?: string;
   /** The car's own two colours under the painting. They show where the painting is transparent, and a little on the front corners. */
   colours?: [string, string];
+  /** Not the car's standard livery: a game brings it out now and then, or `often`. The standard one is that of the same `race` without this. */
+  oneOff?: 'now and then' | 'often';
 }
 
 /** A car's liveries, team by team, in the order they are listed. */

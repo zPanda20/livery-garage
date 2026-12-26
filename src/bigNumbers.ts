@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', works: 'Works' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -22,6 +22,11 @@ export interface BigNumberStyle {
 export const PLAIN_NUMBER: BigNumberStyle = { design: 'slanted', colour: '#ffffff', outline: '#111214' };
 
 type Pt = [x: number, y: number];
+/** Point `far` away from `a` on the way to `b`. */
+const towards = (a: Pt, b: Pt, far: number): Pt => {
+  const t = far / Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+};
 type Digits = Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number }>;
 /** The middle line of every digit, 1 wide and 1 high, y downwards. The first word says whether the lines are rings. */
 const DIGITS: Digits = {
@@ -60,12 +65,39 @@ const STINGER: Digits = {
   8: { closed: true, lines: [[[0.05, 0.47], [0, 0.6], [0, 0.82], [0.3, 1], [0.7, 1], [1, 0.82], [1, 0.6], [0.95, 0.47]], [[0.08, 0.47], [0.08, 0.18], [0.36, 0], [0.64, 0], [0.92, 0.18], [0.92, 0.47]]] },
   9: { lines: [[[0, 1], [0.66, 1], [1, 0.8], [1, 0], [0.34, 0], [0, 0.2], [0, 0.54], [1, 0.54]]] },
 };
+/** 23XI Racing's digits: broad, with every corner cut off a little, and a 4 whose front is one long slant. */
+const FLIGHT: Digits = {
+  0: { closed: true, lines: [[[0.16, 0], [0.84, 0], [1, 0.12], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.12]]] },
+  2: { lines: [[[0, 0.24], [0, 0.12], [0.16, 0], [0.84, 0], [1, 0.12], [1, 0.4], [0.84, 0.52], [0.16, 0.52], [0, 0.64], [0, 1], [1.12, 1]]] },
+  3: { lines: [[[0, 0.22], [0, 0.12], [0.16, 0], [0.84, 0], [1, 0.12], [1, 0.38], [0.86, 0.5], [0.34, 0.5]], [[0.34, 0.5], [0.86, 0.5], [1, 0.62], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.78]]] },
+  4: { lines: [[[0.72, -0.02], [0.6, -0.02], [0, 0.58], [0, 0.72], [1.16, 0.72]], [[0.8, -0.145], [0.8, 1.13]]] },
+  5: { lines: [[[1.1, 0], [0, 0], [0, 0.45], [0.84, 0.45], [1, 0.57], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.77]]] },
+  6: { lines: [[[1, 0.22], [1, 0.12], [0.84, 0], [0.16, 0], [0, 0.12], [0, 0.88], [0.16, 1], [0.84, 1], [1, 0.88], [1, 0.6], [0.84, 0.48], [0, 0.48]]] },
+  7: { lines: [[[-0.08, 0], [1, 0], [1, 0.24], [0.42, 0.8], [0.42, 1.13]]] },
+  8: { closed: true, lines: [[[0.16, 0], [0.84, 0], [1, 0.12], [1, 0.88], [0.84, 1], [0.16, 1], [0, 0.88], [0, 0.12]], [[0, 0.49], [1, 0.49], [1, 0.5], [0, 0.5]]] },
+  9: { lines: [[[0, 0.78], [0, 0.88], [0.16, 1], [0.84, 1], [1, 0.88], [1, 0.12], [0.84, 0], [0.16, 0], [0, 0.12], [0, 0.4], [0.16, 0.52], [1, 0.52]]] },
+};
 /** Digits made of half circles and straight bars. A second point right beside a corner keeps that corner sharp. */
 const ROUND_DIGITS: Digits = {
   1: { narrow: 0.35, lines: [[[-0.4, 0], [1.099, 0], [1.1, 0], [1.1, 0.001], [1.1, 1.135]]] },
   4: { lines: [[[0.02, -0.135], [0.02, 0.62], [1.15, 0.62]], [[0.76, 0.1], [0.76, 1.135]]] },
   5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
   7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
+};
+/** Corner `at`, kept sharp on a line whose other corners are round: a second point stands right beside it, on the way to `next`. */
+const sharp = ([x, y]: Pt, next: Pt): Pt[] => [[x, y], towards([x, y], next, 0.001)];
+/** Hyundai's digits, after the N of its own logo: every line swings round at the upper right and the lower left, and turns sharply at the other corners. */
+const WAVE: Digits = {
+  0: { closed: true, lines: [[...sharp([0, 0], [1, 0]), [1, 0], ...sharp([1, 1], [0, 1]), [0, 1]]] },
+  1: { narrow: 0.5, lines: [[[-0.35, 0], ...sharp([0.8, 0], [0.8, 1]), [0.8, 1.125]]] },
+  2: { lines: [[[-0.1, 0], [1, 0], [1, 0.48], [0, 0.48], ...sharp([0, 1], [1, 1]), [1.12, 1]]] },
+  3: { lines: [[[-0.1, 0], [1, 0], ...sharp([1, 0.48], [1, 1]), ...sharp([1, 1], [0, 1]), [-0.1, 1]], [[0.3, 0.48], [0.95, 0.48]]] },
+  4: { lines: [[[0, -0.125], [0, 0.62], [1.2, 0.62]], [[0.78, 0.1], [0.78, 1.125]]] },
+  5: { lines: [[[1.1, 0], ...sharp([0, 0], [0, 0.44]), ...sharp([0, 0.44], [1, 0.44]), [1, 0.44], [1, 1], [-0.1, 1]]] },
+  6: { lines: [[[1.05, 0], ...sharp([0, 0], [0, 1]), [0, 1], ...sharp([1, 1], [1, 0.46]), [1, 0.46], [0, 0.46]]] },
+  7: { lines: [[[-0.1, 0], [1, 0], [0.42, 1.09]]] },
+  8: { closed: true, lines: [[...sharp([0, 0], [1, 0]), [1, 0], ...sharp([1, 1], [0, 1]), [0, 1]], [[0, 0.48], [1, 0.48], [1, 0.49], [0, 0.49]]] },
+  9: { lines: [[[-0.05, 1], ...sharp([1, 1], [1, 0]), [1, 0], ...sharp([0, 0], [0, 0.54]), [0, 0.54], [1, 0.54]]] },
 };
 /** Lexus Racing's digits: one side of each bends in to a waist, as the frame of Lexus's grille does. */
 const SPINDLE: Digits = {
@@ -91,9 +123,10 @@ const WORKS: Digits = {
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
- * Or all its digits are filled outlines (`filled`) in place of lines. `falls` says where its shadow lies: right and down are 1.
+ * Or all its digits are filled outlines (`filled`) in place of lines. `falls` says where its shadow lies: right and down are 1,
+ * and `deep` how far it falls, if not the usual way.
  */
-const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits; filled?: typeof SLAB; falls?: Pt }> = {
+const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits; filled?: typeof SLAB; falls?: Pt; deep?: number }> = {
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
@@ -104,6 +137,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   mustang: { lean: 0.27, round: 0, thick: 0.27, wide: 0.7, join: 'miter', digits: MUSTANG },
   // Hornet Sports.
   stinger: { lean: 0.26, round: 0, thick: 0.25, wide: 0.62, join: 'miter', digits: STINGER },
+  // 23XI Racing, after the numbers on its real cars.
+  flight: { lean: 0.27, round: 0, thick: 0.27, wide: 0.66, join: 'miter', digits: FLIGHT },
   // Mobil 1 Racing's: upright, with whole half circles, like the letters of the maker's name.
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
   // Chaparral: the round digits with straight tails of its Konica Minolta cars, with their shadow above them.
@@ -116,17 +151,16 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   },
   // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
+  // Hyundai N Motorsport's: with the N's deep shadow.
+  wave: { lean: 0.3, round: 0.36, thick: 0.27, wide: 0.6, join: 'miter', digits: WAVE, deep: 0.14 },
   // Lexus Racing's: wide like the maker's lettering.
   spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
+  // Ironmile Racing: heavy and narrow with round corners, like the letters of the team's name.
+  ironmile: { lean: 0.2, round: 0.2, thick: 0.285, wide: 0.6, join: 'bevel' },
   // BMW Works Racing.
   works: { lean: 0.28, round: 0, thick: 0.29, wide: 0.56, join: 'miter', digits: WORKS },
 };
 
-/** Point `far` away from `a` on the way to `b`. */
-const towards = (a: Pt, b: Pt, far: number): Pt => {
-  const t = far / Math.hypot(b[0] - a[0], b[1] - a[1]);
-  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
-};
 /** Adds a line with round corners to the path: a ring, or an open line that goes on for `beyond` at both ends. */
 function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: number, beyond: number): void {
   const n = pts.length;
@@ -148,11 +182,11 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
 export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, last, outline, rim, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
-  const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1] } = SHAPES[design];
+  const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1], deep = 0.07 } = SHAPES[design];
   const drawn = { ...DIGITS, ...own };
   const digits = [...number].filter((d) => d in drawn);
   if (!digits.length) return;
-  const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? 0.07 : 0];
+  const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? deep : 0];
   const out = edge + second;
   const widths = digits.map((d) => filled ? filled.digits[d][0] / filled.height : wide * (drawn[d].narrow ?? 1));
   const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
