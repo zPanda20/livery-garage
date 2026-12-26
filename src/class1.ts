@@ -130,7 +130,10 @@ export const CLASS1: Class1Car[] = [
   }),
   car('polestar', 'Polestar', {
     ...VOLVO_BODY,
-    liveries: [1, 2, 3].map((n) => ({ id: `polestar-factory-racing-${n}`, name: 'Polestar Factory Racing' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `polestar-factory-racing-${n}`, name: 'Polestar Factory Racing' })),
+      ...[1, 2].map((n) => ({ id: `palanca-negra-racing-${n}`, name: 'Palanca Negra Racing' })),
+    ],
     door: [0.864, 0.55, 0.745], // Further forward than its sisters', behind the front wheel: the name fills the door.
     badge: [
       { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.193 },
@@ -179,7 +182,10 @@ export const CLASS1: Class1Car[] = [
   }),
   car('wuling', 'Wuling', {
     ...MG_WULING,
-    liveries: [1, 2, 3].map((n) => ({ id: `wuling-racing-${n}`, name: 'Wuling Racing' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `wuling-racing-${n}`, name: 'Wuling Racing' })),
+      ...[1, 2].map((n) => ({ id: `sugar-rush-racing-${n}`, name: 'Sugar Rush Racing' })),
+    ],
     badge: [
       { center: [0, 0.46, 2.488], normal: [0, 0.14, 0.99], width: 0.25, height: 0.145 },
       { center: [0, 0.65, -2.2], normal: [0, 0, -1], width: 0.24, height: 0.139 },
