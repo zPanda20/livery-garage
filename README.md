@@ -32,6 +32,8 @@ Thirty-seven cars: Mazda, Lamborghini and Peugeot, and first drafts of Volvo, Po
 
 Leave the red boxes clear for race numbers, and the green ones for the logos of tyre and oil partners. **Test livery** shows where they are on the car.
 
+The Aston Martin has a second team too, Trident Racing, with two cars, split down the middle in two colours each.
+
 The BYD has a second team as well, Red Lantern Racing, with two cars.
 
 ## The LMP900 cars
