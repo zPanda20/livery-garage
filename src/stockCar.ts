@@ -50,10 +50,12 @@ const SILVER_BULLET = ([['40', '#d0202e', '#ffffff', '#121316'], ['41', '#1b4fa0
   ([race, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour === '#ffffff' ? outline : colour] }),
 );
 
-/** Hornet Sports: a white and a yellow car. */
+/** Hornet Sports, Chevrolet's factory team: a white and a yellow car, then a black and a yellow one with Corvette Racing's skull. */
 const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '27', number: { design: 'stinger', colour: '#f8c70c', outline: '#17181b', rim: '#ffffff' }, colours: ['#eff0ef', '#f8c70c'] },
   { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
+  { race: '3', number: { design: 'stinger', colour: '#f8c70c', outline: '#17181b', rim: '#f8c70c' }, colours: ['#17181b', '#f8c70c'] },
+  { race: '63', number: { design: 'stinger', colour: '#ffffff', outline: '#17181b', rim: '#c3c8cc' }, colours: ['#f8c70c', '#17181b'] },
 ];
 
 /** 23XI Racing for Jordan: two cars for each of its three numbers. The second is a one-off that appears often (Luke). */
