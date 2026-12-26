@@ -77,8 +77,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('nissan', 'Nissan GT-R', {
-    side: [0.904, 0.42, 0.17],
+    side: [0.904, 0.42, 0.33],
     top: { at: [0, 1.172, -0.33], slope: 0 },
+    liveries: team('nismo-gt1', 'Nismo', 3),
     badge: [
       { center: [0, 0.685, 2.2], normal: [0, 0.93, 0.37], width: 0.105, height: 0.09 },
       { center: [0, 0.86, -2.246], normal: [0, 0, -1], width: 0.09, height: 0.077 },

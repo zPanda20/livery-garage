@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- Nissan has its factory team, Nismo (3): the team of the Class 1 Nissan, drawn new for this car: a blue, a white and a black one with a red cabin, two lines from the mouth past the lamp along the shoulder, and a red last corner. New is the slash of the real GT-R GT1: from the door on the line falls across the flank, and the whole haunch above it takes a second colour (black, blue, grey). NISSAN stands between the tail lamps, because this car's wing is bare black. The number plate stands at the front of the door, with NISSAN and nismo behind it. The top of the mirror shares its paint with the shoulder, so a sliver of its colour lies there.
 
 ## The drivers' helmets
 
