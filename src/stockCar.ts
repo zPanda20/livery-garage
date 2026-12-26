@@ -110,6 +110,11 @@ const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '88', number: { design: 'ironmile', colour: '#111318', outline: '#ffffff', rim: '#c9202f' }, colours: ['#111318', '#bdc4cd'] },
 ];
 
+/** BMW Works Racing: white cars, told apart by the colour that leads: red, blue, black, dark blue. */
+const BMW_WORKS = ([['7', '#e22718'], ['25', '#0a6dc2'], ['36', '#141519'], ['56', '#0b3a78']] as const).map(
+  ([race, lead]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'works', colour: '#141519', outline: '#f5f5f3', rim: race === '36' ? '#0a6dc2' : lead }, colours: ['#f5f5f3', lead] }),
+);
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL), ...team('ironmile-stock-car', 'Ironmile Racing', IRONMILE)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -128,7 +133,7 @@ export const STOCK: StockCar[] = [
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
-  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
+  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS)),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
 ];

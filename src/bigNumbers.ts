@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', hrc: 'HRC' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -120,6 +120,18 @@ const SPINDLE: Digits = {
   7: { lines: [[[-0.14, 0], [1, 0], [1, 0.27], [0.42, 0.7], [0.42, 1.12]]] },
   9: { lines: [[[-0.1, 1], [1, 1], [1, 0], [0, 0], [0, 0.4], [0.2, 0.56], [1, 0.56]]] },
 };
+/** BMW Works Racing's digits: square and sharp, with one long slant in each, like the strokes of the M. */
+const WORKS: Digits = {
+  0: { closed: true, lines: [[[0.3, 0], [1, 0], [1, 0.76], [0.7, 1], [0, 1], [0, 0.24]]] },
+  1: { narrow: 0.5, lines: [[[-0.35, 0.3], [0.7, -0.05], [0.7, 1.155]]] },
+  2: { lines: [[[-0.1, 0], [1, 0], [1, 0.36], [0, 0.78], [0, 1], [1.12, 1]]] },
+  3: { lines: [[[-0.1, 0], [1, 0], [1, 0.74], [0.7, 1], [-0.1, 1]], [[0.3, 0.48], [0.9, 0.48]]] },
+  4: { lines: [[[0.5, -0.155], [0, 0.66], [1.14, 0.66]], [[0.8, 0.28], [0.8, 1.155]]] },
+  5: { lines: [[[1.1, 0], [0, 0], [0, 0.43], [1, 0.43], [1, 0.74], [0.7, 1], [-0.1, 1]]] },
+  6: { lines: [[[1.02, 0], [0.42, 0], [0, 0.34], [0, 1], [1, 1], [1, 0.47], [0.1, 0.47]]] },
+  7: { lines: [[[-0.12, 0], [1, 0], [1, 0.14], [0.3, 1.13]]] },
+  9: { lines: [[[-0.02, 1], [0.58, 1], [1, 0.66], [1, 0], [0, 0], [0, 0.53], [0.9, 0.53]]] },
+};
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
@@ -159,6 +171,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
   // Ironmile Racing: heavy and narrow with round corners, like the letters of the team's name.
   ironmile: { lean: 0.2, round: 0.2, thick: 0.285, wide: 0.6, join: 'bevel' },
+  // BMW Works Racing.
+  works: { lean: 0.28, round: 0, thick: 0.29, wide: 0.56, join: 'miter', digits: WORKS },
 };
 
 /** Adds a line with round corners to the path: a ring, or an open line that goes on for `beyond` at both ends. */
