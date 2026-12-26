@@ -139,6 +139,12 @@ const CADILLAC_RACING: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '35', number: { design: 'crest', colour: '#bcc2c7', outline: '#0b0c0f', rim: '#5d6167' }, colours: ['#131418', '#0b0c0f'] },
 ];
 
+/** Copperline Racing, Oakley Racing before: a copper and a navy car, after the team's cars 1 and 2 in RallyX. */
+const COPPERLINE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '92', number: { design: 'copperline', colour: '#f5f3ee', outline: '#1b2c52', inline: '#bf6634' }, colours: ['#bf6634', '#1b2c52'] },
+  { race: '93', number: { design: 'copperline', colour: '#f5f3ee', outline: '#bf6634', inline: '#1b2c52' }, colours: ['#1b2c52', '#bf6634'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL), ...team('ironmile-stock-car', 'Ironmile Racing', IRONMILE)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -154,7 +160,7 @@ export const STOCK: StockCar[] = [
     { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
-  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
+  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, [...team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER), ...team('copperline-stock-car', 'Copperline Racing', COPPERLINE)]),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, team('nismo-stock-car', 'Nismo', NISMO)),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, [...team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS), ...team('jagermeister-racing-stock-car', 'Jägermeister Racing', JAEGERMEISTER)]),
