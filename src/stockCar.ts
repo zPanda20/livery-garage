@@ -84,12 +84,12 @@ const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '88', number: { design: 'ironmile', colour: '#111318', outline: '#ffffff', rim: '#c9202f' }, colours: ['#111318', '#bdc4cd'] },
 ];
 
-/** Cadillac Racing: a gold, a silver and a black car, and one that is black on its left and white on its right. */
+/** Cadillac Racing: a gold, a silver and a black and red car, and the Blackwing edition, black on black. */
 const CADILLAC_RACING: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '1', number: { design: 'crest', colour: '#131418', outline: '#f4f4f2', rim: '#131418' }, colours: ['#e8ab17', '#131418'] },
   { race: '4', number: { design: 'crest', colour: '#1b45ad', outline: '#f4f4f2', rim: '#131418' }, colours: ['#bcc2c7', '#1b45ad'] },
   { race: '21', number: { design: 'crest', colour: '#f4f4f2', outline: '#131418', rim: '#bd1429' }, colours: ['#131418', '#bd1429'] },
-  { race: '35', number: { design: 'crest', colour: '#bcc2c7', outline: '#131418', rim: '#f4f4f2' }, colours: ['#77797c', '#131418'] },
+  { race: '35', number: { design: 'crest', colour: '#bcc2c7', outline: '#0b0c0f', rim: '#5d6167' }, colours: ['#131418', '#0b0c0f'] },
 ];
 
 export const STOCK: StockCar[] = [
@@ -111,7 +111,7 @@ export const STOCK: StockCar[] = [
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
-  car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }, team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING)),
+  car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING)),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
 ];
 
