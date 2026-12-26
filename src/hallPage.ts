@@ -1,20 +1,23 @@
-/** The page of the race show: walk the hall, stop at a stand, see a car up close, and find any car on the floor plan. */
-import { CLASS1, CLASS1_BOX, CLASS1_COLOURS } from './class1';
-import saved from '../liveries/liveries.json';
-import { loadModel } from './games';
+/** The page of the race show: pick a hall at the entrance, walk it, stop at a stand, see a car up close, and find any car on the floor plan. */
+import gt3Far from '../assets/gt3-far.glb?url&no-inline';
+import { CLASS1, CLASS1_BOX } from './class1';
+import { loadModel, STUDIO } from './games';
+import { GT1, GT1_BOX } from './gt1';
 import { createHall, type Hall, type Picked } from './hall';
-import type { Entry } from './library';
-import { type Pictured, pictured, type PicturedClass } from './pictures';
-import { fontsReady } from './posters';
-import { listOf } from './series';
-import { STANDS, twoDigits } from './stands';
+import type { LiveryBox } from 'race-manager-3d-engine/render';
+import { LMP900, LMP900_BOX } from './lmp900';
+import type { GameList } from './lists';
+import type { ClassId, Pictured } from './pictures';
+import { fontsReady, PINK } from './posters';
+import { listOf, type SeriesCar } from './series';
+import { CLASSES, HALLS, type Stand, type StandCar } from './stands';
 import { teamIdOf } from './teams';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const urls = <T extends string>(files: Record<string, T>) => (name: string) => files[name];
-const models = urls(import.meta.glob<string>('../assets/class-1/*.glb', { eager: true, query: '?url&no-inline', import: 'default' }));
+const models = urls(import.meta.glob<string>(['../assets/class-1/*.glb', '../assets/lmp900/*.glb', '../assets/gt1/*.glb'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const badges = urls(import.meta.glob<string>('../assets/*/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' }));
-const paintings = urls(import.meta.glob<string>('../liveries/class-1/*.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
+const paintings = urls(import.meta.glob<string>(['../liveries/*.webp', '../liveries/class-1/*.webp', '../liveries/lmp900/*.webp', '../liveries/gt1/*.webp'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const logos = urls(import.meta.glob<string>('../assets/logos/*-on-light.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictures = urls(import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictureOf = (car: Pictured) => pictures(`../assets/pictures/${car.key}-front.webp`);
@@ -52,34 +55,48 @@ const div = (className: string, ...content: (string | Node)[]) => {
 const img = (src: string | undefined, lazy = true) => Object.assign(new Image(), { alt: '', decoding: 'async', ...(lazy && { loading: 'lazy' }), ...(src && { src }) });
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
-const list = listOf('class-1', 'Class 1', CLASS1_BOX, CLASS1, (name) => (name.startsWith('badges/') ? badges(`../assets/class-1/${name}`) : models(`../assets/class-1/${name}`)));
-const classes: PicturedClass[] = pictured((saved as { liveries: Entry[] }).liveries);
-const hallOf = classes.find((c) => c.id === 'class-1')!;
-const carsOfTeam = (stand: number, team: number): Pictured[] => hallOf.makes.find((m) => m.id === `class-1-${STANDS[stand].id}`)!.teams[team].cars;
+const series = (id: ClassId, name: string, box: LiveryBox, cars: SeriesCar[]) => listOf(id, name, box, cars, (file) => (file.startsWith('badges/') ? badges : models)(`../assets/${id}/${file}`));
+const lists: Record<ClassId, GameList> = { 'class-1': series('class-1', 'Class 1', CLASS1_BOX, CLASS1), lmp900: series('lmp900', 'LMP900', LMP900_BOX, LMP900), gt1: series('gt1', 'GT1', GT1_BOX, GT1), gt3: STUDIO };
 /** In which other classes a team races. */
-const elsewhere = (name: string) => classes.filter((c) => c.id !== 'class-1' && c.makes.some((m) => m.id !== 'gt3-other-liveries' && m.teams.some((t) => teamIdOf(t.name) === teamIdOf(name)))).map((c) => c.name);
+const elsewhere = (name: string, here: ClassId) => CLASSES.filter((c) => c.id !== here && c.makes.some((m) => m.id !== 'gt3-other-liveries' && m.teams.some((t) => teamIdOf(t.name) === teamIdOf(name)))).map((c) => c.name);
 
-// Where you are, as an address: nothing for the aisle, a stand, a stand with another team, or a car by its livery.
+// Where you are, as an address: nothing for the entrance, a hall, a stand, a stand with another team, or a car.
 interface Spot {
+  hall?: number;
   stand?: number;
   team: number;
   car?: number;
 }
 function read(hash: string): Spot {
-  for (const [stand, s] of STANDS.entries()) {
-    if (hash === s.id) return { stand, team: 0 };
-    for (const [team, t] of s.teams.entries()) {
-      if (hash === `${s.id}-${t.id}`) return { stand, team };
-      const car = t.cars.findIndex((c) => c.id === hash);
-      if (car >= 0) return { stand, team, car };
+  // The first hall's aisle was called that before there were more.
+  if (hash === 'aisle') return { hall: 0, team: 0 };
+  for (const [hall, { id, stands }] of HALLS.entries()) {
+    if (hash === id) return { hall, team: 0 };
+    for (const [stand, s] of stands.entries()) {
+      if (hash === s.id) return { hall, stand, team: 0 };
+      for (const [team, t] of s.teams.entries()) {
+        if (team && hash === `${s.id}-${t.id}`) return { hall, stand, team };
+        const car = t.cars.findIndex((c) => c.id === hash);
+        if (car >= 0) return { hall, stand, team, car };
+      }
     }
   }
   return { team: 0 };
 }
-const standName = (stand: number, team = 0) => (team ? `${STANDS[stand].id}-${STANDS[stand].teams[team].id}` : STANDS[stand].id);
+const ENTRANCE = 'entrance';
+const standName = (s: Stand, team = 0) => (team ? `${s.id}-${s.teams[team].id}` : s.id);
 const go = (to: string) => {
   if (location.hash.slice(1) === to) arrive();
   else location.hash = to;
+};
+/** The hall behind this one, or the entrance after the last. */
+const onwards = () => HALLS[(spot.hall ?? 0) + 1]?.id ?? ENTRANCE;
+/** The stands of the hall you are in. */
+const stands = (): Stand[] => (spot.hall === undefined ? [] : HALLS[spot.hall].stands);
+/** What a stand's tile shows: the badge, or the team's logo. */
+const faceOf = (s: Stand) => {
+  const src = s.badge ? badges(`../assets/${s.badge}`) : logos(`../assets/logos/${s.teams[0].id}-on-light.webp`);
+  return src ? img(src) : span(s.name);
 };
 
 const status = $('status');
@@ -89,6 +106,7 @@ function say(text: string, quiet = false): void {
 }
 let hall: Hall;
 let spot: Spot = { team: 0 };
+let entered = false;
 let walkedYet = false;
 
 const VIEWS = ['Angle', 'Front', 'Side', 'Rear', 'Above'];
@@ -99,9 +117,17 @@ function arrive(): void {
   spot = read(location.hash.slice(1));
   hall.roll(false);
   document.body.classList.remove('filming');
+  const fresh = !entered || spot.hall !== before.hall;
+  entered = true;
+  if (fresh) {
+    hall.leave();
+    hall.enter(spot.hall);
+    fillStrip();
+    if (!calm.matches) $('hall').animate([{ opacity: 0 }, { opacity: 1 }], 450);
+  }
   if (spot.stand === undefined) {
     hall.leave();
-    hall.walk(before.stand);
+    hall.walk(fresh ? undefined : before.stand);
   } else if (spot.car === undefined) {
     hall.leave();
     hall.visit(spot.stand, spot.team);
@@ -118,49 +144,55 @@ function arrive(): void {
 }
 
 const strip = $('tiles');
-strip.append(...STANDS.map((s, i) => {
-  const tile = button([img(badges(`../assets/class-1/badges/${s.id}.png`))], () => go(standName(i)), 'tile');
-  tile.setAttribute('aria-label', `Stand ${s.number}, ${s.name}`);
-  tile.title = s.name;
-  return tile;
-}));
-$('back').append(icon('left'), 'Back');
+function fillStrip(): void {
+  strip.replaceChildren(...stands().map((s) => {
+    const tile = button([faceOf(s)], () => go(standName(s)), 'tile');
+    tile.setAttribute('aria-label', `Stand ${s.number}, ${s.title}`);
+    tile.title = s.title;
+    return tile;
+  }));
+  $('hall').setAttribute('aria-label', spot.hall === undefined ? 'The entrance in 3D, with a poster for each hall.' : `The ${HALLS[spot.hall].name} hall in 3D. Up and down arrows walk, left and right arrows stop at the stands.`);
+}
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+$('back').append(icon('left'), span('Back'));
 $('on').append('Walk on', icon('right'));
-$('back').onclick = () => (spot.stand === undefined ? hall.stride(-1) : go('aisle'));
+$('back').onclick = () => (spot.stand !== undefined ? go(HALLS[spot.hall!].id) : hall.atStart ? go(ENTRANCE) : hall.stride(-1));
 $('on').onclick = onward;
 function onward(): void {
-  if (spot.stand !== undefined) go(standName((spot.stand + 2) % STANDS.length));
-  else if (hall.atEnd) location.href = './lmp900.html';
+  if (spot.stand !== undefined) go(spot.stand + 2 < stands().length ? standName(stands()[spot.stand + 2]) : onwards());
+  else if (hall.atEnd) go(onwards());
   else hall.stride(1);
 }
 
 /** The buttons that belong to where you are. */
 function furnish(): void {
   const { stand, team, car } = spot;
-  document.body.dataset.mode = car !== undefined ? 'car' : stand !== undefined ? 'stand' : 'walk';
-  $('strip').hidden = car !== undefined;
-  $('card').hidden = car === undefined;
+  const place = spot.hall === undefined ? undefined : HALLS[spot.hall];
+  document.body.dataset.mode = !place ? 'lobby' : car !== undefined ? 'car' : stand !== undefined ? 'stand' : 'walk';
+  $('strip').hidden = car !== undefined || !place;
+  $('card').hidden = car === undefined && (!!place || hall.upright);
   $('top').replaceChildren();
   $('actions').replaceChildren();
   [...strip.children].forEach((tile, i) => {
     if (i === stand) tile.setAttribute('aria-current', 'true');
     else tile.removeAttribute('aria-current');
   });
+  if (!place) return welcome();
   if (stand !== undefined) strip.children[stand].scrollIntoView({ block: 'nearest', inline: 'center' });
   if (stand === undefined) return walking();
-  const s = STANDS[stand];
-  document.title = `${car === undefined ? s.name : `${s.teams[team].name}, car ${car + 1}`} · Livery garage`;
+  const s = place.stands[stand];
+  document.title = `${car === undefined ? s.name : `${carName(s, s.teams[team].cars[car])}`} · Livery garage`;
   if (car === undefined) {
-    if (narrowPage.matches) $('top').append(button([icon('left'), 'The aisle'], () => go('aisle')), Object.assign(span(''), { className: 'space' }));
-    const cars = s.teams[team].cars.map((c, n) => button(n ? ['Car ', span(String(n + 1), 'pixel')] : ['Car ', span('1', 'pixel'), ' up close', icon('on')], () => go(c.id), n ? '' : 'dark'));
+    if (narrowPage.matches) $('top').append(button([icon('left'), 'The aisle'], () => go(place.id)), Object.assign(span(''), { className: 'space' }));
+    const cars = s.teams[team].cars.map((c, n) => button(n ? label(s, c) : [...label(s, c), ' up close', icon('on')], () => go(c.id), n ? '' : 'dark'));
     const teams = s.teams.length < 2 ? [] : s.teams.map((t, i) => {
-      const b = button([t.name], () => go(standName(stand, i)));
+      const b = button([t.name], () => go(standName(s, i)));
       b.setAttribute('aria-pressed', String(i === team));
       return b;
     });
-    const across = stand % 2 ? stand - 1 : stand + 1;
-    const next = stand + 2;
-    const ways = [STANDS[across] && button([`Across: ${STANDS[across].name}`], () => go(standName(across))), STANDS[next] && button([`Next: ${STANDS[next].name}`, icon('right')], () => go(standName(next)))].filter(Boolean);
+    const across = place.stands[stand % 2 ? stand - 1 : stand + 1] as Stand | undefined;
+    const next = place.stands[stand + 2] as Stand | undefined;
+    const ways = [across && button([`Across: ${across.name}`], () => go(standName(across))), next && button([`Next: ${next.name}`, icon('right')], () => go(standName(next)))].filter((x) => x !== undefined);
     if (teams.length) $('actions').append(div('', div('', ...teams)));
     $('actions').append(div('', div('', ...cars, ...(narrowPage.matches ? ways : [])), ...(narrowPage.matches ? [] : [div('', ...ways)])));
     return;
@@ -175,20 +207,55 @@ function furnish(): void {
   look.setAttribute('aria-label', 'Camera');
   const stop = button(['Close'], () => film(false), 'stop dark');
   stop.hidden = true;
-  $('top').append(button([icon('left'), narrowPage.matches ? 'Stand' : 'Back to the stand'], () => go(standName(stand, team))), span('', 'space'), look, button([icon('play'), 'Cinematic'], () => film(true), 'dark'), stop);
-  const own = carsOfTeam(stand, team);
-  const others = elsewhere(t.name);
-  const name = div('name', Object.assign(document.createElement('strong'), {}), span(`${s.name}, Class 1`));
-  name.firstElementChild!.append(`${t.name}, car `, span(String(car + 1), 'pixel'), ' of ', span(String(t.cars.length), 'pixel'));
+  $('top').append(button([icon('left'), narrowPage.matches ? 'Stand' : 'Back to the stand'], () => go(standName(s, team))), span('', 'space'), look, button([icon('play'), 'Cinematic'], () => film(true), 'dark'), stop);
+  const others = elsewhere(t.name, s.hall);
+  const name = div('name', Object.assign(document.createElement('strong'), {}), span(s.hall === 'gt3' ? 'GT3' : `${s.title}, ${place.name}`));
+  if (s.hall === 'gt3') name.firstElementChild!.append(t.cars[car].name);
+  else name.firstElementChild!.append(`${t.name}, car `, span(String(car + 1), 'pixel'), ' of ', span(String(t.cars.length), 'pixel'));
   $('card').replaceChildren(
     div('cars', ...t.cars.map((c, n) => {
-      const b = button([img(pictureOf(own[n]), false), 'Car ', span(String(n + 1), 'pixel')], () => go(c.id), 'car');
+      const b = button([img(pictureOf(c), false), ...label(s, c)], () => go(c.id), 'car');
       if (n === car) b.setAttribute('aria-current', 'true');
       return b;
     })),
     name,
-    div('more', link(['Colours and template'], own[car].link), ...(others.length ? [link([`Its ${others.join(' and ')} cars`, icon('on')], `./team.html#${teamIdOf(t.name)}`, 'dark')] : [])),
+    div('more', link([s.hall === 'gt3' ? 'Open in the garage' : 'Colours and template'], t.cars[car].link), ...(others.length ? [link([`Its ${others.join(' and ')} cars`, icon('on')], `./team.html#${teamIdOf(t.name)}`, 'dark')] : [])),
   );
+}
+/** What the buttons call a car: its number, or in the GT3 hall its livery. */
+const label = (s: Stand, c: StandCar): (string | Node)[] => {
+  if (s.hall !== 'gt3') return ['Car ', span(String(c.number), 'pixel')];
+  const team = [s.teams[0].name, s.name].find((t) => c.name.startsWith(`${t} `));
+  const own = team ? c.name.slice(team.length + 1) : c.name;
+  return [own[0].toUpperCase() + own.slice(1)];
+};
+const carName = (s: Stand, c: StandCar) => (s.hall === 'gt3' ? c.name : `${s.name}, ${c.name}`);
+
+const GUESTS = () => ['RallyX', 'Parc Fermé'].map((name) => link([name], './garage.html'));
+/** At the entrance: a button under each poster. Upright there is one poster at a time. */
+function welcome(): void {
+  document.title = 'The race show · Livery garage';
+  upright = hall.upright;
+  if (upright) {
+    const i = hall.door;
+    faced = i;
+    const names = HALLS.map((h, n) => {
+      const b = button([h.name], () => hall.face(n));
+      b.setAttribute('aria-pressed', String(n === i));
+      return b;
+    });
+    $('actions').replaceChildren(div('', div('', ...names)), div('', div('', button([`Walk into ${HALLS[i].name}`, icon('on')], () => go(HALLS[i].id), 'dark'), ...GUESTS())));
+    return;
+  }
+  $('actions').replaceChildren(div('doors', ...HALLS.map((h) => button([span('Walk into ', 'long'), h.name, icon('on')], () => go(h.id), 'dark'))));
+  $('card').replaceChildren(div('name', Object.assign(document.createElement('strong'), { textContent: `${HALLS.reduce((n, h) => n + h.cars, 0)} cars on show` })), div('more', span('Guest halls', 'label'), ...GUESTS()));
+  placeDoors();
+}
+/** As the entrance was when its buttons were made. */
+let upright = false;
+function placeDoors(): void {
+  const doors = document.querySelector('.doors');
+  if (doors) hall.doors().forEach((x, i) => (doors.children[i] as HTMLElement).style.setProperty('left', `${x * 100}%`));
 }
 const narrowPage = matchMedia('(max-width: 760px)');
 narrowPage.addEventListener('change', () => furnish());
@@ -196,21 +263,31 @@ narrowPage.addEventListener('change', () => furnish());
 let pair = -1;
 /** In the aisle: a button for each stand beside you, and the mark on the strip. */
 function walking(): void {
-  document.title = 'The race show · Livery garage';
+  const all = stands();
+  document.title = `The ${HALLS[spot.hall!].name} hall · Livery garage`;
+  if (narrowPage.matches && !$('top').children.length) $('top').append(button([icon('left'), 'Entrance'], () => go(ENTRANCE)));
   pair = hall.row;
   const [a, b] = [pair * 2, pair * 2 + 1];
   const facing = hall.side;
-  const at = (i: number, mark: Icon) => STANDS[i] && button(mark === 'left' ? [icon('left'), STANDS[i].name] : [STANDS[i].name, icon('right')], () => (narrowPage.matches && (i % 2 ? 1 : -1) !== facing ? hall.look(i % 2 ? 1 : -1) : go(standName(i))), narrowPage.matches && (i % 2 ? 1 : -1) === facing ? 'dark' : '');
+  const at = (i: number, mark: Icon) => all[i] && button(mark === 'left' ? [icon('left'), all[i].name] : [all[i].name, icon('right')], () => (narrowPage.matches && (i % 2 ? 1 : -1) !== facing ? hall.look(i % 2 ? 1 : -1) : go(standName(all[i]))), narrowPage.matches && (i % 2 ? 1 : -1) === facing ? 'dark' : '');
   const buttons = [at(a, 'left'), at(b, 'right')].filter(Boolean);
   if (narrowPage.matches) buttons.forEach((x, k) => {
-    if ((k ? 1 : -1) === facing) x.replaceChildren(`Stop at ${STANDS[k ? b : a].name}`);
+    if ((k ? 1 : -1) === facing) x.replaceChildren(`Stop at ${all[k ? b : a].name}`);
   });
   $('actions').replaceChildren(...(walkedYet ? [] : [Object.assign(document.createElement('p'), { className: 'hint', textContent: matchMedia('(pointer: coarse)').matches ? 'Swipe up or down to walk. Tap a car to stop there.' : 'Scroll to walk. Click a car to stop at its stand.' })]), div('', ...buttons));
   strip.children[a].scrollIntoView({ block: 'nearest', inline: 'center' });
 }
 let faced: number | undefined;
 function moved(): void {
+  if (spot.hall === undefined) {
+    if (hall.upright !== upright) furnish();
+    else if (upright && hall.door !== faced) welcome();
+    placeDoors();
+    return;
+  }
   strip.style.setProperty('--along', String(hall.along));
+  $('back').lastElementChild!.textContent = spot.stand === undefined && hall.atStart ? 'Entrance' : 'Back';
+  $('on').firstChild!.textContent = spot.stand === undefined && hall.atEnd ? HALLS[spot.hall + 1]?.name ?? 'Entrance' : 'Walk on';
   if (spot.stand !== undefined) return;
   if (hall.row !== pair || hall.side !== faced) {
     if (hall.row) walkedYet = true;
@@ -224,9 +301,13 @@ function picked(what: Picked): void {
     hall.dusk(!hall.night);
     document.body.classList.toggle('night', hall.night);
     document.querySelector('meta[name=theme-color]')!.setAttribute('content', hall.night ? '#3a2450' : '#dfe3e6');
-  } else if (what === 'end') location.href = './lmp900.html';
-  else if (spot.stand === what.stand && what.car !== undefined) go(STANDS[what.stand].teams[spot.team].cars[what.car].id);
-  else if (spot.stand !== what.stand) go(standName(what.stand));
+  } else if (what === 'end') go(onwards());
+  else if ('door' in what) {
+    // Upright, the poster beside the one you look at comes to the middle first.
+    if (hall.upright && what.door !== hall.door) hall.face(what.door);
+    else go(HALLS[what.door].id);
+  } else if (spot.stand === what.stand && what.car !== undefined) go(stands()[what.stand].teams[spot.team].cars[what.car].id);
+  else if (spot.stand !== what.stand) go(standName(stands()[what.stand]));
 }
 function film(run: boolean): void {
   hall.roll(run);
@@ -235,39 +316,30 @@ function film(run: boolean): void {
   if (stop) (stop.hidden = !run), run && stop.focus({ preventScroll: true });
 }
 
-// The floor plan. Everything in the garage is on it; only this hall can be walked so far.
+// The floor plan, with every stand of every hall.
 const plan = $<HTMLDialogElement>('plan');
 const words = $<HTMLInputElement>('words');
 const map = $('map');
 interface Find {
-  id: string;
-  /** What the plan marks. */
-  place: string;
+  stand: Stand;
   title: string;
   about: string;
   picture?: string;
-  open: string | (() => void);
+  open(): void;
   text: string;
   team: string;
   cars: number;
 }
 const plainText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
-const finds: Find[] = classes.flatMap((c) => c.makes.flatMap((make) => make.teams.map((t): Find => {
-  const stand = c.id === 'class-1' ? STANDS.findIndex((s) => `class-1-${s.id}` === make.id) : -1;
-  const team = stand >= 0 ? STANDS[stand].teams.findIndex((x) => x.name === t.name) : 0;
-  const about = c.id === 'gt3' ? 'GT3' : `${make.name}, ${c.name}`;
-  return {
-    id: t.id, place: make.id, title: t.name, about: `${about}, ${plural(t.cars.length, 'car')}`, picture: pictureOf(t.cars[0]), team: teamIdOf(t.name), cars: t.cars.length,
-    text: plainText(`${t.name} ${make.name} ${c.name} ${c.id === 'gt3' ? t.cars.map((x) => x.name).join(' ') : ''}`),
-    open: stand >= 0 ? () => { plan.close(); go(standName(stand, team)); } : t.cars[0].link,
-  };
-})));
-function follow(f: Find): void {
-  if (typeof f.open === 'string') location.href = f.open;
-  else f.open();
-}
+const finds: Find[] = HALLS.flatMap((h) => h.stands.flatMap((stand) => stand.teams.map((t, team): Find => ({
+  stand, title: t.name, about: `${stand.hall !== 'gt3' ? `${stand.title}, ` : ''}${h.name}${stand.hall === 'gt3' && stand.about ? `, ${stand.about}` : ''}, ${plural(t.cars.length, 'car')}`, picture: pictureOf(t.cars[0]), team: teamIdOf(t.name), cars: t.cars.length,
+  text: plainText(`${t.name} ${stand.title} ${h.name} ${stand.hall === 'gt3' ? t.cars.map((x) => x.name).join(' ') : ''}`),
+  open() {
+    plan.close();
+    go(standName(stand, team));
+  },
+}))));
 function drawPlan(): void {
-  const COLOURS: Record<string, string> = { 'class-1': '#ffc21f', lmp900: '#1f8fd6', gt1: '#f6ecd6', gt3: '#17181b' };
   const heading = (name: string, about: string) => {
     const h = document.createElement('h3');
     h.append(name, span(about));
@@ -279,51 +351,51 @@ function drawPlan(): void {
     s.append(...content);
     return s;
   };
-  const sections = classes.map((c) => {
-    const cars = c.makes.reduce((n, m) => n + m.teams.reduce((k, t) => k + t.cars.length, 0), 0);
-    const here = c.id === 'class-1';
-    const makes = here ? STANDS.map((s) => c.makes.find((m) => m.id === `class-1-${s.id}`)!) : c.makes;
-    const spots = div(here ? 'spots two' : 'spots', ...makes.map((m, i) => {
-      const src = m.badge ? badges(`../assets/${m.badge}`) : logos(`../assets/logos/${teamIdOf(m.name)}-on-light.webp`);
-      const f = finds.find((x) => x.place === m.id)!;
-      const face = src ? img(src) : span(m.name === 'Other liveries' ? 'Other' : m.name);
-      const tile = typeof f.open === 'string' ? link([face], m.badge ? f.open.replace(/\/.*/, (rest) => rest.replace(/#.*/, `#${m.id.slice(c.id.length + 1)}`)) : f.open, 'tile') : button([face], () => follow(f), 'tile');
-      tile.id = `at-${m.id}`;
-      tile.title = m.name;
-      tile.setAttribute('aria-label', here ? `Stand ${twoDigits(i + 1)}, ${m.name}` : `${m.name}, ${c.name}`);
-      return tile;
-    }));
-    return section(here ? 'wide' : '', COLOURS[c.id], heading(c.name, here ? `${cars} cars, ${makes.length} makes` : `${cars} cars`), spots);
-  });
+  const sections = HALLS.map((h, i) => section(i ? `hall ${h.id}` : 'hall wide', h.palette[0], heading(h.name, i ? `${h.cars} cars` : `${h.cars} cars, ${h.stands.length} makes`), div('spots two', ...h.stands.map((s) => {
+    const tile = button([faceOf(s)], () => {
+      plan.close();
+      go(standName(s));
+    }, 'tile');
+    tile.id = `at-${s.id}`;
+    tile.title = s.title;
+    tile.setAttribute('aria-label', `${h.name}, stand ${s.number}, ${s.title}`);
+    return tile;
+  }))));
+  const foyer = section('wide foyer', PINK, heading('Entrance', ''));
+  foyer.id = 'at-entrance';
+  foyer.append(button(['Go to the entrance'], () => {
+    plan.close();
+    go(ENTRANCE);
+  }, 'enter'));
   const guest = (name: string, colour: string) => section('guest', colour, heading(name, 'Guest hall'), link(['See its cars by team'], './garage.html', 'enter'));
-  map.append(...sections, guest('RallyX', '#d8121f'), guest('Parc Fermé', '#0d6b52'));
+  map.append(sections[0], foyer, ...sections.slice(1), guest('RallyX', '#d8121f'), guest('Parc Fermé', '#0d6b52'));
 }
 /** The pink line on the plan, from where you are to a stand. It stays in the aisles. */
 function route(f: Find | undefined): void {
   map.querySelector('.target')?.classList.remove('target');
   const path = map.querySelector('path')!;
   path.setAttribute('d', '');
-  const to = f && document.getElementById(`at-${f.place}`);
+  const to = f && document.getElementById(`at-${f.stand.id}`);
   const from = map.querySelector('.here');
   if (!to || !from) return;
   to.classList.add('target');
   if (to === from) return;
   const box = map.getBoundingClientRect();
-  const at = (el: Element) => {
-    const r = el.getBoundingClientRect();
-    return { x: r.left + r.width / 2 - box.left, top: r.top - box.top, bottom: r.bottom - box.top };
+  const foyer = document.getElementById('at-entrance')!.getBoundingClientRect();
+  const across = foyer.top + foyer.height / 2 - box.top;
+  /** From a stand into the aisle of its hall, and out of the hall to the entrance. */
+  const way = (tile: Element) => {
+    const r = tile.getBoundingClientRect();
+    const hallBox = tile.closest('section')!.getBoundingClientRect();
+    const upper = tile.parentElement!.firstElementChild!.getBoundingClientRect();
+    const aisle = upper.bottom + 13 - box.top;
+    return { x: r.left + r.width / 2 - box.left, edge: (r.top - box.top > aisle ? r.top : r.bottom) - box.top, aisle, out: hallBox.right - box.left - 7, hall: hallBox };
   };
-  const [a, b] = [at(from), at(to)];
-  const upper = at(document.getElementById(`at-class-1-${STANDS[0].id}`)!);
-  const aisle = upper.bottom + 13;
-  const start = `M${a.x} ${a.top > aisle ? a.top : a.bottom}V${aisle}`;
-  if (to.closest('.wide')) path.setAttribute('d', `${start}H${b.x}V${b.top > aisle ? b.top : b.bottom}`);
-  else {
-    // Out at the end of the hall, and between the halls to the other one.
-    const hallBox = to.closest('section')!.getBoundingClientRect();
-    const edge = box.width - 7;
-    path.setAttribute('d', `${start}H${edge}V${hallBox.top - box.top - 7}H${b.x}V${b.top}`);
-  }
+  const b = way(to);
+  if (from.id === 'at-entrance') return path.setAttribute('d', `M${foyer.width / 2} ${across}H${b.out}V${b.aisle}H${b.x}V${b.edge}`);
+  const a = way(from);
+  if (a.hall.left === b.hall.left && a.hall.top === b.hall.top) path.setAttribute('d', `M${a.x} ${a.edge}V${a.aisle}H${b.x}V${b.edge}`);
+  else path.setAttribute('d', `M${a.x} ${a.edge}V${a.aisle}H${a.out}V${across}H${b.out}V${b.aisle}H${b.x}V${b.edge}`);
 }
 let best: Find | undefined;
 function search(): void {
@@ -331,12 +403,12 @@ function search(): void {
   const hits = asked.length ? finds.filter((f) => asked.every((w) => f.text.includes(w))).sort((a, b) => Number(plainText(b.title).startsWith(asked[0])) - Number(plainText(a.title).startsWith(asked[0]))) : [];
   best = hits[0];
   const cars = hits.reduce((n, f) => n + f.cars, 0);
-  $('found').textContent = !asked.length ? `${plural(finds.reduce((n, f) => n + f.cars, 0), 'car')} on show. Search, or pick a stand on the plan.` : hits.length ? `${plural(cars, 'car')} from ${plural(hits.length, 'team')}` : 'Nothing found. Try a make, such as Ferrari, or a team, such as Talon.';
-  const one = hits.length > 1 && hits.every((f) => f.team === best!.team);
+  $('found').textContent = !asked.length ? `${plural(finds.reduce((n, f) => n + f.cars, 0), 'car')} on show. Search, or pick a stand on the plan.` : hits.length ? `${plural(cars, 'car')} on ${plural(new Set(hits.map((f) => f.stand)).size, 'stand')}` : 'Nothing found. Try a make, such as Ferrari, or a team, such as Talon.';
+  const one = hits.length > 1 && hits.every((f) => f.team === best!.team) && best.team !== 'other-liveries';
   $('results').replaceChildren(...hits.slice(0, 40).map((f, i) => {
     const text = span('');
     text.append(Object.assign(document.createElement('strong'), { textContent: f.title }), span(f.about));
-    const el = typeof f.open === 'string' ? link([img(f.picture), text], f.open, 'result') : button([img(f.picture), text], () => follow(f), 'result');
+    const el = button([img(f.picture), text], f.open, 'result');
     if (!i) el.classList.add('first');
     el.addEventListener('pointerenter', () => route(f));
     el.addEventListener('focus', () => route(f));
@@ -347,8 +419,9 @@ function search(): void {
 function openPlan(): void {
   if (!map.querySelector('section')) drawPlan();
   map.querySelector('.here')?.classList.remove('here');
-  const here = spot.stand ?? Math.min(STANDS.length - 1, hall.row * 2);
-  document.getElementById(`at-class-1-${STANDS[here].id}`)!.classList.add('here');
+  const all = stands();
+  const here = all[spot.stand ?? Math.min(all.length - 1, hall.row * 2)]?.id ?? ENTRANCE;
+  document.getElementById(`at-${here}`)!.classList.add('here');
   plan.showModal();
   // On a phone the keyboard would hide the plan, so it waits for a tap.
   (matchMedia('(pointer: coarse)').matches ? $('plan-title') : words).focus();
@@ -356,7 +429,7 @@ function openPlan(): void {
 }
 words.addEventListener('input', search);
 words.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' && best) follow(best);
+  if (e.key === 'Enter') best?.open();
 });
 $('close').onclick = () => plan.close();
 new ResizeObserver(() => plan.open && route(best)).observe(map);
@@ -365,22 +438,28 @@ document.querySelector('.search')!.append(icon('find'), span('Find a car, make o
 document.querySelector('.search')!.setAttribute('aria-label', 'Find a car, make or team');
 document.querySelector('header .dark')!.append(icon('map'), 'Floor plan');
 for (const b of document.querySelectorAll<HTMLButtonElement>('[data-plan]')) b.onclick = openPlan;
-const cars = button([icon('car'), 'Cars'], () => go('aisle'));
+const cars = button([icon('car'), 'Cars'], () => go(ENTRANCE));
 cars.setAttribute('aria-current', 'page');
 $('tabs').append(cars, button([icon('map'), 'Find'], openPlan), link([icon('flag'), 'Teams'], './teams.html'), link([icon('brush'), 'Studio'], './index.html'));
 
 addEventListener('keydown', (e) => {
   if (plan.open || e.ctrlKey || e.metaKey || e.altKey || e.target instanceof HTMLInputElement) return;
   const { stand, team, car } = spot;
+  const all = stands();
+  const sideways = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
   if (e.key === 'Escape') {
     if (hall.filming) film(false);
-    else if (car !== undefined) go(standName(stand!, team));
-    else if (stand !== undefined) go('aisle');
+    else if (car !== undefined) go(standName(all[stand!], team));
+    else if (stand !== undefined) go(HALLS[spot.hall!].id);
+    else if (spot.hall !== undefined) go(ENTRANCE);
     else return;
-  } else if (car !== undefined && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-    const own = STANDS[stand!].teams[team].cars;
-    go(own[(car + (e.key === 'ArrowRight' ? 1 : own.length - 1)) % own.length].id);
-  } else if (car === undefined && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) go(standName(stand === undefined ? hall.row * 2 + (e.key === 'ArrowRight' ? 1 : 0) : (stand + (e.key === 'ArrowRight' ? 1 : STANDS.length - 1)) % STANDS.length));
+  } else if (spot.hall === undefined) {
+    if (!sideways || !hall.upright) return;
+    hall.face(Math.max(0, Math.min(HALLS.length - 1, hall.door + sideways)));
+  } else if (car !== undefined && sideways) {
+    const own = all[stand!].teams[team].cars;
+    go(own[(car + sideways + own.length) % own.length].id);
+  } else if (sideways && car === undefined) go(standName(all[stand === undefined ? Math.min(all.length - 1, hall.row * 2 + (sideways > 0 ? 1 : 0)) : (stand + sideways + all.length) % all.length]));
   else if (stand === undefined && (e.key === 'ArrowUp' || e.key === 'ArrowDown')) hall.stride(e.key === 'ArrowUp' ? 1 : -1);
   else return;
   e.preventDefault();
@@ -388,29 +467,25 @@ addEventListener('keydown', (e) => {
 
 try {
   await fontsReady();
-  let first = true;
-  hall = createHall($<HTMLCanvasElement>('hall'), STANDS, {
-    template: (s, far) => {
-      const car = list.cars.find((c) => c.id === s.id)!;
-      return loadModel(list, far ? { ...car, file: models(`../assets/class-1/${s.id}-far.glb`) } : car);
+  hall = createHall($<HTMLCanvasElement>('hall'), HALLS, {
+    template: ({ car: id, key }, far) => {
+      const list = lists[key.split('/')[0] as ClassId];
+      const car = list.cars.find((c) => c.id === id)!;
+      return loadModel(list, far ? { ...car, file: list === STUDIO ? gt3Far : models(`../assets/${list.game.id}/${id}-far.glb`) } : car);
     },
-    colours: (s) => CLASS1_COLOURS[s.id],
-    painting: (id) => paintings(`../liveries/class-1/${id}.webp`),
-    badge: (s) => badges(`../assets/class-1/badges/${s.id}.png`),
+    painting: (car) => car.painting && paintings(`../liveries/${car.painting}`),
+    badge: (s) => s.badge && badges(`../assets/${s.badge}`),
   }, {
     moved,
     picked,
     busy(loading) {
-      if (loading && first) return;
       if (spot.car === undefined) say(loading ? 'Bringing in the cars…' : '', true);
-      first = false;
     },
   });
   // Handy when looking for what makes it slow.
   Object.assign(globalThis, { hall });
   addEventListener('hashchange', arrive);
-  if (location.hash.length > 1 && read(location.hash.slice(1)).stand !== undefined) arrive();
-  else furnish();
+  arrive();
   hall.start();
 } catch (error) {
   console.error(error);

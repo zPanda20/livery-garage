@@ -1,4 +1,4 @@
-/** The race show in 3D: a hall to walk through with a stand for every make, and one car up close. What the buttons do is up to hallPage.ts. */
+/** The race show in 3D: the entrance, halls to walk through with their stands, and one car up close. What the buttons do is up to hallPage.ts. */
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -6,17 +6,17 @@ import { Reflector } from 'three/addons/objects/Reflector.js';
 import type { CarTemplate } from 'race-manager-3d-engine/render';
 import { type Move, programme } from './cinema';
 import * as paint from './posters';
-import { loadPainting, ShowCar } from './showCar';
-import { type Stand, type StandTeam, twoDigits } from './stands';
+import { forgetModels, loadPainting, pixelsOf, ShowCar } from './showCar';
+import { type HallPlan, type Palette, paletteFrom, type Stand, type StandCar, type StandTeam, twoDigits } from './stands';
 
-/** Where the files of the hall's cars are. */
+/** Where the files of the cars are. */
 export interface Files {
-  template(stand: Stand, far: boolean): Promise<CarTemplate>;
-  colours(stand: Stand): [string, string];
-  painting(livery: string): string;
-  badge(stand: Stand): string;
+  template(car: StandCar, far: boolean): Promise<CarTemplate>;
+  /** None: the car is in plain paint. */
+  painting(car: StandCar): string | undefined;
+  badge(stand: Stand): string | undefined;
 }
-export type Picked = { stand: number; car?: number } | 'sun' | 'end';
+export type Picked = { stand: number; car?: number } | { door: number } | 'sun' | 'end';
 type Vec = [number, number, number];
 interface Pose {
   at: THREE.Vector3;
@@ -27,6 +27,9 @@ interface Pose {
 /** From one stand to the next (m), and a stand's own length and its poster's height. */
 const PITCH = 11.6;
 const [LONG, HIGH] = [10.4, 4.6];
+/** From one poster at the entrance to the next (m), and their size. */
+const DOOR = 4.95;
+const [WIDE, TALL] = [4.5, 5.4];
 /** The camera starts here and walks towards smaller z. */
 const START = 16;
 /** A stand is shown from so far ahead. The mist and the wall with the sunset are just behind. */
@@ -40,7 +43,7 @@ const coarse = matchMedia('(pointer: coarse)').matches;
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const smooth = (u: number) => u * u * (3 - 2 * u);
 
-export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Files, on: { moved(): void; picked(what: Picked): void; busy(loading: boolean): void }) {
+export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: Files, on: { moved(): void; picked(what: Picked): void; busy(loading: boolean): void }) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   // Three pixels to a point is more than a phone can fill with a mirror in the floor.
   renderer.setPixelRatio(Math.min(devicePixelRatio, coarse ? 1.75 : 2));
@@ -48,11 +51,10 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   renderer.info.autoReset = false;
   const environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   const camera = new THREE.PerspectiveCamera(48, 1, 0.1, 160);
-  const rows = Math.ceil(stands.length / 2);
-  /** The wall at the end of the hall. */
-  const END = -(rows - 1) * PITCH - 17;
-  /** The aisle ends a little ahead of the last stands. */
-  const longest = START + (rows - 1) * PITCH - 6;
+  /** Of the hall you are in: its pairs of stands, the wall at its end, and how far you can walk, which is a little ahead of the last stands. */
+  let rows = 0;
+  let END = 0;
+  let longest = 0;
 
   let night = false;
   let dirty = true;
@@ -126,54 +128,33 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     return o;
   };
 
-  // The building.
-  const [deep, middle] = [START + 14 - END, (START + 14 + END) / 2];
-  for (const side of [-1, 1]) hall.add(block(0.3, 9, deep, [side * 16, 4.5, middle], '#d3d7da', '#3b2a52'));
-  hall.add(block(33, 0.3, deep, [0, 8.6, middle], '#e6e9eb', '#2f2144'));
+  // What changes from hall to hall hangs in here. The rest is made once.
+  let inside = new THREE.Group();
   const beam = new THREE.MeshStandardMaterial({ roughness: 0.85 });
   lit(beam, '#d3d8dc', '#4a3763');
-  const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(32, 0.35, 0.22), beam, Math.floor(deep / (PITCH / 2)));
-  for (let i = 0; i < beams.count; i++) beams.setMatrixAt(i, new THREE.Matrix4().makeTranslation(0, 7.7, START + 4 - (i * PITCH) / 2));
-  hall.add(beams);
-  for (const x of [-9.5, -3.4, 3.4, 9.5]) hall.add(mirrored(block(0.5, 0.06, deep, [x, 7.45, middle], '#ffffff', Math.abs(x) < 5 ? paint.PINK : '#7a3cff', true)));
-
-  // The line on the floor that leads through the hall.
   const glowing = new THREE.MeshBasicMaterial({ map: paint.glow(), transparent: true, depthWrite: false });
-  const line = new THREE.Mesh(new THREE.PlaneGeometry(0.055, deep).rotateX(-Math.PI / 2), new THREE.MeshBasicMaterial({ color: paint.PINK }));
-  line.position.set(0, 0.012, middle);
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(0.55, deep).rotateX(-Math.PI / 2), glowing);
-  halo.position.set(0, 0.01, middle);
-  hall.add(line, halo);
-
+  const pink = new THREE.MeshBasicMaterial({ color: paint.PINK });
   // The sunset hangs in front of a wall that stays ahead of you, until you get to the end.
   const sun = panel(paint.sunset(), 9.5, 9.5, { transparent: true, fog: false });
   paintable.push({ day: () => (sun.material.opacity = 0.5), night: () => (sun.material.opacity = 1) });
   const wall = new THREE.Mesh(new THREE.PlaneGeometry(33, 9), new THREE.MeshBasicMaterial({ fog: false }));
   lit(wall.material, '#dfe3e6', '#3a2450');
   hall.add(mirrored(sun), wall);
-  const hanging = (left: string, right: string, z: number, y: number) => {
-    const board = mirrored(panel(paint.sign(left, right), 6.4, 1.2, { fog: false }));
-    board.position.set(0, y, z);
-    hall.add(board);
-    for (const x of [-2.6, 2.6]) hall.add(Object.assign(block(0.04, 8.45 - y, 0.04, [x, (8.45 + y) / 2, z - 0.05], '#9aa0a5', '#6d5a88')));
-    return board;
-  };
-  hanging('CLASS 1', 'Hall 1', 1.5, 6.1);
-  const exit = hanging('LMP900', 'Next hall', END + 0.6, 6.9);
-
   // The stands. Only those in sight have a poster and cars.
   const shadow = new THREE.MeshBasicMaterial({ map: paint.shade(), transparent: true, depthWrite: false });
   const ground = new THREE.PlaneGeometry(3.1, 6).rotateX(-Math.PI / 2);
   type Detail = 'none' | 'far' | 'near';
   interface Slot {
+    car: StandCar;
     holder: THREE.Group;
     box: THREE.Box3;
-    car?: ShowCar;
+    model?: ShowCar;
     /** What it shows, and what it should show. */
     has: string;
     wants: string;
   }
   interface Place {
+    /** At the entrance: the first stand of the hall behind the poster, with one car. */
     stand: Stand;
     team: number;
     side: 1 | -1;
@@ -181,6 +162,7 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     group: THREE.Group;
     poster: THREE.Mesh<THREE.PlaneGeometry, THREE.MeshBasicMaterial>;
     postered: 'no' | 'loading' | 'yes';
+    print(): Promise<THREE.Texture>;
     slots: Slot[];
   }
   const plinth = new THREE.MeshStandardMaterial({ roughness: 0.85 });
@@ -191,7 +173,19 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   lit(edge, '#ffffff', paint.PINK);
   const chosenEdge = new THREE.MeshBasicMaterial({ color: paint.PINK });
   const shapes = { plinth: new THREE.BoxGeometry(7, 0.16, LONG), edge: new THREE.BoxGeometry(7.08, 0.04, LONG + 0.08), board: new THREE.BoxGeometry(0.22, HIGH + 0.1, LONG + 0.1), poster: new THREE.PlaneGeometry(LONG, HIGH) };
-  const places = stands.map((stand, i): Place => {
+  /** Before its poster is there. */
+  const groundOf = (stand: Stand) => stand.palette?.[0] ?? '#d5d9dc';
+  /** The colours of a poster that nobody chose: from the painting, or from the two colours of a car in plain paint. */
+  async function coloursOf(car: StandCar, painting?: THREE.Texture): Promise<Palette> {
+    const file = files.painting(car);
+    if (painting) return paletteFrom(pixelsOf(painting));
+    if (!file) return paletteFrom([car.paint, car.paint2].flatMap((c) => [...new THREE.Color().setStyle(c, THREE.LinearSRGBColorSpace).toArray().map((v) => v * 255), 255]));
+    const small = await loadPainting(file, 128);
+    small.dispose();
+    return paletteFrom(pixelsOf(small));
+  }
+  let places: Place[] = [];
+  const placeOf = (stand: Stand, i: number): Place => {
     const side = i % 2 ? 1 : -1;
     const z = -Math.floor(i / 2) * PITCH;
     const group = new THREE.Group();
@@ -200,33 +194,58 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     put(new THREE.Mesh(shapes.plinth, plinth), 0, 0.08);
     put(new THREE.Mesh(shapes.edge, edge), 0, 0.045).name = 'edge';
     put(mirrored(new THREE.Mesh(shapes.board, board)), side * 3.63, HIGH / 2 + 0.16);
-    const poster = mirrored(new THREE.Mesh(shapes.poster, new THREE.MeshBasicMaterial({ color: stand.palette[0] })));
+    const poster = mirrored(new THREE.Mesh(shapes.poster, new THREE.MeshBasicMaterial({ color: groundOf(stand) })));
     poster.rotation.y = (-side * Math.PI) / 2;
     put(poster, side * 3.5, HIGH / 2 + 0.16);
     group.visible = false;
-    hall.add(group);
-    return { stand, team: 0, side, z, group, poster, postered: 'no', slots: [] };
-  });
+    inside.add(group);
+    const print = async () => {
+      const file = files.badge(stand);
+      const badge = file ? await paint.picture(file).catch(() => undefined) : undefined;
+      const palette = stand.palette ?? (await coloursOf(stand.teams[0].cars[0]));
+      return paint.standPoster(stand.name, stand.about, twoDigits(stand.number), palette, badge, coarse ? 0.5 : 0.75);
+    };
+    return { stand, team: 0, side, z, group, poster, postered: 'no', print, slots: [] };
+  };
+  /** The poster of a hall at the entrance, with one of its cars. */
+  const doorOf = (plan: HallPlan, i: number): Place => {
+    const group = new THREE.Group();
+    group.position.set((i - (halls.length - 1) / 2) * DOOR, 0, -6);
+    const back = mirrored(new THREE.Mesh(new THREE.BoxGeometry(WIDE + 0.12, TALL + 0.12, 0.2), board));
+    back.position.set(0, TALL / 2 + 0.2, -0.12);
+    const poster = mirrored(new THREE.Mesh(new THREE.PlaneGeometry(WIDE, TALL), new THREE.MeshBasicMaterial({ color: plan.palette[0] })));
+    poster.position.set(0, TALL / 2 + 0.2, 0);
+    group.add(back, poster);
+    inside.add(group);
+    const stand: Stand = { ...plan.stands[0], palette: plan.palette, teams: [{ ...plan.stands[0].teams[0], cars: [plan.hero] }] };
+    return { stand, team: 0, side: 1, z: -6, group, poster, postered: 'no', print: async () => paint.doorPoster(plan.name, `Hall ${plan.number}, ${plan.cars} cars`, plan.palette, coarse ? 0.6 : 0.9), slots: [] };
+  };
   /** A place on the plinth for each car of the team that is shown. */
   function seat(place: Place): void {
     for (const slot of place.slots) {
-      slot.car?.dispose();
+      slot.model?.dispose();
       place.group.remove(slot.holder);
     }
-    const count = place.stand.teams[place.team]?.cars.length ?? 1;
-    place.slots = Array.from({ length: count }, (_, n): Slot => {
+    const { cars } = place.stand.teams[place.team];
+    // Three cars have room between them. Four stand a little closer.
+    const apart = Math.min(3.15, 7.95 / (cars.length - 1));
+    place.slots = cars.map((car, n): Slot => {
       const holder = new THREE.Group();
-      holder.position.set(place.side * 0.15, 0.16, ((count - 1) / 2 - n) * 3.15);
-      holder.rotation.y = -place.side * (Math.PI / 2 - 0.5);
+      if (lobby) {
+        holder.position.set(0, 0.16, 2.9);
+        holder.rotation.y = 0.62;
+      } else {
+        holder.position.set(place.side * 0.15, 0.16, ((cars.length - 1) / 2 - n) * apart);
+        holder.rotation.y = -place.side * (Math.PI / 2 - 0.5);
+      }
       const dark = new THREE.Mesh(ground, shadow);
       dark.position.y = 0.012;
       holder.add(dark);
       place.group.add(holder);
-      const box = new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(place.group.position.x + holder.position.x, 0.8, place.z + holder.position.z), new THREE.Vector3(4.4, 1.4, 3.3));
-      return { holder, box, has: '', wants: '' };
+      const middle = place.group.position.clone().add(holder.position).setY(0.8);
+      return { car, holder, box: new THREE.Box3().setFromCenterAndSize(middle, lobby ? new THREE.Vector3(4.4, 1.4, 4.4) : new THREE.Vector3(4.4, 1.4, Math.min(3.3, apart + 0.15))), has: '', wants: '' };
     });
   }
-  places.forEach(seat);
 
   // Loading: the nearest car first, a few at a time.
   let running = 0;
@@ -234,17 +253,17 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   function furnish(): void {
     for (const place of places) {
       const ahead = camera.position.z - place.z;
-      const inSight = ahead > -9 && ahead < SIGHT && !(mode === 'stand' && standing && place.side !== standing.side && Math.abs(place.z - standing.z) < 30);
+      const inSight = lobby || ahead > -9 && ahead < SIGHT && !(mode === 'stand' && standing && place.side !== standing.side && Math.abs(place.z - standing.z) < 30);
       place.group.visible = inSight;
-      const detail: Detail = ahead < -9 || ahead > SIGHT + 4 ? 'none' : place === standing || ahead < CLOSE ? 'near' : 'far';
-      for (const [n, slot] of place.slots.entries()) slot.wants = detail === 'none' ? '' : `${detail} ${place.stand.teams[place.team]?.cars[n].id ?? place.stand.id}`;
+      const detail: Detail = lobby ? 'near' : ahead < -9 || ahead > SIGHT + 4 ? 'none' : place === standing || ahead < CLOSE ? 'near' : 'far';
+      for (const slot of place.slots) slot.wants = detail === 'none' ? '' : `${detail} ${slot.car.id}`;
       if (detail === 'none') {
         if (ahead < -25 || ahead > SIGHT + 25) {
           for (const slot of place.slots) empty(slot);
           if (place.postered === 'yes') {
             place.poster.material.map?.dispose();
             place.poster.material.map = null;
-            place.poster.material.color.set(place.stand.palette[0]);
+            place.poster.material.color.set(groundOf(place.stand));
             place.poster.material.needsUpdate = true;
             place.postered = 'no';
           }
@@ -254,17 +273,18 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     next();
   }
   function empty(slot: Slot): void {
-    if (!slot.car) return;
-    slot.holder.remove(slot.car.object);
-    slot.car.dispose();
-    slot.car = undefined;
+    if (!slot.model) return;
+    slot.holder.remove(slot.model.object);
+    slot.model.dispose();
+    slot.model = undefined;
     slot.has = '';
   }
   async function hang(place: Place): Promise<void> {
     place.postered = 'loading';
-    const badge = await paint.picture(files.badge(place.stand)).catch(() => undefined);
+    const map = await place.print();
+    if (!places.includes(place)) return map.dispose();
     const { material } = place.poster;
-    material.map = paint.standPoster(place.stand.name, twoDigits(place.stand.number), place.stand.palette, badge, coarse ? 0.5 : 0.75);
+    material.map = map;
     material.color.set('#ffffff');
     material.needsUpdate = true;
     place.postered = 'yes';
@@ -272,13 +292,13 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   }
   function next(): void {
     while (running < 4) {
-      const waiting = places.flatMap((place) => place.slots.map((slot, n) => ({ place, slot, n }))).filter(({ slot }) => slot.wants && slot.wants !== slot.has && !slot.wants.startsWith('!'));
-      const [first] = waiting.filter(({ slot }) => !busy.has(slot)).sort((a, b) => Number(!!a.slot.car) - Number(!!b.slot.car) || far(a.place) - far(b.place));
-      on.busy(waiting.some(({ slot, place }) => !slot.car && far(place) < 26));
+      const waiting = places.flatMap((place) => place.slots.map((slot) => ({ place, slot }))).filter(({ slot }) => slot.wants && slot.wants !== slot.has && !slot.wants.startsWith('!'));
+      const [first] = waiting.filter(({ slot }) => !busy.has(slot)).sort((a, b) => Number(!!a.slot.model) - Number(!!b.slot.model) || far(a.place) - far(b.place));
+      on.busy(waiting.some(({ slot, place }) => !slot.model && far(place) < 26));
       if (!first) return;
       running++;
       busy.add(first.slot);
-      void fill(first.place, first.slot, first.n).finally(() => {
+      void fill(first.place, first.slot).finally(() => {
         running--;
         busy.delete(first.slot);
         next();
@@ -287,18 +307,18 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   }
   const busy = new Set<Slot>();
   const broken = new Set<string>();
-  async function fill(place: Place, slot: Slot, n: number): Promise<void> {
+  async function fill(place: Place, slot: Slot): Promise<void> {
     const wanted = slot.wants;
     if (broken.has(wanted)) return void (slot.has = wanted);
     const distant = wanted.startsWith('far');
-    const livery = place.stand.teams[place.team]?.cars[n].id;
+    const file = files.painting(slot.car);
     try {
-      const [template, painting] = await Promise.all([files.template(place.stand, distant), livery ? loadPainting(files.painting(livery), distant ? (coarse ? 512 : 1024) : coarse ? 1024 : 2048) : undefined]);
-      if (slot.wants !== wanted || !place.slots.includes(slot)) return void painting?.dispose();
-      const car = new ShowCar(template, distant, files.colours(place.stand), String(n + 1), painting);
+      const [template, painting] = await Promise.all([files.template(slot.car, distant), file ? loadPainting(file, distant ? (coarse ? 512 : 1024) : coarse ? 1024 : 2048) : undefined]);
+      if (slot.wants !== wanted || !places.includes(place) || !place.slots.includes(slot)) return void painting?.dispose();
+      const car = new ShowCar(template, distant, [slot.car.paint, slot.car.paint2], String(slot.car.number), painting);
       if (!coarse || !distant) mirrored(car.object);
-      const old = slot.car;
-      slot.car = car;
+      const old = slot.model;
+      slot.model = car;
       slot.has = wanted;
       slot.holder.add(car.object);
       if (old) slot.holder.remove(old.object), old.dispose();
@@ -332,11 +352,11 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, { enabled: false, enablePan: false, minDistance: 3, maxDistance: 11, maxPolarAngle: 1.5, minPolarAngle: 0.5, minAzimuthAngle: -1.15, maxAzimuthAngle: 1.15 });
   controls.addEventListener('change', () => (dirty = true));
-  let shown: { car?: ShowCar; frames: THREE.Texture[]; ask: number; stand: Stand; team: StandTeam | undefined; n: number } | undefined;
+  let shown: { car: ShowCar; frames: THREE.Texture[]; team: StandTeam; palette: Palette; number: number } | undefined;
   let asked = 0;
   let turn = 0;
 
-  type Mode = 'walk' | 'stand' | 'car';
+  type Mode = 'lobby' | 'walk' | 'stand' | 'car';
   let mode: Mode = 'walk';
   let standing: Place | undefined;
   /** How far you have walked (m), and how you turn your head (rad). */
@@ -346,6 +366,20 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   let glide: { from: number; to: number; since: number; time: number; head: number } | undefined;
   let flight: { from: Pose; since: number; time: number } | undefined;
   const narrow = () => camera.aspect < 0.85;
+  /** Upright, the entrance shows one poster at a time: which, and on its way to which. */
+  let door = 0;
+  let doorTo = 0;
+  function lobbyPose(): Pose {
+    const middle = new THREE.Vector3(0, 2.15, -6);
+    if (narrow()) {
+      const x = (door - (halls.length - 1) / 2) * DOOR;
+      return { at: new THREE.Vector3(x, 1.7, 6.2), look: middle.setX(x).setY(1.75), fov: 58 };
+    }
+    // All posters from side to side.
+    const far = 9.5 * Math.max(1, 1.3 / camera.aspect);
+    const half = ((halls.length * DOOR) / 2 + 0.9) / (far + 3.2);
+    return { at: new THREE.Vector3(0, 1.9, far), look: middle, fov: THREE.MathUtils.radToDeg(2 * Math.atan(Math.max(half / camera.aspect, 0.3))) };
+  }
 
   function walkPose(): Pose {
     const z = START - walked;
@@ -358,12 +392,13 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     const angle = head + side * 0.19;
     return { at: new THREE.Vector3(-side * 1.7, 1.6, z), look: new THREE.Vector3(-side * 1.7 + Math.sin(angle) * 20, 1.7, z - Math.cos(angle) * 20), fov: 56 };
   }
-  function standPose({ side, z }: Place): Pose {
-    if (narrow()) return { at: new THREE.Vector3(-side * 6.5, 3.1, z + 4.6), look: new THREE.Vector3(side * 8.6, 1.2, z + 0.35), fov: 68 };
+  function standPose({ side, z, slots }: Place): Pose {
+    const full = slots.length > 3;
+    if (narrow()) return { at: new THREE.Vector3(-side * 6.5, 3.1, z + 4.6), look: new THREE.Vector3(side * 8.6, 1.2, z + 0.35), fov: full ? 75 : 68 };
     const wide = Math.max(1, 1.45 / camera.aspect);
-    return { at: new THREE.Vector3(-side * 2.1 * wide, 1.6, z + 4.9 * wide), look: new THREE.Vector3(side * 7.2, 1.75, z - 0.9), fov: 50 };
+    return { at: new THREE.Vector3(-side * 2.1 * wide, 1.6, z + 4.9 * wide), look: new THREE.Vector3(side * 7.2, 1.75, z - 0.9), fov: full ? 55 : 50 };
   }
-  const pose = (): Pose => (mode === 'stand' && standing ? standPose(standing) : walkPose());
+  const pose = (): Pose => (lobby ? lobbyPose() : mode === 'stand' && standing ? standPose(standing) : walkPose());
   const looking = new THREE.Vector3();
   function stand(p: Pose): void {
     camera.position.copy(p.at);
@@ -448,6 +483,11 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
       dirty = true;
       on.moved();
     }
+    if (lobby && door !== doorTo && !held) {
+      door = calm.matches || Math.abs(doorTo - door) < 0.003 ? doorTo : door + (doorTo - door) * 0.16;
+      dirty = true;
+      on.moved();
+    }
     if (flight) {
       const u = Math.min(1, (now - flight.since) / flight.time);
       const to = pose();
@@ -455,6 +495,7 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
       stand({ at: flight.from.at.clone().lerp(to.at, k), look: flight.from.look.clone().lerp(to.look, k), fov: flight.from.fov + (to.fov - flight.from.fov) * k });
       if (u === 1) flight = undefined;
       dirty = true;
+      if (lobby) on.moved();
     } else if (dirty) stand(pose());
   }
   let furnished = 0;
@@ -472,6 +513,8 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
       const z = Math.max(END, camera.position.z - SIGHT - 6);
       wall.position.set(0, 4.5, z);
       sun.position.set(0, 1.95, z + 0.4);
+      // The floor would mirror it before it is there.
+      if (exit) exit.visible = z === END;
       // In steps of the grid's squares, so that they stand still.
       floor.position.z = Math.round((camera.position.z - 40) / 1.8) * 1.8;
     }
@@ -481,11 +524,14 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
 
   // Hands: a drag or the wheel walks, sideways turns your head, a click or tap picks.
   let held: { id: number; x: number; y: number; lastX: number; lastY: number; far: boolean; at: number } | undefined;
+  /** The poster a swipe began at. */
+  let swipedFrom = 0;
   const ray = new THREE.Raycaster();
   canvas.addEventListener('pointerdown', (e) => {
     if (!e.isPrimary) return;
     held = { id: e.pointerId, x: e.clientX, y: e.clientY, lastX: e.clientX, lastY: e.clientY, far: false, at: performance.now() };
     speed = 0;
+    swipedFrom = Math.round(door);
     if (mode !== 'car') canvas.setPointerCapture(e.pointerId);
   });
   canvas.addEventListener('pointermove', (e) => {
@@ -494,6 +540,11 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     held.far ||= Math.hypot(e.clientX - held.x, e.clientY - held.y) > 8;
     if (!held.far) return;
     [held.lastX, held.lastY] = [e.clientX, e.clientY];
+    if (mode === 'lobby' && narrow() && !flight) {
+      door = Math.max(-0.3, Math.min(halls.length - 0.7, door - (dx / canvas.clientWidth) * 1.25));
+      dirty = true;
+      on.moved();
+    }
     if (mode !== 'walk' || flight) return;
     glide = undefined;
     // As a page scrolls: up is onward.
@@ -510,6 +561,13 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     if (!held || held.id !== e.pointerId) return;
     const { far: dragged, at } = held;
     held = undefined;
+    if (lobby && dragged) {
+      // On to the next poster, also with a short swipe.
+      const moved = swipedFrom - door;
+      doorTo = Math.max(0, Math.min(halls.length - 1, Math.abs(moved) > 0.12 ? swipedFrom - Math.sign(moved) : swipedFrom));
+      if (Math.abs(moved) > 1) doorTo = Math.max(0, Math.min(halls.length - 1, Math.round(door)));
+      dirty = true;
+    }
     if (performance.now() - at > 90) speed = 0;
     if (!dragged && e.type === 'pointerup') pick(e.clientX, e.clientY);
   };
@@ -519,7 +577,7 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     if (mode === 'car') return;
     e.preventDefault();
     const metres = Math.max(-3, Math.min(3, (e.deltaY * (e.deltaMode ? 30 : 1)) / 60));
-    if (mode === 'stand') return;
+    if (mode !== 'walk') return;
     glide = undefined;
     speed = Math.max(-1.4, Math.min(1.4, speed + metres * 0.11));
     dirty = true;
@@ -532,6 +590,14 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     const point = new THREE.Vector3();
     const hits: { what: Picked; far: number }[] = [];
     const test = (box: THREE.Box3, what: Picked) => ray.ray.intersectBox(box, point) && hits.push({ what, far: point.distanceTo(camera.position) });
+    if (lobby) {
+      places.forEach((place, i) => {
+        test(place.slots[0].box, { door: i });
+        test(new THREE.Box3().setFromCenterAndSize(place.group.position.clone().setY(TALL / 2), new THREE.Vector3(DOOR, TALL, 0.3)), { door: i });
+      });
+      const [door] = hits.sort((a, b) => a.far - b.far);
+      return door && on.picked(door.what);
+    }
     places.forEach((place, i) => {
       if (!place.group.visible) return;
       place.slots.forEach((slot, n) => test(slot.box, { stand: i, car: n }));
@@ -539,7 +605,7 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
       test(new THREE.Box3().setFromCenterAndSize(new THREE.Vector3(place.side * 6.9, 0.08, place.z), new THREE.Vector3(7, 0.16, LONG)), { stand: i });
     });
     test(new THREE.Box3().setFromCenterAndSize(sun.position.clone().setY(3.4), new THREE.Vector3(9.5, 6.8, 0.1)), 'sun');
-    if (exit.position.z > camera.position.z - 45) test(new THREE.Box3().setFromCenterAndSize(exit.position, new THREE.Vector3(6.4, 1.2, 0.1)), 'end');
+    if (exit && exit.position.z > camera.position.z - 45) test(new THREE.Box3().setFromCenterAndSize(exit.position, new THREE.Vector3(6.4, 1.2, 0.1)), 'end');
     const [first] = hits.sort((a, b) => a.far - b.far);
     if (first) on.picked(first.what);
   }
@@ -554,6 +620,10 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     if (mode === 'car' && was !== narrow() && shown) dress();
     if (mode === 'car' && !film) view('Angle');
     dirty = true;
+    if (lobby) {
+      stand(pose());
+      on.moved();
+    }
   }).observe(canvas.parentElement!);
 
   const VIEWS: Record<string, Vec> = { Angle: [0, 0.03, 1], Above: [0, 0.75, 0.8] };
@@ -576,13 +646,11 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   /** The poster behind the car, with the flicker of its name. */
   function dress(): void {
     if (!shown) return;
-    const { team, stand: s, n } = shown;
+    const { team, palette, number } = shown;
     const tall = narrow();
-    // A factory team goes by its maker's name.
-    const name = team && s.teams.indexOf(team) > 0 ? team.name : s.name;
     shown.frames.forEach((t) => t.dispose());
     const calmly = [0], shaken = [0, 0.42, -0.3];
-    shown.frames = (performance.now() - turn < 700 && !calm.matches ? shaken : calmly).map((g) => paint.carPoster(name, String(n + 1), team?.palette ?? s.palette, tall, g));
+    shown.frames = (performance.now() - turn < 700 && !calm.matches ? shaken : calmly).map((g) => paint.carPoster(team.poster, String(number), palette, tall, g));
     poster.scale.set(...((tall ? [5.9, 7.4, 1] : [12.6, 4.83, 1]) as Vec));
     poster.position.set(0, tall ? 2.9 : 2.6, -5.3);
     poster.material.map = shown.frames[0];
@@ -596,6 +664,110 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     dirty = true;
   };
   dusk(false);
+  /** The entrance has no hall. */
+  let lobby = true;
+  let exit: THREE.Mesh | undefined;
+  /** What stays when the hall changes. */
+  const fixed = paintable.length;
+  const kept = new Set<unknown>([...Object.values(shapes), ground, shadow, plinth, board, edge, chosenEdge, beam, glowing, pink]);
+  function clear(): void {
+    for (const place of places) place.slots.forEach(empty);
+    if (shown) {
+      table.remove(shown.car.object);
+      shown.car.dispose();
+      shown.frames.forEach((t) => t.dispose());
+      shown = undefined;
+    }
+    forgetModels();
+    inside.traverse((o) => {
+      if (o instanceof THREE.InstancedMesh) o.dispose();
+      if (!(o instanceof THREE.Mesh)) return;
+      if (!kept.has(o.geometry)) o.geometry.dispose();
+      if (kept.has(o.material)) return;
+      (o.material as THREE.MeshBasicMaterial).map?.dispose();
+      (o.material as THREE.Material).dispose();
+    });
+    hall.remove(inside);
+    paintable.length = fixed;
+    inside = new THREE.Group();
+    hall.add(inside);
+    places = [];
+    exit = undefined;
+    standing = undefined;
+    glide = flight = undefined;
+    [walked, head, speed] = [0, 0, 0];
+  }
+  const hanging = (left: string, right: string, z: number, y: number) => {
+    const board = mirrored(panel(paint.sign(left, right), 6.4, 1.2, { fog: false }));
+    board.position.set(0, y, z);
+    inside.add(board);
+    for (const x of [-2.6, 2.6]) inside.add(Object.assign(block(0.04, 8.45 - y, 0.04, [x, (8.45 + y) / 2, z - 0.05], '#9aa0a5', '#6d5a88')));
+    return board;
+  };
+  /** Walls, ceiling and lamps, down to `end`. */
+  function build(end: number): void {
+    const [deep, middle] = [START + 14 - end, (START + 14 + end) / 2];
+    for (const side of [-1, 1]) inside.add(block(0.3, 9, deep, [side * 16, 4.5, middle], '#d3d7da', '#3b2a52'));
+    inside.add(block(33, 0.3, deep, [0, 8.6, middle], '#e6e9eb', '#2f2144'));
+    const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(32, 0.35, 0.22), beam, Math.floor(deep / (PITCH / 2)));
+    for (let i = 0; i < beams.count; i++) beams.setMatrixAt(i, new THREE.Matrix4().makeTranslation(0, 7.7, START + 4 - (i * PITCH) / 2));
+    inside.add(beams);
+    for (const x of [-9.5, -3.4, 3.4, 9.5]) inside.add(mirrored(block(0.5, 0.06, deep, [x, 7.45, middle], '#ffffff', Math.abs(x) < 5 ? paint.PINK : '#7a3cff', true)));
+  }
+  /** The thin glowing line on the floor. */
+  function lead(from: Vec, to: Vec): void {
+    const [dx, dz] = [to[0] - from[0], to[2] - from[2]];
+    for (const [wide, y, material] of [[0.055, 0.012, pink], [0.55, 0.01, glowing]] as const) {
+      const strip = new THREE.Mesh(new THREE.PlaneGeometry(wide, Math.hypot(dx, dz)).rotateX(-Math.PI / 2), material);
+      strip.position.set((from[0] + to[0]) / 2, y, (from[2] + to[2]) / 2);
+      strip.rotation.y = Math.atan2(dx, dz);
+      inside.add(strip);
+    }
+  }
+  /** Into a hall, or to the entrance. */
+  function enter(which: number | undefined): void {
+    clear();
+    lobby = which === undefined;
+    mode = lobby ? 'lobby' : 'walk';
+    controls.enabled = false;
+    camera.up.set(0, 1, 0);
+    sun.visible = wall.visible = !lobby;
+    if (which === undefined) {
+      rows = longest = 0;
+      END = -6.6;
+      build(END);
+      inside.add(block(32, 9, 0.2, [0, 4.5, END], '#cdd2d6', '#3a2450'));
+      const long = halls.length * DOOR + 0.1;
+      const step = new THREE.Mesh(new THREE.BoxGeometry(long, 0.16, 5.3), plinth);
+      step.position.set(0, 0.08, -3.6);
+      const rim = new THREE.Mesh(new THREE.BoxGeometry(long + 0.08, 0.04, 5.38), chosenEdge);
+      rim.position.set(0, 0.045, -3.6);
+      inside.add(step, rim);
+      lead([0, 0, -0.9], [0, 0, START + 10]);
+      places = halls.map(doorOf);
+    } else {
+      const plan = halls[which];
+      rows = Math.ceil(plan.stands.length / 2);
+      END = -(rows - 1) * PITCH - 17;
+      longest = START + (rows - 1) * PITCH - 6;
+      door = doorTo = which;
+      build(END);
+      lead([0, 0, START + 14], [0, 0, END]);
+      hanging(plan.name.toUpperCase(), `Hall ${plan.number}`, 1.5, 6.1);
+      const next = halls[which + 1] as HallPlan | undefined;
+      exit = hanging(next?.name.toUpperCase() ?? 'ENTRANCE', next ? 'Next hall' : 'Way out', END + 0.6, 6.9);
+      places = plan.stands.map(placeOf);
+    }
+    places.forEach(seat);
+    dusk(night);
+    // You come in from a few steps back.
+    const p = pose();
+    const back = new THREE.Vector3(0, 0, lobby ? 4 : 9);
+    stand({ at: p.at.add(back), look: p.look.add(back), fov: p.fov });
+    stop.set(1e9, 0, 0);
+    dirty = true;
+  }
+
   let start: (() => void) | undefined = () => renderer.setAnimationLoop(draw);
   document.addEventListener('visibilitychange', () => (dirty = true));
 
@@ -603,9 +775,25 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     /** Draws from here on. */
     start: () => (start?.(), (start = undefined)),
     get mode() { return mode; },
+    enter,
+    /** The picture is higher than wide: it shows one side of the aisle, and one poster at the entrance. */
+    get upright() { return narrow(); },
+    /** At the entrance, held upright: the poster you look at. */
+    get door() { return Math.max(0, Math.min(halls.length - 1, Math.round(door))); },
+    /** Look at another poster. */
+    face(i: number): void {
+      doorTo = i;
+      dirty = true;
+    },
+    /** Where the posters stand in the picture, from 0 at the left to 1. */
+    doors(): number[] {
+      camera.updateMatrixWorld();
+      return places.map((place) => (place.group.position.clone().project(camera).x + 1) / 2);
+    },
     get row() { return row(); },
     /** From 0 at the entrance to 1 at the last stand, for the mark on the strip. */
-    get along() { return Math.max(0, Math.min(1, walked / ((rows - 1) * PITCH))); },
+    get along() { return Math.max(0, Math.min(1, walked / Math.max(1, (rows - 1) * PITCH))); },
+    get atStart() { return walked < 1; },
     get atEnd() { return walked > longest - 1; },
     get side(): -1 | 1 { return head > 0 && narrow() ? 1 : -1; },
     /** Walk so many stands on, or back. */
@@ -621,13 +809,13 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
       dirty = true;
       on.moved();
     },
-    /** Step back into the aisle. */
+    /** Step back into the aisle, or up to the posters at the entrance. */
     walk(from?: number): void {
       fly(() => {
-        mode = 'walk';
+        mode = lobby ? 'lobby' : 'walk';
         controls.enabled = false;
-        const i = from ?? (standing ? places.indexOf(standing) : undefined);
-        if (i !== undefined) {
+        const i = from ?? (standing ? places.indexOf(standing) : -1);
+        if (i >= 0) {
           walked = spotOf(Math.floor(i / 2));
           head = i % 2 && narrow() ? 0.001 : 0;
         }
@@ -650,25 +838,28 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
     },
     /** One car up close. Its poster and paint come first, then the picture changes. */
     async open(i: number, team: number, n: number): Promise<void> {
-      const { stand: s } = places[i];
+      const place = places[i];
       const ask = ++asked;
-      const own = s.teams[team] as StandTeam | undefined;
-      const [template, painting] = await Promise.all([files.template(s, false), own ? loadPainting(files.painting(own.cars[n].id), 2048) : undefined]);
+      const own = place.stand.teams[team];
+      const { paint, paint2, number } = own.cars[n];
+      const file = files.painting(own.cars[n]);
+      const [template, painting] = await Promise.all([files.template(own.cars[n], false), file ? loadPainting(file, 2048) : undefined]);
+      const palette = own.palette ?? (await coloursOf(own.cars[n], painting));
       if (ask !== asked) return void painting?.dispose();
-      shown?.car?.dispose();
-      if (shown?.car) table.remove(shown.car.object);
+      shown?.car.dispose();
+      if (shown) table.remove(shown.car.object);
       shown?.frames.forEach((t) => t.dispose());
-      const car = new ShowCar(template, false, files.colours(s), String(n + 1), painting);
+      const car = new ShowCar(template, false, [paint, paint2], String(number), painting);
       mirrored(car.object);
       table.add(car.object);
       const fresh = mode !== 'car';
-      shown = { car, frames: [], ask, stand: s, team: own, n };
+      shown = { car, frames: [], team: own, palette, number };
       mode = 'car';
       turn = performance.now();
       controls.enabled = true;
       dress();
       if (fresh) view('Angle');
-      mark(places[i]);
+      mark(place);
       dirty = true;
     },
     /** Forget a car that is still loading. */
@@ -696,7 +887,7 @@ export function createHall(canvas: HTMLCanvasElement, stands: Stand[], files: Fi
   };
 
   function mark(place: Place | undefined): void {
-    for (const p of places) (p.group.getObjectByName('edge') as THREE.Mesh).material = p === place ? chosenEdge : edge;
+    if (!lobby) for (const p of places) (p.group.getObjectByName('edge') as THREE.Mesh).material = p === place ? chosenEdge : edge;
     standing = place;
   }
 }

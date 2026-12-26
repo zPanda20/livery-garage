@@ -1,5 +1,6 @@
 /**
  * npm run pictures: draws the pictures for the page with every car (grid.html), three of each car.
+ * Not in the repository: GitHub draws them with every build and keeps the last ones, so nobody has to commit them.
  * Only of cars that changed since the last time; `npm run pictures -- all` draws them all again.
  */
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
@@ -8,6 +9,7 @@ import { type Pictured, VIEWS, type View } from '../src/pictures';
 import { draw, look } from './picture';
 import { type Drawn, everyCar, MADE, PICTURES, pixelsOf } from './pictured';
 
+mkdirSync(PICTURES, { recursive: true });
 const before: Record<string, string> = process.argv[2] !== 'all' && existsSync(MADE) ? JSON.parse(readFileSync(MADE, 'utf8')) : {};
 const cars = everyCar();
 const views = Object.keys(VIEWS) as View[];

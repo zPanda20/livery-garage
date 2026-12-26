@@ -22,6 +22,13 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
+      # The small pictures of the cars. Only those of new or changed cars are drawn; the others come from the last build.
+      - uses: actions/cache@v4
+        with:
+          path: assets/pictures
+          key: pictures-${{ hashFiles('liveries/**', 'assets/**/*.glb', 'assets/**/badges/*', 'src/*.ts', 'scripts/picture*.ts', 'scripts/car/**') }}
+          restore-keys: pictures-
+      - run: npm run pictures
       - run: npm run check
       - run: npm run build
       - uses: actions/upload-pages-artifact@v5

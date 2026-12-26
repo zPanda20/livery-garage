@@ -49,6 +49,12 @@ function bake(template: CarTemplate, far: boolean): Baked {
   return made;
 }
 
+/** Lets go of the models on the graphics card, once none of their cars is shown. */
+export function forgetModels(): void {
+  for (const { shared, livery, plates } of baked.values()) for (const geometry of [plates, ...[...shared, ...livery].map((p) => p.geometry)]) geometry.dispose();
+  baked.clear();
+}
+
 /** The plates with a number are the same on every car. */
 const numbers = new Map<string, THREE.Material>();
 function plateWith(number: string): THREE.Material {
@@ -81,6 +87,14 @@ export class ShowCar {
     for (const material of this.own) material.dispose();
     this.painting?.dispose();
   }
+}
+
+/** The pixels of a painting, few enough to count its colours. */
+export function pixelsOf(painting: THREE.Texture): Uint8ClampedArray {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 128, height: 64 });
+  const c = canvas.getContext('2d', { willReadFrequently: true })!;
+  c.drawImage(painting.image as HTMLCanvasElement, 0, 0, 128, 64);
+  return c.getImageData(0, 0, 128, 64).data;
 }
 
 /** A painting at `width` pixels. It is decoded beside the page's own work, so that walking stays smooth. */
