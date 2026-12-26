@@ -607,6 +607,86 @@
         "red"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "chaparral-blue-flames",
+      "name": "Chaparral Blue flames",
+      "tags": [
+        "chaparral",
+        "gt3",
+        "flames",
+        "roadrunner"
+      ],
+      "rating": 0,
+      "notes": "After Luke's sheet for cars 66 and 67: the flames of Jeff Gordon's DuPont Chevrolets in dark blue on a black body.",
+      "status": "idea",
+      "paint": "#111215",
+      "paint2": "#122a88",
+      "colours": [
+        "black",
+        "blue"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "chaparral-konica-minolta-blue",
+      "name": "Chaparral Konica Minolta blue globe",
+      "tags": [
+        "chaparral",
+        "gt3",
+        "konica minolta",
+        "roadrunner"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of car 66: black nose, white body, blue globe.",
+      "status": "idea",
+      "paint": "#f4f5f5",
+      "paint2": "#111215",
+      "colours": [
+        "white",
+        "black"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "chaparral-konica-minolta-white",
+      "name": "Chaparral Konica Minolta white globe",
+      "tags": [
+        "chaparral",
+        "gt3",
+        "konica minolta",
+        "roadrunner"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of car 6: black nose, white body, white globe.",
+      "status": "idea",
+      "paint": "#f4f5f5",
+      "paint2": "#111215",
+      "colours": [
+        "white",
+        "black"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "chaparral-white-flames",
+      "name": "Chaparral White flames",
+      "tags": [
+        "chaparral",
+        "gt3",
+        "flames",
+        "roadrunner"
+      ],
+      "rating": 0,
+      "notes": "After Luke's sheet for cars 66 and 67: the flames of Jeff Gordon's DuPont Chevrolets in white on a black body.",
+      "status": "idea",
+      "paint": "#111215",
+      "paint2": "#f4f5f5",
+      "colours": [
+        "black",
+        "white"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }

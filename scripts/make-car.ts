@@ -1,10 +1,11 @@
-/** npm run car: writes the GT3, the Class 1 cars and the LMP900 cars into assets/, each with a light version for far away. */
+/** npm run car: writes the GT3, the Class 1 cars, the LMP900 cars and the driver's helmet into assets/, each with a light version for far away. */
 import { writeFileSync } from 'node:fs';
 import { CLASS1 } from '../src/class1';
 import { LMP900 } from '../src/lmp900';
 import { gt3 } from './car/gt3';
 import { type Detail, type Node, writeGlb } from './car/mesh';
 import { class1 } from './car/class1';
+import { helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 
 function write(file: string, name: string, car: (detail: Detail) => Node[]) {
@@ -18,3 +19,4 @@ function write(file: string, name: string, car: (detail: Detail) => Node[]) {
 write('gt3', 'GT3', gt3);
 for (const { id, name } of CLASS1) write(`class-1/${id}`, name, class1[id]);
 for (const { id, name } of LMP900) write(`lmp900/${id}`, name, lmp900[id]);
+write('helmet', 'Helmet', helmetAlone);

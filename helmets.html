@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Helmets · Livery garage</title>
+    <meta name="description" content="The driver's helmet in 3D, in every paint scheme, with its template." />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="./src/style.css" />
+  </head>
+  <body>
+    <main id="stage">
+      <div id="picture">
+        <canvas id="helmets" aria-label="The helmets in 3D"></canvas>
+        <p id="note" role="status">Loading the helmets…</p>
+      </div>
+      <div id="bar">
+        <div id="modes" role="group" aria-label="Helmet"></div>
+        <div id="views" role="group" aria-label="Side"></div>
+      </div>
+    </main>
+    <aside>
+      <h1>Livery garage</h1>
+      <nav aria-label="Pages"><a href="./index.html">Studio</a><a href="./garage.html">Garage</a><a href="./class-1.html">Class 1</a><a href="./lmp900.html">LMP900</a><a href="./helmets.html" aria-current="page">Helmets</a><a href="./grid.html">All cars</a></nav>
+      <p class="intro">The drivers of the open <a href="./lmp900.html">LMP900 cars</a> can wear each of these: pick one there under Driver's helmet.</p>
+      <label class="file"><span>Show a painted PNG</span><input type="file" id="file" accept="image/png,image/webp,image/jpeg" /></label>
+      <p class="hint">Or drop it anywhere on the page. It is only shown, not kept.</p>
+      <figure>
+        <img id="template" width="2048" height="1024" alt="The helmet's paint template: left, right, top, front and rear" />
+        <figcaption>One template for every helmet, 2048 × 1024. <a id="download" download="helmet-template.png">Download the template</a></figcaption>
+      </figure>
+    </aside>
+    <script type="module" src="./src/helmetsPage.ts"></script>
+  </body>
+</html>

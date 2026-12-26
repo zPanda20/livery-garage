@@ -73,10 +73,14 @@ export interface TemplateOptions {
   note: string;
   /** Kept clear for the logos of tyre and oil partners. */
   spaces?: Space[];
+  /** The last line of the explanation, instead of the one about a car's colours and wing. */
+  hint?: string;
+  /** Where the explanation stands (px). */
+  at?: [number, number];
 }
 
 /** @returns the PNG, 2048 x 1024 */
-export function drawTemplate({ nodes, spec, title, note, spaces = [] }: TemplateOptions): Buffer {
+export function drawTemplate({ nodes, spec, title, note, spaces = [], hint = 'Transparent pixels show the two car colours. The wing takes its paint from TOP, its end plates from the sides.', at: [x, y] = [1035, 912] }: TemplateOptions): Buffer {
   const { layout } = spec;
   const tris = triangles(nodes);
   const canvas = createCanvas(layout.width, layout.height);
@@ -188,7 +192,6 @@ export function drawTemplate({ nodes, spec, title, note, spaces = [] }: Template
     ctx.fillText(panel.hint, panel.x + after, panel.y - 10);
   }
 
-  const [x, y] = [1035, 912];
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
   ctx.fillStyle = C.text;
@@ -209,7 +212,7 @@ export function drawTemplate({ nodes, spec, title, note, spaces = [] }: Template
   }
   ctx.fillStyle = C.sub;
   ctx.font = `13px ${FONT}`;
-  ctx.fillText('Transparent pixels show the two car colours. The wing takes its paint from TOP, its end plates from the sides.', x, y + 82);
+  ctx.fillText(hint, x, y + 82);
 
   if (spaces.length) ctx.fillText('Keep the green TYRE and OIL boxes clear of logos: the game puts the partners\u2019 logos there later.', x, y + 101);
   return canvas.toBuffer('image/png');

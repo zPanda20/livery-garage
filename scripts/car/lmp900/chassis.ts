@@ -106,7 +106,7 @@ const HELMET: Level[] = [
 ];
 
 /** After Luke's pictures of 2025 Formula 1 helmets: a chin that juts out, a visor that wraps round to its hinges with a strip along its top, and a lip across the back. */
-function helmet(m: Mesh, near: boolean, [x, y, z]: P): void {
+export function helmet(m: Mesh, near: boolean, [x, y, z]: P): void {
   const levels = near ? HELMET : [0, 2, 4, 5, 6].map((i) => HELMET[i]);
   /** Round the helmet from the front, one side: degrees. */
   const half = near ? [12, 37, 62, 88, 116, 143, 168] : [28, 80, 130, 165];
