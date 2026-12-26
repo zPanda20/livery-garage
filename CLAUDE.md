@@ -199,6 +199,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `SPEC` in a make's file has the smooth lines along the car (`[z, value]`, front to rear): the side (`sill`, `belt`, `edge`), the crest of the wings, the edge of the bonnet (`inner`) and the middle. `nose` and `tail` are columns from the middle outwards, five points each from bottom to top. The windscreen's `foot` lies on the bonnet by itself. `flare` gives a car separate skirts round the wheels.
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
+- The Maserati has its factory team, Maserati Corse (3): the team of the Class 1 Maserati (Luke asked for a similar set), drawn new for this car, in the same blue, white and black. The trident stands on the long nose, between the slits, and its shaft runs down to the badge. The script fills the door. The bars lean back over the haunch and meet in a V on the flat tail, behind a dark cabin shaped like a drop, with an outlined tine on either side of the snorkel. The top number plate lies on the trident's shaft and the side plate behind the rear wheel, so that both big marks stay whole. As on the Class 1 car, no red round the mouth. The edge of the tail under the wing shares its paint with the wing.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
 
 ## The drivers' helmets
