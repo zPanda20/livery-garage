@@ -114,6 +114,12 @@ const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '89', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#a3c4e0', '#14264a'] },
 ];
 
+/** Shadow Racing: a black car with white stripes, and the inverse. */
+const SHADOW: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '70', number: { design: 'stripes', colour: '#f3f4f5', outline: '#111214', shadow: '#8d979f' }, colours: ['#111214', '#f3f4f5'] },
+  { race: '71', number: { design: 'stripes', colour: '#111214', outline: '#f3f4f5', shadow: '#8d979f' }, colours: ['#f3f4f5', '#111214'] },
+];
+
 /** Jägermeister Racing: an orange and a black car, with the numbers of the team's cars 1 and 2 in RallyX. */
 const JAEGERMEISTER: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '76', number: { design: 'fraktur', colour: '#121314', outline: '#f4efe2' }, colours: ['#f37021', '#121314'] },
@@ -174,7 +180,7 @@ export const STOCK: StockCar[] = [
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, [...team('nismo-stock-car', 'Nismo', NISMO), ...team('raven-shadows-stock-car', 'Raven Shadows', RAVEN_SHADOWS)]),
-  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, [...team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N), ...team('shadow-racing-stock-car', 'Shadow Racing', SHADOW)]),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, [...team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS), ...team('jagermeister-racing-stock-car', 'Jägermeister Racing', JAEGERMEISTER)]),
   car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, [...team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING), ...team('escuderia-grifo-stock-car', 'Escudería Grifo', ESCUDERIA_GRIFO)]),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, [...team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING), ...team('oakspeed-stock-car', 'Oakspeed', OAKSPEED)]),
