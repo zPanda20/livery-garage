@@ -66,16 +66,32 @@ const TWENTY_THREE_XI: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '67', number: { design: 'flight', colour: '#d11f2b', outline: '#ffffff' }, colours: ['#a9adb3', '#121315'] },
 ];
 
+/** Mobil 1 Racing: a navy and a white car. */
+const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '12', number: { design: 'round', colour: '#ffffff', outline: '#0c1f4f', rim: '#e40010' }, colours: ['#0c1f4f', '#e40010'] },
+  { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
+];
+
+/** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
+const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
+  ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
+);
+
 export const STOCK: StockCar[] = [
-  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('ford-performance-stock-car', 'Ford Performance Racing', [
-    { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
+  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL)]),
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
+    { race: '2', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
     { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
-  ])),
+  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
-  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)),
+  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, [...team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
+    { race: '18', number: { design: 'gazoo', colour: '#f4f4f2', last: '#cf1220', outline: '#141519', rim: '#f4f4f2' }, colours: ['#141519', '#cf1220'] },
+    { race: '20', number: { design: 'gazoo', colour: '#f4f4f2', last: '#141519', outline: '#cf1220', rim: '#f4f4f2' }, colours: ['#cf1220', '#f4f4f2'] },
+    { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
+    { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
+  ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
