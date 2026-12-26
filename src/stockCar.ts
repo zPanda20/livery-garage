@@ -39,7 +39,7 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
 
 /** Silver Bullet Racing's band and numbers: red, blue, black, and red again with white numbers. */
 const SILVER_BULLET = ([['#d0202e', '#ffffff', '#121316'], ['#1b4fa0', '#ffffff', '#121316'], ['#121316', '#ffffff', '#5a636a'], ['#ffffff', '#d0202e', '#121316']] as const).map(
-  ([colour, outline, shadow]): Pick<FactoryLivery, 'number' | 'colours'> => ({ number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour] }),
+  ([colour, outline, shadow]): Pick<FactoryLivery, 'number' | 'colours'> => ({ number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour === '#ffffff' ? outline : colour] }),
 );
 
 export const STOCK: StockCar[] = [
