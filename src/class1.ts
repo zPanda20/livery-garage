@@ -86,6 +86,7 @@ export const CLASS1: Class1Car[] = [
       { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
       { id: 'lamborghini-squadra-corse-2', name: 'Lamborghini Squadra Corse' },
       { id: 'lamborghini-squadra-corse-3', name: 'Lamborghini Squadra Corse' },
+      ...[1, 2].map((n) => ({ id: `minardi-motorsport-${n}`, name: 'Minardi Motorsport' })),
     ],
     door: [0.866, 0.55, 0.32],
     lean: -0.11,
@@ -325,7 +326,10 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.5] },
   }),
   car('aston-martin', 'Aston Martin', {
-    liveries: [1, 2, 3].map((n) => ({ id: `aston-martin-amr-${n}`, name: 'Aston Martin AMR' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `aston-martin-amr-${n}`, name: 'Aston Martin AMR' })),
+      ...[1, 2].map((n) => ({ id: `trident-racing-${n}`, name: 'Trident Racing' })),
+    ],
     door: [0.866, 0.545, 0.235], // Towards the front of the door: the livery's wings open behind it.
     lean: -0.08,
     roof: [0, 1.144, -0.58],
