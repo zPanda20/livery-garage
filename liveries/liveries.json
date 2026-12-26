@@ -687,6 +687,27 @@
         "white"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "grey-sunset",
+      "name": "Grey sunset",
+      "tags": [
+        "gt3",
+        "gradient",
+        "michelin",
+        "shell"
+      ],
+      "rating": 0,
+      "notes": "After Luke's two pictures of a Subaru WRX by PTDesigns: slate grey and navy, with a band that runs from orange at the nose through red and pink to blue behind the windows.",
+      "status": "idea",
+      "paint": "#506467",
+      "paint2": "#0e1128",
+      "colours": [
+        "grey",
+        "black",
+        "orange"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
