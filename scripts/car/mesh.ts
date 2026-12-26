@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { PAINT_FROM } from '../../src/stockWheel';
 
 /**
  * A small flat-shaded mesh builder and .glb writer, after RallyX Manager's scripts/lib/carBuilder.ts.
@@ -33,10 +34,15 @@ export const MATERIALS = {
   Strip: { color: '#f2f1ec', roughness: 0.5 },
   /** The driver's helmet. Only in the files of open cars, so that a game can give each driver a colour. */
   Helmet: { color: '#f4f4f0', roughness: 0.3 },
+  /** Steel wheels that take the livery. Only in the files of the Stock Cars. */
+  Wheel: { color: '#d9582b', roughness: 0.45, metalness: 0.2 },
+  /** The letters on the tyres, and the car's name on its nose: a game can recolour or hide them. */
+  Lettering: { color: '#f3c51d', roughness: 0.6 },
+  Name: { color: '#f2f1ec', roughness: 0.5 },
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Helmet'];
+const OPTIONAL: Mat[] = ['Strip', 'Helmet', 'Wheel', 'Lettering', 'Name'];
 
 export interface Tri {
   mat: Mat;
@@ -224,6 +230,11 @@ export interface Node {
   at?: P;
   /** Turned half round, for the wheels on the right. */
   turned?: boolean;
+  /**
+   * Where the `Wheel` paint comes from: a place in the car's space on the left panel's plane, which may lie outside the panel. Such
+   * parts turn, so they can't take their paint from where they are. In the file it is the attribute `_LIVERY`, with `_LIVERYNORMAL`.
+   */
+  paintAt?: (p: P) => P;
 }
 
 /** One root node with the parts under it; one primitive per material; flat normals; no UVs. */
@@ -244,7 +255,7 @@ export function writeGlb(name: string, parts: Node[]): Buffer {
     return bufferViews.length - 1;
   };
   const known = new Map<Mesh, number>();
-  const meshOf = (mesh: Mesh, meshName: string) => {
+  const meshOf = (mesh: Mesh, meshName: string, paintAt?: (p: P) => P) => {
     if (known.has(mesh)) return known.get(mesh)!;
     const primitives = mats.flatMap((mat, material) => {
       const tris = mesh.tris.filter((t) => t.mat === mat);
@@ -270,14 +281,19 @@ export function writeGlb(name: string, parts: Node[]): Buffer {
       accessors.push({ bufferView: push(new Float32Array(nor), 34962), componentType: 5126, count, type: 'VEC3' });
       accessors.push({ bufferView: push(new Uint16Array(index), 34963), componentType: 5123, count: index.length, type: 'SCALAR' });
       const at = accessors.length;
-      return [{ attributes: { POSITION: at - 3, NORMAL: at - 2 }, indices: at - 1, material }];
+      const attributes: Record<string, number> = { POSITION: at - 3, NORMAL: at - 2 };
+      if (paintAt && mat === 'Wheel') {
+        const from = Array.from({ length: count }, (_, i) => paintAt(pos.slice(i * 3, i * 3 + 3) as P).map((c) => +c.toFixed(4)));
+        for (const [name, data] of [[PAINT_FROM.position, from.flat()], [PAINT_FROM.normal, from.flatMap(() => [1, 0, 0])]] as const) attributes[name.toUpperCase()] = accessors.push({ bufferView: push(new Float32Array(data), 34962), componentType: 5126, count, type: 'VEC3' }) - 1;
+      }
+      return [{ attributes, indices: at - 1, material }];
     });
     known.set(mesh, meshes.push({ name: meshName, primitives }) - 1);
     return meshes.length - 1;
   };
   const nodes = [
     { name, children: parts.map((_, i) => i + 1) },
-    ...parts.map(({ name: n, mesh, at, turned }) => ({ name: n, mesh: meshOf(mesh, n), ...(at && { translation: at }), ...(turned && { rotation: [0, 1, 0, 0] }) })),
+    ...parts.map(({ name: n, mesh, at, turned, paintAt }) => ({ name: n, mesh: meshOf(mesh, n, paintAt), ...(at && { translation: at }), ...(turned && { rotation: [0, 1, 0, 0] }) })),
   ];
   const json = Buffer.from(
     JSON.stringify({

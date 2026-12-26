@@ -4,6 +4,7 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { type CarTemplate, liveryLayout, prepareCar, RaceCar } from 'race-manager-3d-engine/render';
 import gt3Url from '../assets/gt3.glb?url';
 import saved from '../liveries/liveries.json';
+import { giveBigNumbers } from './bigNumbers';
 import { GT3 } from './car';
 import type { Entry as StudioLivery } from './library';
 import { type GameCar, type GameList, loadLists } from './lists';
@@ -48,6 +49,8 @@ export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }
   return { all: [...lists, STUDIO].flatMap(exhibits), missing };
 }
 
+/** What the list says about a loaded model. */
+export const madeFrom = new WeakMap<CarTemplate, GameCar>();
 const models = new Map<string, Promise<CarTemplate>>();
 /** Each model is fetched once, when it is first shown. */
 export function loadModel(list: GameList, car: GameCar): Promise<CarTemplate> {
@@ -56,8 +59,9 @@ export function loadModel(list: GameList, car: GameCar): Promise<CarTemplate> {
   if (!loading) {
     loading = (async () => {
       const { scene } = await new GLTFLoader().loadAsync(url);
-      const template = prepareCar(scene, { livery: car.livery, layout: liveryLayout(list.template), plates: car.plates, lamps: car.lamps });
+      const template = prepareCar(scene, { livery: car.livery, layout: liveryLayout(list.template), plates: car.bigNumbers ? [] : car.plates, lamps: car.lamps });
       if (car.badge) await addBadges(template, new URL(car.badge.image, list.files).href, car.badge.spots).catch((error) => console.warn(error));
+      madeFrom.set(template, car);
       return template;
     })();
     models.set(url, loading);
@@ -79,35 +83,38 @@ async function addBadges({ root }: CarTemplate, url: string, spots: NonNullable<
   }
 }
 
-/** Make the engine's livery shader take the paint from where the model says. After Parc Fermé's `followPaint`. */
-function followPaint(car: RaceCar, { position, normal }: NonNullable<GameCar['paintFrom']>): void {
+/** Make the engine's livery shader take the paint of one material from where the model says. After Parc Fermé's `followPaint`. */
+export function takePaintFrom(material: THREE.Material, geometry: THREE.BufferGeometry, { position, normal }: NonNullable<GameCar['paintFrom']>): void {
   const swaps = [
     ['vLiveryPos = position;', 'vLiveryPos = ', position],
     ['vLiveryNormal = normal;', 'vLiveryNormal = ', normal],
   ] as const;
-  const done = new Set<THREE.Material>();
+  const wanted = swaps.filter(([, , name]) => name && geometry.hasAttribute(name));
+  if (!wanted.length || material.userData.paintFrom) return;
+  material.userData.paintFrom = true;
+  const { onBeforeCompile } = material;
+  const key = `${material.customProgramCacheKey()} from ${wanted.map(([, , name]) => name).join()}`;
+  material.onBeforeCompile = (shader, renderer) => {
+    onBeforeCompile.call(material, shader, renderer);
+    for (const [from, to, name] of wanted) {
+      if (!shader.vertexShader.includes(from)) console.warn("The engine's livery shader has changed: some liveries sit a little off.");
+      shader.vertexShader = `attribute vec3 ${name};\n${shader.vertexShader.replace(from, `${to}${name};`)}`;
+    }
+  };
+  material.customProgramCacheKey = () => key;
+}
+function followPaint(car: RaceCar, paintFrom: NonNullable<GameCar['paintFrom']>): void {
   car.object.traverse((o) => {
     const { geometry, material } = o as Partial<THREE.Mesh>;
-    if (!geometry || !(material instanceof THREE.Material) || !material.userData.livery || done.has(material)) return;
-    const wanted = swaps.filter(([, , name]) => name && geometry.hasAttribute(name));
-    if (!wanted.length) return;
-    done.add(material);
-    const { onBeforeCompile } = material;
-    const key = `${material.customProgramCacheKey()} from ${wanted.map(([, , name]) => name).join()}`;
-    material.onBeforeCompile = (shader, renderer) => {
-      onBeforeCompile.call(material, shader, renderer);
-      for (const [from, to, name] of wanted) {
-        if (!shader.vertexShader.includes(from)) console.warn("The engine's livery shader has changed: some liveries sit a little off.");
-        shader.vertexShader = `attribute vec3 ${name};\n${shader.vertexShader.replace(from, `${to}${name};`)}`;
-      }
-    };
-    material.customProgramCacheKey = () => key;
+    if (geometry && material instanceof THREE.Material && material.userData.livery) takePaintFrom(material, geometry, paintFrom);
   });
 }
 
 /** A new car of this model, still without its livery. */
 export async function buildCar(list: GameList, car: GameCar): Promise<RaceCar> {
-  const built = new RaceCar(await loadModel(list, car));
+  const template = await loadModel(list, car);
+  const built = new RaceCar(template);
   if (car.paintFrom) followPaint(built, car.paintFrom);
+  if (car.bigNumbers) giveBigNumbers(built, template, car.plates);
   return built;
 }

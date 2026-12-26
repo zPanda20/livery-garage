@@ -5,7 +5,7 @@ import { carsOf, type ClassId, type Pictured, pictured, type PicturedClass, type
 import { teamIdOf } from './teams';
 
 const files = import.meta.glob<string>('../assets/pictures/**/*.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const badges = import.meta.glob<string>('../assets/{class-1,lmp900,gt1}/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' });
+const badges = import.meta.glob<string>('../assets/{class-1,lmp900,gt1,stock-car}/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' });
 const pictureOf = ({ key }: Pictured, view: View) => files[`../assets/pictures/${key}-${view}.webp`];
 const SIZE: Record<View, [number, number]> = { front: [480, 254], rear: [480, 254], side: [480, 142] };
 

@@ -73,6 +73,10 @@ export interface TemplateOptions {
   note: string;
   /** Kept clear for the logos of tyre and oil partners. */
   spaces?: Space[];
+  /** The numbers have no plate. */
+  bigNumbers?: boolean;
+  /** Wheels that take the livery: where their picture lies (px), and how big a metre is there. */
+  wheel?: { at: [number, number]; pxPerM: number };
   /** The last line of the explanation, instead of the one about a car's colours and wing. */
   hint?: string;
   /** Where the explanation stands (px). */
@@ -80,7 +84,7 @@ export interface TemplateOptions {
 }
 
 /** @returns the PNG, 2048 x 1024 */
-export function drawTemplate({ nodes, spec, title, note, spaces = [], hint = 'Transparent pixels show the two car colours. The wing takes its paint from TOP, its end plates from the sides.', at: [x, y] = [1035, 912] }: TemplateOptions): Buffer {
+export function drawTemplate({ nodes, spec, title, note, spaces = [], bigNumbers, wheel, hint = 'Transparent pixels show the two car colours. The wing takes its paint from TOP, its end plates from the sides.', at: [x, y] = [1035, 912] }: TemplateOptions): Buffer {
   const { layout } = spec;
   const tris = triangles(nodes);
   const canvas = createCanvas(layout.width, layout.height);
@@ -159,7 +163,7 @@ export function drawTemplate({ nodes, spec, title, note, spaces = [], hint = 'Tr
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
       const size = spot.width / 0.5;
-      ['NUMBER', 'PLATE', 'added later'].forEach((word, i) => {
+      ['NUMBER', bigNumbers ? 'NO PLATE' : 'PLATE', 'added later'].forEach((word, i) => {
         ctx.font = i < 2 ? `bold ${14 * size}px ${FONT}` : `${12 * size}px ${FONT}`;
         ctx.fillText(word, cx, cy + (i - 1) * 16 * size);
       });
@@ -190,6 +194,36 @@ export function drawTemplate({ nodes, spec, title, note, spaces = [], hint = 'Tr
     ctx.fillStyle = C.sub;
     ctx.font = `bold 17px ${FONT}`;
     ctx.fillText(panel.hint, panel.x + after, panel.y - 10);
+  }
+
+  if (wheel) {
+    const { mesh } = nodes.find((n) => n.name === 'Wheel_FL')!;
+    const at = ([, y, z]: P): [number, number] => [wheel.at[0] - z * wheel.pxPerM, wheel.at[1] - y * wheel.pxPerM];
+    for (const { mat, p } of mesh.tris.filter((t) => normalOf(t.p)[0] > 0 && t.mat !== 'Tyre' && t.mat !== 'Lettering').sort((a, b) => Math.min(...a.p.map((q) => q[0])) - Math.min(...b.p.map((q) => q[0])) || +(a.mat !== 'Wheel') - +(b.mat !== 'Wheel'))) {
+      ctx.beginPath();
+      p.forEach((q) => ctx.lineTo(...at(q)));
+      ctx.closePath();
+      ctx.fillStyle = ctx.strokeStyle = mat === 'Wheel' ? C.own : C.dark;
+      ctx.lineWidth = 1;
+      ctx.fill();
+      ctx.stroke();
+    }
+    ctx.strokeStyle = C.outline;
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    const rim = Math.max(...mesh.tris.filter((t) => t.mat === 'Wheel').flatMap((t) => t.p.map(([, y, z]) => Math.hypot(y, z))));
+    ctx.arc(...wheel.at, rim * wheel.pxPerM, 0, 2 * Math.PI);
+    ctx.stroke();
+    ctx.textAlign = 'left';
+    ctx.textBaseline = 'alphabetic';
+    const x = wheel.at[0] + rim * wheel.pxPerM + 20;
+    ctx.fillStyle = C.text;
+    ctx.font = `bold 20px ${FONT}`;
+    ctx.fillText('WHEEL', x, wheel.at[1] - 14);
+    ctx.fillStyle = C.sub;
+    ctx.font = `14px ${FONT}`;
+    ctx.fillText('One picture for all four wheels, seen from outside.', x, wheel.at[1] + 10);
+    ctx.fillText(`${wheel.pxPerM} px = 1 m here. The tyre, holes and nuts are never painted.`, x, wheel.at[1] + 30);
   }
 
   ctx.textAlign = 'left';

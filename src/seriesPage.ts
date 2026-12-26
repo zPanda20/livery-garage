@@ -1,7 +1,8 @@
-/** The page of a class of cars (Class 1, LMP900, GT1): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
+/** The page of a class of cars (Class 1, LMP900, GT1, Stock Car): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { wearHelmet } from './helmetPaint';
+import { type BigNumberStyle, DESIGNS, PLAIN_NUMBER, setBigNumber } from './bigNumbers';
 import { buildCar } from './games';
 import { load, sizeFor } from './paintings';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
@@ -11,6 +12,9 @@ const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as 
 const note = $('note');
 const [colour1, colour2, number] = [$<HTMLInputElement>('colour1'), $<HTMLInputElement>('colour2'), $<HTMLInputElement>('number')];
 const plate = $<HTMLSelectElement>('plate');
+/** Only on the page of cars with big numbers. There `plate` is their design. */
+const [numberColour, numberOutline] = ['#number-colour', '#number-outline'].map((id) => document.querySelector<HTMLInputElement>(id));
+if (numberColour) plate.replaceChildren(...Object.entries(DESIGNS).map(([id, name]) => new Option(name, id)));
 const picker = $<HTMLInputElement>('file');
 
 export interface Series<Id extends string> {
@@ -79,6 +83,10 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The liveries of the team in the picture. */
   const crew = (): FactoryLivery[] => teamsOf(picked[0])[team] ?? [];
   const coloursOf = ({ id }: SeriesCar): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
+  /** The team's own numbers on a car in the picture, as long as it wears the team's livery. */
+  const styleOf = ({ livery }: Entry): BigNumberStyle | undefined => (look === 'factory' ? livery?.number : undefined);
+  /** The livery the form's number fields were last set for. */
+  let styled: string | undefined;
 
   // The drivers' helmets: all plain white, all one paint, or another paint for each car. The paints are loaded once and kept.
   const helmet = document.querySelector<HTMLSelectElement>('#helmet');
@@ -127,11 +135,12 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     }
     if (mine !== asked) return textures.forEach((t) => t.dispose());
     built.forEach((c, i) => {
-      c.setColours(...coloursOf(shown[i].car));
+      c.setColours(...((look === 'factory' && shown[i].livery?.colours) || coloursOf(shown[i].car)));
       c.setLiveryTexture(textures[i]);
     });
     worn.forEach((t) => t.dispose());
     worn = textures;
+    styleForm();
     setNumbers();
     nameCars(shown.map(titleOf));
     examples.forEach(([l, b]) => {
@@ -161,11 +170,28 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     }));
     note.textContent = alone() ? `${describe()}. Drag to turn, scroll or pinch to zoom.` : `${describe()}. ${track ? 'Tap a car and the cameras follow it.' : 'Tap a car to see which it is.'}`;
   }
+  /** The form shows the team's own number style when one of its cars comes into the picture. After that it can be changed there. */
+  function styleForm(): void {
+    if (!numberColour || !numberOutline) return;
+    const livery = alone() && look === 'factory' ? shown[0]?.livery?.id : undefined;
+    if (livery === styled) return;
+    styled = livery;
+    const { design, colour, outline } = (shown[0] && alone() && styleOf(shown[0])) || PLAIN_NUMBER;
+    [plate.value, numberColour.value, numberOutline.value] = [design, colour, outline];
+  }
   function setNumbers(): void {
     // The cars of one team count on from the number in the form.
     const first = Number(number.value);
     const counts = number.value !== '' && Number.isInteger(first);
-    built.forEach((c, i) => c.setNumber(counts && built.length > 1 ? String(first + shown[i].place) : number.value, { plate: plate.value as PlateStyle }));
+    built.forEach((c, i) => {
+      const value = counts && built.length > 1 ? String(first + shown[i].place) : number.value;
+      if (numberColour && numberOutline) {
+        const own = styleOf(shown[i]);
+        const chosen = { design: plate.value as BigNumberStyle['design'], colour: numberColour.value, outline: numberOutline.value };
+        setBigNumber(c, value, own ? { ...own, ...(alone() && chosen) } : chosen);
+      }
+      else c.setNumber(value, { plate: plate.value as PlateStyle });
+    });
   }
   function describe(): string {
     if (!alone()) return `${title}: ${shown.length} cars`;
@@ -285,7 +311,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
       if (look === 'factory' && (picked[0].liveries.length || (input === colour2 && !picked[0].twoTone))) look = 'colours';
       void redress();
     };
-  for (const input of [number, plate]) input.oninput = setNumbers;
+  for (const input of [number, plate, numberColour, numberOutline]) if (input) input.oninput = setNumbers;
 
   async function useFile(file: File | undefined): Promise<void> {
     if (!file) return;

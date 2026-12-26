@@ -2,6 +2,7 @@
 import saved from '../liveries/liveries.json';
 import type { Class1Id } from './class1';
 import type { Gt1Id } from './gt1';
+import type { StockId } from './stockCar';
 import { type Colour, colourName, type Entry, slug } from './library';
 import type { Lmp900Id } from './lmp900';
 import { type ClassId, carsOf, type Pictured, pictured, type PicturedClass, type PicturedMake } from './pictures';
@@ -72,6 +73,12 @@ const PROTOTYPES: Partial<Record<Lmp900Id, Named>> = {
   acura: { name: 'Acura', about: '', palette: ['#e8641a', K, [K, C, K]] },
   nissan: { name: 'Nissan', about: 'R391', palette: MAKES.nissan },
   chrysler: { name: 'Chrysler', about: 'LMP', palette: ['#c9ced2', '#12275c', ['#12275c', W, '#c4111a']] },
+};
+const STOCKS: Partial<Record<StockId, Named>> = {
+  chevrolet: { name: 'Chevrolet', about: 'Camaro', palette: ['#c8202a', W, ['#d8a13a', W, '#d8a13a']] },
+  ford: { name: 'Ford', about: 'Mustang', palette: MAKES.ford },
+  dodge: { name: 'Dodge', about: 'Charger', palette: ['#eaa41c', K, [K, W, K]] },
+  toyota: { name: 'Toyota', about: 'Camry', palette: MAKES.toyota },
 };
 const RACERS: Partial<Record<Gt1Id, Named>> = {
   viper: { name: 'Viper', about: 'GTS-R', palette: MAKES['dodge-viper'] },
@@ -269,6 +276,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
   lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
+  'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },
 };
 export const HALLS: HallPlan[] = CLASSES.map((c, i) => {

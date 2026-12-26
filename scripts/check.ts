@@ -16,6 +16,8 @@ import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/libr
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
 import { carsOf, pictured } from '../src/pictures';
 import { HALLS, paletteFrom } from '../src/stands';
+import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
+import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
@@ -27,6 +29,8 @@ import * as GT from './car/gt1/chassis';
 import { helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
+import { stock } from './car/stock';
+import * as ST from './car/stock/chassis';
 import { everyCar } from './pictured';
 
 let failed = 0;
@@ -186,6 +190,39 @@ for (const { id, name, spec, liveries } of GT1) {
   }
 }
 
+// The Stock Cars: the same rules, one body, and wheels that take their paint from a picture of their own.
+check('the Stock Car template is 190 px per metre', STOCK_LAYOUT.pxPerM === 190, STOCK_LAYOUT.pxPerM);
+{
+  const { y, v0, x, u0 } = STOCK_LAYOUT.panels.find((p) => p.id === 'left')!;
+  const [, h, d] = wheelPaint([0, 0, 0]);
+  check("the wheel's paint is in the middle of its picture", Math.abs(x + (-d - u0) * 190 - WHEEL_AT[0]) < 1e-6 && Math.abs(y + (-h - v0) * 190 - WHEEL_AT[1]) < 1e-6);
+  const r = ST.RIM * WHEEL_PX;
+  check('no panel touches that picture', WHEEL_AT[0] - r > 0 && WHEEL_AT[1] + r < STOCK_LAYOUT.height && STOCK_LAYOUT.panels.every((p) => p.y + p.heightM * 190 < WHEEL_AT[1] - r || p.x > WHEEL_AT[0] + r));
+}
+for (const { id, name, spec, liveries } of STOCK) {
+  for (const [end, detail, range] of [['', 'near', [4000, 6500]], ['-far', 'far', [700, 1300]]] as [string, Detail, [number, number]][]) {
+    const file = `stock-car/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, stock[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { nose, tail, half, height } = ST.SIZE;
+    check(`${file} is inside the shared size and the livery's box, on the ground`, nose <= STOCK_BOX.length / 2 && Math.abs(box.min.y) < 0.03 && box.max.y <= height && box.max.x <= half && -box.min.x <= half && box.max.z <= nose && box.min.z >= tail, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [ST.FRONT, ST.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+    let painted = 0;
+    root.traverse((o) => o instanceof THREE.Mesh && (o.material as THREE.Material).name === 'Wheel' && o.geometry.hasAttribute('_livery') && o.geometry.hasAttribute('_liverynormal') && painted++);
+    check(`${file} has four wheels that take the livery`, painted === 4, painted);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`stock-car/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/stock-car/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+}
+
 // The driver's helmet: one template, and in every open car it lies on the helmet.
 check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);
 for (const { id, helmet } of LMP900)
@@ -301,7 +338,7 @@ check('every place in the race show has its own address', new Set(spots).size ==
 for (const h of HALLS) {
   const shown = h.stands.flatMap((s) => s.teams.flatMap((t) => t.cars.map((c) => c.key)));
   const all = pictured(liveries).find((c) => c.id === h.id)!.makes.flatMap(carsOf).map((c) => c.key);
-  check(`every ${h.name} car stands in its hall, once, with four at most beside each other`, shown.length === all.length && all.every((k) => shown.includes(k)) && h.stands.every((s, i) => s.number === i + 1 && s.teams.every((t) => t.cars.length <= 4)), all.filter((k) => !shown.includes(k)));
+  check(`every car of the ${h.name} hall stands in its hall, once, with four at most beside each other`, shown.length === all.length && all.every((k) => shown.includes(k)) && h.stands.every((s, i) => s.number === i + 1 && s.teams.every((t) => t.cars.length <= 4)), all.filter((k) => !shown.includes(k)));
 }
 const dots = (colour: number[], n: number) => Array.from({ length: n }, () => [...colour, 255]).flat();
 check('a new team gets a poster in its main colour, with letters that can be read on it', JSON.stringify(paletteFrom([...dots([20, 20, 22], 5), ...dots([240, 200, 20], 4), ...dots([200, 20, 30], 1)])) === '["#f0c814","#17140f",["#141416","#c8141e","#141416"]]');

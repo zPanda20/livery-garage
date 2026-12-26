@@ -1,14 +1,16 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900 and GT1 car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, GT1 and Stock Car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
-import { createCanvas, loadImage } from '@napi-rs/canvas';
+import { createCanvas, loadImage, type SKRSContext2D } from '@napi-rs/canvas';
 import { carToTemplate, type LiveryLayout, panelById, panelPixelSize, type PanelId } from 'race-manager-3d-engine/render';
 import { LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
+import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
+import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import type { P } from './car/mesh';
 
 /** Red, blue, green, yellow, purple: as in RallyX's own test livery. */
@@ -19,7 +21,7 @@ interface Pen {
   arrow(id: PanelId, from: P, to: P, width: number): void;
 }
 
-async function draw(layout: LiveryLayout, template: string, file: string, marks: (pen: Pen) => void) {
+async function draw(layout: LiveryLayout, template: string, file: string, marks: (pen: Pen) => void, more?: (ctx: SKRSContext2D) => void) {
   const canvas = createCanvas(layout.width, layout.height);
   const ctx = canvas.getContext('2d');
   for (const p of layout.panels) {
@@ -66,6 +68,7 @@ async function draw(layout: LiveryLayout, template: string, file: string, marks:
   }
 
   marks({ label, arrow });
+  more?.(ctx);
   writeFileSync(new URL(`../assets/${file}`, import.meta.url), canvas.toBuffer('image/png'));
   console.log(`wrote assets/${file}`);
 }
@@ -138,3 +141,29 @@ for (const { id: car } of GT1)
     label('rear', 'L', [0.75, 0.48, 0], 0.08);
     label('rear', 'R', [-0.75, 0.48, 0], 0.08);
   });
+
+/** The wheel is orange, with a white line that points up and one that points to the front of the car on its left side. */
+function wheel(ctx: SKRSContext2D) {
+  const [x, y] = WHEEL_AT;
+  ctx.fillStyle = '#ff7a00';
+  ctx.fillRect(x - 0.23 * WHEEL_PX, y - 0.23 * WHEEL_PX, 0.46 * WHEEL_PX, 0.46 * WHEEL_PX);
+  ctx.fillStyle = '#ffffff';
+  ctx.fillRect(x - 5, y - 0.23 * WHEEL_PX, 10, 0.23 * WHEEL_PX);
+  ctx.fillStyle = '#1f63e6';
+  ctx.fillRect(x - 0.23 * WHEEL_PX, y - 5, 0.23 * WHEEL_PX, 10);
+}
+for (const { id: car } of STOCK)
+  await draw(STOCK_LAYOUT, `stock-car/${car}-template.png`, `stock-car/${car}-test.png`, ({ label, arrow }) => {
+    for (const id of ['left', 'right'] as const) {
+      label(id, id.toUpperCase(), [0, 0.8, -0.1], 0.1);
+      arrow(id, [0, 0.2, -0.3], [0, 0.2, 0.3], 0.06);
+    }
+    label('top', 'TOP', [0, 0, 1.6], 0.2);
+    for (const x of [0.55, -0.55]) arrow('top', [x, 0, 1.2], [x, 0, 1.75], 0.08);
+    label('top', 'L', [0.8, 0, -1.75], 0.16);
+    label('top', 'R', [-0.8, 0, -1.75], 0.16);
+    label('front', 'L', [0.72, 0.4, 0], 0.08);
+    label('front', 'R', [-0.72, 0.4, 0], 0.08);
+    label('rear', 'L', [0.7, 0.45, 0], 0.08);
+    label('rear', 'R', [-0.7, 0.45, 0], 0.08);
+  }, wheel);

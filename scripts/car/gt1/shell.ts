@@ -47,6 +47,8 @@ export interface GtSpec {
   even?: boolean;
   /** How far the skirt of the arch stands out of the side: 0 for a smooth car. */
   flare?: { front: number; rear: number };
+  /** Another class's wheels, how far in their wells go, the lower edge of its paint along the car, and how many flat pieces make a wheel arch. None: the GT1 cars'. */
+  chassis?: { front: Axle; rear: Axle; well: number; under: Line; steps: number };
 }
 
 /** How far in the wheel wells go: just past the tyre. */
@@ -57,12 +59,17 @@ export class Shell {
   readonly near: boolean;
   readonly line: Record<keyof GtLines, (z: number) => number>;
   private readonly foot: P[];
+  private readonly axles: { front: Axle; rear: Axle; well: number };
+  /** The lower edge of the paint at a place along the car. */
+  private readonly under: (z: number) => number;
 
   constructor(
     readonly spec: GtSpec,
     readonly detail: Detail,
   ) {
     this.near = detail === 'near';
+    this.axles = spec.chassis ?? { front: FRONT, rear: REAR, well: WELL };
+    this.under = spec.chassis ? curve(spec.chassis.under) : () => FLOOR;
     this.line = Object.fromEntries(Object.entries(spec.lines).map(([k, l]) => [k, curve(l)])) as Shell['line'];
     this.skin();
     const foot = spec.foot.map(([x, z]): P => [x, this.height(x, z) - 0.008, z]);
@@ -72,13 +79,13 @@ export class Shell {
 
   /** The side of the car at one place, five points from `bottom` up to its top edge. */
   private side(z: number, bottom: number): P[] {
-    const { line: l, spec } = this;
+    const { line: l, spec, axles } = this;
     const [y1, y2] = [l.beltY(z), l.edgeY(z)];
-    const profile: Pt[] = [[l.sill(z), FLOOR], [l.belt(z), y1], [l.edge(z), y2]];
+    const profile: Pt[] = [[l.sill(z), this.under(z)], [l.belt(z), y1], [l.edge(z), y2]];
     // The skirt round a wheel comes out softly from the side.
     const skirt = (y: number) => {
       let out = 0;
-      for (const [a, by] of [[FRONT, spec.flare?.front ?? 0], [REAR, spec.flare?.rear ?? 0]] as [Axle, number][]) {
+      for (const [a, by] of [[axles.front, spec.flare?.front ?? 0], [axles.rear, spec.flare?.rear ?? 0]] as [Axle, number][]) {
         const d = Math.hypot(z - a.z, y - a.radius) - a.arch;
         if (by && y > a.radius - 0.24) out = Math.max(out, by * Math.max(0, 1 - Math.max(0, d) / 0.1));
       }
@@ -112,10 +119,11 @@ export class Shell {
   }
 
   private skin() {
-    const { m, near, spec } = this;
-    const steps = near ? 14 : 4;
-    const arches = ([FRONT, REAR] as Axle[]).map((a) => {
-      const low = Math.asin((FLOOR - a.radius) / a.arch);
+    const { m, near, spec, under } = this;
+    const { front, rear, well: WELL } = this.axles;
+    const steps = near ? (spec.chassis?.steps ?? 14) : 4;
+    const arches = [front, rear].map((a) => {
+      const low = Math.asin((under(a.z) - a.radius) / a.arch);
       const flat = Array.from({ length: steps + 1 }, (_, k): Pt => {
         const t = low + ((Math.PI - 2 * low) * k) / steps;
         return [a.z + a.arch * Math.cos(t), a.radius + a.arch * Math.sin(t)];
@@ -125,10 +133,10 @@ export class Shell {
     // Rows go front to rear. An arch bends back under itself below the hub, so its lowest points only shape the well.
     const rows: [z: number, bottom: number][] = [];
     const clear = (z: number) => arches.every((a) => Math.abs(z - a.z) > a.arch + 0.015);
-    for (const z of near ? spec.at : spec.keep) if (clear(z)) rows.push([z, FLOOR]);
+    for (const z of near ? spec.at : spec.keep) if (clear(z)) rows.push([z, under(z)]);
     for (const { flat, z: cz, arch, radius } of arches) {
       const [f, b] = [cz + arch, cz - arch];
-      rows.push([f, FLOOR], ...flat.filter(([z, y]) => y > radius + 0.001 && z < f - 1e-4 && z > b + 1e-4), [b, FLOOR]);
+      rows.push([f, under(f)], ...flat.filter(([z, y]) => y > radius + 0.001 && z < f - 1e-4 && z > b + 1e-4), [b, under(b)]);
     }
     rows.sort((a, b) => b[0] - a[0]);
     const atEdge = (z: number) => arches.find((a) => Math.abs(Math.abs(z - a.z) - a.arch) < 1e-6);
@@ -149,8 +157,8 @@ export class Shell {
     // The nose and the tail: column by column, and then the side of the car.
     const every = <T>(a: T[]) => (near ? a : a.filter((_, i) => i % 2 === 0));
     const [zf, zr] = [rows[0][0], rows[rows.length - 1][0]];
-    const nose = [...every(spec.nose), this.side(zf, FLOOR)];
-    const tail = [...every(spec.tail), this.side(zr, FLOOR)];
+    const nose = [...every(spec.nose), this.side(zf, under(zf))];
+    const tail = [...every(spec.tail), this.side(zr, under(zr))];
     for (const [end, s] of [[nose, 1], [tail, -1]] as const)
       for (let i = 1; i < end.length; i++)
         for (let k = 1; k < 5; k++) {
@@ -162,9 +170,9 @@ export class Shell {
 
     // The wells. Their roof comes down a little towards the inside, to stay under the bonnet.
     for (const { z: cz, radius, arch: r, flat } of arches) {
-      const line: Pt[] = [[cz + r, FLOOR], [cz + r, radius], ...flat.filter(([, y]) => y > radius + 0.001), [cz - r, radius], [cz - r, FLOOR]];
+      const line: Pt[] = [[cz + r, under(cz + r)], [cz + r, radius], ...flat.filter(([, y]) => y > radius + 0.001), [cz - r, radius], [cz - r, under(cz - r)]];
       const deep = (y: number) => (y > radius ? radius + (y - radius) * 0.97 : y);
-      const lip = ([z, y]: Pt): P => [this.side(z, Math.max(FLOOR, y))[0][0], y, z];
+      const lip = ([z, y]: Pt): P => [this.side(z, Math.max(under(z), y))[0][0], y, z];
       for (let i = 1; i < line.length; i++) {
         const [p, q] = [lip(line[i - 1]), lip(line[i])];
         const mid = mix(p, q, 0.5);
@@ -244,8 +252,8 @@ export class Shell {
     this.cut({ mat: 'Glass', depth: 0.01, ...cut });
   }
 
-  /** The windscreen, with the strip for the series across its top. */
-  windscreen(edge = 0.03) {
+  /** The windscreen, with the strip for the series across its top, or without one. */
+  windscreen(edge = 0.03, strip = true) {
     const { foot, spec: { roof } } = this;
     const head = this.across(roof[0], foot.length);
     const last = foot.length - 1;
@@ -254,13 +262,14 @@ export class Shell {
       return [k === last ? x - edge : x, y];
     };
     const zone = (p: P) => p[2] > roof[0][0] - 0.01 && p[2] < foot[0][2] + 0.02 && p[1] > Math.min(...foot.map((f) => f[1])) && p[0] < foot[last][0];
+    const top = strip ? 0.78 : 0.95;
     // Column by column, so that the strip's edge can bend with the glass.
     for (let k = 1; k <= last; k++) {
-      this.m[this.near ? 'inlay' : 'sticker']({ axis: 2, mat: 'Strip', depth: this.near ? 0 : 0.005, shape: [at(k - 1, 0.78), at(k, 0.78), at(k, 0.97), at(k - 1, 0.97)], zone });
+      if (strip) this.m[this.near ? 'inlay' : 'sticker']({ axis: 2, mat: 'Strip', depth: this.near ? 0 : 0.005, shape: [at(k - 1, 0.78), at(k, 0.78), at(k, 0.97), at(k - 1, 0.97)], zone });
       const before = new Set(this.m.tris);
-      this.glass({ axis: 2, shape: [at(k - 1, 0.05), at(k, 0.05), at(k, 0.78), at(k - 1, 0.78)], zone });
+      this.glass({ axis: 2, shape: [at(k - 1, 0.05), at(k, 0.05), at(k, top), at(k - 1, top)], zone });
       // No walls between two columns of glass.
-      const seam = (p: P) => [k - 1, k].some((j) => j > 0 && j < last && Math.abs((at(j, 0.78)[0] - at(j, 0.05)[0]) * (p[1] - at(j, 0.05)[1]) - (at(j, 0.78)[1] - at(j, 0.05)[1]) * (p[0] - at(j, 0.05)[0])) < 1e-6);
+      const seam = (p: P) => [k - 1, k].some((j) => j > 0 && j < last && Math.abs((at(j, top)[0] - at(j, 0.05)[0]) * (p[1] - at(j, 0.05)[1]) - (at(j, top)[1] - at(j, 0.05)[1]) * (p[0] - at(j, 0.05)[0])) < 1e-6);
       this.m.tris = this.m.tris.filter((t) => before.has(t) || t.mat !== 'Trim' || !t.p.every(seam));
     }
   }

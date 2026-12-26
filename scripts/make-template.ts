@@ -1,14 +1,17 @@
-/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900 and GT1 car and of the driver's helmet. */
+/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, GT1 and Stock Car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
 import { LMP900 } from '../src/lmp900';
+import { STOCK } from '../src/stockCar';
+import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import { gt3 } from './car/gt3';
 import { class1 } from './car/class1';
 import { gt1 } from './car/gt1';
 import { HELMET_SPEC, helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
+import { stock } from './car/stock';
 import { drawTemplate } from './template';
 
 const write = (file: string, png: Buffer) => {
@@ -22,4 +25,6 @@ for (const { id, name, spec, spaces } of LMP900)
   write(`lmp900/${id}-template.png`, drawTemplate({ nodes: lmp900[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP900 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of GT1)
   write(`gt1/${id}-template.png`, drawTemplate({ nodes: gt1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of STOCK)
+  write(`stock-car/${id}-template.png`, drawTemplate({ nodes: stock[id]('near'), spec, spaces, title: `${name.toUpperCase()} · STOCK CAR LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.', bigNumbers: true, wheel: { at: WHEEL_AT, pxPerM: WHEEL_PX }, hint: 'Transparent pixels show the two car colours. The spoiler takes its paint from FRONT and REAR, where the windows are.' }));
 write('helmet-template.png', drawTemplate({ nodes: helmetAlone('near'), spec: HELMET_SPEC, title: 'DRIVER\u2019S HELMET \u00b7 PAINT TEMPLATE 2048 \u00d7 1024', note: 'It fits the driver of every open LMP900 car.', hint: 'Transparent pixels stay white. The visor, its strip, the hinges and the slots are never painted.', at: [1035, 72] }));

@@ -1,4 +1,5 @@
 /** One team: its cars from every series together in 3D, a row for each series, or one car alone. */
+import { setBigNumber } from './bigNumbers';
 import { drawFallbackLivery, liveryLayout, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import saved from '../liveries/liveries.json';
@@ -13,10 +14,11 @@ import { load, sizeFor } from './paintings';
 import { pictured } from './pictures';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
 import { listOf } from './series';
+import { STOCK, STOCK_BOX } from './stockCar';
 import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,gt1}/*.glb', '../assets/{class-1,lmp900,gt1}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,gt1,stock-car}/*.glb', '../assets/{class-1,lmp900,gt1,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
 const paintings = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -27,6 +29,7 @@ const lists = new Map<string, GameList>([
   ['class-1', listOf('class-1', 'Class 1', CLASS1_BOX, CLASS1, asset('class-1'))],
   ['lmp900', listOf('lmp900', 'LMP900', LMP900_BOX, LMP900, asset('lmp900'))],
   ['gt1', listOf('gt1', 'GT1', GT1_BOX, GT1, asset('gt1'))],
+  ['stock-car', listOf('stock-car', 'Stock Car', STOCK_BOX, STOCK, asset('stock-car'))],
   ['gt3', STUDIO],
 ]);
 
@@ -72,7 +75,8 @@ async function build(shown: Shown, size: number): Promise<{ shown: Shown; car: R
   const { texture, bare } = await paint(shown, size);
   built.setColours(car.paint, car.paint2);
   built.setLiveryTexture(texture);
-  built.setNumber(car.number.value, car.number);
+  if (car.numberStyle) setBigNumber(built, car.number.value, car.numberStyle);
+  else built.setNumber(car.number.value, car.number);
   return { shown, car: built, texture, bare };
 }
 

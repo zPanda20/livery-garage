@@ -12,6 +12,8 @@ export interface GameCar {
   livery: CarSpec['livery'];
   plates: PlateSpot[];
   lamps?: CarSpec['lamps'];
+  /** The numbers have no plate: they are big and stylized, straight on the paint. */
+  bigNumbers?: boolean;
   /** Attributes in the model that say where a corner takes its paint from, when that isn't where it is. */
   paintFrom?: { position?: string; normal?: string };
   /** A picture on the bodywork that belongs to the car, not to the livery. */

@@ -1,4 +1,5 @@
 /** The teams, each with its cars from every class here and every game. A new car or team in those lists is in the hub by itself. */
+import type { BigNumberStyle } from './bigNumbers';
 import { slug } from './library';
 import type { GameList } from './lists';
 import type { PicturedClass } from './pictures';
@@ -17,6 +18,7 @@ export interface TeamCar {
   paint: string;
   paint2: string;
   number: { value: string } & GameList['liveries'][number]['number'];
+  numberStyle?: BigNumberStyle;
   /** The page that has more about it. */
   link: string;
 }
@@ -56,7 +58,7 @@ export function teamsFrom(classes: PicturedClass[], games: GameList[]): Team[] {
       for (const team of make.teams)
         team.cars.forEach((car, i) => {
           const called = car.number ? `${make.name}, car ${car.number}` : car.name.startsWith(`${team.name} `) ? car.name.slice(team.name.length + 1) : car.name;
-          put(teamIdOf(team.name), team.name, series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: String(car.number ?? i + 1), plate: 'white' }, link: car.link });
+          put(teamIdOf(team.name), team.name, series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: String(car.number ?? i + 1), plate: 'white' }, numberStyle: car.numberStyle, link: car.link });
         });
     }
 
