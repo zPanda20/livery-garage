@@ -39,7 +39,12 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
 
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }),
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [
+    ...team('mobil-1-racing', 'Mobil 1 Racing', [
+      { number: { design: 'round', colour: '#ffffff', outline: '#0c1f4f', rim: '#e40010' }, colours: ['#0c1f4f', '#e40010'] },
+      { number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
+    ]),
+  ]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.722 }),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];

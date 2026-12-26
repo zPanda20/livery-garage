@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', round: 'Round' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -32,6 +32,13 @@ const DIGITS: Digits = {
   8: { closed: true, lines: [[[0, 0.46], [0, 1], [1, 1], [1, 0.46]], [[0.07, 0.46], [0.07, 0], [0.93, 0], [0.93, 0.46]]] },
   9: { lines: [[[0, 0.78], [0, 1], [1, 1], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
 };
+/** Digits made of half circles and straight bars. A second point right beside a corner keeps that corner sharp. */
+const ROUND_DIGITS: Digits = {
+  1: { narrow: 0.42, lines: [[[0.05, 0], [0.75, 0], [0.77, 0], [0.77, 0.02], [0.77, 1.135]]] },
+  4: { lines: [[[0.02, -0.135], [0.02, 0.62], [1.15, 0.62]], [[0.76, 0.1], [0.76, 1.135]]] },
+  5: { lines: [[[1, 0], [0.02, 0], [0, 0], [0, 0.02], [0, 0.4], [0, 0.42], [0.02, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
+  7: { lines: [[[-0.1, 0], [0.98, 0], [1, 0], [0.99, 0.02], [0.4, 1.135]]] },
+};
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
@@ -40,6 +47,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
+  // Mobil 1 Racing's: upright, with whole half circles, like the letters of the maker's name.
+  round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
