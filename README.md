@@ -78,6 +78,11 @@ RallyX Manager's cars take the painting as it is. Parc Fermé's have another tem
 
 Every car and livery of RallyX Manager and Parc Fermé, and the studio's own library. Filter by game, manufacturer, team or car, and flick through what is left with **Previous** and **Next** or the arrow keys. **Whole team** lines up all of a team's cars, from every game. The page's address remembers what you are looking at, so you can share it.
 
+All cars of a game share one livery template, so every livery can be tried on every car, to spot what needs a touch-up:
+
+- **Every car** shows the open livery on all of the game's cars at once, its own car first, on a blue mat. **Previous** and **Next** go on to the next livery. Tap a car to see it alone.
+- **‹ Car** and **Car ›**, or the list between them, put the livery on another car. That car stays while you flick through the liveries. **Whole team** follows it too.
+
 The garage only shows. It reads a list that each game publishes with its own page, so a new livery appears once the game has been published again.
 
 ## Run it
