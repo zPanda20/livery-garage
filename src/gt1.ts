@@ -113,8 +113,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('saleen', 'Saleen S7-R', {
-    side: [0.942, 0.4, 0.2],
-    top: { at: [0, 0.609, 1.62], slope: 0.242, width: 0.34 },
+    liveries: team('hornet-sports-gt1', 'Hornet Sports', 3),
+    side: [0.952, 0.4, 0.43],
+    top: { at: [0, 1.104, -0.13], slope: -0.06, width: 0.3 },
     badge: [
       { center: [0, 0.496, 2.04], normal: [0, 0.96, 0.281], width: 0.1, height: 0.076 },
       { center: [0, 0.748, -2.298], normal: [0, 0, -1], width: 0.075, height: 0.057 },
