@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Saleen has a team Luke asked for, **Hornet Sports** (3), after the team's LMP900 Cadillacs and drawn new for this body. **No Corvette branding (Luke):** the skull is gone, and so is Goodwrench, which is GM's own brand. The team's hornet takes their place, on the bonnet, the doors and the wing's ends; Lenovo and Mobil 1 stayed. The Saleen's four gills lie in a block of colour like the stripes of a hornet, and the black and yellow stripes of the tail meet in a point on the deck. Body and nose tell the cars apart: white and yellow, yellow and black, grey and yellow. The hornet needs the bonnet, so the top number plate lies on the roof scoop, and the side plate is at the front of the door. The top of the mirrors shares its paint with the door's shoulder, so only their faces have another colour.
 
 ## The drivers' helmets
 
