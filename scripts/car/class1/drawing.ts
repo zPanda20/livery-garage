@@ -22,7 +22,7 @@ export function inside(b: Shell, view: View, mat: Mat, shapes: Pt[][], proud = 0
 }
 
 /** One round pipe, open to the rear. */
-export function pipe({ m }: Shell, x: number, y: number, z: number, r = 0.043) {
+export function pipe({ m }: Pick<Shell, 'm'>, x: number, y: number, z: number, r = 0.043) {
   const ring = (radius: number, k: number, dz: number): P => [x + radius * Math.cos((k * Math.PI) / 5), y + radius * Math.sin((k * Math.PI) / 5), z + dz];
   for (let k = 0; k < 10; k++) {
     m.face('Steel', [ring(r, k, 0.12), ring(r, k + 1, 0.12), ring(r, k + 1, 0), ring(r, k, 0)], { from: [x, y, z + 0.06] });
