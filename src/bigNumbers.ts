@@ -7,7 +7,7 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', crest: 'Crest' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', crest: 'Crest' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -119,6 +119,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
   // Lexus Racing's: wide like the maker's lettering.
   spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
+  // Ironmile Racing: heavy and narrow with round corners, like the letters of the team's name.
+  ironmile: { lean: 0.2, round: 0.2, thick: 0.285, wide: 0.6, join: 'bevel' },
   // Cadillac Racing.
   crest: { lean: 0.16, round: 0, thick: 0.25, wide: 0.64, join: 'miter', digits: CREST },
 };
