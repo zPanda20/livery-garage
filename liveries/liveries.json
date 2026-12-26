@@ -587,6 +587,26 @@
         "yellow"
       ],
       "added": "2026-12-24"
+    },
+    {
+      "id": "yuengling",
+      "name": "Yuengling",
+      "tags": [
+        "yuengling",
+        "gt3",
+        "eagle",
+        "sponsor"
+      ],
+      "rating": 0,
+      "notes": "After Luke's sheet for car 53: cream in front, maroon behind, with the brewery's eagle between them. The car maker's name and the small series sponsors are left out.",
+      "status": "idea",
+      "paint": "#d9c897",
+      "paint2": "#6d1826",
+      "colours": [
+        "yellow",
+        "red"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
