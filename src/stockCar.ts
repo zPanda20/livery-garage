@@ -88,6 +88,14 @@ const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
 ];
 
+/** Hyundai N Motorsport: white with torn red, black pixels over sky blue, navy and red waves, slanted stripes. */
+const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '26', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#f3f5f7', '#e2231a'] },
+  { race: '73', number: { design: 'wave', colour: '#ffffff', outline: '#15171b', shadow: '#e2231a' }, colours: ['#a3c4e0', '#15171b'] },
+  { race: '74', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#e2231a' }, colours: ['#a3c4e0', '#14264a'] },
+  { race: '89', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#a3c4e0', '#14264a'] },
+];
+
 /** Ironmile Racing: silver over black, and the inverse. */
 const IRONMILE: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '8', number: { design: 'ironmile', colour: '#ffffff', outline: '#c9202f', rim: '#111318' }, colours: ['#bdc4cd', '#111318'] },
@@ -111,7 +119,7 @@ export const STOCK: StockCar[] = [
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
-  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
