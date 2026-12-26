@@ -77,6 +77,14 @@ const LEXUS_RACING = ([['22', '#141518', '#f4f4f1', '#ff6414', '#ff6414', '#f4f4
   ([race, colour, outline, rim, ...colours]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'spindle', colour, outline, rim }, colours }),
 );
 
+/** Nismo: a blue and a white car, one after the R390 GT1 and one after the Calsonic Skyline. */
+const NISMO: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '32', number: { design: 'nismo', colour: '#f3f3f1', outline: '#131418', rim: '#cf1026' }, colours: ['#1a50b8', '#cf1026'] },
+  { race: '33', number: { design: 'nismo', colour: '#1a50b8', outline: '#f3f3f1', rim: '#cf1026' }, colours: ['#f3f3f1', '#1a50b8'] },
+  { race: '46', number: { design: 'nismo', colour: '#1b2480', outline: '#f3f3f1', rim: '#cf1026' }, colours: ['#f3f3f1', '#cf1026'] },
+  { race: '47', number: { design: 'nismo', colour: '#f3f3f1', outline: '#0c1b52', rim: '#f47a1c' }, colours: ['#1a6ae0', '#f47a1c'] },
+];
+
 /** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
 const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
   ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
@@ -137,7 +145,7 @@ export const STOCK: StockCar[] = [
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }, team('mugen-power-stock-car', 'Mugen Power', MUGEN_POWER)),
-  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
+  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }, team('nismo-stock-car', 'Nismo', NISMO)),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, [...team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS), ...team('jagermeister-racing-stock-car', 'Jägermeister Racing', JAEGERMEISTER)]),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),

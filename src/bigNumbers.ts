@@ -6,9 +6,10 @@ import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { FRAKTUR_DIGITS } from './frakturDigits';
+import { NISMO } from './nismoDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', fraktur: 'Fraktur' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', fraktur: 'Fraktur' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -172,6 +173,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   wave: { lean: 0.3, round: 0.36, thick: 0.27, wide: 0.6, join: 'miter', digits: WAVE, deep: 0.14 },
   // Lexus Racing's: wide like the maker's lettering.
   spindle: { lean: 0.24, round: 0, thick: 0.24, wide: 0.64, join: 'miter', digits: SPINDLE },
+  // Nismo's, after the letters of its name.
+  nismo: { lean: 0.14, round: 0, thick: 0, wide: 0, join: 'round', filled: NISMO },
   // Ironmile Racing: heavy and narrow with round corners, like the letters of the team's name.
   ironmile: { lean: 0.2, round: 0.2, thick: 0.285, wide: 0.6, join: 'bevel' },
   // BMW Works Racing.
