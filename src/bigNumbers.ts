@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -40,6 +40,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
+  // Dodge Motorsports: heavy and square like Dodge's own lettering, leaning like the two bars on its cars.
+  charger: { lean: 0.3, round: 0.14, thick: 0.29, wide: 0.66, join: 'bevel' },
 };
 
 /** Point `far` away from `a` on the way to `b`. */

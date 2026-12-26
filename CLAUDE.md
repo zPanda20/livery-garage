@@ -30,7 +30,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/gt1.ts` | The same as `src/lmp900.ts` for the GT1 cars. `src/gt1Page.ts` is their page |
 | `scripts/car/stock/` | The Stock Cars: `chassis.ts` (size, wheels), `body.ts` (the one body, on the GT1 `shell.ts`), `faces.ts` (what differs for each make), `letters.ts` (letters made of strokes) |
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
-| `src/bigNumbers.ts` | The Stock Cars' race numbers: three designs, drawn on a canvas and laid over the bodywork |
+| `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
 | `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page |
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
@@ -253,6 +253,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - On the front corners up to a fifth of the car's own colour shows through a livery (the engine blends there). Give each livery the main colour of its painting as the first of its `colours`.
 - The front lip and the spoiler are `Paint2`, so a livery can paint them. `Lettering` (tyres) and `Name` (nose) never take paint.
 - A new make: a function in `faces.ts`, a line in `index.ts`, an entry and colours in `src/stockCar.ts`, a badge in `assets/stock-car/badges/`. `body.ts`, `chassis.ts` belong to every make. The body uses the GT1 `Shell`, so a change in `gt1/shell.ts` changes these cars too.
+- The Dodge has its factory team, Dodge Motorsports (4, `stock-car.html#dodge/team`): the team of the Class 1 and GT1 Vipers, drawn new for this car. Black over white with a coloured line, two broad slanted bars behind the front wheel, and a coloured nose, rear bumper, spoiler and wheels. Colour and animal tell the cars apart: red demon, purple Hellcat, blue mammoth and, new for the fourth car, a green Viper. The race number fills the door, so the animal is on the bonnet instead, in the Viper's shield, and again behind the rear wheel. Its numbers are a design of their own, `charger`: heavy and square like Dodge's lettering, in the car's colour, leaning like the bars. The fourth car and its green are Claude's choice.
 
 ## Extreme Speed Motorsports
 
