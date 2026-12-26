@@ -8,7 +8,7 @@ import { PAINT_FROM, STOCK_BOX, STOCK_LAYOUT } from './stockWheel';
  */
 export { STOCK_BOX, STOCK_LAYOUT };
 
-export type StockId = 'chevrolet' | 'ford' | 'dodge' | 'toyota';
+export type StockId = 'chevrolet' | 'ford' | 'dodge' | 'toyota' | 'honda' | 'nissan' | 'hyundai' | 'bmw' | 'cadillac' | 'lexus';
 export type StockCar = SeriesCar<StockId>;
 type Vec3 = [number, number, number];
 
@@ -21,7 +21,7 @@ const NUMBERS: PlateSpot[] = [
  * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
  * numbers (Luke: every team has its own) and its two colours under the painting.
  */
-export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
+export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours' | 'oneOff'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
 const car = (id: StockId, name: string, badge: { nose: [width: number, height: number]; tail: [width: number, height: number]; y?: number }, liveries: StockCar['liveries'] = []): StockCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2, Wheel: 2 },
@@ -56,14 +56,14 @@ const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
 ];
 
-/** 23XI Racing for Jordan: two cars for each of its three numbers. */
-const TWENTY_THREE_XI: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+/** 23XI Racing for Jordan: two cars for each of its three numbers. The second is a one-off that appears often (Luke). */
+const TWENTY_THREE_XI: Pick<FactoryLivery, 'race' | 'number' | 'colours' | 'oneOff'>[] = [
   { race: '23', number: { design: 'flight', colour: '#121315', outline: '#ffffff' }, colours: ['#d11f2b', '#121315'] },
-  { race: '23', number: { design: 'flight', colour: '#ffffff', outline: '#d11f2b' }, colours: ['#1a1b1e', '#d11f2b'] },
+  { race: '23', number: { design: 'flight', colour: '#ffffff', outline: '#d11f2b' }, colours: ['#1a1b1e', '#d11f2b'], oneOff: 'often' },
   { race: '45', number: { design: 'flight', colour: '#ffffff', outline: '#121315' }, colours: ['#6fb1de', '#121315'] },
-  { race: '45', number: { design: 'flight', colour: '#121315', outline: '#ffffff', rim: '#121315' }, colours: ['#f3f3f1', '#121315'] },
+  { race: '45', number: { design: 'flight', colour: '#121315', outline: '#ffffff', rim: '#121315' }, colours: ['#f3f3f1', '#121315'], oneOff: 'often' },
   { race: '67', number: { design: 'flight', colour: '#ffffff', outline: '#14122b', rim: '#8a35e0' }, colours: ['#14122b', '#8a35e0'] },
-  { race: '67', number: { design: 'flight', colour: '#d11f2b', outline: '#ffffff' }, colours: ['#a9adb3', '#121315'] },
+  { race: '67', number: { design: 'flight', colour: '#d11f2b', outline: '#ffffff' }, colours: ['#a9adb3', '#121315'], oneOff: 'often' },
 ];
 
 /** Mobil 1 Racing: a navy and a white car. */
@@ -98,7 +98,24 @@ export const STOCK: StockCar[] = [
     { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
     { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
   ]), ...team('23xi-racing-stock-car', '23XI Racing', TWENTY_THREE_XI)]),
+  car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
+  car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
+  car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
+  car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
+  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
-export const STOCK_COLOURS: Record<StockId, [string, string]> = { chevrolet: ['#c8202a', '#1b1c1f'], ford: ['#1f57b0', '#1b1c1f'], dodge: ['#eaa41c', '#1b1c1f'], toyota: ['#5f6d7a', '#1b1c1f'] };
+export const STOCK_COLOURS: Record<StockId, [string, string]> = {
+  chevrolet: ['#c8202a', '#1b1c1f'],
+  ford: ['#1f57b0', '#1b1c1f'],
+  dodge: ['#eaa41c', '#1b1c1f'],
+  toyota: ['#5f6d7a', '#1b1c1f'],
+  honda: ['#3b84b5', '#1b1c1f'],
+  nissan: ['#d9601c', '#1b1c1f'],
+  hyundai: ['#8a6f52', '#1b1c1f'],
+  bmw: ['#1f6a48', '#1b1c1f'],
+  cadillac: ['#5c1f33', '#1b1c1f'],
+  lexus: ['#3a3fae', '#1b1c1f'],
+};
