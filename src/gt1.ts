@@ -105,8 +105,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
-    side: [0.923, 0.45, 0.28],
-    top: { at: [0, 0.693, 1.45], slope: 0.26 },
+    // Above the maker's name on the door, and on the roof, so that the shield on the bonnet stays whole.
+    side: [0.923, 0.545, 0.42],
+    top: { at: [0, 1.166, -0.17], slope: 0 },
     badge: [
       { center: [0, 0.542, 2.0], normal: [0, 0.963, 0.27], width: 0.07, height: 0.098 },
       { center: [0, 0.74, -2.206], normal: [0, 0, -1], width: 0.05, height: 0.07 },
