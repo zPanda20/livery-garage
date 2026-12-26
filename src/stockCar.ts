@@ -37,10 +37,15 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
   return { id, name, liveries, spaces: [], twoTone: true, bigNumbers: true, paintFrom: PAINT_FROM, spec: { ...spec, layout: STOCK_LAYOUT }, badge: spots.map(([center, normal, [width, height]]) => ({ center, normal, width, height })) };
 };
 
+/** Silver Bullet Racing's band and numbers: red, blue, black and gold. */
+const SILVER_BULLET = ([['#d0202e', '#ffffff', '#121316'], ['#1b4fa0', '#ffffff', '#121316'], ['#121316', '#ffffff', '#5a636a'], ['#d9a21b', '#121316', '#121316']] as const).map(
+  ([colour, outline, shadow]): Pick<FactoryLivery, 'number' | 'colours'> => ({ number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour] }),
+);
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }),
-  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.722 }),
+  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.722 }, team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
 
