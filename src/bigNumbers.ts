@@ -34,10 +34,10 @@ const DIGITS: Digits = {
 };
 /** Digits made of half circles and straight bars. A second point right beside a corner keeps that corner sharp. */
 const ROUND_DIGITS: Digits = {
-  1: { narrow: 0.42, lines: [[[0.05, 0], [0.75, 0], [0.77, 0], [0.77, 0.02], [0.77, 1.135]]] },
+  1: { narrow: 0.35, lines: [[[-0.4, 0], [1.099, 0], [1.1, 0], [1.1, 0.001], [1.1, 1.135]]] },
   4: { lines: [[[0.02, -0.135], [0.02, 0.62], [1.15, 0.62]], [[0.76, 0.1], [0.76, 1.135]]] },
-  5: { lines: [[[1, 0], [0.02, 0], [0, 0], [0, 0.02], [0, 0.4], [0, 0.42], [0.02, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
-  7: { lines: [[[-0.1, 0], [0.98, 0], [1, 0], [0.99, 0.02], [0.4, 1.135]]] },
+  5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
+  7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
 };
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of

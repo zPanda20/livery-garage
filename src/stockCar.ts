@@ -14,8 +14,8 @@ type Vec3 = [number, number, number];
 
 /** Big numbers without a plate: on both doors, and on the roof to be read from the car's left. The body is the same on every car, so they are too. */
 const NUMBERS: PlateSpot[] = [
-  ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * 0.93, 0.51, 0.1], normal: [s, 0.12, 0], up: [0, 1, 0], width: 1.08 })),
-  { name: 'roof', center: [0, 1.3, -0.32], normal: [0, 1, 0], up: [-1, 0, 0], width: 1.18 },
+  ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * 0.93, 0.462, 0.1], normal: [s, 0.12, 0], up: [0, 1, 0], width: 1.05 })),
+  { name: 'roof', center: [0, 1.212, -0.32], normal: [0, 1, 0], up: [-1, 0, 0], width: 1.18 },
 ];
 /**
  * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
@@ -28,10 +28,10 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
     plates: NUMBERS,
     lamps: { Headlight: { color: '#fff4dc', strength: 1 }, Taillight: { color: '#ff2a2a', strength: 1.3 } },
   };
-  const y = badge.y ?? 0.7;
+  const y = badge.y ?? 0.648;
   const spots: [Vec3, Vec3, [number, number]][] = [
-    [[0, 0.664, 2.2], [0, 0.951, 0.308], badge.nose],
-    [[0, y, -2.52 + ((y - 0.6) * 0.1) / 0.17 - 0.007], [0, 0.507, -0.862], badge.tail],
+    [[0, 0.567, 2.2], [0, 0.92, 0.391], badge.nose],
+    [[0, y, -2.52 + ((y - 0.548) * 0.1) / 0.16 - 0.007], [0, 0.53, -0.848], badge.tail],
   ];
   // Partners' logos are not decided for these cars.
   return { id, name, liveries, spaces: [], twoTone: true, bigNumbers: true, paintFrom: PAINT_FROM, spec: { ...spec, layout: STOCK_LAYOUT }, badge: spots.map(([center, normal, [width, height]]) => ({ center, normal, width, height })) };
@@ -45,7 +45,7 @@ export const STOCK: StockCar[] = [
       { number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
     ]),
   ]),
-  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.722 }),
+  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
 
