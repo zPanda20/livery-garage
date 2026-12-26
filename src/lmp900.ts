@@ -117,7 +117,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('bmw', 'BMW V12 LMR', {
-    liveries: team('ice-watch', 'Ice Watch', 2),
+    liveries: [...team('bmw-works-lmp900', 'BMW Works Racing', 3), ...team('ice-watch', 'Ice Watch', 2)],
     side: [0.8, 0.455],
     top: { at: [0.77, 0.67, 0.35], slope: 0, width: 0.3 },
     badge: [
