@@ -1,5 +1,5 @@
-import type { Detail, Node, P } from '../mesh';
-import { front, rear, side } from '../class1/views';
+import type { Detail, Node, P, Pt } from '../mesh';
+import { front, rear, side, stroke } from '../class1/views';
 import { disc } from '../lmp900/parts';
 import { assemble, underside } from './chassis';
 import { Shell, type GtSpec } from './shell';
@@ -25,12 +25,12 @@ const SPEC: GtSpec = {
   keep: [1.85, 0.7, 0.3, -0.15, -0.6, -1.85],
   // Low and sharp: the edge of the bonnet hangs over the openings.
   nose: [
-    [[0, 0.1, 2.2], [0, 0.17, 2.225], [0, 0.3, 2.275], [0, 0.405, 2.335], [0, 0.45, 2.22]],
-    [[0.24, 0.1, 2.197], [0.24, 0.17, 2.221], [0.24, 0.3, 2.27], [0.23, 0.404, 2.325], [0.22, 0.45, 2.21]],
-    [[0.48, 0.1, 2.178], [0.48, 0.17, 2.203], [0.48, 0.3, 2.245], [0.465, 0.401, 2.285], [0.45, 0.452, 2.17]],
-    [[0.7, 0.1, 2.135], [0.7, 0.18, 2.16], [0.7, 0.3, 2.192], [0.675, 0.402, 2.215], [0.65, 0.46, 2.105]],
-    [[0.86, 0.1, 2.065], [0.86, 0.19, 2.084], [0.86, 0.31, 2.1], [0.83, 0.41, 2.1], [0.79, 0.485, 2.03]],
-    [[0.93, 0.1, 1.965], [0.93, 0.2, 1.976], [0.93, 0.35, 1.98], [0.895, 0.45, 1.96], [0.862, 0.516, 1.93]],
+    [[0, 0.1, 2.18], [0, 0.17, 2.2], [0, 0.29, 2.27], [0, 0.375, 2.35], [0, 0.42, 2.25]],
+    [[0.24, 0.1, 2.165], [0.24, 0.17, 2.185], [0.24, 0.295, 2.235], [0.23, 0.388, 2.298], [0.22, 0.428, 2.2]],
+    [[0.48, 0.1, 2.135], [0.48, 0.17, 2.155], [0.48, 0.3, 2.192], [0.465, 0.402, 2.232], [0.45, 0.44, 2.13]],
+    [[0.7, 0.1, 2.095], [0.7, 0.18, 2.112], [0.7, 0.305, 2.137], [0.675, 0.416, 2.16], [0.65, 0.458, 2.06]],
+    [[0.86, 0.1, 2.04], [0.86, 0.19, 2.055], [0.86, 0.315, 2.07], [0.825, 0.426, 2.07], [0.79, 0.487, 1.985]],
+    [[0.93, 0.1, 1.96], [0.93, 0.2, 1.97], [0.93, 0.35, 1.972], [0.896, 0.455, 1.95], [0.862, 0.518, 1.92]],
   ],
   tail: [
     [[0, 0.28, -2.16], [0, 0.42, -2.2], [0, 0.58, -2.23], [0, 0.74, -2.26], [0, 0.86, -2.24]],
@@ -66,8 +66,8 @@ export function lamborghini(detail: Detail): Node[] {
   b.cut({ ...side, mat: 'Dark', depth: 0.03, shape: [[-0.63, 0.875], [-0.5, 1.02], [-0.75, 0.98], [-1.06, 0.895]], zone: cabin });
 
   // Two meshed openings that lean towards the middle, and a low slot between them.
-  b.cut({ ...front, mat: 'Dark', depth: 0.07, shape: [[0.26, 0.14], [0.78, 0.14], [0.86, 0.24], [0.81, 0.36], [0.42, 0.4]] });
-  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0, 0.15], [0.22, 0.15], [0.3, 0.3], [0, 0.31]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.07, shape: [[0.27, 0.14], [0.77, 0.14], [0.87, 0.26], [0.8, 0.392], [0.36, 0.37]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0, 0.15], [0.22, 0.15], [0.3, 0.345], [0, 0.325]] });
   if (near) for (const y of [0.18, 0.215, 0.25, 0.285, 0.32, 0.355]) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.02, shape: [[0.27, y], [0.83, y], [0.83, y + 0.012], [0.27, y + 0.012]] });
 
   // Lamps like a kite, seen from above, along the front edge.
@@ -79,6 +79,8 @@ export function lamborghini(detail: Detail): Node[] {
     if (near) m.sticker({ ...wing, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: disc(x, z, 0.05, 8) });
     m.sticker({ ...wing, on: ['Dark'], mat: 'Headlight', depth: 0.005, shape: disc(x, z, 0.034, near ? 8 : 6) });
   }
+  // The bonnet's own edges run in from the windscreen past the lamps, to the point of the nose.
+  if (near) for (const [p, q] of [[[0.645, 1.74], [0.68, 0.98]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: stroke(p, q, 0.009), zone: (p) => p[1] > 0.45 && p[0] < 0.75 });
   // The bonnet's two outlets, and slits over the wheels.
   b.cut({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.03, shape: [[0.2, 1.62], [0.46, 1.52], [0.5, 1.42], [0.22, 1.5]], zone: (p) => p[1] > 0.6 && p[0] < 0.6 });
   b.louvres([[0.7, 1.46], [0.71, 1.14]], [[0.88, 1.44], [0.88, 1.12]], 4);
@@ -121,7 +123,7 @@ export function lamborghini(detail: Detail): Node[] {
   b.mirror([0.88, 0.9, 0.6], [0.735, 0.77, 0.56]);
   b.wiper();
   underside(m, detail, {
-    splitter: [[0, 2.35], [0.5, 2.33], [0.74, 2.24], [0.9, 2.09], [0.985, 1.9]],
+    splitter: [[0, 2.35], [0.5, 2.285], [0.74, 2.21], [0.9, 2.08], [0.985, 1.9]],
     wing: { lift: 0.03, support: { x: 0.4, shape: [[-1.94, 0.84], [-2.16, 0.84], [-2.42, 1.06], [-2.23, 1.045]] } },
     plate: [[-2.17, 0.95], [-2.17, 1.06], [-2.55, 1.11], [-2.55, 0.95]],
     blade: 'Trim',
