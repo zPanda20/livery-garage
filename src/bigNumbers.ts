@@ -4,9 +4,10 @@
  */
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
+import { BRUSH } from './brushDigits';
 import { SLAB, SLAB_HEIGHT, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', brush: 'Brush' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -82,6 +83,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   stinger: { lean: 0.26, round: 0, thick: 0.25, wide: 0.62, join: 'miter', digits: STINGER },
   // Mobil 1 Racing's: upright, with whole half circles, like the letters of the maker's name.
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
+  // Mugen Power's: heavy strokes of a brush, like the two characters of its name in their cloud.
+  brush: { lean: 0.1, round: 0, thick: 0, wide: 0, join: 'round', filled: BRUSH },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
