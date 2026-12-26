@@ -50,8 +50,14 @@ const SILVER_BULLET = ([['40', '#d0202e', '#ffffff', '#121316'], ['41', '#1b4fa0
   ([race, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour === '#ffffff' ? outline : colour] }),
 );
 
+/** Hornet Sports: a white and a yellow car. */
+const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '27', number: { design: 'stinger', colour: '#f8c70c', outline: '#17181b', rim: '#ffffff' }, colours: ['#eff0ef', '#f8c70c'] },
+  { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
+];
+
 export const STOCK: StockCar[] = [
-  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
+  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('ford-performance-stock-car', 'Ford Performance Racing', [
     { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
