@@ -494,8 +494,8 @@ export const CLASS1: Class1Car[] = [
     twoTone: true,
     door: [0.868, 0.55, 0.1],
     lean: -0.08,
-    roof: [0, 1.146, -0.5],
-    slope: -0.019,
+    roof: [0, 1.139, -0.46],
+    slope: -0.045,
     badge: [
       { center: [0, 0.52, 2.49], normal: [0, 0, 1], width: 0.2, height: 0.11 },
       { center: [0, 0.735, -2.125], normal: [0, 0.45, -0.893], width: 0.16, height: 0.088 },
