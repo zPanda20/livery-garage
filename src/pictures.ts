@@ -61,10 +61,10 @@ function series(id: Exclude<ClassId, 'gt3'>, name: string, cars: SeriesCar[], co
 
 /** The GT3 has no makes: its liveries stand by team, which is their first tag. The odd ones out come last. */
 function studio(liveries: Entry[]): PicturedClass {
-  const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing', 'chaparral'];
+  const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing', 'chaparral', 'marc vds racing team'];
   const teamOf = (l: Entry) => known.find((t) => l.tags.includes(t)) ?? 'other liveries';
   const makes = [...Map.groupBy(liveries, teamOf)].map(([team, own]): PicturedMake => {
-    const name = team === 'other liveries' ? 'Other liveries' : team.replace(/^\w|(?<= )\w/g, (c) => c.toUpperCase());
+    const name = team === 'other liveries' ? 'Other liveries' : team.replace(/^\w|(?<= )\w/g, (c) => c.toUpperCase()).replace('Vds', 'VDS');
     const id = `gt3-${team.replaceAll(' ', '-')}`;
     return { id, name, teams: [{ id: `${id}-cars`, name, cars: own.map((l) => ({ key: `gt3/${l.id}`, name: l.name, link: `./garage.html#show=studio/${l.id}`, car: 'gt3', paint: l.paint, paint2: l.paint2, painting: `${l.id}.webp` })) }] };
   });

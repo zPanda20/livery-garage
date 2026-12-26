@@ -708,6 +708,112 @@
         "orange"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-elf",
+      "name": "Marc VDS elf",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther",
+        "motorcycle"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's Moto2 bikes: maroon, black and orange with the panther's head.",
+      "status": "idea",
+      "paint": "#6b2138",
+      "paint2": "#ff7f1e",
+      "colours": [
+        "black",
+        "pink",
+        "orange"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-estrella-galicia",
+      "name": "Marc VDS Estrella Galicia",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther",
+        "swoosh"
+      ],
+      "rating": 0,
+      "notes": "After Luke's drawing of the R.S.01 number 9 of 2016: blue and silver, the panther on maroon.",
+      "status": "idea",
+      "paint": "#1f57dd",
+      "paint2": "#b4b7ba",
+      "colours": [
+        "grey",
+        "blue",
+        "pink",
+        "yellow"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-ice-watch",
+      "name": "Marc VDS Ice Watch",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther",
+        "rainbow"
+      ],
+      "rating": 0,
+      "notes": "After Luke's drawing of the black Z4 from Baku in 2013: seven coloured lines and a neon panther.",
+      "status": "idea",
+      "paint": "#17171a",
+      "paint2": "#f6ee2a",
+      "colours": [
+        "black",
+        "yellow"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-silver",
+      "name": "Marc VDS Silver",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After Luke's drawing of the Nürburgring Z4 number 26: silver and white with a maroon spear on the bonnet.",
+      "status": "idea",
+      "paint": "#a6a9ab",
+      "paint2": "#6b2138",
+      "colours": [
+        "grey",
+        "black",
+        "yellow",
+        "white"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-white",
+      "name": "Marc VDS White",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther",
+        "stripes"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of the white Z4 number 4: a giant yellow panther, with maroon stripes and a yellow wing.",
+      "status": "idea",
+      "paint": "#f4f4f2",
+      "paint2": "#6b2138",
+      "colours": [
+        "white",
+        "yellow",
+        "pink"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
