@@ -200,6 +200,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- Porsche has its factory team, Porsche Motorsport (3, `#porsche/team`): the team of the Class 1 Porsche (white, red and black, after the 919 Hybrids), drawn new for this car. Porsche Intelligent Performance lies over it in giant letters. INTELLIGENT is set so that the crest stands between its I and its N: an N cut off by the mouth reads as a race number 7. The wing's blade is bare black, so PORSCHE is in red on the black lip of the engine's lid, and on the wing's ends. The flanks stay plain, with the plate at the front of the door and the three words behind it.
 
 ## The drivers' helmets
 
