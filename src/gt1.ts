@@ -93,12 +93,13 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('lamborghini', 'Lamborghini Murciélago R-SV', {
-    side: [0.936, 0.42, 0.25],
+    side: [0.945, 0.5, 0.33],
     top: { at: [0, 0.67, 1.7], slope: 0.31, width: 0.34 },
     badge: [
       { center: [0, 0.528, 2.09], normal: [0, 0.933, 0.36], width: 0.09, height: 0.103 },
       { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
     ],
+    liveries: team('lamborghini-squadra-corse', 'Lamborghini Squadra Corse', 3),
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
     side: [0.923, 0.45, 0.28],

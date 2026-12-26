@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Lamborghini has its factory team, Lamborghini Squadra Corse (3): the team of the Class 1 Lamborghini, drawn new for this car. Black and graphite, and the colour of the edges tells the cars apart: yellow, green, orange. An arrow runs out of the frame round the low slot between the two openings, a wedge along the sill holds the scoop and goes on behind the rear wheel, a hexagon stands round the number, and the haunch breaks up into diamonds. The wing's blade is unpainted, so the name lies on the deck ahead of it. The number plate stands high at the front of the door. Only the face of the mirror is coloured: its top and side share their paint with the door's shoulder and the pillar.
 
 ## The drivers' helmets
 
