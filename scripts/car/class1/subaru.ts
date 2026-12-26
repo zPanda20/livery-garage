@@ -8,14 +8,15 @@ import { Shell, underside, type ShellSpec } from './shell';
 /**
  * The Subaru: a WRX STI to C1 regulations, after Luke's two STI concepts. The face, the scoop on the bonnet and the tail are the
  * hatchback's: a six-sided grille in a red line, lamps with a hook of light, slots in the corners of the bumper, and black pods
- * behind. The low long cabin, with windows that run to a point under a spoiler on the roof, is the other car's.
+ * behind. The low cabin, with windows that run to a point, is after the other car, but shorter: a roof in
+ * one falling line and a small boot, as on a WRX.
  */
 const SPEC: ShellSpec = {
   corner: 0.7,
   lines: {
     crestX: [[1.93, 0.87], [1.62, 0.84], [1.04, 0.8], [0.7, 0.8], [-0.4, 0.8], [-0.95, 0.85], [-1.5, 0.86], [-1.93, 0.85]],
     crestY: [[1.93, 0.728], [1.76, 0.794], [1.62, 0.82], [1.3, 0.822], [1.04, 0.79], [0.2, 0.752], [-0.4, 0.782], [-0.95, 0.866], [-1.2, 0.888], [-1.5, 0.89], [-1.93, 0.872]],
-    innerX: [[1.93, 0.52], [1.62, 0.56], [1.3, 0.6], [1.04, 0.64], [0.7, 0.73], [0.4, 0.775], [-0.7, 0.775], [-1.2, 0.73], [-1.6, 0.67], [-1.93, 0.62]],
+    innerX: [[1.93, 0.52], [1.62, 0.56], [1.3, 0.6], [1.04, 0.64], [0.7, 0.73], [0.4, 0.775], [-0.6, 0.772], [-1.1, 0.69], [-1.6, 0.59], [-1.93, 0.55]],
     innerY: [[1.93, 0.69], [1.62, 0.736], [1.3, 0.76], [1.04, 0.768], [0.7, 0.766], [0.2, 0.764], [-0.58, 0.792], [-1.0, 0.822], [-1.6, 0.856], [-1.93, 0.87]],
     middleY: [[1.93, 0.692], [1.62, 0.738], [1.3, 0.764], [1.04, 0.776], [0.7, 0.782], [-1.0, 0.83], [-1.6, 0.86], [-1.93, 0.884]],
   },
@@ -28,7 +29,7 @@ const SPEC: ShellSpec = {
     [[0.82, 0.075, 2.2], [0.82, 0.255, 2.21], [0.82, 0.42, 2.188], [0.805, 0.614, 2.095], [0.76, 0.692, 1.99]],
     [[0.95, 0.075, 2.045], [0.95, 0.22, 2.05], [0.95, 0.42, 2.036], [0.942, 0.65, 1.985], [0.87, 0.714, 1.95]],
   ],
-  // A hatchback's: upright between the lights, then the bumper stands out like a shelf.
+  // The hatchback's: upright between the lights, then the bumper stands out like a shelf.
   tail: [
     [[0, 0.36, -2.07], [0, 0.5, -2.2], [0, 0.625, -2.17], [0, 0.8, -2.08], [0, 0.9, -2.01]],
     [[0.34, 0.36, -2.065], [0.34, 0.5, -2.192], [0.34, 0.625, -2.16], [0.34, 0.8, -2.07], [0.34, 0.896, -2.0]],
@@ -36,14 +37,14 @@ const SPEC: ShellSpec = {
     [[0.85, 0.14, -2.02], [0.85, 0.5, -2.08], [0.85, 0.615, -2.05], [0.845, 0.785, -2.0], [0.8, 0.872, -1.965]],
     [[0.95, 0.13, -1.98], [0.95, 0.5, -2.0], [0.95, 0.615, -1.985], [0.94, 0.775, -1.96], [0.885, 0.848, -1.95]],
   ],
-  // The roof falls gently from the middle of the door to the spoiler, and then the hatch drops.
+  // Highest over the driver, then one falling line to a short boot. Level any further back, Luke finds it too long.
   roof: [
     [0.08, 0.59, 1.074, 1.106],
-    [-0.28, 0.612, 1.112, 1.146],
-    [-0.7, 0.605, 1.1, 1.138],
-    [-1.1, 0.58, 1.066, 1.106],
-    [-1.46, 0.545, 1.022, 1.058],
-    [-1.9, 0.5, 0.884, 0.9],
+    [-0.24, 0.61, 1.11, 1.146],
+    [-0.56, 0.59, 1.09, 1.132],
+    [-0.9, 0.54, 1.032, 1.08],
+    [-1.28, 0.475, 0.95, 0.994],
+    [-1.68, 0.42, 0.874, 0.896],
   ],
   screen: { foot: [[0, 0.778, 0.9], [0.4, 0.772, 0.84], [0.73, 0.748, 0.62]], pillar: 0.44 },
   hidden: [0.6, -1.0],
@@ -55,15 +56,14 @@ export function subaru(detail: Detail): Node[] {
   const inCabin = (p: P) => p[1] > 0.765 && p[0] < 0.785;
   const low = (p: P) => p[1] < 0.8;
 
-  // The roof is dark, down to the spoiler.
-  for (const t of m.tris) if (t.mat === 'Paint' && t.p.every((p) => p[1] > 1.02 && p[0] < 0.62 && p[2] > -1.5)) t.mat = 'Paint2';
+  // The roof is dark, down to the rear window.
+  for (const t of m.tris) if (t.mat === 'Paint' && t.p.every((p) => p[1] > 1.02 && p[0] < 0.62 && p[2] > -0.95)) t.mat = 'Paint2';
 
-  // Two doors' windows, and a third that runs to a point.
+  // The door's window, and one behind it that runs to a point.
   b.windscreen();
-  b.glass({ ...side, shape: [[0.47, 0.784], [0.05, 1.046], [-0.28, 1.086], [-0.4, 1.084], [-0.44, 0.803]], zone: inCabin });
-  b.glass({ ...side, shape: [[-0.48, 0.805], [-0.44, 1.082], [-0.7, 1.074], [-1.0, 1.048], [-1.0, 0.85]], zone: inCabin });
-  b.glass({ ...side, shape: [[-1.035, 0.862], [-1.035, 1.044], [-1.42, 0.998]], zone: inCabin });
-  b.glass({ axis: 1, shape: [[0, -1.5], [0.52, -1.52], [0.47, -1.84], [0, -1.86]], zone: (p) => p[1] > 0.885 && p[0] < 0.58 });
+  b.glass({ ...side, shape: [[0.47, 0.784], [0.05, 1.046], [-0.24, 1.086], [-0.42, 1.078], [-0.48, 0.803]], zone: inCabin });
+  b.glass({ ...side, shape: [[-0.53, 0.808], [-0.465, 1.074], [-0.62, 1.056], [-0.92, 1.004], [-1.22, 0.938], [-1.0, 0.856]], zone: inCabin });
+  b.glass({ axis: 1, shape: [[0, -0.88], [0.51, -0.92], [0.39, -1.55], [0, -1.58]], zone: (p) => p[1] > 0.89 && p[0] < 0.56 });
 
   // The grille: six sides, a red line along the lower ones, and a black bar across the top that carries the badge.
   const point = 0.5;
@@ -118,14 +118,12 @@ export function subaru(detail: Detail): Node[] {
   b.cut({ ...side, mat: 'Trim', wall: 'Dark', depth: 0.02, shape: [[0.95, 0.365], [0.64, 0.365], [0.83, 0.62], [0.95, 0.66]], zone: low });
   b.cut({ ...side, mat: 'Dark', depth: 0.05, shape: [[-0.62, 0.4], [-0.73, 0.4], [-0.73, 0.71], [-0.66, 0.7]], zone: low });
 
-  // The spoiler carries the line of the roof on over the hatch, on two arms.
-  const lip: P[] = [[0, 1.064, -1.4], [0.42, 1.045, -1.4], [0.56, 1.02, -1.42], [0.56, 1.062, -1.76], [0.42, 1.09, -1.8], [0, 1.098, -1.815]];
-  for (const part of [[0, 1, 4, 5], [1, 2, 3, 4]]) {
-    if (near) m.plate('Paint2', part.map((i) => lip[i]), [0, -0.016, 0]);
-    else for (const dir of [1, -1]) m.face('Paint2', part.map((i) => lip[i]), { dir: [0, dir, 0] });
-  }
-  if (near) m.face('Accent', [[0, 1.096, -1.817], [0.42, 1.088, -1.802], [0.42, 1.076, -1.802], [0, 1.084, -1.817]], { dir: [0, 0, -1] });
-  if (near) m.plate('Paint2', [[0.5, 1.0, -1.42], [0.5, 1.065, -1.77], [0.5, 0.9, -1.8], [0.5, 0.95, -1.6]], [0.02, 0, 0]);
+  // A dark lip on the edge of the boot, with a red line.
+  const lip: P[] = [[0, 0.89, -1.86], [0.56, 0.872, -1.84], [0.64, 0.918, -2.0], [0.36, 0.94, -2.055], [0, 0.948, -2.07]];
+  if (near) {
+    m.plate('Paint2', lip, [0, -0.018, 0]);
+    m.face('Accent', [[0, 0.944, -2.073], [0.36, 0.936, -2.058], [0.36, 0.926, -2.058], [0, 0.934, -2.073]], { dir: [0, 0, -1] });
+  } else for (const dir of [1, -1]) m.face('Paint2', lip, { dir: [0, dir, 0] });
 
   if (near) {
     // The mesh, in slanted squares, and the slats below.
