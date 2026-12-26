@@ -41,8 +41,8 @@ function stripes(c: Ctx, colours: string[], width: number, y: number, rise: numb
   });
 }
 
-/** Behind a stand: the make in huge letters, three stripes that rise, the badge, and the stand's number in pixels. 2080 by 920, times `scale`. */
-export const standPoster = (name: string, number: string, [ground, ink, bands]: Palette, badge: HTMLImageElement | undefined, scale: number) =>
+/** Behind a stand: the make in huge letters, three stripes that rise, the badge, the stand's number in pixels, and the model in small letters. 2080 by 920, times `scale`. */
+export const standPoster = (name: string, about: string, number: string, [ground, ink, bands]: Palette, badge: HTMLImageElement | undefined, scale: number) =>
   drawn(2080 * scale, 920 * scale, (c) => {
     c.scale(scale, scale);
     c.fillStyle = ground;
@@ -53,6 +53,8 @@ export const standPoster = (name: string, number: string, [ground, ink, bands]: 
     c.fillText(name.toUpperCase(), 70, 610);
     c.font = `190px ${PIXELS}`;
     c.fillText(number, 58, 176);
+    c.font = `600 92px ${SANS}`;
+    c.fillText(about, 400, 172);
     if (!badge) return;
     c.beginPath();
     c.arc(1830, 270, 175, 0, 7);
@@ -117,6 +119,20 @@ export function carPoster(name: string, number: string, [ground, ink, bands]: Pa
     c.fillText(number, x + r * 0.065, y + r * 0.5);
   });
 }
+
+/** At the entrance, one for each hall: its name in huge letters and what is in it. 1080 by 1300, times `scale`. */
+export const doorPoster = (name: string, about: string, [ground, ink, bands]: Palette, scale: number) =>
+  drawn(1080 * scale, 1300 * scale, (c) => {
+    c.scale(scale, scale);
+    c.fillStyle = ground;
+    c.fillRect(0, 0, 1080, 1300);
+    stripes(c, bands, 1080, 800, 100, 66);
+    c.fillStyle = ink;
+    const size = fit(c, name.toUpperCase(), 940, 300);
+    c.fillText(name.toUpperCase(), 70, 80 + size * 0.88);
+    c.font = `600 62px ${SANS}`;
+    c.fillText(about, 74, 170 + size * 0.88);
+  });
 
 export const sign = (left: string, right: string) =>
   drawn(1600, 300, (c) => {

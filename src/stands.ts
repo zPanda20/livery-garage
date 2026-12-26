@@ -1,15 +1,22 @@
-/** The Class 1 hall of the race show: which make stands where, and the colours of the race posters behind the cars. */
-import { CLASS1, CLASS1_COLOURS, type Class1Id } from './class1';
-import { slug } from './library';
-import { type FactoryLivery, teamsOf } from './series';
+/** The halls of the race show: who stands where, and the colours of the race posters behind the cars. */
+import saved from '../liveries/liveries.json';
+import type { Class1Id } from './class1';
+import type { Gt1Id } from './gt1';
+import { type Colour, colourName, type Entry, slug } from './library';
+import type { Lmp900Id } from './lmp900';
+import { type ClassId, carsOf, type Pictured, pictured, type PicturedClass, type PicturedMake } from './pictures';
 
 /** A poster's ground, its lettering, and three stripes from top to bottom. */
 export type Palette = [ground: string, ink: string, stripes: [string, string, string]];
 
 const [K, C, W] = ['#17140f', '#fff6df', '#ffffff'];
 
-/** The makes in the order they stand, two by two from the entrance: the first left, the second right. A make that isn't here comes at the end, in its own two colours. */
-const MAKES: Partial<Record<Class1Id, Palette>> = {
+/**
+ * The Class 1 makes in the order they stand, two by two from the entrance: the first left, the second right. A make that isn't
+ * here comes at the end by itself, with a poster in the colours of its first car's painting (`paletteFrom`). The same goes for
+ * the lists below, so a new car, team or livery needs nothing here: a line is only for someone who wants to choose.
+ */
+const MAKES = {
   mazda: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']],
   lamborghini: ['#17181b', W, ['#ffd21f', '#4fc23a', '#ee6a1a']],
   porsche: ['#d8121f', W, [W, K, W]],
@@ -47,8 +54,62 @@ const MAKES: Partial<Record<Class1Id, Palette>> = {
   subaru: ['#1a3fb8', '#ffe03c', ['#ffe03c', W, '#ff3d7f']],
   volkswagen: ['#102a6e', W, ['#5fc3f0', W, '#5fc3f0']],
   hyundai: ['#a9d3ee', '#12275c', ['#12275c', '#e3232c', W]],
+} satisfies Partial<Record<Class1Id, Palette>>;
+/** What a poster says when the car's full name is too long for it: the make in huge letters, the model in small ones. */
+interface Named {
+  name: string;
+  about: string;
+  palette?: Palette;
+}
+const PROTOTYPES: Partial<Record<Lmp900Id, Named>> = {
+  audi: { name: 'Audi', about: 'R8', palette: MAKES.audi },
+  bentley: { name: 'Bentley', about: 'Speed 8', palette: ['#0f4a34', W, ['#c9a45a', W, '#c9a45a']] },
+  toyota: { name: 'Toyota', about: 'GT-One', palette: MAKES.toyota },
+  porsche: { name: 'Porsche', about: 'LMP2000', palette: MAKES.porsche },
+  bmw: { name: 'BMW', about: 'V12 LMR', palette: MAKES.bmw },
+  cadillac: { name: 'Cadillac', about: 'LMP-02', palette: ['#1d1f22', W, ['#e3232c', '#ffd21f', '#2f6fd0']] },
+  panoz: { name: 'Panoz', about: 'LMP-1 Roadster-S', palette: ['#1b3f9c', W, ['#e3232c', W, '#e3232c']] },
+  acura: { name: 'Acura', about: '', palette: ['#e8641a', K, [K, C, K]] },
+  nissan: { name: 'Nissan', about: 'R391', palette: MAKES.nissan },
+  chrysler: { name: 'Chrysler', about: 'LMP', palette: ['#c9ced2', '#12275c', ['#12275c', W, '#c4111a']] },
 };
-/** Teams that bring a poster of their own when one of their cars is up close. The others get the maker's. */
+const RACERS: Partial<Record<Gt1Id, Named>> = {
+  viper: { name: 'Viper', about: 'GTS-R', palette: MAKES['dodge-viper'] },
+  maserati: { name: 'Maserati', about: 'MC12', palette: MAKES.maserati },
+  porsche: { name: 'Porsche', about: '911 GT3 RSR', palette: MAKES.porsche },
+  ferrari: { name: 'Ferrari', about: '550 GTS', palette: MAKES.ferrari },
+  koenigsegg: { name: 'Koenigsegg', about: 'CCGT', palette: ['#f0b83a', K, ['#6a3fc0', C, K]] },
+  ford: { name: 'Ford', about: 'GT', palette: MAKES.ford },
+  nissan: { name: 'Nissan', about: 'GT-R', palette: MAKES.nissan },
+  lamborghini: { name: 'Lamborghini', about: 'Murciélago R-SV', palette: MAKES.lamborghini },
+  saleen: { name: 'Saleen', about: 'S7-R', palette: ['#ffd21f', K, [K, W, K]] },
+  lister: { name: 'Lister', about: 'Storm', palette: ['#0f4a34', '#f6ecd6', ['#c9a45a', '#f6ecd6', '#c9a45a']] },
+};
+/** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
+interface Theme extends Named {
+  team: string;
+  cars?: string[];
+}
+const LIZARD = 'flying-lizard-motorsports';
+const VDS = 'marc-vds-racing-team';
+const TEAM_STANDS: Theme[] = [
+  { team: LIZARD, name: 'Flying Lizard', about: 'Silver', palette: ['#c9ced4', '#c4111a', ['#c4111a', K, '#c4111a']], cars: ['flying-lizard-classic-red', 'flying-lizard-silver-gts', 'flying-lizard-applewood', 'flying-lizard-blue-white'] },
+  { team: 'iron-dames', name: 'Iron Dames', about: '', palette: ['#ff4f9e', K, [K, '#ffe21f', K]] },
+  { team: LIZARD, name: 'Flying Lizard', about: 'Black', palette: ['#17181b', W, ['#ff5a14', '#86d93c', '#c79a4b']], cars: ['flying-lizard-orange-black', 'flying-lizard-green', 'flying-lizard-gold', 'flying-lizard-black-silver'] },
+  { team: 'iron-lynx', name: 'Iron Lynx', about: '', palette: ['#ffe21f', K, [K, '#e3232c', W]] },
+  { team: LIZARD, name: 'Flying Lizard', about: 'Le Mans', palette: ['#1f86dc', W, ['#ff8a12', '#17143c', '#ff8a12']], cars: ['flying-lizard-le-mans-orange', 'flying-lizard-le-mans-blue', 'flying-lizard-le-mans-sky'] },
+  { team: VDS, name: 'Marc VDS', about: 'Sponsors', palette: ['#6b2138', W, ['#ff7f1e', '#f6ee2a', '#1f57dd']], cars: ['marc-vds-elf', 'marc-vds-estrella-galicia', 'marc-vds-ice-watch'] },
+  { team: LIZARD, name: 'Flying Lizard', about: 'Colours', palette: ['#ff1fae', W, ['#ecdf1f', '#2d9aa6', '#1484d6']], cars: ['flying-lizard-pink', 'flying-lizard-yellow', 'flying-lizard-pink-blue', 'flying-lizard-teal'] },
+  { team: VDS, name: 'Marc VDS', about: 'Team colours', palette: ['#e9eaec', '#6b2138', ['#6b2138', K, '#6b2138']], cars: ['marc-vds-white', 'marc-vds-silver', 'marc-vds-black-silver'] },
+  { team: LIZARD, name: 'Flying Lizard', about: 'Specials', palette: ['#7c1020', '#f0e6cf', ['#19c37d', '#f0e6cf', '#22c3d8']], cars: ['flying-lizard-art-car', 'flying-lizard-heritage', 'flying-lizard-green-scales', 'flying-lizard-red-scales'] },
+  { team: 'iron-force-racing', name: 'Iron Force', about: '', palette: ['#5a1f9c', W, ['#dff01e', W, '#27a9ec']] },
+  { team: 'chaparral', name: 'Chaparral', about: '', palette: ['#122a88', W, [W, '#c9ced2', W]] },
+  { team: 'extreme-speed-motorsports', name: 'Extreme Speed', about: '', palette: ['#0f1012', '#8ee21c', ['#8ee21c', W, '#8ee21c']] },
+  { team: 'huber-motorsport', name: 'Huber', about: '', palette: ['#f5f6f6', '#d0101f', ['#d0101f', '#3fd02c', K]] },
+  { team: 'proton-competition', name: 'Proton', about: '', palette: ['#f58a1c', K, [K, W, K]] },
+  { team: 'other-liveries', name: 'One-offs', about: '', palette: ['#506467', '#f6ecd6', ['#ff8a5c', '#d9c897', '#6d1826']] },
+];
+/** Teams with chosen colours for the poster when one of their cars is up close. The others get theirs from the painting. */
 const TEAMS: Record<string, Palette> = {
   'minardi-motorsport': ['#ffd21f', '#12275c', ['#12275c', W, '#12275c']],
   'iron-lynx': ['#ffe21f', K, [K, '#e3232c', W]],
@@ -66,34 +127,154 @@ const TEAMS: Record<string, Palette> = {
   'mustang-dark-horse': ['#1d1f22', '#c9ced2', ['#3b3f45', '#7b828a', '#3b3f45']],
   'mustang-cobra-jet': ['#6d8399', W, ['#d8121f', W, '#d8121f']],
   'manthey-racing': ['#e6f01f', '#0a6b34', ['#0f9a48', '#7a3fd0', '#0f9a48']],
+  talon: ['#f0b83a', K, ['#6a3fc0', C, K]],
+  'hornet-sports': ['#ffd21f', K, [K, W, K]],
+  blackwing: ['#1d1f22', W, ['#c9ced2', '#e3232c', '#c9ced2']],
+  'danseker-racing': ['#1f9fe0', W, ['#ffd21f', K, '#ffd21f']],
+  'street-breed': ['#5a2a9c', '#4fe08a', ['#4fe08a', K, '#4fe08a']],
+  'joest-racing': ['#c9ced2', K, [K, '#d8121f', '#ffd21f']],
+  'ici-paris-xl': ['#e0218a', W, [W, K, W]],
+  gulfstream: ['#e9eaec', '#12275c', ['#1f6fd0', '#12275c', '#1f6fd0']],
+  starbucks: ['#0f6b45', W, ['#c9ced2', W, '#c9ced2']],
+  'ironmile-racing': ['#1d1f22', '#c9ced2', ['#c9ced2', '#d8121f', '#c9ced2']],
+  'strakka-racing': ['#17181b', W, ['#d8121f', '#ffd21f', '#0f9a48']],
+  'silver-bullet-racing': ['#c9ced2', '#c4111a', ['#c4111a', W, '#1f57b0']],
+  'extreme-speed-motorsports': ['#0f1012', '#8ee21c', ['#8ee21c', W, '#8ee21c']],
+  'ice-watch': ['#17181b', W, ['#ff7f1e', '#4fc23a', '#1f86dc']],
+  'kingswood-motorsport': ['#0f4a34', '#f6ecd6', ['#c9a45a', '#f6ecd6', '#c9a45a']],
   'martini-racing': ['#f5f5f3', K, ['#12275c', '#5fb8ea', '#e3232c']],
   'red-lantern-racing': ['#0a8a6a', W, ['#e33a2c', '#e6ff3c', '#e33a2c']],
 };
 
-export interface StandTeam {
-  /** The same as in the team hub. */
-  id: string;
-  name: string;
-  cars: FactoryLivery[];
-  palette: Palette;
-}
-export interface Stand {
-  /** The make. */
-  id: Class1Id;
-  name: string;
-  /** On the poster and in the plan, from 1. Odd numbers stand left of the aisle. */
-  number: number;
-  palette: Palette;
-  teams: StandTeam[];
+/** The factory teams of the LMP900 and GT1 cars go by their maker's name on a poster. In the Class 1 hall that is each make's first team. */
+const FACTORY = ['audi-sport', 'toyota-gazoo-racing', 'porsche-motorsport', 'nismo', 'bmw-works-racing', 'dodge-motorsports', 'maserati-corse', 'scuderia-ferrari-works-racing', 'ford-performance-racing', 'lamborghini-squadra-corse'];
+
+/** A poster's colours from the pixels (RGBA) of a painting: its main colour, a colour to read on it, and the next two as stripes. */
+export function paletteFrom(rgba: ArrayLike<number>): Palette {
+  const sums = new Map<Colour, [r: number, g: number, b: number, n: number]>();
+  for (let i = 0; i < rgba.length; i += 4) {
+    if (rgba[i + 3] < 128) continue;
+    const name = colourName(rgba[i], rgba[i + 1], rgba[i + 2]);
+    const sum = sums.get(name) ?? [0, 0, 0, 0];
+    for (let k = 0; k < 3; k++) sum[k] += rgba[i + k];
+    sum[3]++;
+    sums.set(name, sum);
+  }
+  // A real colour makes a better poster than black, white or grey, even where there is less of it.
+  const weight = (name: Colour, n: number) => n * (['black', 'white', 'grey'].includes(name) ? 1 : 5);
+  const all = [...sums.values()].reduce((n, sum) => n + sum[3], 0);
+  // A colour that is hardly there is mostly the edge between two others.
+  const found = [...sums].filter(([, sum]) => sum[3] > all * 0.03).sort((a, b) => weight(b[0], b[1][3]) - weight(a[0], a[1][3])).map(([, [r, g, b, n]]) => [r / n, g / n, b / n]);
+  if (!found.length) return ['#e9eaec', K, [K, '#8b9096', K]];
+  const hex = (c: number[]) => `#${c.map((v) => Math.round(v).toString(16).padStart(2, '0')).join('')}`;
+  const [ground, second, third] = found;
+  const ink = ground[0] * 0.3 + ground[1] * 0.59 + ground[2] * 0.11 > 150 ? K : W;
+  const outer = second ? hex(second) : ink;
+  return [hex(ground), ink, [outer, third ? hex(third) : second ? ink : hex(ground), outer]];
 }
 
-const order = Object.keys(MAKES) as Class1Id[];
-const at = (id: Class1Id) => (order.indexOf(id) + 1 || Infinity);
-export const STANDS: Stand[] = [...CLASS1]
-  .sort((a, b) => Math.sign(at(a.id) - at(b.id)) || 0)
-  .map((car, i): Stand => {
-    const palette: Palette = MAKES[car.id] ?? [CLASS1_COLOURS[car.id][0], W, [CLASS1_COLOURS[car.id][1], W, CLASS1_COLOURS[car.id][1]]];
-    const teams = teamsOf(car).map((cars): StandTeam => ({ id: slug(cars[0].name), name: cars[0].name, cars, palette: TEAMS[slug(cars[0].name)] ?? palette }));
-    return { id: car.id, name: car.name, number: i + 1, palette, teams };
+export interface StandCar extends Pictured {
+  /** Its address in the show. */
+  id: string;
+  /** On its doors. */
+  number: number;
+}
+export interface StandTeam {
+  id: string;
+  name: string;
+  /** What the poster says when one of its cars is up close. */
+  poster: string;
+  cars: StandCar[];
+  /** None: it comes from the painting of its first car. */
+  palette?: Palette;
+}
+export interface Stand {
+  /** Its address in the show. */
+  id: string;
+  hall: ClassId;
+  /** On its poster and buttons. */
+  name: string;
+  /** In small letters: the model, or the theme of a team's stand. */
+  about: string;
+  /** In full, for the plan and the search. */
+  title: string;
+  /** On the poster and in the plan, from 1. Odd numbers stand left of the aisle. */
+  number: number;
+  /** None: it comes from the painting of its first car. */
+  palette?: Palette;
+  /** The badge's file in `assets/`. A GT3 team has none. */
+  badge?: string;
+  teams: StandTeam[];
+}
+export interface HallPlan {
+  id: ClassId;
+  name: string;
+  number: number;
+  /** Of its poster at the entrance. */
+  palette: Palette;
+  /** The car in front of that poster. */
+  hero: StandCar;
+  stands: Stand[];
+  cars: number;
+}
+
+export const CLASSES: PicturedClass[] = pictured((saved as { liveries: Entry[] }).liveries);
+/** The Class 1 hall was first, so its addresses are short: `#mazda`, and `#lmp900-audi` in the next hall. */
+const address = (hall: ClassId, name: string) => (hall === 'class-1' ? name : `${hall}-${name}`);
+const show = (hall: ClassId, cars: Pictured[]): StandCar[] => cars.map((c, i) => ({ ...c, id: address(hall, c.key.split('/')[1]), number: c.number ?? i + 1 }));
+
+function makersHall(c: PicturedClass, named: Record<string, Named | undefined>): Stand[] {
+  const order = Object.keys(named);
+  const id = (m: PicturedMake) => m.id.slice(c.id.length + 1);
+  const at = (m: PicturedMake) => (order.indexOf(id(m)) + 1 || order.length + 1);
+  return [...c.makes].sort((a, b) => at(a) - at(b)).map((m, i): Stand => {
+    const { name, about, palette } = named[id(m)] ?? { name: m.name, about: '' };
+    // A car in plain paint stands there as its maker's.
+    const teams = (m.plain ? [{ name: m.name, cars: [m.plain] }] : m.teams).map((t, n): StandTeam => {
+      const team = slug(t.name);
+      const factory = !!m.plain || (c.id === 'class-1' ? n === 0 : FACTORY.includes(team));
+      return { id: team, name: t.name, poster: factory ? name : t.name, cars: show(c.id, t.cars).map((x) => (m.plain ? { ...x, id: `${x.id}-plain` } : x)), palette: factory ? palette : TEAMS[team] };
+    });
+    return { id: address(c.id, id(m)), hall: c.id, name, about, title: m.name, number: i + 1, palette, badge: m.badge, teams };
   });
+}
+function teamsHall(c: PicturedClass): Stand[] {
+  const left = new Map(c.makes.map((m) => [m.id.slice(c.id.length + 1), { name: m.name, cars: show(c.id, carsOf(m)) }]));
+  const stands: Omit<Stand, 'number'>[] = [];
+  const put = (team: string, title: string, { name, about, palette }: Named, cars: StandCar[]) => {
+    const plain = address(c.id, about ? `${team}-${slug(about)}` : team);
+    const id = stands.some((s) => s.id === plain) ? `${plain}-${stands.length}` : plain;
+    if (cars.length) stands.push({ id, hall: c.id, name, about, title: about ? `${title}, ${about}` : title, palette, teams: [{ id: team, name: title, poster: name, cars, palette }] });
+  };
+  /** Four cars fit on a stand. */
+  const fill = (team: string, title: string, named: Named, cars: StandCar[]) => {
+    for (let i = 0; i < cars.length; i += 4) put(team, title, named, cars.slice(i, i + 4));
+  };
+  for (const theme of TEAM_STANDS) {
+    const own = left.get(theme.team);
+    if (!own) continue;
+    const wanted = theme.cars?.map((id) => own.cars.find((x) => x.key === `gt3/${id}`)).filter((x) => x !== undefined) ?? own.cars;
+    own.cars = own.cars.filter((x) => !wanted.includes(x));
+    fill(theme.team, own.name, theme, wanted);
+  }
+  for (const [team, { name, cars }] of left) {
+    const known = TEAM_STANDS.find((t) => t.team === team);
+    if (cars.length) fill(team, name, { name: known?.name ?? name, about: '', palette: known?.palette }, cars);
+  }
+  return stands.map((s, i) => ({ ...s, number: i + 1 }));
+}
+
+const plain = (palettes: Record<string, Palette>) => Object.fromEntries(Object.entries(palettes).map(([id, palette]) => [id, { name: CLASSES[0].makes.find((m) => m.id === `class-1-${id}`)!.name, about: '', palette }]));
+const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: PicturedClass): Stand[] }> = {
+  'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
+  lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
+  gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
+  gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },
+};
+export const HALLS: HallPlan[] = CLASSES.map((c, i) => {
+  const { palette, hero, stands: from } = POSTERS[c.id];
+  const stands = from(c);
+  const cars = stands.flatMap((s) => s.teams.flatMap((t) => t.cars));
+  return { id: c.id, name: c.name, number: i + 1, palette, hero: cars.find((x) => x.id === hero) ?? cars[0], stands, cars: cars.length };
+});
 export const twoDigits = (n: number) => String(n).padStart(2, '0');

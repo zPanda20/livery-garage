@@ -81,9 +81,11 @@ Asked for by Luke (December 2026): many teams have cars in several series, and L
 
 ## The race show
 
-**Decided** by Luke (December 2026): the garage gets a new look and layout that feels like walking through a race show, but stays easy to navigate. It is a light showroom with race posters and a little of the Panda Hub's design, without the panda. `hall.html` is the first hall, Class 1, on trial beside the pages there are.
+**Decided** by Luke (December 2026): the garage gets a new look and layout that feels like walking through a race show, but stays easy to navigate. It is a light showroom with race posters and a little of the Panda Hub's design, without the panda. `hall.html` has the entrance and the halls of Class 1, LMP900, GT1 and GT3, on trial beside the pages there are.
 
-**Default:** each class gets a hall, with an entrance in front of them. The menu becomes Cars, Teams and Studio. Old addresses keep working.
+**Decided** by Luke (December 2026): a new car or livery must not mean work on the halls. They read the garage's own lists, a new team gets poster colours from its painting, and GitHub draws the small pictures.
+
+**Default:** the GT3 hall has a stand for each team, as all its cars are one make. The menu becomes Cars, Teams and Studio. Old addresses keep working.
 
 ## Studio
 

@@ -14,8 +14,8 @@ import { fits, plan, raceNumber, wearers } from '../src/export';
 import type { GameList } from '../src/games';
 import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/library';
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
-import { pictured, VIEWS } from '../src/pictures';
-import { STANDS } from '../src/stands';
+import { carsOf, pictured } from '../src/pictures';
+import { HALLS, paletteFrom } from '../src/stands';
 import { teamsFrom } from '../src/teams';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
@@ -27,7 +27,7 @@ import * as GT from './car/gt1/chassis';
 import { helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
-import { everyCar, MADE, PICTURES } from './pictured';
+import { everyCar } from './pictured';
 
 let failed = 0;
 function check(what: string, ok: boolean, found: unknown = '') {
@@ -232,13 +232,8 @@ for (const [scenery, count, wide] of [['rows', 1, 1], ['rows', 2, 2], ['rows', 3
   check('the cinematic view goes on and on', starts.every((m) => m.seconds >= 4 && m.seconds <= 10));
 }
 
-// The pictures on the page with every car.
-const made = JSON.parse(readFileSync(MADE, 'utf8')) as Record<string, string>;
-const cars = everyCar();
-const old = cars.filter(({ car, mark }) => made[car.key] !== mark).map(({ car }) => car.key);
-check('the pictures of all cars are up to date (npm run pictures)', !old.length && Object.keys(made).length === cars.length, old);
-const drawn = readdirSync(PICTURES, { recursive: true }).map(String).filter((f) => f.endsWith('.webp')).map((f) => f.replaceAll('\\', '/')).sort();
-check('every car has its three pictures, and there are no others', drawn.join() === cars.flatMap(({ car }) => Object.keys(VIEWS).map((v) => `${car.key}-${v}.webp`)).sort().join(), drawn.length);
+// The pictures on the page with every car are drawn with each build. This stops at a car without its model, painting or badge.
+check('every car on the page can be drawn', everyCar().length > 0);
 
 const folder = new URL('../liveries/', import.meta.url);
 const { liveries } = JSON.parse(readFileSync(new URL('liveries.json', folder), 'utf8')) as { liveries: Entry[] };
@@ -300,7 +295,14 @@ check('another template means a repaint, and one-offs only where the game has th
 check('the number is that of the car that wears it', raceNumber(game, 'owls', 2) === '8' && raceNumber(game, 'owls', 1) === '7' && raceNumber(game, 'owls', 'one-off') === '7');
 const packed = zip({ 'a.txt': new TextEncoder().encode('123456789') });
 check('a zip has the right checksum and size', new DataView(packed.buffer).getUint32(14, true) === 0xcbf43926 && packed.length === 30 + 5 + 9 + 46 + 5 + 22, packed.length);
-// The race show: an address in the hall is a stand, a stand with a team, or a livery, so they all have to differ.
-const spots = STANDS.flatMap((s) => [s.id, ...s.teams.flatMap((t) => [`${s.id}-${t.id}`, ...t.cars.map((c) => c.id)])]);
-check('every Class 1 car has one stand in the hall, with its own address', STANDS.length === CLASS1.length && STANDS.every((s, i) => s.number === i + 1 && s.teams.length) && new Set(spots).size === spots.length, spots.filter((s, i) => spots.indexOf(s) !== i));
+// The race show: an address is a hall, a stand, a stand with a team, or a car, so they all have to differ.
+const spots = HALLS.flatMap((h) => [h.id, ...h.stands.flatMap((s) => [s.id, ...s.teams.slice(1).map((t) => `${s.id}-${t.id}`), ...s.teams.flatMap((t) => t.cars.map((c) => c.id))])]);
+check('every place in the race show has its own address', new Set(spots).size === spots.length, spots.filter((s, i) => spots.indexOf(s) !== i));
+for (const h of HALLS) {
+  const shown = h.stands.flatMap((s) => s.teams.flatMap((t) => t.cars.map((c) => c.key)));
+  const all = pictured(liveries).find((c) => c.id === h.id)!.makes.flatMap(carsOf).map((c) => c.key);
+  check(`every ${h.name} car stands in its hall, once, with four at most beside each other`, shown.length === all.length && all.every((k) => shown.includes(k)) && h.stands.every((s, i) => s.number === i + 1 && s.teams.every((t) => t.cars.length <= 4)), all.filter((k) => !shown.includes(k)));
+}
+const dots = (colour: number[], n: number) => Array.from({ length: n }, () => [...colour, 255]).flat();
+check('a new team gets a poster in its main colour, with letters that can be read on it', JSON.stringify(paletteFrom([...dots([20, 20, 22], 5), ...dots([240, 200, 20], 4), ...dots([200, 20, 30], 1)])) === '["#f0c814","#17140f",["#141416","#c8141e","#141416"]]');
 if (failed) process.exit(1);

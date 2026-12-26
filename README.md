@@ -21,7 +21,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-`hall.html` is a first hall of the garage's new look: walk past a stand for every Class 1 make, stop at one, see a car up close, or find any car on the floor plan. It is on trial, so no other page links to it yet.
+`hall.html` is the garage's new look: an entrance, and a hall each for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves. It is on trial, so no other page links to it yet.
 
 ## Teams
 
@@ -118,10 +118,10 @@ npm run dev
 | `npm run add -- <folder>` | Adds a folder of paintings to the library |
 | `npm run car` | Makes the cars in `assets/`, each with a far version. Use Node 24 |
 | `npm run template` | Draws each car's template |
-| `npm run pictures` | Draws the pictures for the page with all cars, only of cars that changed |
+| `npm run pictures` | Draws the pictures for the page with all cars, only of cars that changed. GitHub does this for the website, so they aren't in the repository; run it once to see that page on your computer |
 | `npm run test-livery` | Draws each car's test livery over its template |
 
-After changing the car, run `car`, `template`, `test-livery`, `pictures` and `check`, in that order.
+After changing the car, run `car`, `template`, `test-livery` and `check`, in that order.
 
 ## Moving a livery between this car and RallyX
 

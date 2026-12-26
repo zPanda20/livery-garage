@@ -1,4 +1,4 @@
-/** Every car on the page with every car, with what is needed to draw it. For `npm run pictures`, and for the check that none is out of date. */
+/** Every car on the page with every car, with what is needed to draw it. For `npm run pictures`. */
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
@@ -28,7 +28,7 @@ export interface Drawn {
   spec: Wear['spec'];
   painting?: URL;
   badge?: { file: URL; spots: SeriesCar['badge'] };
-  /** Changes when the car, its livery, or what is put on it changes. */
+  /** Changes when the car, its livery, what is put on it, or the way it is drawn changes. */
   mark: string;
 }
 
@@ -41,6 +41,7 @@ export async function pixelsOf(file: URL, { width, height }: LiveryLayout): Prom
 export function everyCar(): Drawn[] {
   const { liveries } = JSON.parse(readFileSync(new URL('../liveries/liveries.json', import.meta.url), 'utf8')) as { liveries: Entry[] };
   const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 }, gt1: { cars: GT1, nodes: gt1 } };
+  const drawing = readFileSync(new URL('picture.ts', import.meta.url));
   return pictured(liveries).flatMap(({ id, makes }) =>
     makes.flatMap(carsOf).map((car): Drawn => {
       const own = series[id]?.cars.find((c) => c.id === car.car);
@@ -48,7 +49,7 @@ export function everyCar(): Drawn[] {
       const spec = own?.spec ?? { ...GT3, layout: LAYOUT };
       const badge = own && { file: new URL(`../assets/${id}/badges/${own.id}.png`, import.meta.url), spots: own.badge };
       const painting = car.painting ? new URL(`../liveries/${car.painting}`, import.meta.url) : undefined;
-      const hash = createHash('sha256').update(JSON.stringify([car.number, car.paint, car.paint2, spec.livery, spec.plates, badge?.spots]));
+      const hash = createHash('sha256').update(drawing).update(JSON.stringify([car.number, car.paint, car.paint2, spec.livery, spec.plates, badge?.spots]));
       for (const file of [new URL(`../assets/${model}.glb`, import.meta.url), badge?.file, painting]) if (file) hash.update(readFileSync(file));
       return { car, model, nodes: () => (own ? series[id].nodes[own.id]('near') : gt3('near')), spec, badge, painting, mark: hash.digest('hex').slice(0, 16) };
     }),
