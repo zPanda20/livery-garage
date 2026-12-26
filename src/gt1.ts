@@ -69,7 +69,8 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('lister', 'Lister Storm', {
-    side: [0.902, 0.44, 0.05],
+    liveries: team('kingswood-motorsport-gt1', 'Kingswood Motorsport', 2),
+    side: [0.905, 0.4, 0.33],
     top: { at: [0, 0.79, 1.3], slope: 0.2 },
     badge: [
       { center: [0, 0.55, 2.05], normal: [0, 0.9, 0.436], width: 0.11, height: 0.11 },

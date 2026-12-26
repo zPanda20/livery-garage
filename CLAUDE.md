@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Lister has a team Luke asked for, **Kingswood Motorsport** (2, `gt1.html#lister/team`), after cars 1 and 2 of the team in RallyX and drawn new for this car. Car 1 is racing green with a cream back, car 2 the inverse. A gold line follows the shoulder and drops into the rear wheel's arch, a second one runs above a dark sill and climbs over the mouth, and pairs of lines run from the windscreen into the hollows beside the lamps. The cabin changes colour in a V on the roof and down the pillar behind the door. The team's lettering is RallyX's; the shield with antlers and crown is drawn again. Fins and mirrors are gold, but not the top of the mirrors: the door's shoulder shares its paint. The number plate stands low at the front of the door, under the name.
 
 ## The drivers' helmets
 
