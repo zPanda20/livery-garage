@@ -7,9 +7,10 @@ import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'ra
 import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { FRAKTUR_DIGITS } from './frakturDigits';
 import { NISMO } from './nismoDigits';
+import { RAVEN_DIGITS } from './ravenDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur', raven: 'Raven' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -172,6 +173,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   chaparral: { lean: 0, round: 0, thick: 0, wide: 0, join: 'miter', filled: CHAPARRAL_DIGITS, falls: [1, -1] },
   // Jägermeister Racing: broken letters, like the name on the bottle, leaning a little.
   fraktur: { lean: 0.12, round: 0, thick: 0, wide: 0, join: 'miter', filled: FRAKTUR_DIGITS },
+  // Raven Shadows: leaves with a sharp tip and slits, like the feathers on its cars.
+  raven: { lean: 0.2, round: 0, thick: 0, wide: 0, join: 'bevel', filled: RAVEN_DIGITS },
   // Toyota Gazoo Racing: wide and low like the two letters of its GR, with their lean.
   gazoo: {
     lean: 0.255, round: 0.24, thick: 0.27, wide: 0.78, join: 'miter',
