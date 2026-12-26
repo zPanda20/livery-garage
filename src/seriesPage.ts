@@ -1,4 +1,4 @@
-/** The page of a class of cars (Class 1, LMP900): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
+/** The page of a class of cars (Class 1, LMP900, GT1): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
 import { wearHelmet } from './helmetPaint';

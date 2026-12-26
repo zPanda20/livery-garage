@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1 and LMP900 car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900 and GT1 car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -7,6 +7,7 @@ import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { carToTemplate, type LiveryLayout, panelById, panelPixelSize, type PanelId } from 'race-manager-3d-engine/render';
 import { LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
+import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import type { P } from './car/mesh';
 
@@ -120,4 +121,20 @@ for (const { id: car } of LMP900)
     label('front', 'R', [-0.8, 0.22, 0], 0.09);
     label('rear', 'L', [0.8, 0.68, 0], 0.09);
     label('rear', 'R', [-0.8, 0.68, 0], 0.09);
+  });
+
+for (const { id: car } of GT1)
+  await draw(GT1_LAYOUT, `gt1/${car}-template.png`, `gt1/${car}-test.png`, ({ label, arrow }) => {
+    for (const id of ['left', 'right'] as const) {
+      label(id, id.toUpperCase(), [0, 0.2, 0.2], 0.12);
+      arrow(id, [0, 0.63, -0.3], [0, 0.63, 0.12], 0.06);
+    }
+    label('top', 'TOP', [0, 0, 1.75], 0.2);
+    for (const x of [0.6, -0.6]) arrow('top', [x, 0, 1.2], [x, 0, 1.75], 0.08);
+    label('top', 'L', [0.8, 0, -1.75], 0.16);
+    label('top', 'R', [-0.8, 0, -1.75], 0.16);
+    label('front', 'L', [0.72, 0.46, 0], 0.08);
+    label('front', 'R', [-0.72, 0.46, 0], 0.08);
+    label('rear', 'L', [0.75, 0.48, 0], 0.08);
+    label('rear', 'R', [-0.75, 0.48, 0], 0.08);
   });

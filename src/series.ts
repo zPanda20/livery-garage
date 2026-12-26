@@ -1,7 +1,7 @@
 import type { CarSpec, LiveryLayout, PanelId } from 'race-manager-3d-engine/render';
 import type { GameCar } from './games';
 
-/** What a set of cars of one class (Class 1, LMP900) tells the page and the scripts about each car. */
+/** What a set of cars of one class (Class 1, LMP900, GT1) tells the page and the scripts about each car. */
 export interface SeriesCar<Id extends string = string> {
   id: Id;
   name: string;

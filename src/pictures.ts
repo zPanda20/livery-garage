@@ -1,5 +1,6 @@
 /** The small pictures on the page with every car: which there are and what their files are called. `npm run pictures` draws them. */
 import { CLASS1, CLASS1_COLOURS } from './class1';
+import { GT1, GT1_COLOURS } from './gt1';
 import type { Entry } from './library';
 import { LMP900, LMP900_COLOURS } from './lmp900';
 import { type SeriesCar, teamsOf } from './series';
@@ -7,7 +8,7 @@ import { type SeriesCar, teamsOf } from './series';
 /** The three sides a car is drawn from. */
 export const VIEWS = { front: 'Front', rear: 'Rear', side: 'Side' } as const;
 export type View = keyof typeof VIEWS;
-export type ClassId = 'class-1' | 'lmp900' | 'gt3';
+export type ClassId = 'class-1' | 'lmp900' | 'gt1' | 'gt3';
 
 export interface Pictured {
   /** The class's folder and the livery, or the car if it is in plain paint. Its files are `assets/pictures/<key>-<view>.webp`. */
@@ -43,7 +44,7 @@ export interface PicturedClass {
   makes: PicturedMake[];
 }
 
-function series(id: 'class-1' | 'lmp900', name: string, cars: SeriesCar[], colours: Record<string, [string, string]>): PicturedClass {
+function series(id: Exclude<ClassId, 'gt3'>, name: string, cars: SeriesCar[], colours: Record<string, [string, string]>): PicturedClass {
   const page = `./${id}.html`;
   const makes = cars.map((car): PicturedMake => {
     const [paint, paint2] = colours[car.id];
@@ -70,5 +71,5 @@ function studio(liveries: Entry[]): PicturedClass {
   return { id: 'gt3', name: 'GT3', makes: makes.sort((a, b) => b.teams[0].cars.length - a.teams[0].cars.length) };
 }
 
-export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), studio(liveries)];
+export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), studio(liveries)];
 export const carsOf = ({ plain, teams }: PicturedMake): Pictured[] => (plain ? [plain] : teams.flatMap((t) => t.cars));

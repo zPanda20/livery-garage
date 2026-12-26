@@ -7,11 +7,12 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
+- GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900 or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, GT1 or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -39,6 +40,10 @@ The BYD has a second team as well, Red Lantern Racing, with two cars.
 ## The LMP900 cars
 
 Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi R8, the Panoz LMP-1 Roadster-S with its engine in front of the driver, and the closed Bentley Speed 8 of 2003. The Porsche LMP2000, which never raced, and the BMW V12 LMR of 1999 followed. They share size, wheels, floor and driver. Each has its own template, and the page works like the Class 1 page.
+
+## The GT1 cars
+
+GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars Luke picked. They share size, wheels and floor. Each has its own template, and the page works like the Class 1 page.
 
 ## The library
 

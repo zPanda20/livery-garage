@@ -79,8 +79,8 @@ aside button[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
 #grid span { overflow-wrap: anywhere; margin-top: 4px; }
 #grid.all { max-height: none; overflow: visible; }
 #grid h3 { grid-column: 1 / -1; margin: 6px 0 0; font-size: 15px; }
-nav { flex-shrink: 0; display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
-nav a { display: grid; place-items: center; min-height: 44px; font-size: 14px; text-align: center; text-decoration: none; }
+nav { flex-shrink: 0; display: flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 6px; overflow: hidden; }
+nav a { flex: 1 0 auto; padding: 0 10px; display: grid; place-items: center; min-height: 44px; font-size: 14px; text-align: center; text-decoration: none; }
 nav a[aria-current] { background: var(--ink); color: var(--bg); }
 #problem { margin: 0; padding: 8px 10px; border: 1px solid #c8372d; border-radius: 6px; font-size: 14px; }
 #team-colours { display: flex; gap: 6px; }
