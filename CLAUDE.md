@@ -32,10 +32,10 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/`, which is not in git |
-| `src/hallPage.ts` | The race show (`hall.html`). `src/hall.ts` is its 3D, `src/stands.ts` who stands where, `src/posters.ts` the posters, `src/showCar.ts` its cars |
+| `src/hallPage.ts` | The race show, the front page (`index.html`). `src/hall.ts` is its 3D, `src/stands.ts` who stands where, `src/posters.ts` the posters, `src/showCar.ts` its cars |
 | `src/cinema.ts` | The camera moves of the cinematic view, only numbers. `src/scene.ts` runs them (light, full screen, names), `src/scenery.ts` is what passes by on the track |
 | `src/car.ts` | What the engine needs to know about the GT3: painted materials, number plates, lamps |
-| `src/main.ts` | The studio page (`index.html`): what the cars wear, the library and the form |
+| `src/main.ts` | The studio page (`studio.html`): what the cars wear, the library and the form |
 | `src/scene.ts` | The picture: light, road, cars, cameras, panes |
 | `src/lineup.ts` | Where the cars and the race cameras stand |
 | `src/garage.ts` | The garage page (`garage.html`): filters, list, one car or a whole team |
@@ -59,11 +59,11 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The race show
 
-- `hall.html`: an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** It is on trial: no other page links to it yet.
+- `index.html`, the garage's front page (Luke, December 2026): an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** `hall.html`, its first address, sends you on to it.
 - **A new car, team or livery needs nothing here (Luke: no work for the halls each time).** The halls read the lists in `src/class1.ts`, `src/lmp900.ts`, `src/gt1.ts` and `liveries.json`. A make or team without a line in `src/stands.ts` stands at the end of its hall, with poster colours from its own painting (`paletteFrom`). Only add a line there if Luke wants another place or other colours.
 - **The flair Luke chose:** the name on the poster flickers in magenta and cyan when a car opens; a thin glowing magenta line on the floor; pixel letters only for car and stand numbers; the striped sunset at the end of each hall; and a surprise: a click on that sun puts the lights out. There is no button or hint for it, so don't add one. No hard shadows.
 - `src/stands.ts` has the halls, the order of the stands and the poster colours. In GT3 every car is the same make, so there a stand is a team, and a team with many cars has several stands. Posters and signs are drawn in `src/posters.ts`, the 3D is `src/hall.ts`, and the buttons, addresses and floor plan are in `src/hallPage.ts`.
-- Addresses: `hall.html#entrance`, a hall `#class-1`, `#lmp900`, `#gt1`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
+- Addresses: `index.html#entrance`, a hall `#class-1`, `#lmp900`, `#gt1`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
 - **Keep it light for a phone:** only one hall is built at a time, and only the stands in sight have cars. Those near the camera have the full model, the others `-far.glb` and a small painting. `src/showCar.ts` joins a car's parts by material. There is no shadow map, and nothing is drawn while nothing moves: set `dirty` when the picture changes. `hall.info()` in the console counts draws and textures.
 
 ## The page with every car
