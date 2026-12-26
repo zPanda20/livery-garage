@@ -120,6 +120,7 @@ export const CLASS1: Class1Car[] = [
       { id: 'volvo-motorsport-1', name: 'Volvo Motorsport' },
       { id: 'volvo-motorsport-2', name: 'Volvo Motorsport' },
       { id: 'volvo-motorsport-3', name: 'Volvo Motorsport' },
+      ...[1, 2].map((n) => ({ id: `artemis-racing-${n}`, name: 'Artemis Racing' })),
     ],
     badge: [
       { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.19 },
