@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Ferrari has its factory team, Scuderia Ferrari Works Racing (Luke asked for sets like the Class 1 teams'): the team of the Class 1 Ferrari, drawn new for this car, with the same idea for each car: a green arc, a white sweep and yellow tail corners; blue lamps and tail edged in white and green; nearly all red with a thin flag along the flank. Rosso corsa, never the orange Marlboro red. The sweep and the flag run low through the door, under the maker's name, and climb behind the shield over the rear wheel. The yellow band with the name lies behind the scoop on the roof, and the horse on the bonnet's scoop. The number plate stands at the front of the door. The sponsors stayed out.
 
 ## The drivers' helmets
 
