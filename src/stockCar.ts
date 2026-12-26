@@ -37,6 +37,9 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
   return { id, name, liveries, spaces: [], twoTone: true, bigNumbers: true, paintFrom: PAINT_FROM, spec: { ...spec, layout: STOCK_LAYOUT }, badge: spots.map(([center, normal, [width, height]]) => ({ center, normal, width, height })) };
 };
 
+/** Ford Performance Racing's three colours. */
+const [WHITE, BLUE, NAVY] = ['#f4f5f6', '#0f4bd6', '#0c1b47'];
+
 /** Dodge Motorsports: red Demon, purple Hellcat, blue mammoth, and the black Viper with red trim. Dodge never races with 24 (Luke). */
 const DODGE_MOTORSPORTS = ([['9', '#d3121f', '#131416'], ['19', '#6a1fb0', '#131416'], ['43', '#0a63d8', '#131416'], ['10', '#d3121f', '#f3f3f1']] as const).map(
   ([race, colour, outline]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'charger', colour, outline }, colours: race === '10' ? ['#131416', colour] : [colour, '#131416'] }),
@@ -49,7 +52,12 @@ const SILVER_BULLET = ([['40', '#d0202e', '#ffffff', '#121316'], ['41', '#1b4fa0
 
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }),
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('ford-performance-stock-car', 'Ford Performance Racing', [
+    { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
+    { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
+    { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
+    { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
+  ])),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
