@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Ford has its factory team, Ford Performance Racing: the team of the Class 1 Ford, drawn new for this car with Luke's rules for that one: the pair of racing stripes over the whole car, one large mark on the side, blue, white and dark blue only, no red. Car 1 is blue, car 2 white, car 3 dark blue. The running horse is the Mustang's, so a big GT fills the door instead, over a stripe along the sill with the name in it, after the GT40 (Claude's choice). The number plate stands right behind the front wheel. The top of the mirrors keeps the main colour, because the door's shoulder shares its paint.
 
 ## The drivers' helmets
 
