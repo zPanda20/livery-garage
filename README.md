@@ -10,11 +10,12 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
 - GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
+- Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, GT1 or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, GT1, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -22,7 +23,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, GT1 and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -56,6 +57,12 @@ Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi 
 ## The GT1 cars
 
 GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars Luke picked: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550 GTS, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. They share size, wheels and floor. Each has its own template, and the page works like the Class 1 page.
+
+## The Stock Cars
+
+Cars for the ovals, in the style of NASCAR's fourth generation (about 2003) but with the faces of today's models. The first four are the Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, first drafts in plain paint. They share one body and the same wheels; only the face, the lamps, the name and the badge differ. Each has its own template.
+
+Two things work differently here. The **wheels take paint**: paint the round picture of a wheel at the bottom left of the template, and all four wheels wear it. And the **race numbers are big and have no plate**: choose their design, colour and outline on the page. Keep the part of the door marked on the template calm enough to read a number on.
 
 ## The library
 

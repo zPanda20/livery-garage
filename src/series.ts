@@ -14,6 +14,10 @@ export interface SeriesCar<Id extends string = string> {
   helmet?: [number, number, number];
   /** The roof and other parts in `Paint2` are dark on the real car: plain paint shows them in the second colour. */
   twoTone?: boolean;
+  /** The race numbers are big and stylized, straight on the paint, where `spec.plates` says. See bigNumbers.ts. */
+  bigNumbers?: boolean;
+  /** Attributes in the model that say where a part takes its paint from, when that isn't where it is. */
+  paintFrom?: GameCar['paintFrom'];
 }
 
 /** Smooth paint that liveries leave clear, so that a game can put a partner's logo there. */
@@ -40,7 +44,7 @@ export const listOf = (id: string, name: string, template: LiveryBox, cars: Seri
   game: { id, name },
   files: location.href,
   template,
-  cars: cars.map(({ id, name, spec, badge }) => ({ id, name, file: asset(`${id}.glb`), livery: spec.livery, plates: spec.plates, lamps: spec.lamps, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
+  cars: cars.map(({ id, name, spec, badge, bigNumbers, paintFrom }) => ({ id, name, file: asset(`${id}.glb`), livery: spec.livery, plates: spec.plates, lamps: spec.lamps, bigNumbers, paintFrom, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
   teams: [],
   liveries: [],
 });

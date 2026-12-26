@@ -67,13 +67,21 @@ Added after the build order below. **Decided** by Luke:
 
 **Decided** by Luke (December 2026): models of ten GT1 cars after Luke's pictures, all on one shared size, wheels and floor: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make; how many of each are on the grid is for the game. The makes with a Class 1 factory team get a similar factory team here. The Nissan has Nismo: a blue, a white and a black car like its Class 1 sisters, with the slash of the real GT-R GT1 across the flank. They are on `gt1.html`. The Porsche has its team, Porsche Motorsport: a white, a red and a black car in giant cropped lettering, like its Class 1 sisters. The Ferrari has its team, Scuderia Ferrari Works Racing: three rosso corsa cars, one with a green arc and yellow tail corners, one with blue lamps and tail, one nearly all red with a thin flag along the flank. It has a second team, Extreme Speed Motorsports: two black and green Tequila Patrón cars. That team also has three GT3s in the library and two LMP900 Acuras. The Lister has Kingswood Motorsport, two cars after that team in RallyX: racing green with a cream back, and the inverse, with gold lines.
 
+## The Stock Cars
+
+**Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box. No Pontiac for now.
+
+The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, first drafts in plain paint on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC follow once Luke likes the shape.
+
+**Default:** the faces are softened to the look of 2003, with lamps and grilles like the stickers of the real cars. Three number designs: slanted, rounded and block. The number on the roof reads from the car's left.
+
 ## The drivers' helmets
 
 Asked for by Luke (December 2026): paint schemes for the driver's helmet, after a sheet of real ones. `helmets.html` shows them, and on `lmp900.html` the drivers of the open cars can wear them. The first four are Senna, James Hunt, and two of Marc Márquez's ants: stained glass, and black and red. **Default:** a helmet belongs to a driver and fits every open car, sponsors stay out, and the cars start with the plain white helmet.
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, GT1 and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900 and GT1 pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, GT1, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900 and GT1 pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 

@@ -1,0 +1,175 @@
+/**
+ * The race numbers of the Stock Cars: big, stylized and without a plate, straight on the paint. They are laid over the bodywork, so
+ * they bend with it. `drawBigNumber` needs only a canvas, so a game can copy it.
+ */
+import * as THREE from 'three';
+import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
+
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block' } as const;
+export interface BigNumberStyle {
+  design: keyof typeof DESIGNS;
+  colour: string;
+  outline: string;
+}
+export const PLAIN_NUMBER: BigNumberStyle = { design: 'slanted', colour: '#ffffff', outline: '#111214' };
+
+type Pt = [x: number, y: number];
+/** The middle line of every digit, 1 wide and 1 high, y downwards. The first word says whether the lines are rings. */
+const DIGITS: Record<string, { closed?: boolean; lines: Pt[][]; narrow?: number }> = {
+  0: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]]] },
+  1: { narrow: 0.62, lines: [[[0, 0.13], [0.55, -0.07], [0.55, 1]], [[0, 1], [1.1, 1]]] },
+  2: { lines: [[[0, 0.24], [0, 0], [1, 0], [1, 0.4], [0, 1], [1.04, 1]]] },
+  3: { lines: [[[0, 0.2], [0, 0], [1, 0], [1, 0.47], [0.38, 0.47]], [[0.38, 0.47], [1, 0.47], [1, 1], [0, 1], [0, 0.8]]] },
+  4: { lines: [[[0.02, -0.11], [0.02, 0.62], [1.1, 0.62]], [[0.76, 0.12], [0.76, 1.11]]] },
+  5: { lines: [[[1.02, 0], [0.04, 0], [0.04, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.8]]] },
+  6: { lines: [[[1, 0.22], [1, 0], [0, 0], [0, 1], [1, 1], [1, 0.46], [0, 0.46]]] },
+  7: { lines: [[[-0.04, 0], [1, 0], [1, 0.16], [0.36, 1.1]]] },
+  8: { closed: true, lines: [[[0, 0.46], [0, 1], [1, 1], [1, 0.46]], [[0.07, 0.46], [0.07, 0], [0.93, 0], [0.93, 0.46]]] },
+  9: { lines: [[[0, 0.78], [0, 1], [1, 1], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
+};
+/** For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of the middle line. */
+const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin }> = {
+  slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
+  rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
+  block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
+};
+
+/** Point `far` away from `a` on the way to `b`. */
+const towards = (a: Pt, b: Pt, far: number): Pt => {
+  const t = far / Math.hypot(b[0] - a[0], b[1] - a[1]);
+  return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+};
+/** Adds a line with round corners to the path: a ring, or an open line that goes on for `beyond` at both ends. */
+function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: number, beyond: number): void {
+  const n = pts.length;
+  if (ring) ctx.moveTo((pts[n - 1][0] + pts[0][0]) / 2, (pts[n - 1][1] + pts[0][1]) / 2);
+  else ctx.moveTo(...towards(pts[0], pts[1], -beyond));
+  for (let k = ring ? 0 : 1; k < (ring ? n : n - 1); k++) {
+    const [before, corner, after] = [pts[(k + n - 1) % n], pts[k], pts[(k + 1) % n]];
+    const [a, b] = [before, after].map((p) => Math.hypot(p[0] - corner[0], p[1] - corner[1]));
+    const cos = ((before[0] - corner[0]) * (after[0] - corner[0]) + (before[1] - corner[1]) * (after[1] - corner[1])) / (a * b);
+    // A sharp corner or a short line has no room for the whole radius.
+    const radius = Math.min(round, 0.45 * Math.min(a, b) * Math.sqrt((1 - cos) / (1 + cos)));
+    if (radius > 0.001) ctx.arcTo(...corner, ...after, radius);
+    else ctx.lineTo(...corner);
+  }
+  if (ring) ctx.closePath();
+  else ctx.lineTo(...towards(pts[n - 1], pts[n - 2], -beyond));
+}
+
+export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, outline }: BigNumberStyle): void {
+  const { width: w, height: h } = ctx.canvas;
+  ctx.clearRect(0, 0, w, h);
+  const digits = [...number].filter((d) => d in DIGITS);
+  if (!digits.length) return;
+  const { lean, round, thick, wide, join } = SHAPES[design];
+  const [edge, gap] = [0.05, 0.075];
+  const widths = digits.map((d) => wide * (DIGITS[d].narrow ?? 1));
+  const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
+  // As big as fits, with its outline.
+  const size = Math.min(h / (1 + thick + 2 * edge), w / (across + 2 * edge + lean));
+  ctx.save();
+  ctx.translate(w / 2, h / 2);
+  ctx.scale(size, size);
+  ctx.transform(1, 0, -lean, 1, 0, 0);
+  ctx.lineJoin = join;
+  // First the outline, which also goes round the ends of the lines, then the digits.
+  for (const [style, beyond] of [[outline, edge], [colour, 0]] as const) {
+    ctx.beginPath();
+    let x = -across / 2 + thick / 2;
+    digits.forEach((d, i) => {
+      const { lines, closed = false } = DIGITS[d];
+      const s = widths[i] / (d === '1' ? 1.1 : 1);
+      for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
+      x += widths[i] + thick + gap;
+    });
+    ctx.strokeStyle = style;
+    ctx.lineWidth = thick + 2 * beyond;
+    ctx.stroke();
+  }
+  ctx.restore();
+}
+
+/** The part of the car's paint that lies under the numbers, a little above it, with the number's picture spread over it. */
+function overPaint({ root, spec }: CarTemplate, spots: PlateSpot[]): THREE.BufferGeometry {
+  const [position, normal, uv]: number[][] = [[], [], []];
+  root.updateMatrixWorld(true);
+  const inverse = root.matrixWorld.clone().invert();
+  for (const { center, normal: towards, up, width } of spots) {
+    const n = new THREE.Vector3(...towards).normalize();
+    const right = new THREE.Vector3(...up).cross(n).normalize();
+    // From the car to the number's picture, 0 to 1 across and up, and metres above it.
+    const flat = new THREE.Matrix4().makeBasis(right.multiplyScalar(width), n.clone().cross(right).setLength(width / PLATE_ASPECT), n).setPosition(...center).invert();
+    root.getObjectByName('Body')!.traverse((o) => {
+      if (!(o instanceof THREE.Mesh) || !(o.material.name in spec.livery)) return;
+      const geometry: THREE.BufferGeometry = o.geometry.index ? o.geometry.toNonIndexed() : o.geometry;
+      const place = inverse.clone().multiply(o.matrixWorld);
+      const p = geometry.attributes.position;
+      for (let i = 0; i < p.count; i += 3) {
+        const corners = [0, 1, 2].map((k) => new THREE.Vector3().fromBufferAttribute(p, i + k).applyMatrix4(place));
+        const facing = new THREE.Triangle(corners[0], corners[1], corners[2]).getNormal(new THREE.Vector3());
+        if (facing.dot(n) < 0.6) continue;
+        let shape = corners.map((c) => ({ c, q: c.clone().applyMatrix4(flat) }));
+        if (shape.some(({ q }) => Math.abs(q.z) > 0.2)) continue;
+        for (const [axis, side] of [['x', 1], ['x', -1], ['y', 1], ['y', -1]] as const) {
+          const inside = ({ q }: (typeof shape)[number]) => 0.5 - side * q[axis];
+          shape = shape.flatMap((a, k) => {
+            const b = shape[(k + 1) % shape.length];
+            const [da, db] = [inside(a), inside(b)];
+            const cross = da * db < 0 ? [{ c: a.c.clone().lerp(b.c, da / (da - db)), q: a.q.clone().lerp(b.q, da / (da - db)) }] : [];
+            return [...(da >= 0 ? [a] : []), ...cross];
+          });
+        }
+        for (let k = 2; k < shape.length; k++)
+          for (const { c, q } of [shape[0], shape[k - 1], shape[k]]) {
+            position.push(...c.clone().addScaledVector(facing, 0.003).toArray());
+            normal.push(...facing.toArray());
+            uv.push(q.x + 0.5, q.y + 0.5);
+          }
+      }
+    });
+  }
+  const made = new THREE.BufferGeometry();
+  for (const [name, data, size] of [['position', position, 3], ['normal', normal, 3], ['uv', uv, 2]] as const) made.setAttribute(name, new THREE.BufferAttribute(new Float32Array(data), size));
+  return made;
+}
+/** One shape for all cars of a model. */
+const shapes = new WeakMap<CarTemplate, THREE.BufferGeometry>();
+export function numberShape(template: CarTemplate, spots: PlateSpot[]): THREE.BufferGeometry {
+  let shape = shapes.get(template);
+  if (!shape) shapes.set(template, (shape = overPaint(template, spots)));
+  return shape;
+}
+
+export function numberMaterial(number: string, style: BigNumberStyle): THREE.MeshStandardMaterial & { map: THREE.CanvasTexture } {
+  const canvas = Object.assign(document.createElement('canvas'), { width: 768, height: 512 });
+  drawBigNumber(canvas.getContext('2d')!, number, style);
+  const map = new THREE.CanvasTexture(canvas);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = 8;
+  return Object.assign(new THREE.MeshStandardMaterial({ transparent: true, roughness: 0.45, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }), { map });
+}
+
+const worn = new WeakMap<RaceCar, (number: string, style: BigNumberStyle) => void>();
+/** Gives a car big numbers in place of the engine's plates. Its own `setNumber` then changes them, in the style they have. */
+export function giveBigNumbers(car: RaceCar, template: CarTemplate, spots: PlateSpot[]): void {
+  const material = numberMaterial('', PLAIN_NUMBER);
+  car.object.add(new THREE.Mesh(numberShape(template, spots), material));
+  let now = PLAIN_NUMBER;
+  const wear = (number: string, style: BigNumberStyle) => {
+    now = style;
+    drawBigNumber((material.map.image as HTMLCanvasElement).getContext('2d')!, number, style);
+    material.map.needsUpdate = true;
+  };
+  worn.set(car, wear);
+  car.setNumber = (number) => wear(String(number), now);
+  const dispose = car.dispose.bind(car);
+  car.dispose = () => {
+    material.map.dispose();
+    material.dispose();
+    dispose();
+  };
+}
+export function setBigNumber(car: RaceCar, number: string, style: BigNumberStyle): void {
+  worn.get(car)?.(number, style);
+}

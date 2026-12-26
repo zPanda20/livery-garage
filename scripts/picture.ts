@@ -3,6 +3,7 @@ import { type Canvas, createCanvas, type Image } from '@napi-rs/canvas';
 import { type CarSpec, carToTemplate, drawNumberPlate, type LiveryLayout, PLATE_ASPECT } from 'race-manager-3d-engine/render';
 import type { GameCar } from '../src/games';
 import type { View } from '../src/pictures';
+import { type BigNumberStyle, drawBigNumber, PLAIN_NUMBER } from '../src/bigNumbers';
 import { cross, MATERIALS, type Node, normalOf, type P, unit } from './car/mesh';
 
 const WIDTH = 480;
@@ -101,7 +102,7 @@ export function look(nodes: Node[], view: View): Seen {
   const sun = unit(along(along([0, 1.5, 0], ahead, -1), right, view === 'side' ? -0.3 : 0.55));
   const rim = unit(along([0, 0.4, 0], right, -1));
   const all: P[][] = [];
-  for (const { mesh, at = [0, 0, 0], turned } of nodes) {
+  for (const { mesh, at = [0, 0, 0], turned, paintAt } of nodes) {
     const s = turned ? -1 : 1;
     for (const { mat, p } of mesh.tris) {
       const car = p.map(([x, y, z]): P => [s * x + at[0], y + at[1], s * z + at[2]]);
@@ -109,12 +110,14 @@ export function look(nodes: Node[], view: View): Seen {
       const n = unit(normalOf(car));
       if (dot(n, sub(shot.eye, car[0])) <= 0) continue;
       const light = 0.4 + 0.16 * n[1] + 0.62 * Math.max(0, dot(n, sun)) + 0.14 * Math.max(0, dot(n, rim));
-      const face = seen.faces.push({ n, mat, light }) - 1;
+      // A wheel's paint comes from a picture of its own, which faces left.
+      const from = paintAt && mat === 'Wheel' ? p.map(paintAt) : car;
+      const face = seen.faces.push({ n: from === car ? n : [1, 0, 0], mat, light }) - 1;
       fill(w, h, car.map((q) => project(seen, q)), (i, z, u, v) => {
         if (z >= seen.depth[i]) return;
         seen.depth[i] = z;
         seen.which[i] = face;
-        for (let k = 0; k < 3; k++) seen.place[i * 3 + k] = car[0][k] * (1 - u - v) + car[1][k] * u + car[2][k] * v;
+        for (let k = 0; k < 3; k++) seen.place[i * 3 + k] = from[0][k] * (1 - u - v) + from[1][k] * u + from[2][k] * v;
       });
     }
   }
@@ -137,16 +140,17 @@ function pixels(image: Image | Canvas, width: number, height: number): Uint8Clam
 }
 
 export interface Wear {
-  spec: Pick<CarSpec, 'livery' | 'plates'> & { layout: LiveryLayout };
+  spec: Pick<CarSpec, 'livery' | 'plates'> & { layout: LiveryLayout; bigNumbers?: boolean };
   /** The livery's pixels (RGBA), as big as the template. Without one the car is in its two colours. */
   painting?: ArrayLike<number>;
   paint: string;
   paint2: string;
   number?: string;
+  numberStyle?: BigNumberStyle;
   badge?: { image: Image; spots: NonNullable<GameCar['badge']>['spots'] };
 }
 
-export function draw(seen: Seen, { spec, painting, paint, paint2, number, badge }: Wear): Canvas {
+export function draw(seen: Seen, { spec, painting, paint, paint2, number, numberStyle = PLAIN_NUMBER, badge }: Wear): Canvas {
   const { w, h, which, place, faces, shade } = seen;
   const { layout, livery, plates } = spec;
   const colour = new Float32Array(w * h * 3);
@@ -204,11 +208,14 @@ export function draw(seen: Seen, { spec, painting, paint, paint2, number, badge 
   if (number) {
     const plate = createCanvas(384, 384 / PLATE_ASPECT);
     const ctx = plate.getContext('2d');
-    drawNumberPlate(ctx as unknown as CanvasRenderingContext2D, number, { plate: 'white' });
-    // The page's heavy font may not be on this computer: thicken whatever took its place.
-    ctx.lineWidth = plate.height * 0.06;
-    ctx.strokeStyle = '#111214';
-    ctx.strokeText(number, plate.width / 2, plate.height * 0.54);
+    if (spec.bigNumbers) drawBigNumber(ctx as unknown as CanvasRenderingContext2D, number, numberStyle);
+    else {
+      drawNumberPlate(ctx as unknown as CanvasRenderingContext2D, number, { plate: 'white' });
+      // The page's heavy font may not be on this computer: thicken whatever took its place.
+      ctx.lineWidth = plate.height * 0.06;
+      ctx.strokeStyle = '#111214';
+      ctx.strokeText(number, plate.width / 2, plate.height * 0.54);
+    }
     for (const { center, normal, up, width } of plates) lay(plate, center as P, normal as P, up as P, width, width / PLATE_ASPECT);
   }
 
