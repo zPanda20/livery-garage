@@ -86,6 +86,7 @@ export const CLASS1: Class1Car[] = [
       { id: 'lamborghini-squadra-corse-1', name: 'Lamborghini Squadra Corse' },
       { id: 'lamborghini-squadra-corse-2', name: 'Lamborghini Squadra Corse' },
       { id: 'lamborghini-squadra-corse-3', name: 'Lamborghini Squadra Corse' },
+      ...[1, 2].map((n) => ({ id: `minardi-motorsport-${n}`, name: 'Minardi Motorsport' })),
     ],
     door: [0.866, 0.55, 0.32],
     lean: -0.11,
