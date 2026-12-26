@@ -62,6 +62,11 @@ const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
 ];
 
+/** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
+const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
+  ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
+);
+
 /** Hyundai N Motorsport: white with torn red, black pixels over sky blue, navy and red waves, slanted stripes. */
 const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '26', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#f3f5f7', '#e2231a'] },
@@ -71,9 +76,9 @@ const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
 ];
 
 export const STOCK: StockCar[] = [
-  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
+  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
-    { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
+    { race: '2', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
     { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
