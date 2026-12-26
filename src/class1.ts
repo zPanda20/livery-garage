@@ -282,7 +282,10 @@ export const CLASS1: Class1Car[] = [
   }),
   // The chevrons on the nose are part of the car: the bright lines of the grille run into them.
   car('citroen', 'Citroën', {
-    liveries: [1, 2, 3].map((n) => ({ id: `citroen-racing-${n}`, name: 'Citroën Racing' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `citroen-racing-${n}`, name: 'Citroën Racing' })),
+      ...[1, 2].map((n) => ({ id: `oakspeed-${n}`, name: 'Oakspeed' })),
+    ],
     door: [0.864, 0.55, 0.55], // At the front of the door: the name stands behind it.
     lean: -0.09,
     roof: [0, 1.131, -0.55],
@@ -357,8 +360,11 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.505] },
   }),
   car('porsche', 'Porsche', {
-    liveries: [1, 2, 3].map((n) => ({ id: `porsche-motorsport-${n}`, name: 'Porsche Motorsport' })),
-    door: [0.864, 0.55, 0.42], // At the front of the door: the team's three words stand behind it.
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `porsche-motorsport-${n}`, name: 'Porsche Motorsport' })),
+      ...[1, 2].map((n) => ({ id: `manthey-racing-${n}`, name: 'Manthey Racing' })),
+    ],
+    door: [0.864, 0.55, 0.42], // At the front of the door: the teams' names stand behind it.
     lean: -0.09,
     roof: [0, 1.146, -0.38],
     slope: -0.024,
