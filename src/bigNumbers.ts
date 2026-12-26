@@ -4,15 +4,16 @@
  */
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
+import { SLAB, SLAB_HEIGHT, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
   outline: string;
   /** A second outline round the first. */
   rim?: string;
-  /** A hard shadow, down and to the right. */
+  /** A hard shadow, down and to the right, or to the left if the design says so. */
   shadow?: string;
 }
 export const PLAIN_NUMBER: BigNumberStyle = { design: 'slanted', colour: '#ffffff', outline: '#111214' };
@@ -35,13 +36,15 @@ const DIGITS: Digits = {
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
+ * Or all its digits are filled outlines (`filled`) in place of lines.
  */
-const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits }> = {
+const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; thick: number; wide: number; join: CanvasLineJoin; digits?: Digits; filled?: typeof SLAB; shadowLeft?: boolean }> = {
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
   // Dodge Motorsports: heavy and square like Dodge's own lettering, leaning like the two bars on its cars.
   charger: { lean: 0.3, round: 0.14, thick: 0.29, wide: 0.66, join: 'bevel' },
+  slab: { lean: 0.2, round: 0, thick: 0, wide: 0, join: 'round', filled: SLAB, shadowLeft: true },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
@@ -70,13 +73,13 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
 export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, outline, rim, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
-  const { lean, round, thick, wide, join, digits: own } = SHAPES[design];
+  const { lean, round, thick, wide, join, digits: own, filled, shadowLeft } = SHAPES[design];
   const drawn = { ...DIGITS, ...own };
   const digits = [...number].filter((d) => d in drawn);
   if (!digits.length) return;
   const [edge, gap, second, fall] = [0.05, 0.075, rim ? 0.045 : 0, shadow ? 0.07 : 0];
   const out = edge + second;
-  const widths = digits.map((d) => wide * (drawn[d].narrow ?? 1));
+  const widths = digits.map((d) => filled ? filled[d][0] / SLAB_HEIGHT : wide * (drawn[d].narrow ?? 1));
   const across = widths.reduce((a, b) => a + b) + digits.length * thick + (digits.length - 1) * gap;
   // As big as fits, with its outline.
   const size = Math.min(h / (1 + thick + 2 * out + fall), w / (across + 2 * out + fall + lean));
@@ -88,18 +91,23 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
   for (const [style, beyond, off] of [[shadow, out, fall / 2], [rim, out, -fall / 2], [outline, edge, -fall / 2], [colour, 0, -fall / 2]] as const) {
     if (!style) continue;
     ctx.save();
-    ctx.transform(1, 0, -lean, 1, off, off);
+    ctx.transform(1, 0, -lean, 1, shadowLeft ? -off : off, off);
     ctx.beginPath();
     let x = -across / 2 + thick / 2;
     digits.forEach((d, i) => {
       const { lines, closed = false } = drawn[d];
       const s = widths[i] / (d === '1' ? 1.1 : 1);
-      for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
+      if (filled) traceOutline(ctx, filled[d][1], (u, v) => [x + u / SLAB_HEIGHT, v / SLAB_HEIGHT + 0.5]);
+      else for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
       x += widths[i] + thick + gap;
     });
     ctx.strokeStyle = style;
     ctx.lineWidth = thick + 2 * beyond;
-    ctx.stroke();
+    if (thick + beyond) ctx.stroke();
+    if (filled) {
+      ctx.fillStyle = style;
+      ctx.fill();
+    }
     ctx.restore();
   }
   ctx.restore();

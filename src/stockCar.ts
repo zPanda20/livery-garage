@@ -21,7 +21,7 @@ const NUMBERS: PlateSpot[] = [
  * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
  * numbers (Luke: every team has its own) and its two colours under the painting.
  */
-export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
+export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
 const car = (id: StockId, name: string, badge: { nose: [width: number, height: number]; tail: [width: number, height: number]; y?: number }, liveries: StockCar['liveries'] = []): StockCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2, Wheel: 2 },
@@ -42,10 +42,15 @@ const DODGE_MOTORSPORTS = ([['9', '#d3121f', '#131416'], ['19', '#6a1fb0', '#131
   ([race, colour, outline]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'charger', colour, outline }, colours: race === '10' ? ['#131416', colour] : [colour, '#131416'] }),
 );
 
+/** Silver Bullet Racing's band and numbers: red, blue, black, and red again with white numbers. */
+const SILVER_BULLET = ([['40', '#d0202e', '#ffffff', '#121316'], ['41', '#1b4fa0', '#ffffff', '#121316'], ['42', '#121316', '#ffffff', '#5a636a'], ['14', '#ffffff', '#d0202e', '#121316']] as const).map(
+  ([race, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour === '#ffffff' ? outline : colour] }),
+);
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }),
-  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS)),
+  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
 
