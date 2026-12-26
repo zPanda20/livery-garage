@@ -62,6 +62,14 @@ const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
 ];
 
+/** Cadillac Racing: a gold, a silver and a black car, and one that is black on its left and white on its right. */
+const CADILLAC_RACING: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '1', number: { design: 'crest', colour: '#131418', outline: '#f4f4f2', rim: '#131418' }, colours: ['#e8ab17', '#131418'] },
+  { race: '4', number: { design: 'crest', colour: '#1b45ad', outline: '#f4f4f2', rim: '#131418' }, colours: ['#bcc2c7', '#1b45ad'] },
+  { race: '21', number: { design: 'crest', colour: '#f4f4f2', outline: '#131418', rim: '#bd1429' }, colours: ['#131418', '#bd1429'] },
+  { race: '35', number: { design: 'crest', colour: '#bcc2c7', outline: '#131418', rim: '#f4f4f2' }, colours: ['#77797c', '#131418'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -76,7 +84,7 @@ export const STOCK: StockCar[] = [
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
-  car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
+  car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }, team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING)),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }),
 ];
 

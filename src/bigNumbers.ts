@@ -6,7 +6,7 @@ import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 import { SLAB, SLAB_HEIGHT, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', crest: 'Crest' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -64,6 +64,19 @@ const ROUND_DIGITS: Digits = {
   5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
   7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
 };
+/** Cadillac Racing's: sharp, and round digits end in a point at the foot, like the shield in the maker's crest. */
+const CREST: Digits = {
+  0: { closed: true, lines: [[[0, 0], [1, 0], [1, 0.84], [0.5, 1.04], [0, 0.84]]] },
+  1: { narrow: 0.5, lines: [[[-0.35, 0.16], [0.7, -0.06], [0.7, 1.125]]] },
+  2: { lines: [[[0, 0.3], [0, 0], [1, 0], [1, 0.4], [0, 0.76], [0, 1], [1.1, 1]]] },
+  3: { lines: [[[-0.08, 0], [1, 0], [1, 0.84], [0.5, 1.04], [-0.05, 0.82]], [[0.32, 0.46], [0.9, 0.46]]] },
+  4: { lines: [[[0.42, -0.125], [0, 0.6], [1.15, 0.6]], [[0.8, 0.2], [0.8, 1.125]]] },
+  5: { lines: [[[1.08, 0], [0, 0], [0, 0.42], [1, 0.42], [1, 0.84], [0.5, 1.04], [-0.05, 0.82]]] },
+  6: { lines: [[[1.05, 0], [0, 0], [0, 0.84], [0.5, 1.04], [1, 0.84], [1, 0.45], [0, 0.45]]] },
+  7: { lines: [[[-0.08, 0], [1, 0], [1, 0.2], [0.4, 1.11]]] },
+  8: { closed: true, lines: [[[0, 0], [1, 0], [1, 0.84], [0.5, 1.04], [0, 0.84]], [[0, 0.45], [1, 0.45], [1, 0.46], [0, 0.46]]] },
+  9: { lines: [[[-0.05, 0.82], [0.5, 1.04], [1, 0.84], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
+};
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
@@ -82,6 +95,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   stinger: { lean: 0.26, round: 0, thick: 0.25, wide: 0.62, join: 'miter', digits: STINGER },
   // Mobil 1 Racing's: upright, with whole half circles, like the letters of the maker's name.
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
+  // Cadillac Racing.
+  crest: { lean: 0.16, round: 0, thick: 0.25, wide: 0.64, join: 'miter', digits: CREST },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
