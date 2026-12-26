@@ -87,9 +87,9 @@ export const GT1: Gt1Car[] = [
   }),
   car('ford', 'Ford GT', {
     side: [0.936, 0.42, 0.25],
-    top: { at: [0, 0.579, 1.84], slope: 0.261, width: 0.3 },
+    top: { at: [0, 0.606, 1.84], slope: 0.224, width: 0.3 },
     badge: [
-      { center: [0, 0.522, 2.05], normal: [0, 0.964, 0.267], width: 0.17, height: 0.064 },
+      { center: [0, 0.558, 2.05], normal: [0, 0.974, 0.226], width: 0.17, height: 0.064 },
       { center: [0, 0.825, -2.246], normal: [0, 0, -1], width: 0.1, height: 0.038 },
     ],
   }),
@@ -97,15 +97,15 @@ export const GT1: Gt1Car[] = [
     side: [0.936, 0.42, 0.25],
     top: { at: [0, 0.613, 1.7], slope: 0.312, width: 0.34 },
     badge: [
-      { center: [0, 0.496, 2.09], normal: [0, 0.959, 0.285], width: 0.09, height: 0.103 },
+      { center: [0, 0.483, 2.09], normal: [0, 0.944, 0.33], width: 0.09, height: 0.103 },
       { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
     ],
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
     side: [0.923, 0.45, 0.28],
-    top: { at: [0, 0.784, 1.45], slope: 0.17 },
+    top: { at: [0, 0.693, 1.45], slope: 0.26 },
     badge: [
-      { center: [0, 0.619, 2.0], normal: [0, 0.91, 0.41], width: 0.07, height: 0.098 },
+      { center: [0, 0.542, 2.0], normal: [0, 0.963, 0.27], width: 0.07, height: 0.098 },
       { center: [0, 0.74, -2.206], normal: [0, 0, -1], width: 0.05, height: 0.07 },
     ],
   }),
