@@ -62,21 +62,37 @@ const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
 ];
 
+/** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
+const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
+  ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
+);
+
+/** Mustang Cobra Jet: car 1 grey-blue, white and red, car 2 red, white and black, after the team's cars 1 and 2 in RallyX. */
+const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '60', number: { design: 'cobra', colour: '#1f3a8f', outline: '#ffffff', rim: '#141518' }, colours: ['#7c96a3', '#c4202e'] },
+  { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
+];
+
 /** BMW Works Racing: white cars, told apart by the colour that leads: red, blue, black, dark blue. */
 const BMW_WORKS = ([['7', '#e22718'], ['25', '#0a6dc2'], ['36', '#141519'], ['56', '#0b3a78']] as const).map(
   ([race, lead]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'works', colour: '#141519', outline: '#f5f5f3', rim: race === '36' ? '#0a6dc2' : lead }, colours: ['#f5f5f3', lead] }),
 );
 
 export const STOCK: StockCar[] = [
-  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
+  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
-    { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
+    { race: '2', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
     { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
-  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1)]),
+  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1), ...team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
-  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
+  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
+    { race: '18', number: { design: 'gazoo', colour: '#f4f4f2', last: '#cf1220', outline: '#141519', rim: '#f4f4f2' }, colours: ['#141519', '#cf1220'] },
+    { race: '20', number: { design: 'gazoo', colour: '#f4f4f2', last: '#141519', outline: '#cf1220', rim: '#f4f4f2' }, colours: ['#cf1220', '#f4f4f2'] },
+    { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
+    { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
+  ])),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
