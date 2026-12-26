@@ -12,7 +12,7 @@ import { RAVEN_DIGITS } from './ravenDigits';
 import { SLAB, traceOutline } from './slabDigits';
 import { VARSITY } from './varsityDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur', grifo: 'Grifo', raven: 'Raven', varsity: 'Varsity', stripes: 'Stripes' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur', grifo: 'Grifo', raven: 'Raven', varsity: 'Varsity', stripes: 'Stripes', copperline: 'Copperline' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -21,6 +21,8 @@ export interface BigNumberStyle {
   outline: string;
   /** A second outline round the first. */
   rim?: string;
+  /** A thin line down the middle of every stroke, for designs made of lines. */
+  inline?: string;
   /** A hard shadow, down and to the right, unless the design says otherwise. */
   shadow?: string;
 }
@@ -150,6 +152,18 @@ const CREST: Digits = {
   8: { closed: true, lines: [[[0, 0], [1, 0], [1, 0.84], [0.5, 1.04], [0, 0.84]], [[0, 0.45], [1, 0.45], [1, 0.46], [0, 0.46]]] },
   9: { lines: [[[-0.05, 0.82], [0.5, 1.04], [1, 0.84], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
 };
+/** Copperline Racing's digits: round, but sharp where a letter of its name is, and ending flat. */
+const COPPERLINE: Digits = {
+  1: { narrow: 0.5, lines: [[[-0.35, 0], ...sharp([0.8, 0], [0.8, 1]), [0.8, 1.15]]] },
+  2: { lines: [[[-0.12, 0], [1, 0], [1, 0.5], [0, 0.5], ...sharp([0, 1], [1, 1]), [1.12, 1]]] },
+  3: { lines: [[[-0.12, 0], [1, 0], [1, 1], [-0.12, 1]], [[0.24, 0.5], [1, 0.5]]] },
+  4: { lines: [[[0, -0.15], ...sharp([0, 0.62], [1, 0.62]), [1.2, 0.62]], [[0.8, 0.1], [0.8, 1.15]]] },
+  5: { lines: [[[1.1, 0], ...sharp([0, 0], [0, 0.44]), ...sharp([0, 0.44], [1, 0.44]), [1, 0.44], [1, 1], [-0.12, 1]]] },
+  6: { lines: [[[1.1, 0], [0, 0], [0, 1], [1, 1], [1, 0.46], [0, 0.46]]] },
+  7: { lines: [[[-0.12, 0], ...sharp([1, 0], [0.42, 1.1]), [0.42, 1.12]]] },
+  8: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 0.49], [1, 0.49], [1, 0.5], [0, 0.5]]] },
+  9: { lines: [[[-0.12, 1], [1, 1], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
+};
 /** Shadow Racing's digits: with whole half circles, and drawn so that the stripes in them run on without a break: no line ends inside another one. */
 const STRIPES: Digits = {
   1: { narrow: 0.5, lines: [[[-0.3, 0], [0.85, 0], [0.85, 1.15]]] },
@@ -214,9 +228,14 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   works: { lean: 0.28, round: 0, thick: 0.29, wide: 0.56, join: 'miter', digits: WORKS },
   // Cadillac Racing.
   crest: { lean: 0.16, round: 0, thick: 0.25, wide: 0.64, join: 'miter', digits: CREST },
+  // Copperline Racing: round like the letters of the team's name, made for a thin line down the middle (`inline`).
+  copperline: { lean: 0.27, round: 0.26, thick: 0.3, wide: 0.62, join: 'miter', digits: COPPERLINE },
   // Shadow Racing: every digit is made of the three stripes on its cars.
   stripes: { lean: 0, round: 0.34, thick: 0.3, wide: 0.66, join: 'miter', digits: STRIPES, striped: true },
 };
+
+/** Stands for the thin line down the middle in place of how far an outline goes beyond the digit. */
+const INLINE = -1;
 
 /** Adds a line with round corners to the path: a ring, or an open line that goes on for `beyond` at both ends. */
 function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: number, beyond: number): void {
@@ -236,7 +255,7 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
   else ctx.lineTo(...towards(pts[n - 1], pts[n - 2], -beyond));
 }
 
-export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, last, outline, rim, shadow }: BigNumberStyle): void {
+export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, last, outline, rim, inline, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
   const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1], deep = 0.07, striped } = SHAPES[design];
@@ -258,6 +277,7 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
   const layers: [style: string | undefined, beyond: number, off: number, from?: number, to?: number][] = [[shadow, out, 0.5], [rim, out, -0.5], [outline, edge, -0.5], [colour, 0, -0.5, 0, end], [last, 0, -0.5, end]];
   // Narrower lines on top of the digit: the gaps, then the stripe in the middle.
   if (striped) layers.push([outline, -0.27 * thick, -0.5], [colour, -0.365 * thick, -0.5, 0, end], [last, -0.365 * thick, -0.5, end]);
+  if (inline) layers.push([inline, INLINE, -0.5]);
   for (const [style, beyond, off, from, to] of layers) {
     if (!style) continue;
     ctx.save();
@@ -274,7 +294,7 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
       x += widths[i] + thick + gap;
     });
     ctx.strokeStyle = style;
-    ctx.lineWidth = thick + 2 * beyond;
+    ctx.lineWidth = beyond === INLINE ? 0.06 : thick + 2 * beyond;
     if (thick + beyond) ctx.stroke();
     if (filled) {
       ctx.fillStyle = style;
