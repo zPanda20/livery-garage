@@ -21,6 +21,9 @@
     "three": "^0.188.0"
   },
   "devDependencies": {
+    "@fontsource-variable/hanken-grotesk": "^6.0.0",
+    "@fontsource/anton": "^6.0.0",
+    "@fontsource/silkscreen": "^6.0.0",
     "@napi-rs/canvas": "^1.2.1",
     "@types/node": "^22.20.8",
     "@types/three": "^0.188.0",

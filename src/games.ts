@@ -50,7 +50,7 @@ export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }
 
 const models = new Map<string, Promise<CarTemplate>>();
 /** Each model is fetched once, when it is first shown. */
-function model(list: GameList, car: GameCar): Promise<CarTemplate> {
+export function loadModel(list: GameList, car: GameCar): Promise<CarTemplate> {
   const url = new URL(car.file, list.files).href;
   let loading = models.get(url);
   if (!loading) {
@@ -107,7 +107,7 @@ function followPaint(car: RaceCar, { position, normal }: NonNullable<GameCar['pa
 
 /** A new car of this model, still without its livery. */
 export async function buildCar(list: GameList, car: GameCar): Promise<RaceCar> {
-  const built = new RaceCar(await model(list, car));
+  const built = new RaceCar(await loadModel(list, car));
   if (car.paintFrom) followPaint(built, car.paintFrom);
   return built;
 }

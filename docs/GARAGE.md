@@ -79,6 +79,12 @@ Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900,
 
 Asked for by Luke (December 2026): many teams have cars in several series, and Luke wants to see each team's cars together. `teams.html` has every team, and `team.html` shows one team's cars from every series in 3D. **Default:** the teams of RallyX and Parc Fermé are there too, and a team is the same team if its name or its id is the same.
 
+## The race show
+
+**Decided** by Luke (December 2026): the garage gets a new look and layout that feels like walking through a race show, but stays easy to navigate. It is a light showroom with race posters and a little of the Panda Hub's design, without the panda. `hall.html` is the first hall, Class 1, on trial beside the pages there are.
+
+**Default:** each class gets a hall, with an entrance in front of them. The menu becomes Cars, Teams and Studio. Old addresses keep working.
+
 ## Studio
 
 - **Drop a PNG** and see it on the car at once. Drop several to add several.
