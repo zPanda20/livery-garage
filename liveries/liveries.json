@@ -876,6 +876,28 @@
         "pink"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "iron-force-racing-dazzle-neon",
+      "name": "Iron Force Racing Dazzle neon",
+      "tags": [
+        "iron force racing",
+        "gt3",
+        "dazzle",
+        "neon",
+        "gradient"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of car 95. Tiger stripes over a neon fade from yellow to violet.",
+      "status": "idea",
+      "paint": "#f5f5f4",
+      "paint2": "#27a9ec",
+      "colours": [
+        "black",
+        "white",
+        "blue"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
