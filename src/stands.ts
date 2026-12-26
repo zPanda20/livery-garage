@@ -79,6 +79,12 @@ const STOCKS: Partial<Record<StockId, Named>> = {
   ford: { name: 'Ford', about: 'Mustang', palette: MAKES.ford },
   dodge: { name: 'Dodge', about: 'Charger', palette: ['#eaa41c', K, [K, W, K]] },
   toyota: { name: 'Toyota', about: 'Camry', palette: MAKES.toyota },
+  honda: { name: 'Honda', about: 'Accord', palette: MAKES.honda },
+  nissan: { name: 'Nissan', about: 'Z', palette: MAKES.nissan },
+  hyundai: { name: 'Hyundai', about: 'Ioniq 6', palette: MAKES.hyundai },
+  bmw: { name: 'BMW', about: 'M4', palette: MAKES.bmw },
+  cadillac: { name: 'Cadillac', about: 'CT5', palette: PROTOTYPES.cadillac?.palette },
+  lexus: { name: 'Lexus', about: 'RC', palette: MAKES.lexus },
 };
 const RACERS: Partial<Record<Gt1Id, Named>> = {
   viper: { name: 'Viper', about: 'GTS-R', palette: MAKES['dodge-viper'] },
