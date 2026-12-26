@@ -75,6 +75,12 @@ const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'
   ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
 );
 
+/** Mustang Cobra Jet: car 1 grey-blue, white and red, car 2 red, white and black, after the team's cars 1 and 2 in RallyX. */
+const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '60', number: { design: 'cobra', colour: '#1f3a8f', outline: '#ffffff', rim: '#141518' }, colours: ['#7c96a3', '#c4202e'] },
+  { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL)]),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -82,7 +88,7 @@ export const STOCK: StockCar[] = [
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
     { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
-  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1)]),
+  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1), ...team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
     { race: '18', number: { design: 'gazoo', colour: '#f4f4f2', last: '#cf1220', outline: '#141519', rim: '#f4f4f2' }, colours: ['#141519', '#cf1220'] },
