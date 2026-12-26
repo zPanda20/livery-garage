@@ -62,6 +62,14 @@ const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
 ];
 
+/** Hyundai N Motorsport: white with torn red, black pixels over sky blue, navy and red waves, slanted stripes. */
+const HYUNDAI_N: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '26', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#f3f5f7', '#e2231a'] },
+  { race: '73', number: { design: 'wave', colour: '#ffffff', outline: '#15171b', shadow: '#e2231a' }, colours: ['#a3c4e0', '#15171b'] },
+  { race: '74', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#e2231a' }, colours: ['#a3c4e0', '#14264a'] },
+  { race: '89', number: { design: 'wave', colour: '#ffffff', outline: '#14264a', shadow: '#14264a' }, colours: ['#a3c4e0', '#14264a'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
   car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
@@ -74,7 +82,7 @@ export const STOCK: StockCar[] = [
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
   car('honda', 'Honda Accord', { nose: [0.156, 0.13], tail: [0.12, 0.1] }),
   car('nissan', 'Nissan Z', { nose: [0.17, 0.1454], tail: [0.13, 0.1112] }),
-  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }),
+  car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }),
   car('cadillac', 'Cadillac CT5', { nose: [0.19, 0.152], tail: [0.17, 0.136] }),
   car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }),
