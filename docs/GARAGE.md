@@ -71,9 +71,9 @@ Added after the build order below. **Decided** by Luke:
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
 
-The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, first drafts in plain paint on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC follow once Luke likes the shape.
+The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, in plain paint on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC follow once Luke likes the shape.
 
-**Default:** the faces are softened to the look of 2003, with lamps and grilles like the stickers of the real cars. Three number designs: slanted, rounded and block, and slab, drawn for Silver Bullet Racing. The number on the roof reads from the car's left.
+The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, and slab, drawn for Silver Bullet Racing. The number on the roof reads from the car's left.
 
 ## The drivers' helmets
 
