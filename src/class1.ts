@@ -480,9 +480,9 @@ export const CLASS1: Class1Car[] = [
     slope: -0.033,
     badge: [
       { center: [0, 0.428, 2.494], normal: [0, 0, 1], width: 0.15, height: 0.15 },
-      { center: [0, 0.812, -2.196], normal: [0, 0, -1], width: 0.13, height: 0.13 },
+      { center: [0, 0.752, -2.196], normal: [0, 0, -1], width: 0.13, height: 0.13 },
     ],
-    oil: { front: [0.765, 0.2], rear: [0.69, 0.585] },
+    oil: { front: [0.765, 0.2], rear: [0.69, 0.555] },
   }),
   car('hyundai', 'Hyundai', {
     door: [0.866, 0.55, 0.06],
@@ -491,9 +491,9 @@ export const CLASS1: Class1Car[] = [
     slope: -0.02,
     badge: [
       { center: [0, 0.586, 2.386], normal: [0, 0.89, 0.456], width: 0.2, height: 0.1125 },
-      { center: [0, 0.595, -2.2], normal: [0, 0, -1], width: 0.2, height: 0.1125 },
+      { center: [0, 0.568, -2.2], normal: [0, 0, -1], width: 0.18, height: 0.101 },
     ],
-    oil: { front: [0.765, 0.2], rear: [0.69, 0.6] },
+    oil: { front: [0.765, 0.2], rear: [0.7, 0.568] },
   }),
 ];
 
