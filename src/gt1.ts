@@ -92,12 +92,14 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('ford', 'Ford GT', {
-    side: [0.936, 0.42, 0.25],
+    // Behind the front wheel, so that the big GT has the door.
+    side: [0.945, 0.44, 0.62],
     top: { at: [0, 0.606, 1.84], slope: 0.224, width: 0.3 },
     badge: [
       { center: [0, 0.558, 2.05], normal: [0, 0.974, 0.226], width: 0.17, height: 0.064 },
       { center: [0, 0.825, -2.246], normal: [0, 0, -1], width: 0.1, height: 0.038 },
     ],
+    liveries: team('ford-performance-gt1', 'Ford Performance Racing', 3),
   }),
   car('lamborghini', 'Lamborghini Murciélago R-SV', {
     side: [0.945, 0.5, 0.33],
