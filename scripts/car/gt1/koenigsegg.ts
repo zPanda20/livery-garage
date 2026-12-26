@@ -68,12 +68,13 @@ export function koenigsegg(detail: Detail): Node[] {
   b.cut({ ...front, mat: 'Dark', depth: 0.04, shape: [[0.58, 0.325], [0.76, 0.32], [0.785, 0.345], [0.77, 0.375], [0.6, 0.385], [0.565, 0.355]] });
   // Leaf-shaped lamps, seen from above, with three round lights in a row.
   const wing = { axis: 1 as const, zone: (p: P) => p[2] > 1.4 && p[1] > 0.45 };
-  b.cut({ ...wing, mat: 'Dark', depth: 0.008, shape: [[0.52, 2.08], [0.67, 2.02], [0.78, 1.92], [0.84, 1.77], [0.83, 1.56], [0.73, 1.66], [0.61, 1.83]] });
-  for (const [x, z, r] of [[0.645, 1.94, 0.047], [0.725, 1.83, 0.047], [0.785, 1.71, 0.034]]) {
-    if (near) m.sticker({ ...wing, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, z, r, 8) });
-    m.sticker({ ...wing, on: ['Dark'], mat: 'Headlight', depth: 0.008, shape: disc(x, z, r * 0.8, near ? 8 : 6) });
+  m.sticker({ ...wing, mat: 'Dark', depth: 0.004, shape: [[0.43, 2.12], [0.65, 2.09], [0.79, 1.98], [0.865, 1.82], [0.88, 1.54], [0.74, 1.6], [0.57, 1.8]] });
+  if (near) m.sticker({ ...wing, on: ['Dark'], mat: 'Trim', depth: 0.002, shape: [[0.5, 2.08], [0.66, 2.045], [0.79, 1.93], [0.845, 1.8], [0.855, 1.61], [0.75, 1.64]] });
+  for (const [x, z, r] of [[0.635, 1.925, 0.052], [0.72, 1.81, 0.056], [0.795, 1.7, 0.042]]) {
+    if (near) m.sticker({ ...wing, on: ['Trim', 'Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, z, r * 1.2, 8, 0.8) });
+    m.sticker({ ...wing, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.004, shape: disc(x, z, r * 0.78, 6, 0.8) });
   }
-  b.louvres([[0.66, 1.42], [0.68, 1.06]], [[0.85, 1.42], [0.86, 1.06]], 5, 0.35);
+  b.louvres([[0.66, 1.42], [0.68, 1.06]], [[0.85, 1.42], [0.86, 1.06]], 4, 0.35);
 
   // The corner cut out of the wing behind the front wheel, with mesh above and a hole below.
   b.cut({ ...side, mat: 'Dark', depth: 0.03, shape: [[0.92, 0.44], [0.78, 0.5], [0.7, 0.66], [0.92, 0.7]], zone: flank });
@@ -84,8 +85,8 @@ export function koenigsegg(detail: Detail): Node[] {
 
   // The tail: three round lamps on each side, a band of mesh with the two pipes in it, and a slot in each corner.
   for (const [x, r] of [[0.8, 0.044], [0.685, 0.05], [0.565, 0.05]]) {
-    b.cut({ ...rear, mat: 'Dark', depth: 0.01, shape: disc(x, 0.755, r + 0.008, near ? 10 : 7) });
-    m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape: disc(x, 0.755, r, near ? 10 : 6) });
+    b.cut({ ...rear, mat: 'Dark', depth: 0.01, shape: disc(x, 0.755, r + 0.008, near ? 8 : 7) });
+    m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape: disc(x, 0.755, r, near ? 8 : 6) });
   }
   b.cut({ ...rear, mat: 'Dark', depth: 0.04, shape: [[0, 0.53], [0.8, 0.52], [0.86, 0.56], [0.84, 0.64], [0.6, 0.655], [0, 0.655]] });
   b.cut({ ...rear, mat: 'Dark', depth: 0.02, shape: [[0.62, 0.42], [0.83, 0.41], [0.84, 0.45], [0.62, 0.46]] });
