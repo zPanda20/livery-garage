@@ -37,23 +37,27 @@ const car = (id: Gt1Id, name: string, { side: [x, y, z], top, badge, liveries = 
 
 export const GT1: Gt1Car[] = [
   car('viper', 'Viper GTS-R', {
-    side: [0.93, 0.42, 0.17],
-    top: { at: [0, 0.822, 1.3], slope: 0.09, width: 0.32 },
+    side: [0.935, 0.42, 0.31],
+    top: { at: [0, 0.845, 0.68], slope: 0, width: 0.32 },
     badge: [
       { center: [0, 0.505, 2.302], normal: [0, 0.48, 0.88], width: 0.16, height: 0.151 },
       { center: [0, 0.665, -2.215], normal: [0, 0, -1], width: 0.1, height: 0.095 },
     ],
+    liveries: team('dodge-motorsports', 'Dodge Motorsports', 3),
   }),
   car('maserati', 'Maserati MC12', {
-    side: [0.957, 0.4, 0.1],
-    top: { at: [0, 0.662, 1.45], slope: 0.23 },
+    side: [0.985, 0.45, -1.93],
+    top: { at: [0, 0.516, 1.99], slope: 0.33 },
     badge: [
       { center: [0, 0.246, 2.312], normal: [0, 0, 1], width: 0.112, height: 0.17 },
       { center: [0, 0.62, -2.222], normal: [0, 0, -1], width: 0.09, height: 0.137 },
     ],
+    liveries: team('maserati-corse', 'Maserati Corse', 3),
   }),
   car('porsche', 'Porsche 911 GT3 RSR', {
-    side: [0.9, 0.44, 0.17],
+    liveries: team('porsche-motorsport-gt1', 'Porsche Motorsport', 3),
+    // At the front of the door, so that the team's words fit behind it.
+    side: [0.905, 0.46, 0.37],
     top: { at: [0, 1.172, -0.16], slope: 0 },
     badge: [
       { center: [0, 0.572, 2.17], normal: [0, 0.82, 0.57], width: 0.09, height: 0.118 },
@@ -61,12 +65,13 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('ferrari', 'Ferrari 550 GTS', {
-    side: [0.918, 0.42, 0.15],
+    side: [0.925, 0.43, 0.29],
     top: { at: [0, 0.697, 1.6], slope: 0.3, width: 0.32 },
     badge: [
       { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
       { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
     ],
+    liveries: team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3),
   }),
   car('lister', 'Lister Storm', {
     liveries: team('kingswood-motorsport-gt1', 'Kingswood Motorsport', 2),
@@ -78,8 +83,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('nissan', 'Nissan GT-R', {
-    side: [0.904, 0.42, 0.17],
+    side: [0.904, 0.42, 0.33],
     top: { at: [0, 1.172, -0.33], slope: 0 },
+    liveries: team('nismo-gt1', 'Nismo', 3),
     badge: [
       { center: [0, 0.685, 2.2], normal: [0, 0.93, 0.37], width: 0.105, height: 0.09 },
       { center: [0, 0.86, -2.246], normal: [0, 0, -1], width: 0.09, height: 0.077 },
@@ -110,8 +116,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('saleen', 'Saleen S7-R', {
-    side: [0.942, 0.4, 0.2],
-    top: { at: [0, 0.609, 1.62], slope: 0.242, width: 0.34 },
+    liveries: team('hornet-sports-gt1', 'Hornet Sports', 3),
+    side: [0.952, 0.4, 0.43],
+    top: { at: [0, 1.104, -0.13], slope: -0.06, width: 0.3 },
     badge: [
       { center: [0, 0.496, 2.04], normal: [0, 0.96, 0.281], width: 0.1, height: 0.076 },
       { center: [0, 0.748, -2.298], normal: [0, 0, -1], width: 0.075, height: 0.057 },
