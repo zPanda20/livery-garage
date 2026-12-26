@@ -56,14 +56,20 @@ const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
 ];
 
+/** Mobil 1 Racing: a navy and a white car. */
+const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '12', number: { design: 'round', colour: '#ffffff', outline: '#0c1f4f', rim: '#e40010' }, colours: ['#0c1f4f', '#e40010'] },
+  { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, team('hornet-sports-stock-car', 'Hornet Sports', HORNET)),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('ford-performance-stock-car', 'Ford Performance Racing', [
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
     { race: '6', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
     { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
     { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
-  ])),
+  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
