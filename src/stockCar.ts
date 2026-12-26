@@ -37,9 +37,15 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
   return { id, name, liveries, spaces: [], twoTone: true, bigNumbers: true, paintFrom: PAINT_FROM, spec: { ...spec, layout: STOCK_LAYOUT }, badge: spots.map(([center, normal, [width, height]]) => ({ center, normal, width, height })) };
 };
 
+/** Mustang Cobra Jet: car 1 grey-blue, white and red, car 2 red, white and black, after the team's cars 1 and 2 in RallyX. */
+const COBRA_JET: Pick<FactoryLivery, 'number' | 'colours'>[] = [
+  { number: { design: 'cobra', colour: '#1f3a8f', outline: '#ffffff', rim: '#141518' }, colours: ['#7c96a3', '#c4202e'] },
+  { number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
+];
+
 export const STOCK: StockCar[] = [
   car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }),
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];

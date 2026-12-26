@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', cobra: 'Cobra' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -40,6 +40,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
+  // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
+  cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
 };
 
 /** Point `far` away from `a` on the way to `b`. */
