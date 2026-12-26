@@ -8,7 +8,7 @@ const badges = import.meta.glob<string>('../assets/class-1/badges/*.png', { eage
 const FACTORY: Record<string, string> = {
   'alfa-corse': 'alfa-romeo', 'alpine-racing': 'alpine', 'bmw-works-racing': 'bmw', 'byd-racing': 'byd', 'citroen-racing': 'citroen', 'cupra-racing': 'cupra', 'dacia-racing': 'dacia',
   'dodge-motorsports': 'dodge-viper', 'ford-performance-racing': 'ford', 'jaguar-racing': 'jaguar', 'kia-racing': 'kia', 'lamborghini-squadra-corse': 'lamborghini', 'lexus-racing': 'lexus',
-  'lotus-racing': 'lotus', 'lynk-co-racing': 'lynk-co', 'maserati-corse': 'maserati', 'mclaren-racing': 'mclaren', 'merc-factory-motorsports': 'mercedes', 'mg-works': 'mg',
+  'lotus-racing': 'lotus', 'lynk-co-racing': 'lynk-co', 'maserati-corse': 'maserati', 'mclaren-racing': 'mclaren', 'mercedes-factory-motorsports': 'mercedes', 'mg-works': 'mg',
   'mitsubishi-motorsports': 'mitsubishi', 'peugeot-sport': 'peugeot', 'polestar-factory-racing': 'polestar', 'porsche-motorsport': 'porsche', 'renault-racing': 'renault',
   'scuderia-ferrari-works-racing': 'ferrari', 'subaru-world-racing': 'subaru', 'volkswagen-motorsport': 'volkswagen', 'volvo-motorsport': 'volvo', 'wuling-racing': 'wuling',
 };
