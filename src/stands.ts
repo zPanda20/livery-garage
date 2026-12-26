@@ -236,6 +236,16 @@ export const CLASSES: PicturedClass[] = pictured((saved as { liveries: Entry[] }
 const address = (hall: ClassId, name: string) => (hall === 'class-1' ? name : `${hall}-${name}`);
 const show = (hall: ClassId, cars: Pictured[]): StandCar[] => cars.map((c, i) => ({ ...c, id: address(hall, c.key.split('/')[1]), number: c.number ?? i + 1 }));
 
+/** Four cars fit on a stand, so a bigger team changes places there with its other cars. The parts go by their race numbers. */
+function inParts(team: StandTeam): StandTeam[] {
+  if (team.cars.length <= 4) return [team];
+  const parts: StandTeam[] = [];
+  for (let i = 0; i < team.cars.length; i += 4) {
+    const cars = team.cars.slice(i, i + 4);
+    parts.push({ ...team, id: i ? `${team.id}-part-${i / 4 + 1}` : team.id, name: `${team.name} ${[...new Set(cars.map((c) => c.race ?? c.number))].join(', ')}`, cars });
+  }
+  return parts;
+}
 function makersHall(c: PicturedClass, named: Record<string, Named | undefined>): Stand[] {
   const order = Object.keys(named);
   const id = (m: PicturedMake) => m.id.slice(c.id.length + 1);
@@ -243,10 +253,10 @@ function makersHall(c: PicturedClass, named: Record<string, Named | undefined>):
   return [...c.makes].sort((a, b) => at(a) - at(b)).map((m, i): Stand => {
     const { name, about, palette } = named[id(m)] ?? { name: m.name, about: '' };
     // A car in plain paint stands there as its maker's.
-    const teams = (m.plain ? [{ name: m.name, cars: [m.plain] }] : m.teams).map((t, n): StandTeam => {
+    const teams = (m.plain ? [{ name: m.name, cars: [m.plain] }] : m.teams).flatMap((t, n): StandTeam[] => {
       const team = slug(t.name);
       const factory = !!m.plain || (c.id === 'class-1' ? n === 0 : FACTORY.includes(team));
-      return { id: team, name: t.name, poster: factory ? name : t.name, cars: show(c.id, t.cars).map((x) => (m.plain ? { ...x, id: `${x.id}-plain` } : x)), palette: factory ? palette : TEAMS[team] };
+      return inParts({ id: team, name: t.name, poster: factory ? name : t.name, cars: show(c.id, t.cars).map((x) => (m.plain ? { ...x, id: `${x.id}-plain` } : x)), palette: factory ? palette : TEAMS[team] });
     });
     return { id: address(c.id, id(m)), hall: c.id, name, about, title: m.name, number: i + 1, palette, badge: m.badge, teams };
   });
