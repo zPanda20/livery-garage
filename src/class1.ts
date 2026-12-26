@@ -184,7 +184,10 @@ export const CLASS1: Class1Car[] = [
     ],
   }),
   car('mercedes', 'Mercedes', {
-    liveries: [1, 2, 3].map((n) => ({ id: `merc-factory-motorsports-${n}`, name: 'Merc Factory Motorsports' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `merc-factory-motorsports-${n}`, name: 'Merc Factory Motorsports' })),
+      ...[1, 2].map((n) => ({ id: `monarch-works-${n}`, name: 'Monarch Works' })),
+    ],
     door: [0.864, 0.55, -0.03],
     lean: -0.08,
     roof: [0, 1.146, -0.56],
