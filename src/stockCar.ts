@@ -82,7 +82,12 @@ export const STOCK: StockCar[] = [
     { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
   ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1), ...team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)]),
   car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
-  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
+  car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }, team('toyota-gazoo-racing', 'Toyota Gazoo Racing', [
+    { race: '18', number: { design: 'gazoo', colour: '#f4f4f2', last: '#cf1220', outline: '#141519', rim: '#f4f4f2' }, colours: ['#141519', '#cf1220'] },
+    { race: '20', number: { design: 'gazoo', colour: '#f4f4f2', last: '#141519', outline: '#cf1220', rim: '#f4f4f2' }, colours: ['#cf1220', '#f4f4f2'] },
+    { race: '54', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#f4f4f2', '#141519'] },
+    { race: '11', number: { design: 'gazoo', colour: '#141519', last: '#cf1220', outline: '#f4f4f2', rim: '#141519' }, colours: ['#7f868b', '#141519'] },
+  ])),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */
