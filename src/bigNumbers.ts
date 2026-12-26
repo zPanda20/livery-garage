@@ -8,10 +8,12 @@ import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { NISMO } from './nismoDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', nismo: 'Nismo' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', nismo: 'Nismo' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
+  /** The last digit of two or more in a colour of its own. */
+  last?: string;
   outline: string;
   /** A second outline round the first. */
   rim?: string;
@@ -86,6 +88,12 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   round: { lean: 0, round: 0.5, thick: 0.27, wide: 0.6, join: 'miter', digits: ROUND_DIGITS },
   // Chaparral: the round digits with straight tails of its Konica Minolta cars, with their shadow above them.
   chaparral: { lean: 0, round: 0, thick: 0, wide: 0, join: 'miter', filled: CHAPARRAL_DIGITS, falls: [1, -1] },
+  // Toyota Gazoo Racing: wide and low like the two letters of its GR, with their lean.
+  gazoo: {
+    lean: 0.255, round: 0.24, thick: 0.27, wide: 0.78, join: 'miter',
+    // With hard corners on its left, or this round it reads as an S.
+    digits: { 5: { lines: [[[1.06, 0], [-0.13, 0]], [[0.04, 0], [0.04, 0.42]], [[-0.13, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.8]]] } },
+  },
   // Nismo's, after the letters of its name.
   nismo: { lean: 0.14, round: 0, thick: 0, wide: 0, join: 'round', filled: NISMO },
 };
@@ -113,7 +121,7 @@ function trace(ctx: CanvasRenderingContext2D, pts: Pt[], ring: boolean, round: n
   else ctx.lineTo(...towards(pts[n - 1], pts[n - 2], -beyond));
 }
 
-export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, outline, rim, shadow }: BigNumberStyle): void {
+export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { design, colour, last, outline, rim, shadow }: BigNumberStyle): void {
   const { width: w, height: h } = ctx.canvas;
   ctx.clearRect(0, 0, w, h);
   const { lean, round, thick, wide, join, digits: own, filled, falls: [right, down] = [1, 1] } = SHAPES[design];
@@ -131,7 +139,8 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
   ctx.scale(size, size);
   ctx.lineJoin = join;
   // From the bottom up. An outline also goes round the ends of the lines.
-  for (const [style, beyond, off] of [[shadow, out, 0.5], [rim, out, -0.5], [outline, edge, -0.5], [colour, 0, -0.5]] as const) {
+  const end = digits.length > 1 && last ? digits.length - 1 : digits.length;
+  for (const [style, beyond, off, from, to] of [[shadow, out, 0.5], [rim, out, -0.5], [outline, edge, -0.5], [colour, 0, -0.5, 0, end], [last, 0, -0.5, end]] as [string | undefined, number, number, number?, number?][]) {
     if (!style) continue;
     ctx.save();
     ctx.transform(1, 0, -lean, 1, off * fall * right, off * fall * down);
@@ -140,8 +149,10 @@ export function drawBigNumber(ctx: CanvasRenderingContext2D, number: string, { d
     digits.forEach((d, i) => {
       const { lines, closed = false } = drawn[d];
       const s = widths[i] / (d === '1' ? 1.1 : 1);
-      if (filled) traceOutline(ctx, filled.digits[d][1], (u, v) => [x + u / filled.height, v / filled.height + 0.5]);
-      else for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
+      if (i >= (from ?? 0) && i < (to ?? digits.length)) {
+        if (filled) traceOutline(ctx, filled.digits[d][1], (u, v) => [x + u / filled.height, v / filled.height + 0.5]);
+        else for (const line of lines) trace(ctx, line.map(([u, v]): Pt => [x + u * s, v - 0.5]), closed, round, beyond);
+      }
       x += widths[i] + thick + gap;
     });
     ctx.strokeStyle = style;
