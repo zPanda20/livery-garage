@@ -59,7 +59,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('bentley', 'Bentley Speed 8', {
-    liveries: [...team('talon', 'Talon', 3), ...team('starbucks', 'Starbucks', 2)],
+    liveries: [...team('talon', 'Phantom Talon', 3), ...team('starbucks', 'Starbucks', 2)],
     side: [0.55, 0.36],
     top: { at: [0, 1.052, -0.08], slope: 0 },
     badge: [

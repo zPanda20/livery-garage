@@ -199,7 +199,7 @@ function describe(): void {
   history.replaceState(null, '', `#${[team.id, only, alone !== undefined && alone + 1, track && alone === undefined && 'track'].filter(Boolean).join('/')}`);
 }
 
-/** #talon, #talon/gt1 or #talon/gt1/2, the first two also with /track. */
+/** #phantom-talon, #phantom-talon/gt1 or #phantom-talon/gt1/2, the first two also with /track. */
 function readAddress(): void {
   const [id, ...rest] = location.hash.slice(1).split('/');
   team = teams.find((t) => t.id === id) ?? teams[0];
