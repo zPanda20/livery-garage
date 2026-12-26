@@ -26,8 +26,10 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/class1.ts` | The same as `src/car.ts` for each Class 1 car, plus its badge and the partners' spaces |
 | `scripts/car/lmp900/` | The LMP900 cars: `chassis.ts` (size, wheels, floor, wing, driver), `body.ts` (skin from smooth lines), `parts.ts` (cockpit, fairing, hoop, mirrors), one file per make |
 | `src/lmp900.ts` | The same as `src/class1.ts` for the LMP900 cars |
+| `scripts/car/gt1/` | The GT1 cars: `chassis.ts` (size, wheels, floor, wing), `shell.ts` (skin from smooth lines, nose and tail columns, cabin), one file per make |
+| `src/gt1.ts` | The same as `src/lmp900.ts` for the GT1 cars. `src/gt1Page.ts` is their page |
 | `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page |
-| `src/seriesPage.ts` | What the Class 1 and LMP900 pages do. `src/class1Page.ts` and `src/lmp900Page.ts` say which cars |
+| `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/` |
 | `src/cinema.ts` | The camera moves of the cinematic view, only numbers. `src/scene.ts` runs them (light, full screen, names), `src/scenery.ts` is what passes by on the track |
@@ -58,7 +60,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `grid.html`, after the RallyX grid Luke liked: every make with its badge and side views on top, then a card for each team. It reads the lists in `src/class1.ts`, `src/lmp900.ts` and `liveries.json`, so a new car or team appears by itself.
 - **After any change to a car, a badge, a number plate or a livery: `npm run pictures`, and commit `assets/pictures/`.** It only draws what changed. `npm run check` fails if a picture is out of date. After a change to `scripts/picture.ts` itself: `npm run pictures -- all`.
 - A new GT3 team has to be named in `studio()` in `src/pictures.ts`, or its liveries stand under "Other liveries".
-- On the Class 1 and LMP900 pages, **All together** shows car 1, 2, 3 or (LMP900) 4 of each team or every car, in rows or on the track. A field of more than 26 cars (8 on a phone) gets its paintings at half size, to spare the graphics card.
+- On the Class 1, LMP900 and GT1 pages, **All together** shows car 1, 2, 3 or (LMP900) 4 of each team or every car, in rows or on the track. A field of more than 26 cars (8 on a phone) gets its paintings at half size, to spare the graphics card.
 
 ## The cinematic view
 
@@ -189,6 +191,21 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The tail under the wing takes its paint from the same part of TOP as the wing, so a name on the wing shows there again.
 - Partner logos (tyre, oil) are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
+
+## The GT1 cars
+
+- The GT racers of about 1996 to 2011, on a page of their own (`gt1.html`), after the ten cars in Luke's pictures: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR (997), Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make. Close to the real cars.
+- **Decided (Luke):** one shared size, wheels and floor for all: 4.70 m long without the wing, 2 m wide, 2.65 m between the axles, up to 1.17 m high (`scripts/car/gt1/chassis.ts`). They share the livery box of the Class 1 and LMP900 cars (`GT1_BOX`), but each has its own template. Once a livery is painted for a car, don't change that car's shape in passing.
+- A new make: a file in `scripts/car/gt1/`, a line in its `index.ts`, an entry and colours in `src/gt1.ts` and a badge in `assets/gt1/badges/`. Copy `viper.ts` for an engine in front, `maserati.ts` for one in the middle.
+- `SPEC` in a make's file has the smooth lines along the car (`[z, value]`, front to rear): the side (`sill`, `belt`, `edge`), the crest of the wings, the edge of the bonnet (`inner`) and the middle. `nose` and `tail` are columns from the middle outwards, five points each from bottom to top. The windscreen's `foot` lies on the bonnet by itself. `flare` gives a car separate skirts round the wheels.
+- Every shape that is cut or laid on (`cut`, `glass`, `m.sticker`) has to be convex, or its corners go missing. Lamps on the wings are drawn from above (`axis: 1`), as the wing leans back there.
+- What tells the makes apart, and has to stay: the Viper's cross and flush covers, the MC12's snorkel and long open tail, the Porsche's upright round lamps, the Ferrari's gills and three slits, the Lister's long lamps and fins on the haunches, the Nissan's one black opening and four round lamps, the Ford's nostrils and single round tail lamps, the Lamborghini's two leaning openings and slats, the Koenigsegg's leaf lamps, scoop and tail pipes, the Saleen's grin and gills.
+- Luke approved the Viper, Maserati, Porsche, Nissan, Ferrari, Lister and Saleen: keep their shapes.
+- **From Luke's review:** the Ford and the Lamborghini have to look sharp, above all in front: a bonnet that runs flat to a hard edge over the mouth, and corners that fold. `crisp` in `SPEC` does that (straight planes between the lines); the Lister has it too, whose bonnet is flat and falls in one line to the nose. The Saleen is as low and flat as the Maserati, with a bonnet between high wings. The Lamborghini's bonnet comes to a point in the middle, seen from above and from the front. The Ford's hangs over the mouth like a beak, and the whole face under it slopes back hard to the splitter. The Koenigsegg's bonnet is one long low slope between round wings, down to a seam that goes round the nose. Every make has its own lamps: the Koenigsegg's are full leaves with three lights on grey, the Ferrari's lie wide with two lights side by side, the Lamborghini's are clear kites.
+- The badges of the Lister, Koenigsegg and Saleen are cut out of Luke's sheet of logos. No photo of the back of a Saleen, Viper or Ferrari race car was found close up, so their tails follow small pictures and the road cars.
+- `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
+- 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
+- Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
 
 ## The drivers' helmets
 

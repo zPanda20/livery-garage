@@ -63,13 +63,17 @@ Added after the build order below. **Decided** by Luke:
 
 **Decided** by Luke (December 2026): Le Mans prototypes, ten makes: Audi, Panoz, Bentley, Cadillac, BMW, Porsche, an Acura modified to run as an LMP900, Nissan, Toyota and Chrysler. One shared size, wheels and floor, like Class 1, and bodies close to the real cars but clearly LMP900. The Audi R8, Panoz LMP-1 Roadster-S and Bentley Speed 8 (2003, closed) came first, in plain paint, on `lmp900.html`. Eight race teams run the first four cars, 20 liveries in all, after Luke's PDF "LMP900 liveries": two teams for each car, in `liveries/lmp900/`. The Audi has a third team, Joest Racing: three silver cars with red, yellow or black, after the real R8s. It has its factory team too, Audi Sport: a grey, a black and white, and a white and black car with slanted bars and a red mouth, like its Class 1 sisters. The Chrysler has Silver Bullet Racing, three cars, after that team in RallyX. The Porsche has a factory team of three cars, Porsche Motorsport, like its Class 1 sister. The Nissan has its factory team, Nismo: a blue, a white and a black car with the waving flag of the real R391 over the nose. The Acura has Strakka Racing, four cars after the team in RallyX. The Cadillac has a third team, Ironmile Racing: two cars, silver over black and the inverse, after the team in RallyX. The BMW has its factory team, BMW Works Racing: three mainly white cars like its Class 1 sister, with red, blue or black trim, the large M on the door and the fine lines of the real V12 LMR on the nose. It has a second team too, Ice Watch: two cars after the DTM BMWs of 2013 and 2014. The Toyota has its factory team, Toyota Gazoo Racing: a black, a red and a white car like its Class 1 sister, with a massive GR on the nose, the shoulders and the wing.
 
+## The GT1 cars
+
+**Decided** by Luke (December 2026): models of ten GT1 cars after Luke's pictures, all on one shared size, wheels and floor: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make; how many of each are on the grid is for the game. The makes with a Class 1 factory team get a similar factory team here. They are on `gt1.html`.
+
 ## The drivers' helmets
 
 Asked for by Luke (December 2026): paint schemes for the driver's helmet, after a sheet of real ones. `helmets.html` shows them, and on `lmp900.html` the drivers of the open cars can wear them. The first four are Senna, James Hunt, and two of Marc Márquez's ants: stained glass, and black and red. **Default:** a helmet belongs to a driver and fits every open car, sponsors stay out, and the cars start with the plain white helmet.
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900 and GT3 car as a picture on `grid.html`, by make and team. The Class 1 and LMP900 pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, GT1 and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900 and GT1 pages also show a whole class together in 3D, in rows or on the track.
 
 ## Studio
 

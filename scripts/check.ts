@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
+import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { HELMET_BOX, HELMETS, helmetLayout } from '../src/helmets';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { makeMove, movesFor, programme } from '../src/cinema';
@@ -19,6 +20,8 @@ import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
 import { class1 } from './car/class1';
 import { FRONT, REAR, SIZE } from './car/class1/chassis';
+import { gt1 } from './car/gt1';
+import * as GT from './car/gt1/chassis';
 import { helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
@@ -154,6 +157,29 @@ for (const { id, name, spec, liveries } of LMP900) {
   }
   for (const livery of liveries) {
     const { width, height } = await loadImage(readFileSync(new URL(`../liveries/lmp900/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+}
+
+// The GT1 cars: the same rules.
+check('the GT1 template is 190 px per metre', GT1_LAYOUT.pxPerM === 190, GT1_LAYOUT.pxPerM);
+for (const { id, name, spec, liveries } of GT1) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
+    const file = `gt1/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, gt1[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { nose, wing, half, height } = GT.SIZE;
+    check(`${file} is the shared size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - wing) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [GT.FRONT, GT.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`gt1/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/gt1/${livery.id}.webp`, import.meta.url)));
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
