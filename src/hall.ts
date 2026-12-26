@@ -315,7 +315,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     try {
       const [template, painting] = await Promise.all([files.template(slot.car, distant), file ? loadPainting(file, distant ? (coarse ? 512 : 1024) : coarse ? 1024 : 2048) : undefined]);
       if (slot.wants !== wanted || !places.includes(place) || !place.slots.includes(slot)) return void painting?.dispose();
-      const car = new ShowCar(template, distant, [slot.car.paint, slot.car.paint2], String(slot.car.number), painting, slot.car.numberStyle);
+      const car = new ShowCar(template, distant, [slot.car.paint, slot.car.paint2], slot.car.race ?? String(slot.car.number), painting, slot.car.numberStyle);
       if (!coarse || !distant) mirrored(car.object);
       const old = slot.model;
       slot.model = car;
@@ -352,7 +352,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
   const controls = new OrbitControls(camera, canvas);
   Object.assign(controls, { enabled: false, enablePan: false, minDistance: 3, maxDistance: 11, maxPolarAngle: 1.5, minPolarAngle: 0.5, minAzimuthAngle: -1.15, maxAzimuthAngle: 1.15 });
   controls.addEventListener('change', () => (dirty = true));
-  let shown: { car: ShowCar; frames: THREE.Texture[]; team: StandTeam; palette: Palette; number: number } | undefined;
+  let shown: { car: ShowCar; frames: THREE.Texture[]; team: StandTeam; palette: Palette; number: string } | undefined;
   let asked = 0;
   let turn = 0;
 
@@ -650,7 +650,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     const tall = narrow();
     shown.frames.forEach((t) => t.dispose());
     const calmly = [0], shaken = [0, 0.42, -0.3];
-    shown.frames = (performance.now() - turn < 700 && !calm.matches ? shaken : calmly).map((g) => paint.carPoster(team.poster, String(number), palette, tall, g));
+    shown.frames = (performance.now() - turn < 700 && !calm.matches ? shaken : calmly).map((g) => paint.carPoster(team.poster, number, palette, tall, g));
     poster.scale.set(...((tall ? [5.9, 7.4, 1] : [12.6, 4.83, 1]) as Vec));
     poster.position.set(0, tall ? 2.9 : 2.6, -5.3);
     poster.material.map = shown.frames[0];
@@ -841,7 +841,8 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
       const place = places[i];
       const ask = ++asked;
       const own = place.stand.teams[team];
-      const { paint, paint2, number, numberStyle } = own.cars[n];
+      const { paint, paint2, numberStyle, race } = own.cars[n];
+      const number = race ?? String(own.cars[n].number);
       const file = files.painting(own.cars[n]);
       const [template, painting] = await Promise.all([files.template(own.cars[n], false), file ? loadPainting(file, 2048) : undefined]);
       const palette = own.palette ?? (await coloursOf(own.cars[n], painting));
@@ -849,7 +850,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
       shown?.car.dispose();
       if (shown) table.remove(shown.car.object);
       shown?.frames.forEach((t) => t.dispose());
-      const car = new ShowCar(template, false, [paint, paint2], String(number), painting, numberStyle);
+      const car = new ShowCar(template, false, [paint, paint2], number, painting, numberStyle);
       mirrored(car.object);
       table.add(car.object);
       const fresh = mode !== 'car';
