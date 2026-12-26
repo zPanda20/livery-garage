@@ -203,6 +203,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `chassis.ts` and `shell.ts` belong to every make: a change there changes all of them.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. Partner logos (tyre, oil) are not decided for these cars.
 - Liveries work as for the LMP900 cars: `team(id, name, cars)` in `src/gt1.ts`, `liveries/gt1/<id>-<car>.webp` (quality 92).
+- The Koenigsegg has Talon (3, `#koenigsegg/team`): Luke asked for liveries like those of the LMP900 Bentley's team, and they are drawn new for this car, in the same three colour schemes (black, purple, white). Three gold claws with a light or dark edge tear from the sill over the scoop and the haunch, and end where the cabin's side begins. Two more run back from each lamp, inside the armour in the second colour. The gold line over the nose and the spine over the roof both run to a small dark diamond, which holds the maker's red shield: on gold or purple it could not be seen. The wing's blade is bare black, so only its ends are gold.
 
 ## The drivers' helmets
 

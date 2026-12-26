@@ -107,6 +107,7 @@ export const GT1: Gt1Car[] = [
       { center: [0, 0.619, 2.0], normal: [0, 0.91, 0.41], width: 0.07, height: 0.098 },
       { center: [0, 0.74, -2.206], normal: [0, 0, -1], width: 0.05, height: 0.07 },
     ],
+    liveries: team('talon-koenigsegg', 'Talon', 3),
   }),
   car('saleen', 'Saleen S7-R', {
     side: [0.942, 0.4, 0.2],
