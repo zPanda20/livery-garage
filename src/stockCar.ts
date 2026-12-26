@@ -120,6 +120,12 @@ const JAEGERMEISTER: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '77', number: { design: 'fraktur', colour: '#f37021', outline: '#f4efe2' }, colours: ['#121314', '#f37021'] },
 ];
 
+/** Oakspeed: a brown car with an amber front, and the inverse. */
+const OAKSPEED: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '51', number: { design: 'varsity', colour: '#f2b744', outline: '#2b1c17', rim: '#f4e8cf' }, colours: ['#4a3630', '#f2b744'] },
+  { race: '52', number: { design: 'varsity', colour: '#4a3630', outline: '#f4e8cf', rim: '#4a3630' }, colours: ['#f2b744', '#4a3630'] },
+];
+
 /** Raven Shadows: ember that burns out to black, and the inverse, with the numbers of the team's cars 1 and 2 in RallyX. */
 const RAVEN_SHADOWS: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
   { race: '13', number: { design: 'raven', colour: '#ffffff', outline: '#0d0708', rim: '#ff2a08' }, colours: ['#ff2a08', '#0d0708'] },
@@ -171,7 +177,7 @@ export const STOCK: StockCar[] = [
   car('hyundai', 'Hyundai Ioniq 6', { nose: [0.22, 0.1238], tail: [0.15, 0.0844] }, team('hyundai-n-stock-car', 'Hyundai N Motorsport', HYUNDAI_N)),
   car('bmw', 'BMW M4', { nose: [0.14, 0.14], tail: [0.13, 0.13] }, [...team('bmw-works-stock-car', 'BMW Works Racing', BMW_WORKS), ...team('jagermeister-racing-stock-car', 'Jägermeister Racing', JAEGERMEISTER)]),
   car('cadillac', 'Cadillac CT5', { nose: [0.25, 0.094], tail: [0.27, 0.102] }, [...team('cadillac-racing', 'Cadillac Racing', CADILLAC_RACING), ...team('escuderia-grifo-stock-car', 'Escudería Grifo', ESCUDERIA_GRIFO)]),
-  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING)),
+  car('lexus', 'Lexus RC', { nose: [0.19, 0.1395], tail: [0.17, 0.1248] }, [...team('lexus-racing-stock-car', 'Lexus Racing', LEXUS_RACING), ...team('oakspeed-stock-car', 'Oakspeed', OAKSPEED)]),
 ];
 
 /** Two colours for each car to start with: the body, then the wheels, the spoiler and the strip under the nose. */

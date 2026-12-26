@@ -10,8 +10,9 @@ import { GRIFO_DIGITS } from './grifoDigits';
 import { NISMO } from './nismoDigits';
 import { RAVEN_DIGITS } from './ravenDigits';
 import { SLAB, traceOutline } from './slabDigits';
+import { VARSITY } from './varsityDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur', grifo: 'Grifo', raven: 'Raven' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', nismo: 'Nismo', crest: 'Crest', fraktur: 'Fraktur', grifo: 'Grifo', raven: 'Raven', varsity: 'Varsity' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -174,6 +175,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   chaparral: { lean: 0, round: 0, thick: 0, wide: 0, join: 'miter', filled: CHAPARRAL_DIGITS, falls: [1, -1] },
   // Jägermeister Racing: broken letters, like the name on the bottle, leaning a little.
   fraktur: { lean: 0.12, round: 0, thick: 0, wide: 0, join: 'miter', filled: FRAKTUR_DIGITS },
+  // Oakspeed: block letters with cut corners and slab feet, like the team's name.
+  varsity: { lean: 0.1, round: 0, thick: 0, wide: 0, join: 'miter', filled: VARSITY },
   // Raven Shadows: leaves with a sharp tip and slits, like the feathers on its cars.
   raven: { lean: 0.2, round: 0, thick: 0, wide: 0, join: 'bevel', filled: RAVEN_DIGITS },
   // Escudería Grifo: fat broken digits with swinging ends, like the name on the bottle.
