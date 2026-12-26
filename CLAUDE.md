@@ -234,6 +234,17 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - GT1: lime lines, always three together, that cross over the wings and pillars (the F430), and a green door, ribbons and a silver roof (the Grand-Am 458). The white strip in the windscreen is the car's own.
 - LMP900: black with green smoke that dips under the name on the door, and a green front that tears into black, with red mirrors and wing ends. The haunch behind the rear wheel shares its paint with the foot of the wing's ends, so that foot is black.
 
+## Iron Lynx and Iron Dames
+
+- Luke wants to find the design rules behind the two teams with four GT3 cars, and then carry them to other makes, so that the team can swap manufacturer in the game. The rules below are Claude's reading of Luke's twelve pictures of the real cars.
+- **One drawing, two teams.** Iron Lynx and Iron Dames wear the same shapes. Colour and lettering tell them apart: Iron Dames is always pink, Iron Lynx may change its colour with the make.
+- **Two versions, one the inverse of the other.** The dark car is black with coloured blades, the bright car is one full colour with black ones. Never half and half.
+- **Torn blades:** long, sharp, with straight edges. They start at the car's edges (lamps, front corners, foot of the windscreen, sill, tail) and point along the car. The middle of bonnet, roof and tail stays calm.
+- **Every blade has two hairlines** that run out at the tips: white on one side, a hot colour on the other (red or orange for Iron Lynx, yellow for Iron Dames).
+- **On the side,** in this order from the front: two claw marks on the door, a torn field that passes behind the number plate, a bolt that climbs over the rear wheel, and a blade that rises from the sill to the rear arch.
+- **The lynx's face** (two eyes and a chin) lies alone on the bonnet of Iron Lynx. Iron Dames has its name there, with a small face ahead of it. The name is always high on the door, on plain ground.
+- **Small parts:** the mirrors in one bright colour. The bright cars have the same colour on the wing's ends, the dark ones the Italian flag. Sponsors stay out.
+
 ## The drivers' helmets
 
 - Paint schemes for the driver of the open LMP900 cars, on `helmets.html`; on the LMP900 page they are under **Driver's helmet**. Luke asked for them, after a sheet of real helmets: Senna, James Hunt and two of Márquez's ants. Sponsors stay out.
