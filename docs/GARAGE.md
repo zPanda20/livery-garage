@@ -65,7 +65,7 @@ Added after the build order below. **Decided** by Luke:
 
 ## The GT1 cars
 
-**Decided** by Luke (December 2026): models of ten GT1 cars after Luke's pictures, all on one shared size, wheels and floor: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make; how many of each are on the grid is for the game. The makes with a Class 1 factory team get a similar factory team here. They are on `gt1.html`.
+**Decided** by Luke (December 2026): models of ten GT1 cars after Luke's pictures, all on one shared size, wheels and floor: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make; how many of each are on the grid is for the game. The makes with a Class 1 factory team get a similar factory team here. The Nissan has Nismo: a blue, a white and a black car like its Class 1 sisters, with the slash of the real GT-R GT1 across the flank. They are on `gt1.html`. The Porsche has its team, Porsche Motorsport: a white, a red and a black car in giant cropped lettering, like its Class 1 sisters. The Ferrari has its team, Scuderia Ferrari Works Racing: three rosso corsa cars, one with a green arc and yellow tail corners, one with blue lamps and tail, one nearly all red with a thin flag along the flank.
 
 ## The drivers' helmets
 
