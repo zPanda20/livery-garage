@@ -43,6 +43,8 @@ export interface GtSpec {
   hidden: [from: number, to: number];
   /** Straight planes and hard creases between the lines, for a car that looks folded, not blown up. */
   crisp?: boolean;
+  /** The nose has as many columns as the bonnet has points: join them point to point. A crisp car always does. */
+  even?: boolean;
   /** How far the skirt of the arch stands out of the side: 0 for a smooth car. */
   flare?: { front: number; rear: number };
 }
@@ -178,7 +180,7 @@ export class Shell {
   /** Fill between the top edge of a bumper and the first row of the bonnet or boot, whatever their numbers of points. */
   private join(edge: P[], row: P[]) {
     // As many points on both: point to point, which keeps the creases of the bonnet straight.
-    if (this.spec.crisp && edge.length === row.length) {
+    if ((this.spec.crisp || this.spec.even) && edge.length === row.length) {
       for (let i = 1; i < row.length; i++) this.quadUp(edge[i - 1], edge[i], row[i], row[i - 1]);
       return;
     }
