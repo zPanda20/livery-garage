@@ -21,7 +21,7 @@ const NUMBERS: PlateSpot[] = [
  * One team's liveries: `<id>-1.webp` and on, in `liveries/stock-car/`. There is an entry for each car, with the style of its race
  * numbers (Luke: every team has its own) and its two colours under the painting.
  */
-export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
+export const team = (id: string, name: string, cars: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[]): StockCar['liveries'] => cars.map((own, i) => ({ id: `${id}-${i + 1}`, name, ...own }));
 const car = (id: StockId, name: string, badge: { nose: [width: number, height: number]; tail: [width: number, height: number]; y?: number }, liveries: StockCar['liveries'] = []): StockCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2, Wheel: 2 },
@@ -37,16 +37,51 @@ const car = (id: StockId, name: string, badge: { nose: [width: number, height: n
   return { id, name, liveries, spaces: [], twoTone: true, bigNumbers: true, paintFrom: PAINT_FROM, spec: { ...spec, layout: STOCK_LAYOUT }, badge: spots.map(([center, normal, [width, height]]) => ({ center, normal, width, height })) };
 };
 
+/** Ford Performance Racing's three colours. */
+const [WHITE, BLUE, NAVY] = ['#f4f5f6', '#0f4bd6', '#0c1b47'];
+
+/** Dodge Motorsports: red Demon, purple Hellcat, blue mammoth, and the black Viper with red trim. Dodge never races with 24 (Luke). */
+const DODGE_MOTORSPORTS = ([['9', '#d3121f', '#131416'], ['19', '#6a1fb0', '#131416'], ['43', '#0a63d8', '#131416'], ['10', '#d3121f', '#f3f3f1']] as const).map(
+  ([race, colour, outline]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'charger', colour, outline }, colours: race === '10' ? ['#131416', colour] : [colour, '#131416'] }),
+);
+
+/** Silver Bullet Racing's band and numbers: red, blue, black, and red again with white numbers. */
+const SILVER_BULLET = ([['40', '#d0202e', '#ffffff', '#121316'], ['41', '#1b4fa0', '#ffffff', '#121316'], ['42', '#121316', '#ffffff', '#5a636a'], ['14', '#ffffff', '#d0202e', '#121316']] as const).map(
+  ([race, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'slab', colour, outline, shadow }, colours: ['#a3acb2', colour === '#ffffff' ? outline : colour] }),
+);
+
+/** Hornet Sports: a white and a yellow car. */
+const HORNET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '27', number: { design: 'stinger', colour: '#f8c70c', outline: '#17181b', rim: '#ffffff' }, colours: ['#eff0ef', '#f8c70c'] },
+  { race: '28', number: { design: 'stinger', colour: '#17181b', outline: '#ffffff', rim: '#17181b' }, colours: ['#f8c70c', '#1d1f22'] },
+];
+
+/** Mobil 1 Racing: a navy and a white car. */
+const MOBIL_1: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '12', number: { design: 'round', colour: '#ffffff', outline: '#0c1f4f', rim: '#e40010' }, colours: ['#0c1f4f', '#e40010'] },
+  { race: '15', number: { design: 'round', colour: '#0c1f4f', outline: '#ffffff', rim: '#e40010' }, colours: ['#f3f4f5', '#0c1f4f'] },
+];
+
+/** Chaparral: white flames, blue flames, then the two Konica Minolta cars. */
+const CHAPARRAL = ([['66', '#111215', '#f4f5f5', '#4fb6e6', '#111215', '#f4f5f5'], ['65', '#111215', '#122a88', '#f4f5f5', '#111215', '#4a86ea'], ['68', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215'], ['6', '#f4f5f5', '#111215', '#4fb6e6', '#4fb6e6', '#111215']] as const).map(
+  ([race, main, second, colour, outline, shadow]): Pick<FactoryLivery, 'race' | 'number' | 'colours'> => ({ race, number: { design: 'chaparral', colour, outline, shadow }, colours: [main, second] }),
+);
+
 /** Mustang Cobra Jet: car 1 grey-blue, white and red, car 2 red, white and black, after the team's cars 1 and 2 in RallyX. */
-const COBRA_JET: Pick<FactoryLivery, 'number' | 'colours'>[] = [
-  { number: { design: 'cobra', colour: '#1f3a8f', outline: '#ffffff', rim: '#141518' }, colours: ['#7c96a3', '#c4202e'] },
-  { number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
+const COBRA_JET: Pick<FactoryLivery, 'race' | 'number' | 'colours'>[] = [
+  { race: '60', number: { design: 'cobra', colour: '#1f3a8f', outline: '#ffffff', rim: '#141518' }, colours: ['#7c96a3', '#c4202e'] },
+  { race: '72', number: { design: 'cobra', colour: '#141518', outline: '#ffffff', rim: '#d8261f' }, colours: ['#d8261f', '#141518'] },
 ];
 
 export const STOCK: StockCar[] = [
-  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }),
-  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)),
-  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }),
+  car('chevrolet', 'Chevrolet Camaro', { nose: [0.3, 0.101], tail: [0.26, 0.087] }, [...team('hornet-sports-stock-car', 'Hornet Sports', HORNET), ...team('chaparral-stock-car', 'Chaparral', CHAPARRAL)]),
+  car('ford', 'Ford Mustang', { nose: [0.26, 0.098], tail: [0.24, 0.091] }, [...team('ford-performance-stock-car', 'Ford Performance Racing', [
+    { race: '2', number: { design: 'mustang', colour: WHITE, outline: NAVY }, colours: [BLUE, NAVY] },
+    { race: '17', number: { design: 'mustang', colour: NAVY, outline: WHITE, rim: BLUE }, colours: [WHITE, BLUE] },
+    { race: '38', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, BLUE] },
+    { race: '64', number: { design: 'mustang', colour: WHITE, outline: BLUE }, colours: [NAVY, WHITE] },
+  ]), ...team('mobil-1-racing', 'Mobil 1 Racing', MOBIL_1), ...team('mustang-cobra-jet-stock-car', 'Mustang Cobra Jet', COBRA_JET)]),
+  car('dodge', 'Dodge Charger', { nose: [0.5, 0.0894], tail: [0.42, 0.0751], y: 0.668 }, [...team('dodge-motorsports', 'Dodge Motorsports', DODGE_MOTORSPORTS), ...team('silver-bullet-stock-car', 'Silver Bullet Racing', SILVER_BULLET)]),
   car('toyota', 'Toyota Camry', { nose: [0.19, 0.129], tail: [0.17, 0.1155] }),
 ];
 
