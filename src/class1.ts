@@ -120,6 +120,7 @@ export const CLASS1: Class1Car[] = [
       { id: 'volvo-motorsport-1', name: 'Volvo Motorsport' },
       { id: 'volvo-motorsport-2', name: 'Volvo Motorsport' },
       { id: 'volvo-motorsport-3', name: 'Volvo Motorsport' },
+      ...[1, 2].map((n) => ({ id: `artemis-racing-${n}`, name: 'Artemis Racing' })),
     ],
     badge: [
       { center: [0, 0.413, 2.5], normal: [0, 0, 1], width: 0.19, height: 0.19 },
@@ -419,7 +420,11 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.67, 0.605] },
   }),
   car('byd', 'BYD', {
-    liveries: [1, 2, 3].map((n) => ({ id: `byd-racing-${n}`, name: 'BYD Racing' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `byd-racing-${n}`, name: 'BYD Racing' })),
+      // A second team, after the one in RallyX.
+      ...[1, 2].map((n) => ({ id: `red-lantern-racing-${n}`, name: 'Red Lantern Racing' })),
+    ],
     door: [0.864, 0.55, 0.51], // At the front of the door, so that the maker's name fits behind it.
     lean: -0.1,
     roof: [0, 1.146, -0.24],
