@@ -5,6 +5,11 @@
 .team-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr)); gap: 16px; }
 .team-card { display: block; padding: 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--card); text-decoration: none; }
 .team-card h3 { margin-bottom: 2px; }
+.team-head picture { flex: none; }
+.team-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 64px; }
+.pictures-page .team-head .logo { flex: none; width: 108px; height: 64px; }
+.logo { display: block; object-fit: contain; object-position: right; }
+.logo.on-tile { object-position: center; padding: 6px 10px; border-radius: 6px; background: light-dark(#ffffff, #c4cbcd); }
 .team-line { margin-top: 10px; }
 .team-line b { display: block; margin-bottom: 4px; font-size: 14px; }
 .team-line div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
@@ -14,6 +19,8 @@
 #pick { display: flex; gap: 6px; }
 #pick button { flex: none; }
 #facts { margin: 4px 0 0; }
+#logo .logo { width: 168px; height: 112px; margin-bottom: 10px; object-position: left; }
+#logo .logo.on-tile { object-position: center; }
 #cars { display: grid; gap: 14px; }
 #cars h3 { margin: 0 0 6px; font-size: 16px; }
 #cars section > div { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }

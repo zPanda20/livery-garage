@@ -30,6 +30,8 @@ export interface Team {
   id: string;
   name: string;
   series: TeamSeries[];
+  /** Where a game has the team's logo, without `-on-light.svg` or `-on-dark.svg`. */
+  gameLogo?: string;
 }
 
 /** Teams that have another name in a game than here, by their id there. */
@@ -69,11 +71,15 @@ export function teamsFrom(classes: PicturedClass[], games: GameList[]): Team[] {
       const car = cars.find((c) => c.id === team.car) ?? cars[0];
       if (!car) continue;
       const model = [car.make, car.name].filter(Boolean).join(' ');
+      let any = false;
       for (const l of liveries.filter((l) => l.team === team.id).sort((a, b) => Number(!!a.oneOff) - Number(!!b.oneOff) || (a.seat ?? 1) - (b.seat ?? 1))) {
         const special = l.id.replace(`${team.id}-`, '').replaceAll('-', ' ');
         const called = l.oneOff ? `${model}, one-off: ${special}` : `${model}, car ${l.seat ?? 1}`;
         put(id, name, game.id, game.name, { name: called, model: car.id, picture: l.picture, painting: new URL(l.image, files).href, paint: l.paint, paint2: l.paint2, number: { value: '', ...l.number }, link: `./garage.html#show=${game.id}/${l.id}` });
+        any = true;
       }
+      // Both games keep their logos in this folder.
+      if (any) teams.get(id)!.gameLogo ??= new URL(`liveries/logos/${team.id}`, files).href;
     }
   return [...teams.values()].sort((a, b) => b.series.length - a.series.length || a.name.localeCompare(b.name));
 }

@@ -8,6 +8,7 @@ import { GT1, GT1_BOX } from './gt1';
 import type { Entry } from './library';
 import { groupedRows } from './lineup';
 import { LMP900, LMP900_BOX } from './lmp900';
+import { logoOf } from './logos';
 import { load, sizeFor } from './paintings';
 import { pictured } from './pictures';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
@@ -156,6 +157,10 @@ function describe(): void {
   document.title = `${team.name} · Livery garage`;
   $<HTMLSelectElement>('by-team').value = team.id;
   $('team-name').textContent = team.name;
+  if ($('logo').dataset.team !== team.id) {
+    $('logo').dataset.team = team.id;
+    $('logo').replaceChildren(...logoOf(team));
+  }
   const n = carsIn(team);
   $('facts').textContent = `${n} ${n === 1 ? 'car' : 'cars'} in ${team.series.map((s) => s.name).join(', ')}`;
   const pressed = (b: HTMLButtonElement, on: boolean) => {

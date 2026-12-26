@@ -67,6 +67,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 - `teams.html` is every team, `team.html#talon` one of them with all its cars in 3D (also `#talon/gt1`, `#talon/gt1/2`, `#talon/track`). Luke asked for it: teams run cars in several series.
 - `src/teams.ts` joins the lists of `src/pictures.ts` with the games' `garage.json`, so a new car or team appears by itself. A team is found by its name: **give a team exactly the same name in every class.** A GT3 team also has to be named in `studio()` in `src/pictures.ts`. If a game calls a team something else, add it to `ALSO`.
+- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the one in RallyX or Parc Fermé (linked, not copied), else the maker's badge for the factory teams in `FACTORY`. A team without any just shows its name. Talon has none.
 - `src/lists.ts` fetches the games' lists without the 3D code.
 
 ## The cinematic view

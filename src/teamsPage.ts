@@ -2,6 +2,7 @@
 import saved from '../liveries/liveries.json';
 import type { Entry } from './library';
 import { type GameList, loadLists } from './lists';
+import { logoOf } from './logos';
 import { pictured } from './pictures';
 import { carsIn, type Team, type TeamCar, teamsFrom } from './teams';
 
@@ -22,8 +23,7 @@ let series = '';
 const image = (car: TeamCar) => make('img', { loading: 'lazy', width: 480, height: 270, alt: car.name, src: car.picture ?? files[`../assets/pictures/${car.key}-front.webp`] });
 const card = (team: Team) =>
   make('a', { className: 'team-card', href: `./team.html#${team.id}` },
-    make('h3', {}, team.name),
-    make('p', {}, count(carsIn(team), 'car')),
+    make('div', { className: 'team-head' }, make('div', {}, make('h3', {}, team.name), make('p', {}, count(carsIn(team), 'car'))), ...logoOf(team)),
     ...team.series.map((s) => make('div', { className: 'team-line' }, make('b', {}, `${s.name} (${s.cars.length})`), make('div', {}, ...s.cars.slice(0, 4).map(image)))));
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
