@@ -73,6 +73,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('toyota', 'Toyota GT-One', {
+    liveries: team('toyota-gazoo-racing', 'Toyota Gazoo Racing', 3),
     side: [-0.68, 0.35],
     top: { at: [0, 0.853, -0.72], slope: -0.32 },
     badge: [
