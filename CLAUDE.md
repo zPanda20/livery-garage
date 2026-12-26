@@ -217,6 +217,15 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Porsche has its factory team, Porsche Motorsport (3, `#porsche/team`): the team of the Class 1 Porsche (white, red and black, after the 919 Hybrids), drawn new for this car. Porsche Intelligent Performance lies over it in giant letters. INTELLIGENT is set so that the crest stands between its I and its N: an N cut off by the mouth reads as a race number 7. The wing's blade is bare black, so PORSCHE is in red on the black lip of the engine's lid, and on the wing's ends. The flanks stay plain, with the plate at the front of the door and the three words behind it.
 - The Viper has its factory team, Dodge Motorsports (Luke asked for sets like the Class 1 teams'): the team of the Class 1 Viper, drawn new for this car, with the same colours and animals: red demon, purple Hellcat, blue mammoth. The coloured line follows the wave of the flank, over the front wheel and down into the door, and the cross in the mouth has the car's colour. The snake in its shield fills the bonnet in its real shape, so the top number plate lies between it and the windscreen, and the side plate at the front of the door leaves room for the bars and the animal. **The two bars are broad and run from the sill right up to the window (Luke).** The top of the mirrors copies what lies under it, because the door's shoulder shares its paint.
 
+- The Ferrari has a second team Luke asked for, **Extreme Speed Motorsports** (2, `gt1.html#ferrari/team-2`): see below.
+
+## Extreme Speed Motorsports
+
+- Luke asked for a set over three classes, after his pictures of the team's Tequila Patrón Ferraris and prototypes: three GT3s (in the library), two GT1 Ferraris (`gt1.html#ferrari/team-2`) and two LMP900 Acuras (`lmp900.html#acura/team-2`). Each car follows one of his pictures, drawn fresh for its body. All share black, a neon green, the Patrón name and its bee, and ESM on the wing's ends. The other sponsors stayed out.
+- GT3: laced ribbons on black (Sebring), the same nose with green behind it and black ribbons (the green 458), and slanted lime bars with a lime wing (number 56).
+- GT1: lime lines, always three together, that cross over the wings and pillars (the F430), and a green door, ribbons and a silver roof (the Grand-Am 458). The white strip in the windscreen is the car's own.
+- LMP900: black with green smoke that dips under the name on the door, and a green front that tears into black, with red mirrors and wing ends. The haunch behind the rear wheel shares its paint with the foot of the wing's ends, so that foot is black.
+
 ## The drivers' helmets
 
 - Paint schemes for the driver of the open LMP900 cars, on `helmets.html`; on the LMP900 page they are under **Driver's helmet**. Luke asked for them, after a sheet of real helmets: Senna, James Hunt and two of Márquez's ants. Sponsors stay out.

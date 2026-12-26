@@ -710,6 +710,69 @@
       "added": "2026-12-26"
     },
     {
+      "id": "extreme-speed-motorsports-bars",
+      "name": "Extreme Speed Motorsports bars",
+      "tags": [
+        "extreme speed motorsports",
+        "gt3",
+        "tequila patrón",
+        "bars",
+        "bee"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of Ferrari number 56: gloss black with slanted lime bars and a lime wing. Its other sponsors stayed out.",
+      "status": "idea",
+      "paint": "#0b0c0e",
+      "paint2": "#8ee21c",
+      "colours": [
+        "black",
+        "green"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "extreme-speed-motorsports-green",
+      "name": "Extreme Speed Motorsports green",
+      "tags": [
+        "extreme speed motorsports",
+        "gt3",
+        "tequila patrón",
+        "ribbons",
+        "bee"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's green Ferrari 458: a black nose with green ribbons, and green behind it with black ones.",
+      "status": "idea",
+      "paint": "#2fdc3c",
+      "paint2": "#0b0c0e",
+      "colours": [
+        "green",
+        "black"
+      ],
+      "added": "2026-12-26"
+    },
+    {
+      "id": "extreme-speed-motorsports-ribbons",
+      "name": "Extreme Speed Motorsports ribbons",
+      "tags": [
+        "extreme speed motorsports",
+        "gt3",
+        "tequila patrón",
+        "ribbons",
+        "bee"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's black Ferrari 458 at Sebring: broad laced ribbons that cross, and the Patrón bee.",
+      "status": "idea",
+      "paint": "#0b0c0e",
+      "paint2": "#2fdc3c",
+      "colours": [
+        "black",
+        "green"
+      ],
+      "added": "2026-12-26"
+    },
+    {
       "id": "marc-vds-elf",
       "name": "Marc VDS elf",
       "tags": [

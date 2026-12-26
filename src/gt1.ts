@@ -71,7 +71,7 @@ export const GT1: Gt1Car[] = [
       { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
       { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
     ],
-    liveries: team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3),
+    liveries: [...team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3), ...team('extreme-speed-gt1', 'Extreme Speed Motorsports', 2)],
   }),
   car('lister', 'Lister Storm', {
     liveries: team('kingswood-motorsport-gt1', 'Kingswood Motorsport', 2),

@@ -174,6 +174,8 @@
  "lmp900/strakka-racing-2": "60a8969cbc93b8f6",
  "lmp900/strakka-racing-3": "76f03bd9b6ca727f",
  "lmp900/strakka-racing-4": "c4c8f500b4582a75",
+ "lmp900/extreme-speed-lmp900-1": "3efedcaefc0d4ea4",
+ "lmp900/extreme-speed-lmp900-2": "423551ec0f4b8430",
  "lmp900/silver-bullet-1": "01b50e5e94bf73ad",
  "lmp900/silver-bullet-2": "ec844be8a08976a3",
  "lmp900/silver-bullet-3": "0e3d38021bdee7b1",
@@ -200,6 +202,8 @@
  "gt1/scuderia-ferrari-gt1-1": "c5044cb529cfb6bb",
  "gt1/scuderia-ferrari-gt1-2": "0168977a5754928a",
  "gt1/scuderia-ferrari-gt1-3": "1754a9f76cb35f91",
+ "gt1/extreme-speed-gt1-1": "2bcb8b210cfb00ca",
+ "gt1/extreme-speed-gt1-2": "2d37ceab3a3a9ab4",
  "gt1/kingswood-motorsport-gt1-1": "916ea15d27d9b819",
  "gt1/kingswood-motorsport-gt1-2": "722b09fff3d2b16f",
  "gt1/nismo-gt1-1": "895954e55ba046a5",
@@ -256,5 +260,8 @@
  "gt3/huber-motorsport-white": "ccbce893b298c33b",
  "gt3/proton-competition-black": "6ae464f220de4a84",
  "gt3/proton-competition-chequer": "0845ecb03e059485",
- "gt3/proton-competition-orange": "370e8d89a034d65c"
+ "gt3/proton-competition-orange": "370e8d89a034d65c",
+ "gt3/extreme-speed-motorsports-bars": "e6ec4511be8e9a3e",
+ "gt3/extreme-speed-motorsports-green": "4de516c2c8dfec03",
+ "gt3/extreme-speed-motorsports-ribbons": "3088bc9d848aa815"
 }
