@@ -81,8 +81,9 @@ export const GT1: Gt1Car[] = [
     ],
   }),
   car('nissan', 'Nissan GT-R', {
-    side: [0.904, 0.42, 0.17],
+    side: [0.904, 0.42, 0.33],
     top: { at: [0, 1.172, -0.33], slope: 0 },
+    liveries: team('nismo-gt1', 'Nismo', 3),
     badge: [
       { center: [0, 0.685, 2.2], normal: [0, 0.93, 0.37], width: 0.105, height: 0.09 },
       { center: [0, 0.86, -2.246], normal: [0, 0, -1], width: 0.09, height: 0.077 },
@@ -115,8 +116,9 @@ export const GT1: Gt1Car[] = [
     liveries: team('talon-koenigsegg', 'Talon', 3),
   }),
   car('saleen', 'Saleen S7-R', {
-    side: [0.942, 0.4, 0.2],
-    top: { at: [0, 0.609, 1.62], slope: 0.242, width: 0.34 },
+    liveries: team('hornet-sports-gt1', 'Hornet Sports', 3),
+    side: [0.952, 0.4, 0.43],
+    top: { at: [0, 1.104, -0.13], slope: -0.06, width: 0.3 },
     badge: [
       { center: [0, 0.496, 2.04], normal: [0, 0.96, 0.281], width: 0.1, height: 0.076 },
       { center: [0, 0.748, -2.298], normal: [0, 0, -1], width: 0.075, height: 0.057 },
