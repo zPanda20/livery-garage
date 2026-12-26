@@ -474,8 +474,13 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.69, 0.56] },
   }),
   car('lexus', 'Lexus', {
+    liveries: [
+      { id: 'lexus-racing-1', name: 'Lexus Racing' },
+      { id: 'lexus-racing-2', name: 'Lexus Racing' },
+      { id: 'lexus-racing-3', name: 'Lexus Racing' },
+    ],
     twoTone: true,
-    door: [0.864, 0.53, 0.06],
+    door: [0.864, 0.482, 0.48],
     lean: -0.08,
     roof: [0, 1.146, -0.58],
     slope: -0.033,
