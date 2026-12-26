@@ -232,7 +232,10 @@ export const CLASS1: Class1Car[] = [
     oil: { front: [0.765, 0.2], rear: [0.7, 0.553] },
   }),
   car('toyota', 'Toyota', {
-    liveries: [1, 2, 3].map((n) => ({ id: `toyota-gazoo-racing-${n}`, name: 'Toyota Gazoo Racing' })),
+    liveries: [
+      ...[1, 2, 3].map((n) => ({ id: `toyota-gazoo-racing-${n}`, name: 'Toyota Gazoo Racing' })),
+      ...[1, 2].map((n) => ({ id: `insurgent-motorsport-${n}`, name: 'Insurgent Motorsport' })),
+    ],
     door: [0.878, 0.55, -0.6], // Behind the door, over the hollow: the big GR fills the door.
     lean: -0.08,
     roof: [0, 1.146, -0.56],
