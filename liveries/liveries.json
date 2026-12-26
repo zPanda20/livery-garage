@@ -876,6 +876,26 @@
         "pink"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "marc-vds-black-silver",
+      "name": "Marc VDS Black and Silver",
+      "tags": [
+        "marc vds racing team",
+        "gt3",
+        "panther"
+      ],
+      "rating": 0,
+      "notes": "After Luke's picture of the black and silver 911 number 44: silver over black, a giant yellow panther, and yellow arches, mirrors and wing ends.",
+      "status": "idea",
+      "paint": "#141417",
+      "paint2": "#b9bcbf",
+      "colours": [
+        "black",
+        "grey",
+        "yellow"
+      ],
+      "added": "2026-12-26"
     }
   ]
 }
