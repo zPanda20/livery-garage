@@ -18,11 +18,13 @@ interface Own {
   /** The plate that is seen from above, on the nose or the roof, read from in front of the car: its middle, how far it slopes to the front, and its width. */
   top: { at: Vec3; slope: number; width?: number };
   badge: Lmp900Car['badge'];
+  /** The middle of the driver's helmet. A closed car has none to see. */
+  helmet?: Vec3;
   liveries?: Lmp900Car['liveries'];
 }
 /** One team's liveries, most of them from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
 const team = (id: string, name: string, cars: number): Lmp900Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
-const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = [] }: Own): Lmp900Car => {
+const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, helmet, liveries = [] }: Own): Lmp900Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
     plates: [
@@ -32,7 +34,7 @@ const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, liveries = 
     lamps: { Headlight: { color: '#fff4dc', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
   // Partners' logos are not decided for these cars.
-  return { id, name, liveries, badge, spec: { ...spec, layout: LMP900_LAYOUT }, spaces: [] };
+  return { id, name, liveries, badge, helmet, spec: { ...spec, layout: LMP900_LAYOUT }, spaces: [] };
 };
 
 export const LMP900: Lmp900Car[] = [
@@ -40,6 +42,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: [...team('klm-jumbo', 'KLM Jumbo', 2), ...team('street-breed', 'Street Breed', 3), ...team('joest-racing', 'Joest Racing', 3), ...team('audi-sport', 'Audi Sport', 3)],
     side: [-2.0, 0.36],
     top: { at: [0, 0.63, 1.24], slope: 0.3 },
+    helmet: [0.15, 0.83, 0.28],
     badge: [
       { center: [0, 0.369, 2.06], normal: [0, 0.945, 0.33], width: 0.33, height: 0.137 },
       { center: [0, 0.579, -2.284], normal: [0, 0, -1], width: 0.09, height: 0.037 },
@@ -49,6 +52,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: [...team('ici-paris-xl', 'ICI Paris XL', 3), ...team('gulfstream', 'Gulfstream', 2)],
     side: [0.71, 0.4],
     top: { at: [0, 0.812, 0.98], slope: 0.12 },
+    helmet: [0.2, 0.885, -0.84],
     badge: [
       { center: [0, 0.57, 1.83], normal: [0, 0.86, 0.51], width: 0.2, height: 0.22 },
       { center: [0, 0.623, -2.279], normal: [0, 0, -1], width: 0.062, height: 0.068 },
@@ -67,6 +71,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2)],
     side: [0.77, 0.36],
     top: { at: [0, 0.695, 1.14], slope: 0.25 },
+    helmet: [-0.17, 0.835, 0.2],
     badge: [
       { center: [0, 0.45, 1.86], normal: [0, 0.91, 0.42], width: 0.25, height: 0.2 },
       { center: [0, 0.45, -2.29], normal: [0, 0, -1], width: 0.056, height: 0.045 },
@@ -85,6 +90,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: team('strakka-racing', 'Strakka Racing', 4),
     side: [-2.0, 0.36],
     top: { at: [0, 0.655, 1.32], slope: 0.36 },
+    helmet: [-0.17, 0.84, 0.28],
     badge: [
       { center: [0, 0.448, 1.93], normal: [0, 0.92, 0.39], width: 0.092, height: 0.091 },
       { center: [0, 0.37, -2.14], normal: [0, 0, -1], width: 0.09, height: 0.089 },
@@ -94,6 +100,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: team('silver-bullet', 'Silver Bullet Racing', 3),
     side: [-0.46, 0.32],
     top: { at: [0, 0.635, 1.28], slope: 0.28 },
+    helmet: [-0.2, 0.835, 0.27],
     badge: [
       { center: [0, 0.417, 1.83], normal: [0, 0.86, 0.51], width: 0.28, height: 0.07 },
       { center: [0, 0.408, -2.164], normal: [0, 0, -1], width: 0.16, height: 0.04 },
@@ -103,6 +110,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: team('nismo', 'Nismo', 3),
     side: [0.4, 0.35],
     top: { at: [0, 0.682, 1.08], slope: 0.28 },
+    helmet: [-0.17, 0.865, 0],
     badge: [
       { center: [0, 0.4, 1.9], normal: [0, 0.92, 0.39], width: 0.17, height: 0.145 },
       { center: [0, 0.505, -2.303], normal: [0, 0, -1], width: 0.084, height: 0.072 },
@@ -112,6 +120,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: team('porsche-motorsport', 'Porsche Motorsport', 3),
     side: [0.3, 0.4],
     top: { at: [0, 0.306, 1.79], slope: 0.33 },
+    helmet: [-0.17, 0.85, 0.3],
     badge: [
       { center: [0, 0.387, 1.555], normal: [0, 0.91, 0.415], width: 0.12, height: 0.157 },
       { center: [0, 0.458, -2.284], normal: [0, 0, -1], width: 0.03, height: 0.039 },
@@ -121,6 +130,7 @@ export const LMP900: Lmp900Car[] = [
     liveries: [...team('bmw-works-lmp900', 'BMW Works Racing', 3), ...team('ice-watch', 'Ice Watch', 2)],
     side: [0.8, 0.455],
     top: { at: [0.77, 0.67, 0.35], slope: 0, width: 0.3 },
+    helmet: [-0.16, 0.85, 0.3],
     badge: [
       { center: [0, 0.372, 1.97], normal: [0, 0.944, 0.33], width: 0.11, height: 0.11 },
       { center: [0, 0.541, -1.92], normal: [0, 0.987, -0.16], width: 0.12, height: 0.12 },

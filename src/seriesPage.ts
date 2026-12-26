@@ -1,6 +1,7 @@
 /** The page of a class of cars (Class 1, LMP900): pick a car, see it in its teams' liveries, in two colours, in its test livery or in a painted PNG, and get its template. */
 import { configureLiveryTexture, drawFallbackLivery, type LiveryBox, type PlateStyle, type RaceCar } from 'race-manager-3d-engine/render';
 import * as THREE from 'three';
+import { wearHelmet } from './helmetPaint';
 import { buildCar, type GameList } from './games';
 import { MOST } from './lineup';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
@@ -23,6 +24,8 @@ export interface Series<Id extends string> {
   asset(name: string): string;
   /** The address of a factory livery's painting. */
   painting(id: string): string;
+  /** What the drivers of open cars can wear. */
+  helmets?: { name: string; url: string }[];
 }
 
 interface Entry {
@@ -33,7 +36,7 @@ interface Entry {
 }
 type Seat = number | 'team';
 type Look = 'factory' | 'colours' | 'test' | 'painting';
-export async function seriesPage<Id extends string>({ id: series, name: title, box, cars: all, colours, asset, painting }: Series<Id>): Promise<void> {
+export async function seriesPage<Id extends string>({ id: series, name: title, box, cars: all, colours, asset, painting, helmets = [] }: Series<Id>): Promise<void> {
   const COLOURS: Record<string, [string, string]> = colours;
   const { layout: LAYOUT } = all[0].spec;
   /** In the same form as a game's list, so that the garage's own code can build the cars. */
@@ -85,6 +88,26 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The liveries of the team in the picture. */
   const crew = (): FactoryLivery[] => teamsOf(picked[0])[team] ?? [];
   const coloursOf = ({ id }: SeriesCar): [string, string] => (alone() ? [colour1.value, colour2.value] : COLOURS[id]);
+
+  // The drivers' helmets: all plain white, all one paint, or another paint for each car. The paints are loaded once and kept.
+  const helmet = document.querySelector<HTMLSelectElement>('#helmet');
+  const paints = new Map<string, Promise<THREE.Texture>>();
+  async function putHelmetsOn(): Promise<void> {
+    const [cars, entries, wanted] = [built, shown, helmet!.value];
+    await Promise.all(cars.map(async (c, i) => {
+      const at = entries[i].car.helmet;
+      if (!at) return;
+      const url = wanted === 'each' ? helmets[i % helmets.length].url : wanted;
+      if (url && !paints.has(url)) paints.set(url, new THREE.TextureLoader().loadAsync(url).then(configureLiveryTexture));
+      const texture = url ? await paints.get(url) : undefined;
+      // Another choice, or other cars, may have come in between.
+      if (cars === built && wanted === helmet!.value) wearHelmet(c.object, at, texture);
+    })).catch((error) => console.error(error));
+  }
+  if (helmet) {
+    helmet.append(new Option('Plain white', ''), ...helmets.map(({ name, url }) => new Option(name, url)), new Option('A different one for each car', 'each'));
+    helmet.onchange = () => void putHelmetsOn();
+  }
 
   async function paint({ car, livery }: Entry): Promise<THREE.Texture> {
     const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && livery ? painting(livery.id) : undefined;
@@ -186,6 +209,10 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
       colour1.closest<HTMLElement>('.row')!.hidden = !alone();
       if (alone()) arrange(wanted.length === 1 ? 'one' : 'grid', wanted.length);
       else line(follow);
+      if (helmet) {
+        $('helmet-choice').hidden = !cars.some((c) => c.helmet);
+        void putHelmetsOn();
+      }
       await dress();
     } catch (error) {
       console.error(error);

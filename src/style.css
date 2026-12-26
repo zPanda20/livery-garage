@@ -42,6 +42,7 @@ label { display: grid; gap: 4px; font-size: 14px; }
 .file input { position: absolute; opacity: 0; width: 1px; min-height: 1px; height: 1px; }
 .file:focus-within { outline: 3px solid #1b6cff; outline-offset: 2px; }
 .hint { margin: -8px 0 0; font-size: 14px; opacity: 0.8; }
+.intro { margin: 0; }
 select, textarea, input[type='text'], input[type='search'] { width: 100%; padding: 0 10px; background: transparent; border: 1px solid var(--line); }
 option { background: var(--bg); }
 input[type='color'] { width: 100%; padding: 0; border: 0; background: none; cursor: pointer; }
@@ -97,6 +98,8 @@ nav a[aria-current] { background: var(--ink); color: var(--bg); }
   #picture { flex: none; height: 56vh; min-height: 300px; }
   #modes:not(:has(:nth-child(6))) { flex-wrap: nowrap; } /* The Class 1 page has too many cars for one row. */
   #modes button { flex: 1 1 auto; min-width: 0; }
+  #stage:has(#helmets) #modes { flex-wrap: wrap; } /* Long names, on as many rows as they need. */
+  #stage:has(#helmets) #modes button { flex: 1 1 auto; min-width: max-content; }
   #views button { padding: 0 10px; font-size: 14px; }
   aside { overflow: visible; }
 }

@@ -1,10 +1,11 @@
-/** npm run template: draws the livery template of the GT3 and of every Class 1 and LMP900 car. */
+/** npm run template: draws the livery template of the GT3, of every Class 1 and LMP900 car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import { LMP900 } from '../src/lmp900';
 import { gt3 } from './car/gt3';
 import { class1 } from './car/class1';
+import { HELMET_SPEC, helmetAlone } from './car/helmet';
 import { lmp900 } from './car/lmp900';
 import { drawTemplate } from './template';
 
@@ -17,3 +18,4 @@ for (const { id, name, spec, spaces } of CLASS1)
   write(`class-1/${id}-template.png`, drawTemplate({ nodes: class1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · CLASS 1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of LMP900)
   write(`lmp900/${id}-template.png`, drawTemplate({ nodes: lmp900[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP900 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+write('helmet-template.png', drawTemplate({ nodes: helmetAlone('near'), spec: HELMET_SPEC, title: 'DRIVER\u2019S HELMET \u00b7 PAINT TEMPLATE 2048 \u00d7 1024', note: 'It fits the driver of every open LMP900 car.', hint: 'Transparent pixels stay white. The visor, its strip, the hinges and the slots are never painted.', at: [1035, 72] }));

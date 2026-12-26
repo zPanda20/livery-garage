@@ -26,6 +26,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/class1.ts` | The same as `src/car.ts` for each Class 1 car, plus its badge and the partners' spaces |
 | `scripts/car/lmp900/` | The LMP900 cars: `chassis.ts` (size, wheels, floor, wing, driver), `body.ts` (skin from smooth lines), `parts.ts` (cockpit, fairing, hoop, mirrors), one file per make |
 | `src/lmp900.ts` | The same as `src/class1.ts` for the LMP900 cars |
+| `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page |
 | `src/seriesPage.ts` | What the Class 1 and LMP900 pages do. `src/class1Page.ts` and `src/lmp900Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/` |
@@ -170,6 +171,15 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The tail under the wing takes its paint from the same part of TOP as the wing, so a name on the wing shows there again.
 - Partner logos (tyre, oil) are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
+
+## The drivers' helmets
+
+- Paint schemes for the driver of the open LMP900 cars, on `helmets.html`; on the LMP900 page they are under **Driver's helmet**. Luke asked for them, after a sheet of real helmets: Senna, James Hunt and two of Márquez's ants. Sponsors stay out.
+- A helmet belongs to a driver, not to a car or a team: one template (`assets/helmet-template.png`, 1335 px per metre) fits every open car. The paintings are `liveries/helmets/<id>.webp` (quality 92), named in `src/helmets.ts`. A new one appears on both pages by itself.
+- `helmet` in `src/lmp900.ts` is the middle of the helmet in each open car. It repeats the `driver(…)` line in the car's file; `npm run check` compares them.
+- `src/helmetPaint.ts` puts a painting on: the engine's livery shader, with the panels moved to the helmet. The visor, its strip and the hinges are the car's own materials, so a painting can't colour them.
+- `assets/helmet.glb` is the helmet alone, its middle at the origin (`scripts/car/helmet.ts`). Its shape is `helmet` in `scripts/car/lmp900/chassis.ts`.
+- The pictures on `grid.html` show the plain white helmet.
 
 ## The GT3
 
