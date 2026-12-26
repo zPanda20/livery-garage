@@ -69,6 +69,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 ## The garage
 
 - Each game publishes `garage.json` and small pictures with its own page. The scripts are RallyX's `scripts/garage.ts` and Parc Fermé's `liveries/build/garage.ts`. `GameList` in `src/games.ts` is the format; a change that old pages can't read needs a new `format` number.
+- **Every car**, **‹ Car** and **Car ›** try a livery on the game's other cars (Luke, December 2026: to find liveries that need a touch-up). The cars share one painting, so 26 of them cost no more memory than one.
 - The garage only shows. Cars, liveries and pictures stay in the game repositories.
 - What is special about a game's cars goes in its `garage.json`, not in code here. To add a game, add its address to `GAMES`.
 - Exporting uses the same lists. A painting goes into a game as it is if the game's `template` is the GT3's box; otherwise the export asks for a repaint. An export only makes a zip, it never changes a game.
