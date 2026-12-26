@@ -8,7 +8,7 @@ import { CHAPARRAL_DIGITS } from './chaparralDigits';
 import { FRAKTUR_DIGITS } from './frakturDigits';
 import { SLAB, traceOutline } from './slabDigits';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', fraktur: 'Fraktur' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', charger: 'Charger', slab: 'Slab', mustang: 'Mustang', stinger: 'Stinger', round: 'Round', chaparral: 'Chaparral', gazoo: 'Gazoo', cobra: 'Cobra', spindle: 'Spindle', ironmile: 'Ironmile', flight: 'Flight', wave: 'Wave', works: 'Works', hrc: 'HRC', fraktur: 'Fraktur' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -85,6 +85,18 @@ const ROUND_DIGITS: Digits = {
   5: { lines: [[[1, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.419], [0, 0.42], [0.001, 0.42], [1, 0.42], [1, 1], [0, 1], [0, 0.76]]] },
   7: { lines: [[[-0.1, 0], [0.999, 0], [1, 0], [0.9994, 0.001], [0.42, 1.09]]] },
 };
+/** Mugen Power's digits. Round where a letter of HRC is round, sharp on the side where its H and R are straight. */
+const HRC: Digits = {
+  1: { narrow: 0.5, lines: [[[-0.35, 0], [0.899, 0], [0.9, 0], [0.9, 0.001], [0.9, 1.155]]] },
+  2: { lines: [[[-0.12, 0], [1, 0], [1, 0.5], [0, 0.5], [0, 0.999], [0, 1], [0.001, 1], [1.14, 1]]] },
+  3: { lines: [[[-0.14, 0], [1, 0], [1, 1], [-0.14, 1]], [[0.24, 0.5], [0.96, 0.5]]] },
+  4: { lines: [[[0, -0.155], [0, 0.599], [0, 0.6], [0.001, 0.6], [1.2, 0.6]], [[0.82, -0.155], [0.82, 1.155]]] },
+  5: { lines: [[[1.12, 0], [0.001, 0], [0, 0], [0, 0.001], [0, 0.499], [0, 0.5], [0.001, 0.5], [1, 0.5], [1, 1], [-0.16, 1]]] },
+  6: { lines: [[[1.12, 0], [0, 0], [0, 1], [1, 1], [1, 0.5], [0, 0.5]]] },
+  7: { lines: [[[-0.14, 0], [0.919, 0], [0.92, 0], [0.9195, 0.001], [0.44, 1.13]]] },
+  8: { closed: true, lines: [[[0, 0], [1, 0], [1, 1], [0, 1]], [[0, 0.49], [1, 0.49], [1, 0.51], [0, 0.51]]] },
+  9: { lines: [[[-0.12, 1], [1, 1], [1, 0], [0, 0], [0, 0.5], [1, 0.5]]] },
+};
 /** Corner `at`, kept sharp on a line whose other corners are round: a second point stands right beside it, on the way to `next`. */
 const sharp = ([x, y]: Pt, next: Pt): Pt[] => [[x, y], towards([x, y], next, 0.001)];
 /** Hyundai's digits, after the N of its own logo: every line swings round at the upper right and the lower left, and turns sharply at the other corners. */
@@ -154,6 +166,8 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   },
   // Mustang Cobra Jet: upright, wide and square with round corners, like the lettering of the team's logo.
   cobra: { lean: 0, round: 0.24, thick: 0.27, wide: 0.86, join: 'round' },
+  // Mugen Power: very heavy, wide and leaning like Honda's HRC lettering, round outside, with narrow square slits inside.
+  hrc: { lean: 0.24, round: 0.17, thick: 0.31, wide: 0.76, join: 'miter', digits: HRC },
   // Hyundai N Motorsport's: with the N's deep shadow.
   wave: { lean: 0.3, round: 0.36, thick: 0.27, wide: 0.6, join: 'miter', digits: WAVE, deep: 0.14 },
   // Lexus Racing's: wide like the maker's lettering.
