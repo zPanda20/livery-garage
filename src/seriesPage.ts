@@ -87,6 +87,8 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   const styleOf = ({ livery }: Entry): BigNumberStyle | undefined => (look === 'factory' ? livery?.number : undefined);
   /** The livery the form's number fields were last set for. */
   let styled: string | undefined;
+  /** Somebody wrote a number in the form, so it goes before the teams' own. */
+  let typed = false;
 
   // The drivers' helmets: all plain white, all one paint, or another paint for each car. The paints are loaded once and kept.
   const helmet = document.querySelector<HTMLSelectElement>('#helmet');
@@ -173,22 +175,25 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   /** The form shows the team's own number style when one of its cars comes into the picture. After that it can be changed there. */
   function styleForm(): void {
     if (!numberColour || !numberOutline) return;
-    const livery = alone() && look === 'factory' ? shown[0]?.livery?.id : undefined;
+    const livery = shown.length === 1 && look === 'factory' ? shown[0].livery?.id : undefined;
     if (livery === styled) return;
     styled = livery;
-    const { design, colour, outline } = (shown[0] && alone() && styleOf(shown[0])) || PLAIN_NUMBER;
+    const { design, colour, outline } = (livery && styleOf(shown[0])) || PLAIN_NUMBER;
     [plate.value, numberColour.value, numberOutline.value] = [design, colour, outline];
+    number.value = (livery && shown[0].livery?.race) || number.defaultValue;
+    typed = false;
   }
   function setNumbers(): void {
     // The cars of one team count on from the number in the form.
     const first = Number(number.value);
     const counts = number.value !== '' && Number.isInteger(first);
     built.forEach((c, i) => {
-      const value = counts && built.length > 1 ? String(first + shown[i].place) : number.value;
+      const race = look === 'factory' && !typed && built.length > 1 ? shown[i].livery?.race : undefined;
+      const value = race ?? (counts && built.length > 1 ? String(first + shown[i].place) : number.value);
       if (numberColour && numberOutline) {
         const own = styleOf(shown[i]);
         const chosen = { design: plate.value as BigNumberStyle['design'], colour: numberColour.value, outline: numberOutline.value };
-        setBigNumber(c, value, own ? { ...own, ...(alone() && chosen) } : chosen);
+        setBigNumber(c, value, own ? { ...own, ...(built.length === 1 && chosen) } : chosen);
       }
       else c.setNumber(value, { plate: plate.value as PlateStyle });
     });
@@ -311,7 +316,11 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
       if (look === 'factory' && (picked[0].liveries.length || (input === colour2 && !picked[0].twoTone))) look = 'colours';
       void redress();
     };
-  for (const input of [number, plate, numberColour, numberOutline]) if (input) input.oninput = setNumbers;
+  for (const input of [plate, numberColour, numberOutline]) if (input) input.oninput = setNumbers;
+  number.oninput = () => {
+    typed = true;
+    setNumbers();
+  };
 
   async function useFile(file: File | undefined): Promise<void> {
     if (!file) return;
