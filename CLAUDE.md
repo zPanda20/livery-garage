@@ -237,7 +237,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## Iron Lynx and Iron Dames
 
-- Luke wants to find the design rules behind the two teams with four GT3 cars, and then carry them to other makes, so that the team can swap manufacturer in the game. The rules below are Claude's reading of Luke's twelve pictures of the real cars.
+- Luke wanted the design rules behind the two teams, so that the team can swap manufacturer in the game. They were worked out on four GT3 cars after his twelve pictures of the real ones, and he approved them ("Looks great!").
+- **One car of each team per make:** Lamborghini, Ferrari and Porsche, in GT1 (`iron-lynx-gt1-<make>`) and Class 1 (`iron-lynx-c1-<make>`), and the same for `iron-dames`. **Colours by make (approved by Luke):** Iron Lynx is green on the Lamborghini, black and yellow on the Ferrari and full yellow on the Porsche. Iron Dames is always pink: black with pink on the Ferrari, full pink on the other two. A new make takes one of these versions.
 - **One drawing, two teams.** Iron Lynx and Iron Dames wear the same shapes. Colour and lettering tell them apart: Iron Dames is always pink, Iron Lynx may change its colour with the make.
 - **Two versions, one the inverse of the other.** The dark car is black with coloured blades, the bright car is one full colour with black ones. Never half and half.
 - **Torn blades:** long, sharp, with straight edges. They start at the car's edges (lamps, front corners, foot of the windscreen, sill, tail) and point along the car. The middle of bonnet, roof and tail stays calm.
@@ -245,6 +246,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **On the side,** in this order from the front: two claw marks on the door, a torn field that passes behind the number plate, a bolt that climbs over the rear wheel, and a blade that rises from the sill to the rear arch.
 - **The lynx's face** (two eyes and a chin) lies alone on the bonnet of Iron Lynx. Iron Dames has its name there, with a small face ahead of it. The name is always high on the door, on plain ground.
 - **Small parts:** the mirrors in one bright colour. The bright cars have the same colour on the wing's ends, the dark ones the Italian flag. Sponsors stay out.
+- What the bodies changed: on the Class 1 Lamborghini and Porsche the door is too low for the name above the plate, so it stands on two lines beside it. The GT1 Lamborghini and Porsche have a bare wing, so the name lies on the deck. On the yellow car red is the leading hairline, as white does not show on it. The bolt over the rear wheel of the Class 1 cars runs above the tyre maker's space.
 
 ## The drivers' helmets
 

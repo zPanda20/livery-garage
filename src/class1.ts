@@ -26,6 +26,8 @@ interface Own {
   /** The middle of the oil logo on the left front and left rear corner: [x, y]. */
   oil: { front: [number, number]; rear: [number, number] };
 }
+/** Iron Lynx and its sister team Iron Dames run one car each, on every make they drive. */
+const iron = (make: Class1Id): FactoryLivery[] => [{ id: `iron-lynx-c1-${make}`, name: 'Iron Lynx' }, { id: `iron-dames-c1-${make}`, name: 'Iron Dames' }];
 const car = (id: Class1Id, name: string, { liveries = [], twoTone, door, lean, roof, slope, badge, oil }: Own): Class1Car => ({
   id,
   name,
@@ -87,6 +89,7 @@ export const CLASS1: Class1Car[] = [
       { id: 'lamborghini-squadra-corse-2', name: 'Lamborghini Squadra Corse' },
       { id: 'lamborghini-squadra-corse-3', name: 'Lamborghini Squadra Corse' },
       ...[1, 2].map((n) => ({ id: `minardi-motorsport-${n}`, name: 'Minardi Motorsport' })),
+      ...iron('lamborghini'),
     ],
     door: [0.866, 0.55, 0.32],
     lean: -0.11,
@@ -373,6 +376,7 @@ export const CLASS1: Class1Car[] = [
     liveries: [
       ...[1, 2, 3].map((n) => ({ id: `porsche-motorsport-${n}`, name: 'Porsche Motorsport' })),
       ...[1, 2].map((n) => ({ id: `manthey-racing-${n}`, name: 'Manthey Racing' })),
+      ...iron('porsche'),
     ],
     door: [0.864, 0.55, 0.42], // At the front of the door: the teams' names stand behind it.
     lean: -0.09,
@@ -453,7 +457,7 @@ export const CLASS1: Class1Car[] = [
   }),
   // The F80 has its mesh on the corners, so the oil logo's space is above it, under the lamp. The shield is on the bumper and behind the front wheels.
   car('ferrari', 'Ferrari', {
-    liveries: [1, 2, 3].map((n) => ({ id: `scuderia-ferrari-${n}`, name: 'Scuderia Ferrari Works Racing' })),
+    liveries: [...[1, 2, 3].map((n) => ({ id: `scuderia-ferrari-${n}`, name: 'Scuderia Ferrari Works Racing' })), ...iron('ferrari')],
     twoTone: true,
     door: [0.868, 0.58, 0.55],
     lean: -0.08,
