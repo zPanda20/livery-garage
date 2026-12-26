@@ -22,6 +22,8 @@ interface Own {
 }
 /** One team's liveries: `<id>-1.webp` and on, in `liveries/gt1/`. */
 export const team = (id: string, name: string, cars: number): Gt1Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/** Iron Lynx and its sister team Iron Dames run one car each, on every make they drive. */
+const iron = (make: Gt1Id): Gt1Car['liveries'] => [{ id: `iron-lynx-gt1-${make}`, name: 'Iron Lynx' }, { id: `iron-dames-gt1-${make}`, name: 'Iron Dames' }];
 const car = (id: Gt1Id, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): Gt1Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -55,7 +57,7 @@ export const GT1: Gt1Car[] = [
     liveries: team('maserati-corse', 'Maserati Corse', 3),
   }),
   car('porsche', 'Porsche 911 GT3 RSR', {
-    liveries: team('porsche-motorsport-gt1', 'Porsche Motorsport', 3),
+    liveries: [...team('porsche-motorsport-gt1', 'Porsche Motorsport', 3), ...iron('porsche')],
     // At the front of the door, so that the team's words fit behind it.
     side: [0.905, 0.46, 0.37],
     top: { at: [0, 1.172, -0.16], slope: 0 },
@@ -71,7 +73,7 @@ export const GT1: Gt1Car[] = [
       { center: [0, 0.561, 2.03], normal: [0, 0.955, 0.295], width: 0.075, height: 0.101 },
       { center: [0, 0.7, -2.236], normal: [0, 0, -1], width: 0.06, height: 0.081 },
     ],
-    liveries: [...team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3), ...team('extreme-speed-gt1', 'Extreme Speed Motorsports', 2)],
+    liveries: [...team('scuderia-ferrari-gt1', 'Scuderia Ferrari Works Racing', 3), ...team('extreme-speed-gt1', 'Extreme Speed Motorsports', 2), ...iron('ferrari')],
   }),
   car('lister', 'Lister Storm', {
     liveries: team('kingswood-motorsport-gt1', 'Kingswood Motorsport', 2),
@@ -108,7 +110,7 @@ export const GT1: Gt1Car[] = [
       { center: [0, 0.483, 2.09], normal: [0, 0.944, 0.33], width: 0.09, height: 0.103 },
       { center: [0, 0.82, -2.256], normal: [0, 0, -1], width: 0.05, height: 0.057 },
     ],
-    liveries: team('lamborghini-squadra-corse', 'Lamborghini Squadra Corse', 3),
+    liveries: [...team('lamborghini-squadra-corse', 'Lamborghini Squadra Corse', 3), ...iron('lamborghini')],
   }),
   car('koenigsegg', 'Koenigsegg CCGT', {
     // Above the maker's name on the door, and on the roof, so that the shield on the bonnet stays whole.
