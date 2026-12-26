@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { type CarTemplate, PLATE_ASPECT, type PlateSpot, type RaceCar } from 'race-manager-3d-engine/render';
 
-export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block' } as const;
+export const DESIGNS = { slanted: 'Slanted', rounded: 'Rounded', block: 'Block', stinger: 'Stinger' } as const;
 export interface BigNumberStyle {
   design: keyof typeof DESIGNS;
   colour: string;
@@ -32,6 +32,17 @@ const DIGITS: Digits = {
   8: { closed: true, lines: [[[0, 0.46], [0, 1], [1, 1], [1, 0.46]], [[0.07, 0.46], [0.07, 0], [0.93, 0], [0.93, 0.46]]] },
   9: { lines: [[[0, 0.78], [0, 1], [1, 1], [1, 0], [0, 0], [0, 0.54], [1, 0.54]]] },
 };
+/** Hornet Sports' digits: sharp corners, but the upper left and the lower right one cut off, as on a cell of a hive. The 8 has all four cut, or it reads as a B. */
+const STINGER: Digits = {
+  0: { closed: true, lines: [[[0.34, 0], [1, 0], [1, 0.8], [0.66, 1], [0, 1], [0, 0.2]]] },
+  2: { lines: [[[0, 0.34], [0, 0.2], [0.34, 0], [1, 0], [1, 0.36], [0, 0.72], [0, 1], [1.06, 1]]] },
+  3: { lines: [[[-0.04, 0], [1, 0], [1, 0.32], [0.7, 0.48], [0.26, 0.48]], [[0.26, 0.48], [0.7, 0.48], [1, 0.64], [1, 0.8], [0.66, 1], [-0.04, 1]]] },
+  5: { lines: [[[1.06, 0], [0, 0], [0, 0.42], [0.66, 0.42], [1, 0.62], [1, 0.8], [0.66, 1], [-0.04, 1]]] },
+  6: { lines: [[[1, 0], [0.34, 0], [0, 0.2], [0, 1], [0.66, 1], [1, 0.8], [1, 0.46], [0, 0.46]]] },
+  7: { lines: [[[-0.06, 0], [1, 0], [1, 0.22], [0.34, 1.11]]] },
+  8: { closed: true, lines: [[[0.05, 0.47], [0, 0.6], [0, 0.82], [0.3, 1], [0.7, 1], [1, 0.82], [1, 0.6], [0.95, 0.47]], [[0.08, 0.47], [0.08, 0.18], [0.36, 0], [0.64, 0], [0.92, 0.18], [0.92, 0.47]]] },
+  9: { lines: [[[0, 1], [0.66, 1], [1, 0.8], [1, 0], [0.34, 0], [0, 0.2], [0, 0.54], [1, 0.54]]] },
+};
 /**
  * For each design: how far it leans, how round its corners are, and how thick and wide its digits are. All in shares of the height of
  * the middle line. A design can bring digits of its own, for those it draws differently.
@@ -40,6 +51,7 @@ const SHAPES: Record<BigNumberStyle['design'], { lean: number; round: number; th
   slanted: { lean: 0.22, round: 0.06, thick: 0.24, wide: 0.59, join: 'bevel' },
   rounded: { lean: 0.1, round: 0.2, thick: 0.245, wide: 0.62, join: 'round' },
   block: { lean: 0, round: 0, thick: 0.265, wide: 0.64, join: 'bevel' },
+  stinger: { lean: 0.26, round: 0, thick: 0.25, wide: 0.62, join: 'miter', digits: STINGER },
 };
 
 /** Point `far` away from `a` on the way to `b`. */

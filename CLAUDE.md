@@ -30,7 +30,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/gt1.ts` | The same as `src/lmp900.ts` for the GT1 cars. `src/gt1Page.ts` is their page |
 | `scripts/car/stock/` | The Stock Cars: `chassis.ts` (size, wheels), `body.ts` (the one body, on the GT1 `shell.ts`), `faces.ts` (what differs for each make), `letters.ts` (letters made of strokes) |
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
-| `src/bigNumbers.ts` | The Stock Cars' race numbers: three designs, drawn on a canvas and laid over the bodywork |
+| `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
 | `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page |
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
@@ -253,6 +253,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **A team's own number style (Luke: "the style will be determined by the team"):** in `src/stockCar.ts` give the car its liveries with `team(id, name, [{ number, colours }, …])`, one entry for each car. `number` is a `BigNumberStyle`: design, colour, outline, and if wanted a second outline (`rim`) and a hard `shadow`. Every page and the pictures use it. A new design is a line in `DESIGNS` and one in `SHAPES`, which can bring its own `digits`. The paintings are `liveries/stock-car/<id>-<car>.webp`.
 - On the front corners up to a fifth of the car's own colour shows through a livery (the engine blends there). Give each livery the main colour of its painting as the first of its `colours`.
 - The front lip and the spoiler are `Paint2`, so a livery can paint them. `Lettering` (tyres) and `Name` (nose) never take paint.
+- The Camaro has a team Luke asked for, **Hornet Sports** (2, `stock-car.html#chevrolet/team`), after the team's LMP900 Cadillacs and GT1 Saleens and drawn new for this car. Calm and without hazard stripes, as Luke wanted on the Saleen: one body colour, and a nose and tail in a second one (car 1 white and yellow, car 2 yellow and black). The tail's edge is a stinger: it starts in a point behind the front wheel, runs under the number and climbs over the rear wheel. The hornet fills a dark bonnet and flies ahead of the number. Goodwrench is back, because this is a Chevrolet; the Corvette skull is not. Lenovo is on the spoiler, set high, because the foot of the rear window shares its paint. Its number design is `stinger`: leaning, with sharp corners of which two are cut off.
 - A new make: a function in `faces.ts`, a line in `index.ts`, an entry and colours in `src/stockCar.ts`, a badge in `assets/stock-car/badges/`. `body.ts`, `chassis.ts` belong to every make. The body uses the GT1 `Shell`, so a change in `gt1/shell.ts` changes these cars too.
 
 ## Extreme Speed Motorsports

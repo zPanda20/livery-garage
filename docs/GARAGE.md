@@ -73,7 +73,7 @@ Added after the build order below. **Decided** by Luke:
 
 The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camry, in plain paint on `stock-car.html`. Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC follow once Luke likes the shape.
 
-The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Three number designs: slanted, rounded and block. The number on the roof reads from the car's left.
+The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, and stinger, drawn for Hornet Sports. The number on the roof reads from the car's left.
 
 ## The drivers' helmets
 
