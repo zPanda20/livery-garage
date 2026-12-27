@@ -15,6 +15,8 @@ export interface Axle {
   cover?: boolean;
   /** Two arcs of coloured letters on the wall, too small to read, as on the tyres of the early 90s. */
   letters?: boolean;
+  /** Two coloured bands round the wall, beside the letters, as on the tyres of the late 2010s. */
+  bands?: boolean;
 }
 
 /** One rod of the suspension: where it is held on the body, where it meets the wheel, and half its depth and thickness. */
@@ -117,28 +119,55 @@ export const LATE_2000S: Era = {
 };
 
 /**
- * About 2022 to 2024: grip from the floor, on low tyres with covered wheels. The real cars are 5.6 m long; this one is 5.15 m, to
- * fit in the livery box, with everything on it made smaller by the same amount, except its width.
+ * About 2018 and 2019, at their real size: by far the longest and widest of them, on wide slicks. The axles are 3.66 m apart. The
+ * numbers were measured in Luke's photos like the others.
+ */
+export const LATE_2010S: Era = {
+  size: { nose: 2.86, tail: -2.74, half: 1, height: 1.17 },
+  front: { z: 1.62, x: 0.8475, radius: 0.335, halfWidth: 0.1525, rim: 0.182, spokes: 9, letters: true, bands: true },
+  rear: { z: -2.04, x: 0.8, radius: 0.335, halfWidth: 0.2, rim: 0.182, spokes: 9, letters: true, bands: true },
+  rods: [
+    // The front wishbones, high on the nose, the push rod and the steering.
+    [[0.17, 0.6, 1.82], [0.69, 0.5, 1.64], 0.03, 0.009],
+    [[0.2, 0.62, 1.2], [0.69, 0.5, 1.6], 0.03, 0.009],
+    [[0.15, 0.4, 1.86], [0.69, 0.21, 1.65], 0.03, 0.009],
+    [[0.2, 0.36, 1.12], [0.69, 0.21, 1.6], 0.03, 0.009],
+    [[0.19, 0.65, 1.42], [0.67, 0.24, 1.62], 0.015, 0.014],
+    [[0.16, 0.5, 1.92], [0.69, 0.42, 1.78], 0.016, 0.009],
+    // The rear, and the driveshaft.
+    [[0.16, 0.5, -1.6], [0.6, 0.49, -2], 0.03, 0.009],
+    [[0.07, 0.46, -2.34], [0.6, 0.49, -2.07], 0.03, 0.009],
+    [[0.18, 0.25, -1.6], [0.6, 0.2, -2.02], 0.03, 0.009],
+    [[0.07, 0.24, -2.34], [0.6, 0.2, -2.06], 0.03, 0.009],
+    [[0.13, 0.52, -1.82], [0.59, 0.24, -2.03], 0.015, 0.014],
+    [[0.08, 0.34, -2.04], [0.6, 0.335, -2.04], 0.024, 0.024],
+  ],
+  duct: [0.17, 0.15],
+};
+
+/**
+ * About 2022 to 2024, at their real size, a little shorter than the cars before: grip from the floor, on low tyres with covered
+ * wheels. The axles are 3.59 m apart.
  */
 export const EARLY_2020S: Era = {
-  size: { nose: 2.58, tail: -2.57, half: 0.98, height: 1.1 },
-  front: { z: 1.4, x: 0.825, radius: 0.34, halfWidth: 0.155, rim: 0.222, cover: true, letters: true },
-  rear: { z: -1.95, x: 0.78, radius: 0.34, halfWidth: 0.2, rim: 0.222, cover: true, letters: true },
+  size: { nose: 2.761, tail: -2.75, half: 1, height: 1.177 },
+  front: { z: 1.5, x: 0.845, radius: 0.36, halfWidth: 0.155, rim: 0.235, cover: true, letters: true },
+  rear: { z: -2.09, x: 0.8, radius: 0.36, halfWidth: 0.2, rim: 0.235, cover: true, letters: true },
   rods: [
     // The front wishbones, the push rod and the steering.
-    [[0.17, 0.52, 1.6], [0.67, 0.47, 1.42], 0.036, 0.009],
-    [[0.22, 0.54, 1.05], [0.67, 0.47, 1.39], 0.036, 0.009],
-    [[0.14, 0.34, 1.55], [0.67, 0.21, 1.42], 0.036, 0.009],
-    [[0.17, 0.28, 1.02], [0.67, 0.21, 1.39], 0.036, 0.009],
-    [[0.2, 0.55, 1.24], [0.65, 0.24, 1.4], 0.018, 0.014],
-    [[0.17, 0.42, 1.58], [0.67, 0.36, 1.52], 0.02, 0.008],
+    [[0.17, 0.556, 1.71], [0.68, 0.503, 1.52], 0.036, 0.009],
+    [[0.22, 0.578, 1.12], [0.68, 0.503, 1.49], 0.036, 0.009],
+    [[0.14, 0.364, 1.66], [0.68, 0.225, 1.52], 0.036, 0.009],
+    [[0.17, 0.3, 1.09], [0.68, 0.225, 1.49], 0.036, 0.009],
+    [[0.2, 0.589, 1.33], [0.66, 0.257, 1.5], 0.018, 0.014],
+    [[0.17, 0.449, 1.69], [0.68, 0.385, 1.63], 0.02, 0.008],
     // The rear, and the driveshaft.
-    [[0.24, 0.45, -1.5], [0.59, 0.46, -1.93], 0.032, 0.009],
-    [[0.1, 0.42, -2.1], [0.59, 0.46, -1.97], 0.032, 0.009],
-    [[0.24, 0.24, -1.5], [0.59, 0.2, -1.93], 0.032, 0.009],
-    [[0.08, 0.31, -2.16], [0.59, 0.2, -1.97], 0.032, 0.009],
-    [[0.2, 0.48, -1.62], [0.58, 0.23, -1.94], 0.016, 0.014],
-    [[0.1, 0.33, -1.95], [0.59, 0.34, -1.95], 0.022, 0.022],
+    [[0.24, 0.482, -1.6], [0.6, 0.492, -2.07], 0.032, 0.009],
+    [[0.1, 0.449, -2.25], [0.6, 0.492, -2.11], 0.032, 0.009],
+    [[0.24, 0.257, -1.6], [0.6, 0.214, -2.07], 0.032, 0.009],
+    [[0.08, 0.332, -2.31], [0.6, 0.214, -2.11], 0.032, 0.009],
+    [[0.2, 0.514, -1.73], [0.59, 0.246, -2.08], 0.016, 0.014],
+    [[0.1, 0.353, -2.09], [0.6, 0.364, -2.09], 0.022, 0.022],
   ],
-  duct: [0.17, 0.17],
+  duct: [0.18, 0.18],
 };

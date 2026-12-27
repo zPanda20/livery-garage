@@ -2,7 +2,7 @@ import { curve, type Line } from '../lmp900/body';
 import { Mesh, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
 import { EARLY_2020S } from './eras';
 import { blade, loft, sheet, type Span } from './late2000s';
-import { assemble, box, driver, rod, suspension, upright } from './parts';
+import { assemble, box, driver, halo, rod, suspension, upright } from './parts';
 
 /**
  * The early 2020s single seater: an invented car, its lines measured in Luke's pictures of 2023. It makes its grip under the
@@ -10,6 +10,9 @@ import { assemble, box, driver, rod, suspension, upright } from './parts';
  * layers that bend up into the end plates, sidepods that slope down to the floor, and a rear wing with round corners.
  * Lines are [z, value], front to rear.
  */
+/** The lines below were measured in a car 5.15 m long. This brings them to the real 5.5 m, and the width to 2 m. */
+const [LONGER, WIDER] = [1.07, 1.02];
+const SEAT = { x: 0, y: 0.735, z: -0.05 };
 const TUB = {
   top: [[2.5, 0.2], [2.45, 0.25], [2.25, 0.352], [2, 0.455], [1.7, 0.548], [1.4, 0.605], [1, 0.645], [0.6, 0.665], [0, 0.668], [-0.32, 0.7]],
   bottom: [[2.5, 0.165], [2.3, 0.2], [2, 0.28], [1.7, 0.315], [1.4, 0.3], [1, 0.24], [0.6, 0.15], [0, 0.1], [-0.32, 0.1]],
@@ -26,7 +29,7 @@ const COVER = {
   neck: [[-0.3, 0.13], [-0.7, 0.14], [-1.2, 0.115], [-1.6, 0.09], [-1.98, 0.07]],
   neckY: [[-0.3, 0.79], [-0.7, 0.775], [-1.1, 0.7], [-1.5, 0.58], [-1.98, 0.44]],
   shoulder: [[-0.3, 0.345], [-0.7, 0.35], [-1.1, 0.3], [-1.5, 0.215], [-1.98, 0.1]],
-  shoulderY: [[-0.3, 0.63], [-0.45, 0.648], [-0.7, 0.648], [-1.1, 0.575], [-1.5, 0.475], [-1.98, 0.39]],
+  shoulderY: [[-0.3, 0.65], [-0.45, 0.648], [-0.7, 0.648], [-1.1, 0.575], [-1.5, 0.475], [-1.98, 0.39]],
 } satisfies Record<string, Line>;
 const POD = {
   /** Half the width: at the widest, and at the foot. Between the two the side is cut under. */
@@ -164,12 +167,6 @@ function wings(m: Mesh, near: boolean) {
 }
 
 function details(m: Mesh, near: boolean) {
-  suspension(m, near ? 'near' : 'far', EARLY_2020S);
-  // The curved blades over the inside of the front tyres.
-  const { front: { z, x, radius, halfWidth } } = EARLY_2020S;
-  const turn = (deg: number, r: number, across: number): P => [across, radius + r * Math.cos((deg * Math.PI) / 180), z - r * Math.sin((deg * Math.PI) / 180)];
-  const inner = x - halfWidth;
-  sheet(m, near, 'Paint', (near ? [[-24, 0.03], [-8, 0.075], [10, 0.09], [30, 0.085], [50, 0.07], [68, 0.04]] : [[-24, 0.03], [10, 0.09], [68, 0.04]]).map(([a, h]): P[] => [turn(a, radius - 0.03, inner - 0.02), turn(a, radius + 0.02, inner - 0.016), turn(a, radius + h, inner + 0.03)]), [-0.01, 0, 0]);
   // The camera on the airbox, like a T.
   m.hexa('Trim', [[0, 0.965, -0.36], [0.02, 0.965, -0.36], [0.02, 0.965, -0.5], [0, 0.965, -0.5], [0, 1.07, -0.4], [0.014, 1.07, -0.4], [0.014, 1.07, -0.5], [0, 1.07, -0.5]]);
   m.hexa('Accent', [[0, 1.062, -0.36], [0.13, 1.064, -0.39], [0.13, 1.082, -0.39], [0, 1.1, -0.36], [0, 1.062, -0.53], [0.13, 1.064, -0.51], [0.13, 1.08, -0.51], [0, 1.09, -0.53]]);
@@ -182,28 +179,28 @@ function details(m: Mesh, near: boolean) {
   m.face('Dark', end(0.397, 0.088, 0.027), { dir: [0, 0, -1] });
 }
 
-/** Stands in for the shared halo until it is there. */
-function halo(m: Mesh, near: boolean) {
-  const ring = (c: P, along: P, w: number, h: number): P[] => {
-    const l = Math.hypot(along[0], along[2]) || 1;
-    const s: Pt = [along[2] / l, -along[0] / l];
-    return [[-w, 0], [0, h], [w, 0], [0, -h]].map(([a, b]): P => [c[0] + s[0] * a, c[1] + b, c[2] + s[1] * a]);
-  };
-  const path: P[] = [[0.3, 0.7, -0.34], [0.29, 0.755, -0.22], [0.27, 0.815, 0], [0.21, 0.855, 0.2], [0.1, 0.872, 0.32], [0, 0.875, 0.345]];
-  const rows = path.map((p, i) => ring(p, [0, 1, 2].map((k) => (path[i + 1] ?? [-0.1, 0.872, 0.32])[k] - (path[i - 1] ?? p)[k]) as P, 0.032, 0.028));
-  for (let i = 1; i < rows.length; i++) for (let k = 0; k < 4; k++) m.face('Paint2', [rows[i - 1][k], rows[i - 1][(k + 1) % 4], rows[i][(k + 1) % 4], rows[i][k]], { from: [0, 1, 2].map((q) => (path[i - 1][q] + path[i][q]) / 2) as P });
-  sheet(m, near, 'Paint2', [[[0.02, 0.66, 0.7], [0.02, 0.66, 0.56]], [[0.014, 0.79, 0.49], [0.014, 0.77, 0.42]], [[0.014, 0.87, 0.36], [0.014, 0.86, 0.32]]], [-0.014, 0, 0]);
+/** What belongs to the wheels: the suspension, and the curved blades over the inside of the front tyres. Real size. */
+function atWheels(m: Mesh, near: boolean) {
+  suspension(m, near ? 'near' : 'far', EARLY_2020S);
+  // The curved blades over the inside of the front tyres.
+  const { front: { z, x, radius, halfWidth } } = EARLY_2020S;
+  const turn = (deg: number, r: number, across: number): P => [across, radius + r * Math.cos((deg * Math.PI) / 180), z - r * Math.sin((deg * Math.PI) / 180)];
+  const inner = x - halfWidth;
+  sheet(m, near, 'Paint', (near ? [[-24, 0.03], [-8, 0.075], [10, 0.09], [30, 0.085], [50, 0.07], [68, 0.04]] : [[-24, 0.03], [10, 0.09], [68, 0.04]]).map(([a, h]): P[] => [turn(a, radius - 0.03, inner - 0.02), turn(a, radius + 0.02, inner - 0.016), turn(a, radius + h, inner + 0.03)]), [-0.01, 0, 0]);
 }
 
 export function early2020s(detail: Detail): Node[] {
   const near = detail === 'near';
+  const measured = new Mesh();
+  body(measured, near);
+  underside(measured, near);
+  wings(measured, near);
+  details(measured, near);
   const half = new Mesh();
-  body(half, near);
-  underside(half, near);
-  wings(half, near);
-  details(half, near);
-  halo(half, near);
+  half.add(measured, ([x, y, z]) => [x * WIDER, y * LONGER, z * LONGER]);
+  atWheels(half, near);
+  halo(half, detail, SEAT);
   const m = half.mirrored();
-  driver(m, detail, { x: 0, y: 0.665, z: -0.07 });
+  driver(m, detail, SEAT);
   return assemble(m, detail, EARLY_2020S);
 }
