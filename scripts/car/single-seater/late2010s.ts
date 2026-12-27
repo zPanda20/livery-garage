@@ -128,21 +128,18 @@ function underside(m: Mesh, near: boolean) {
 
 function wings(m: Mesh, near: boolean) {
   const detail: Detail = near ? 'near' : 'far';
-  // In front: a main plane right across, and four flaps stacked behind it that curl down at their inner ends.
-  blade(m, near, [[0, [2.75, 0.085], [2.62, 0.088], [2.49, 0.1]], [0.24, [2.75, 0.085], [2.62, 0.088], [2.49, 0.1]], [0.4, [2.77, 0.112], [2.64, 0.115], [2.49, 0.132]], [0.66, [2.74, 0.098], [2.6, 0.1], [2.45, 0.12]], [0.965, [2.68, 0.085], [2.54, 0.087], [2.4, 0.105]]], 0.018, 'Paint2', 'Dark');
+  // In front: a V, low at the nose and climbing outwards. A main plane right across, and four flaps that fan out behind it.
+  blade(m, near, [[0, [2.76, 0.08], [2.63, 0.083], [2.5, 0.095]], [0.24, [2.76, 0.08], [2.63, 0.083], [2.5, 0.095]], [0.6, [2.72, 0.122], [2.58, 0.125], [2.44, 0.145]], [0.96, [2.64, 0.166], [2.5, 0.169], [2.36, 0.19]]], 0.018, 'Paint2', 'Dark');
   for (const k of near ? [0, 1, 2, 3] : [0, 2]) {
-    const [z, y, x] = [2.515 - k * 0.088, 0.125 + k * 0.046, 0.27 + k * 0.045];
-    const chord = (dz: number, dy: number, long = 1): Pt[] => [[z + dz, y + dy], [z + dz - 0.055 * long, y + dy + 0.013], [z + dz - 0.1 * long, y + dy + 0.036]];
-    const spans: Span[] = [[x, ...chord(-0.045, -0.045, 0.6)], [x + 0.05, ...chord(-0.01, 0.002)], [0.5, ...chord(0.02, 0.012)], [0.74, ...chord(0, 0)], [0.955, ...chord(-0.05, -0.006)]];
-    blade(m, near, spans, 0.008, k === 3 ? 'Paint2' : 'Paint', 'Dark');
-  }
-  // Small wings on top of them.
-  if (near) {
-    blade(m, near, [[0.7, [2.46, 0.325], [2.36, 0.365]], [0.94, [2.43, 0.325], [2.33, 0.365]]], 0.01, 'Paint2', 'Dark');
-    upright(m, detail, 'Paint2', 0.7, [[2.5, 0.2], [2.46, 0.345], [2.31, 0.38], [2.34, 0.24]], 0.01);
+    /** From the inner end (0) to the end plate (1): further back and higher, and further from the flap before it. */
+    const at = (t: number, long = 1): Span => {
+      const [z, y] = [2.53 - k * 0.075 - t * 0.12, 0.1 + k * 0.042 + t * (0.1 + k * 0.01)];
+      return [0.25 + k * 0.02 + t * (0.705 - k * 0.02), [z, y], [z - 0.055 * long, y + 0.013], [z - 0.1 * long, y + 0.04]];
+    };
+    blade(m, near, [at(0, 0.7), at(0.14), at(0.55), at(1)], 0.008, k === 3 ? 'Paint2' : 'Paint', 'Dark');
   }
   // Its end plates, with a foot and a blade outside.
-  upright(m, detail, 'Paint2', 0.962, [[2.7, 0.06], [2.69, 0.25], [2.6, 0.31], [2.12, 0.335], [2.1, 0.3], [2.1, 0.06]], 0.012);
+  upright(m, detail, 'Paint2', 0.962, [[2.68, 0.06], [2.67, 0.24], [2.56, 0.32], [2.12, 0.39], [2.09, 0.35], [2.09, 0.06]], 0.012);
   sheet(m, near, 'Paint2', [[[0.966, 0.06, 2.6], [0.966, 0.06, 2.1]], [[1, 0.075, 2.5], [1, 0.075, 2.1]]], [0, 0.01, 0]);
   if (near) sheet(m, near, 'Paint2', [[[0.966, 0.15, 2.52], [0.966, 0.23, 2.14]], [[1, 0.165, 2.44], [1, 0.24, 2.14]]], [0, 0.008, 0]);
   // The nose holds the wing by its two sides.
@@ -169,19 +166,17 @@ function boards(m: Mesh, near: boolean) {
   const detail: Detail = near ? 'near' : 'far';
   type Post = [x: number, z: number, low: number, high: number];
   const board = (posts: Post[], thick = -0.01, mat: 'Paint2' | 'Paint' = 'Paint2') => sheet(m, near, mat, posts.map(([x, z, b, t]): P[] => [[x, b, z], [x, t, z + 0.02]]), [thick, 0, 0]);
-  // Under the nose, and behind the front wheels: one tall board, then teeth that step down towards the floor.
+  // Under the nose, and behind the front wheels: long boards, high in front, that sweep down and out to the floor.
   if (near) board([[0.16, 1.5, 0.12, 0.4], [0.2, 1.28, 0.08, 0.37], [0.27, 1.12, 0.07, 0.3]]);
-  board([[0.34, 1.06, 0.12, 0.47], [0.4, 0.88, 0.07, 0.48], [0.5, 0.7, 0.07, 0.44]]);
-  board([[0.46, 0.98, 0.07, 0.34], [0.53, 0.84, 0.07, 0.35], [0.59, 0.72, 0.07, 0.31]]);
-  if (near) {
-    board([[0.53, 0.64, 0.07, 0.4], [0.6, 0.5, 0.07, 0.34]]);
-    board([[0.62, 0.68, 0.07, 0.25], [0.68, 0.52, 0.07, 0.21]]);
-    board([[0.66, 0.46, 0.07, 0.24], [0.74, 0.26, 0.07, 0.16]]);
+  board([[0.36, 1.08, 0.1, 0.45], [0.43, 0.92, 0.07, 0.42], [0.54, 0.72, 0.07, 0.31], [0.66, 0.5, 0.07, 0.2]]);
+  if (near) board([[0.5, 1, 0.07, 0.3], [0.57, 0.84, 0.07, 0.27], [0.68, 0.64, 0.07, 0.17]]);
+  // Then three low vanes that overlap like feathers, each longer and higher than the one before. They lean back and follow the
+  // sidepod's hollow, and stay below its mouth.
+  for (const k of near ? [0, 1, 2] : [1, 2]) {
+    const [z, x, h] = [0.62 - k * 0.2, 0.7 + k * 0.012, 0.17 + k * 0.075];
+    const at = (t: number, dz: number, out: number): P => [x + out, 0.067 + h * t, z - dz - t * (0.1 + k * 0.035)];
+    sheet(m, near, 'Paint2', [[at(0, 0, 0), at(0, 0.13, 0.04), at(0, 0.27, 0.055)], [at(0.6, 0, 0.004), at(0.6, 0.12, 0.036), at(0.56, 0.25, 0.048)], [at(0.84, 0.02, -0.004), at(1, 0.11, 0.018), at(1.1, 0.23, 0.028)]], [-0.01, 0, 0]);
   }
-  // Slats like a blind across the hollow ahead of the sidepod.
-  for (const y of near ? [0.27, 0.34, 0.41, 0.48] : [0.34, 0.48]) blade(m, near, [[0.46, [0.5, y + 0.02], [0.36, y]], [0.66, [0.52, y + 0.005], [0.36, y - 0.015]], [0.77, [0.44, y - 0.01], [0.27, y - 0.03]]], 0.008, 'Paint2', 'Dark');
-  // They hang on a tall vane that turns over the sidepod's shoulder.
-  sheet(m, near, 'Paint2', [[[0.775, 0.067, 0.3], [0.785, 0.067, 0.14]], [[0.79, 0.35, 0.34], [0.795, 0.35, 0.2]], [[0.785, 0.6, 0.27], [0.79, 0.62, 0.15]], [[0.74, 0.685, 0.2], [0.75, 0.695, 0.1]], [[0.6, 0.7, 0.18], [0.6, 0.71, 0.09]]], [-0.012, -0.003, 0]);
   if (!near) return;
   // A row of fins on each sidepod, and strips on the floor ahead of the rear wheels.
   for (const k of [0, 1, 2, 3, 4]) {
