@@ -35,7 +35,8 @@ export function plane(m: Mesh, detail: Detail, top: Mat, under: Mat, root: Secti
   const ends = [root, tip].map(([x, y, z, chord, thick, angle]) =>
     outline.map(([a, b]): P => [x, y + a * chord * Math.sin(angle) + b * thick * Math.cos(angle), z - a * chord * Math.cos(angle) + b * thick * Math.sin(angle)]));
   const uppers = detail === 'near' ? 3 : 1;
-  const middle = mix(ends[0][0], ends[1][detail === 'near' ? 3 : 1], 0.5);
+  /** Between the front and the back edge, inside the plane. */
+  const middle = [...ends[0], ...ends[1]].reduce((s, p) => s.map((v, k) => v + p[k] / (2 * outline.length)) as P, [0, 0, 0] as P);
   outline.forEach((_, k) => {
     const n = (k + 1) % outline.length;
     m.face(k < uppers ? top : under, [ends[0][k], ends[0][n], ends[1][n], ends[1][k]], { from: middle });
@@ -70,7 +71,7 @@ export function suspension(m: Mesh, detail: Detail, { rods, front, rear, duct: [
 }
 
 /** A tyre, a slick unless its axle has grooves, with its outside towards +X: a high wall and a deep dark dish with spokes. */
-export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5 }: Axle): Mesh {
+export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false }: Axle): Mesh {
   const m = new Mesh();
   const near = detail === 'near';
   const n = near ? 24 : 10;
@@ -104,6 +105,14 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
     }
   }
   if (!near) return m;
+  if (letters) {
+    // Blocks for letters: the maker's name above the rim, a shorter one below it.
+    const [low, high] = [r + 0.034, r + 0.066];
+    const wall = (q: number) => w - 0.004 + (0.004 * (q - r)) / (R - 0.06 - r) + 0.0015;
+    const block = (a: number, wide: number) => m.face('Lettering', [[low, a - wide], [high, a - wide], [high, a + wide], [low, a + wide]].map(([q, turn]): P => [wall(q), q * Math.cos(turn), q * Math.sin(turn)]), { dir: [1, 0, 0] });
+    for (let k = 0; k < 8; k++) block((k - 3.5) * 0.17, 0.062);
+    for (let k = 0; k < 5; k++) block(Math.PI + (k - 2) * 0.17, 0.062);
+  }
   const face = w - 0.05;
   for (let s = 0; s < spokes; s++) {
     const a = (2 * Math.PI * s) / spokes;

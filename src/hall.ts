@@ -218,7 +218,7 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     group.add(back, poster);
     inside.add(group);
     const stand: Stand = { ...plan.stands[0], palette: plan.palette, teams: [{ ...plan.stands[0].teams[0], cars: [plan.hero] }] };
-    return { stand, team: 0, side: 1, z: -6, group, poster, postered: 'no', print: async () => paint.doorPoster(plan.name, `Hall ${plan.number}, ${plan.cars} cars`, plan.palette, coarse ? 0.6 : 0.9), slots: [] };
+    return { stand, team: 0, side: 1, z: -6, group, poster, postered: 'no', print: async () => paint.doorPoster(plan.name, `Hall ${plan.number}, ${plan.cars} ${plan.cars === 1 ? 'car' : 'cars'}`, plan.palette, coarse ? 0.6 : 0.9), slots: [] };
   };
   /** A place on the plinth for each car of the team that is shown. */
   function seat(place: Place): void {
