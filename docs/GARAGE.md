@@ -65,7 +65,7 @@ Added after the build order below. **Decided** by Luke:
 
 ## The LMP1 cars
 
-Asked for by Luke (December 2026) as the next generation after the LMP900 cars: Le Mans prototypes of about 2011 to 2017, after Luke's pictures, in plain paint on `lmp1.html`. First come two Audis: the **R18** (2011) and the **R18 Evo** (the car of 2016; Luke's own name for it, to tell the two apart). Then two Porsches: the **919** (2014) and the **919 Mk2** (the car of 2017; Porsche used the name 919 Hybrid Evo itself, for its record car of 2018). Then the front-engined **Nissan GT-R LM** (2015).
+Asked for by Luke (December 2026) as the next generation after the LMP900 cars: Le Mans prototypes of about 2011 to 2017, after Luke's pictures, in plain paint on `lmp1.html`. First come two Audis: the **R18** (2011) and the **R18 Evo** (the car of 2016; Luke's own name for it, to tell the two apart). Then two Porsches: the **919** (2014) and the **919 Mk2** (the car of 2017; Porsche used the name 919 Hybrid Evo itself, for its record car of 2018). Then two Toyotas: the **TS030** (2012 and 2013) and the **TS050** (as it raced in 2018 and 2019). Then the front-engined **Nissan GT-R LM** (2015).
 
 **Default:** one shared size, wheels, floor, rear wing and fin, like the LMP900 cars: 4.65 m long, 1.95 m wide, 1.1 m high, 2.97 m between the axles. No spaces for tyre and oil partners yet.
 
