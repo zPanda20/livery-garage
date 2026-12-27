@@ -16,6 +16,7 @@ import { load, sizeFor } from './paintings';
 import { pictured } from './pictures';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
 import { listOf } from './series';
+import { SINGLE, SINGLE_BOX } from './singleSeater';
 import { STOCK, STOCK_BOX } from './stockCar';
 import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
 
@@ -33,6 +34,7 @@ const lists = new Map<string, GameList>([
   ['lmp1', listOf('lmp1', 'LMP1', LMP1_BOX, LMP1, asset('lmp1'))],
   ['gt1', listOf('gt1', 'GT1', GT1_BOX, GT1, asset('gt1'))],
   ['gte', listOf('gte', 'GTE', GTE_BOX, GTE, asset('gte'))],
+  ['single-seater', listOf('single-seater', 'Single Seater', SINGLE_BOX, SINGLE, asset('single-seater'))],
   ['stock-car', listOf('stock-car', 'Stock Car', STOCK_BOX, STOCK, asset('stock-car'))],
   ['gt3', STUDIO],
 ]);
