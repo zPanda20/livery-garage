@@ -303,7 +303,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
   - The side number plate is on the end of the rear wing, because the sidepods are neither flat nor free.
 - **Early 2010s** (`scripts/car/single-seater/early2010s.ts`): an invented car after Luke's eight pictures of 2010 to 2015 (Red Bull, McLaren, Ferrari, HRT, Mercedes). A first draft. **Luke's words: "long and look narrow. Aerodynamic complexity is lower", with a shark fin variant.**
   - 5.08 m long, 1.8 m wide, 3.32 m between the axles (Claude's numbers): the longest, and narrower than the car before.
-  - **Two cars in the list, one model:** `early-2010s` and `early-2010s-fin`. Only `sharkFin` differs, so change the body once and both change. A livery painted on the template with the fin fits both.
+  - **Two cars in the list, one model:** `early-2010s` and `early-2010s-fin`. Only `sharkFin` differs, so change the body once and both change. Keep the deep cut-out under the back of the fin (Luke asked for more of it). A livery painted on the template with the fin fits both.
   - What tells it from the car before, and has to stay: a high nose with two low ridges on two pillars, a front wing as wide as the car with a plain middle, slicks that are narrower at the front, a tall narrow rear wing whose plates reach down to the diffuser, plain sidepods, and no winglets, chimneys or horns.
   - Claude's choices: the high nose of 2010 and 2011 rather than the stepped or low ones after it, green and yellow, yellow letters on the tyres, the whole back.
 - `loft`, `sheet` and `blade` in `parts.ts` make a skin, a bent plate and a wing out of rows of points, for any era.
