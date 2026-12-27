@@ -111,11 +111,13 @@ export function porsche911RSR(detail: Detail): Node[] {
   // The haunch: an oval opening with mesh behind the door.
   b.cut({ ...side, mat: 'Dark', depth: 0.035, shape: [[-0.58, 0.7], [-0.6, 0.58], [-0.67, 0.495], [-0.75, 0.48], [-0.83, 0.56], [-0.87, 0.7], [-0.855, 0.79], [-0.78, 0.815], [-0.63, 0.785]], zone: flank });
 
-  // The tail: long thin lamps, and a black slot between them under the lip.
-  b.cut({ ...rear, mat: 'Dark', depth: 0.01, shape: [[0.4, 0.725], [0.48, 0.665], [0.89, 0.6], [0.935, 0.615], [0.91, 0.69], [0.5, 0.75]] });
+  // The tail: long thin lamps, level with the ground (Luke), and a black slot between them under the lip.
+  b.cut({ ...rear, mat: 'Dark', depth: 0.01, shape: [[0.395, 0.735], [0.47, 0.655], [0.935, 0.655], [0.94, 0.668], [0.868, 0.735]] });
   const red = (shape: Pt[]) => m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape });
-  red([[0.42, 0.722], [0.485, 0.676], [0.89, 0.612], [0.924, 0.622], [0.916, 0.645]]);
-  if (near) red([[0.46, 0.725], [0.913, 0.658], [0.903, 0.68], [0.505, 0.739]]);
+  if (near) {
+    red([[0.476, 0.665], [0.925, 0.665], [0.898, 0.692], [0.451, 0.692]]);
+    red([[0.441, 0.702], [0.888, 0.702], [0.862, 0.726], [0.419, 0.726]]);
+  } else red([[0.476, 0.665], [0.925, 0.665], [0.862, 0.726], [0.419, 0.726]]);
   b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: [[0, 0.745], [0.38, 0.755], [0.46, 0.8], [0, 0.815]] });
   if (near) {
     m.sticker({ ...rear, mat: 'Taillight', depth: 0.008, shape: disc(0.53, 0.785, 0.026, 8) });
