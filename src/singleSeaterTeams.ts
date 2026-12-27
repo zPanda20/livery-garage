@@ -108,13 +108,31 @@ export const SINGLE_TEAMS: SingleTeam[] = [
     id: 'monarch-works',
     name: 'Monarch Works',
     race: '88',
-    eras: {},
+    eras: {
+      'early-90s': ['#14171c', '#e2202e'],
+      'late-90s': ['#f8f8f5', '#14171c'],
+      'early-2000s': ['#14171c', '#f8f8f5'],
+      'late-2000s': ['#f8f8f5', '#14171c'],
+      'early-2010s': ['#f8f8f5', '#f8f8f5'],
+      'late-2010s': ['#14171c', '#14171c'],
+      'early-2020s': ['#24272b', '#24272b'],
+      'late-2020s': ['#f8f8f5', '#14171c'],
+    },
   },
   {
     id: 'marc-vds-racing-team',
     name: 'Marc VDS Racing Team',
     race: '23',
-    eras: {},
+    eras: {
+      'early-90s': ['#f4f4f2', '#ffd20a'],
+      'late-90s': ['#a6a9ab', '#131316'],
+      'early-2000s': ['#17171a', '#17171a'],
+      'late-2000s': ['#6b2138', '#1f57dd'],
+      'early-2010s': ['#6b2138', '#ff7f1e'],
+      'late-2010s': ['#141417', '#141417'],
+      'early-2020s': ['#24272b', '#24272b'],
+      'late-2020s': ['#ffd60a', '#6b1f3a'],
+    },
   },
 ];
 
