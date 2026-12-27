@@ -6,6 +6,7 @@ import saved from '../liveries/liveries.json';
 import { CLASS1, CLASS1_BOX } from './class1';
 import { buildCar, type GameList, loadLists, STUDIO } from './games';
 import { GT1, GT1_BOX } from './gt1';
+import { GTE, GTE_BOX } from './gte';
 import type { Entry } from './library';
 import { groupedRows } from './lineup';
 import { LMP1, LMP1_BOX } from './lmp1';
@@ -19,7 +20,7 @@ import { STOCK, STOCK_BOX } from './stockCar';
 import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
 const paintings = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -31,6 +32,7 @@ const lists = new Map<string, GameList>([
   ['lmp900', listOf('lmp900', 'LMP900', LMP900_BOX, LMP900, asset('lmp900'))],
   ['lmp1', listOf('lmp1', 'LMP1', LMP1_BOX, LMP1, asset('lmp1'))],
   ['gt1', listOf('gt1', 'GT1', GT1_BOX, GT1, asset('gt1'))],
+  ['gte', listOf('gte', 'GTE', GTE_BOX, GTE, asset('gte'))],
   ['stock-car', listOf('stock-car', 'Stock Car', STOCK_BOX, STOCK, asset('stock-car'))],
   ['gt3', STUDIO],
 ]);

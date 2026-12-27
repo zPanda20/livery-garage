@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia, Lotus and BYD, Ferrari and McLaren, and Cupra and Mitsubishi. Then the first drafts of Lexus and Subaru, and Volkswagen and Hyundai. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW), eight race teams for four of them, and Porsche's factory team. Then ten GT1 cars, and ten Stock Cars (Chevrolet, Ford, Dodge, Toyota, then Honda, Nissan, Hyundai, BMW, Cadillac and Lexus). Then the first LMP1 cars, two Audis. Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia, Lotus and BYD, Ferrari and McLaren, and Cupra and Mitsubishi. Then the first drafts of Lexus and Subaru, and Volkswagen and Hyundai. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW), eight race teams for four of them, and Porsche's factory team. Then ten GT1 cars, and ten Stock Cars (Chevrolet, Ford, Dodge, Toyota, then Honda, Nissan, Hyundai, BMW, Cadillac and Lexus). Then the first LMP1 cars, two Audis, and the first GTE cars, two Ferraris and two Corvettes. Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -30,6 +30,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/lmp1.ts` | The same as `src/lmp900.ts` for the LMP1 cars. `src/lmp1Page.ts` is their page |
 | `scripts/car/gt1/` | The GT1 cars: `chassis.ts` (size, wheels, floor, wing), `shell.ts` (skin from smooth lines, nose and tail columns, cabin), one file per make |
 | `src/gt1.ts` | The same as `src/lmp900.ts` for the GT1 cars. `src/gt1Page.ts` is their page |
+| `scripts/car/gte/` | The GTE cars: `chassis.ts` (size, wheels, floor, wing), one file per car. Their skin is the GT1 cars' `shell.ts` |
+| `src/gte.ts` | The same as `src/gt1.ts` for the GTE cars. `src/gtePage.ts` is their page |
 | `scripts/car/stock/` | The Stock Cars: `chassis.ts` (size, wheels), `body.ts` (the one body, on the GT1 `shell.ts`), `faces.ts` (what differs for each make), `letters.ts` (letters made of strokes) |
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
 | `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
@@ -70,12 +72,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The race show
 
-- `index.html`, the garage's front page (Luke, December 2026): an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, LMP1, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** `hall.html`, its first address, sends you on to it.
-- **A new car, team or livery needs nothing here (Luke: no work for the halls each time).** The halls read the lists in `src/class1.ts`, `src/lmp900.ts`, `src/lmp1.ts`, `src/gt1.ts`, `src/stockCar.ts` and `liveries.json`. A make or team without a line in `src/stands.ts` stands at the end of its hall, with poster colours from its own painting (`paletteFrom`). Only add a line there if Luke wants another place or other colours.
+- `index.html`, the garage's front page (Luke, December 2026): an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, LMP1, GT1, GTE, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** `hall.html`, its first address, sends you on to it.
+- **A new car, team or livery needs nothing here (Luke: no work for the halls each time).** The halls read the lists in `src/class1.ts`, `src/lmp900.ts`, `src/lmp1.ts`, `src/gt1.ts`, `src/gte.ts`, `src/stockCar.ts` and `liveries.json`. A make or team without a line in `src/stands.ts` stands at the end of its hall, with poster colours from its own painting (`paletteFrom`). Only add a line there if Luke wants another place or other colours.
 - **The flair Luke chose:** the name on the poster flickers in magenta and cyan when a car opens; a thin glowing magenta line on the floor; pixel letters only for car and stand numbers; the striped sunset at the end of each hall; and a surprise: a click on that sun puts the lights out. There is no button or hint for it, so don't add one. No hard shadows.
 - Four cars fit on a stand. A team with more in the halls of the makers is there in parts, named after their race numbers (`inParts`).
 - `src/stands.ts` has the halls, the order of the stands and the poster colours. In GT3 every car is the same make, so there a stand is a team, and a team with many cars has several stands. Posters and signs are drawn in `src/posters.ts`, the 3D is `src/hall.ts`, and the buttons, addresses and floor plan are in `src/hallPage.ts`.
-- Addresses: `index.html#entrance`, a hall `#class-1`, `#lmp900`, `#lmp1`, `#gt1`, `#stock-car`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
+- Addresses: `index.html#entrance`, a hall `#class-1`, `#lmp900`, `#lmp1`, `#gt1`, `#gte`, `#stock-car`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
 - **Keep it light for a phone:** only one hall is built at a time, and only the stands in sight have cars. Those near the camera have the full model, the others `-far.glb` and a small painting. `src/showCar.ts` joins a car's parts by material. There is no shadow map, and nothing is drawn while nothing moves: set `dirty` when the picture changes. `hall.info()` in the console counts draws and textures.
 
 ## The page with every car
@@ -259,6 +261,17 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The Viper has its factory team, Dodge Motorsports (Luke asked for sets like the Class 1 teams'): the team of the Class 1 Viper, drawn new for this car, with the same colours and animals: red demon, purple Hellcat, blue mammoth. The coloured line follows the wave of the flank, over the front wheel and down into the door, and the cross in the mouth has the car's colour. The snake in its shield fills the bonnet in its real shape, so the top number plate lies between it and the windscreen, and the side plate at the front of the door leaves room for the bars and the animal. **The two bars are broad and run from the sill right up to the window (Luke).** The top of the mirrors copies what lies under it, because the door's shoulder shares its paint.
 
 - The Ferrari has a second team Luke asked for, **Extreme Speed Motorsports** (2, `gt1.html#ferrari/team-2`): see below.
+
+## The GTE cars
+
+- The GT racers of Le Mans of about 2009 to 2022, the generation after the GT1 cars, on `gte.html`. Built: Ferrari 458 GTE, Ferrari 488 GTE (the later Evo), Corvette C6.R and Corvette C7.R, each after Luke's pictures. First drafts, not approved yet.
+- One size, wheels, floor and wing blade for all: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high (`scripts/car/gte/chassis.ts`). The splitter's outline, the wing's height, supports and end plates, the blade along the sill and the size of the diffuser are each car's own (`Aero`). These numbers are Claude's choice. They share the GT1 cars' livery box size, and each car has its own template.
+- The skin is `Shell` from `scripts/car/gt1/shell.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `shell.ts` changes the GT1 cars and Stock Cars too.** Don't use `flare` here: the arches are close under the edge, and it tears a gap there.
+- What makes them GTE beside the GT1 cars: a deep black shelf of a diffuser behind the bumper, ten split spokes, a thin wing with small end plates, and lower, flatter noses.
+- A new car: a file in `scripts/car/gte/` (copy `ferrari458.ts` for an engine in the middle, `corvetteC6R.ts` for one in front, `corvetteC7R.ts` for a folded, `crisp` one), a line in its `index.ts`, an entry and colours in `src/gte.ts` and a badge in `assets/gte/badges/`.
+- What tells them apart, and has to stay: the 458's three-part mouth, long upright lamps and round rear lamps in dark hollows; the 488's one wide mouth, intake in the haunch and swan's neck wing; the C6.R's long bonnet, two round lamps under a cover and four round rear lamps; the C7.R's black outlet in the bonnet, gill that leans forward, angular rear lamps over a black bumper.
+- The C6.R is the car for the GT2 and GTE classes, not the older GT1 one (Claude's reading of Luke's pictures). The Corvettes wear Chevrolet's badge.
+- 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
 ## The Stock Cars
 
