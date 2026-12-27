@@ -82,6 +82,7 @@ const HYBRIDS: Partial<Record<Lmp1Id, Named>> = {
   'porsche-919-mk2': { name: 'Porsche', about: '919 Mk2', palette: MAKES.porsche },
   'toyota-ts030': { name: 'Toyota', about: 'TS030', palette: ['#2446b8', W, ['#d3222a', W, '#d3222a']] },
   'toyota-ts050': { name: 'Toyota', about: 'TS050', palette: MAKES.toyota },
+  'nissan-gt-r-lm': { name: 'Nissan', about: 'GT-R LM', palette: ['#d0131c', W, [W, K, W]] },
 };
 const STOCKS: Partial<Record<StockId, Named>> = {
   chevrolet: { name: 'Chevrolet', about: 'Camaro', palette: ['#c8202a', W, ['#d8a13a', W, '#d8a13a']] },

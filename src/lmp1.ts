@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -86,6 +86,15 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
     ],
   }),
+  // The car of 2015, with its engine in front.
+  car('nissan-gt-r-lm', 'Nissan GT-R LM', {
+    side: [0.982, 0.34, 0.6],
+    top: { at: [0, 0.608, 1.2], slope: 0.11, width: 0.38 },
+    badge: [
+      { center: [0, 0.263, 2.156], normal: [0, 0.743, 0.669], width: 0.13, height: 0.11 },
+      { center: [0, 0.4, -2.17], normal: [0, 0, -1], width: 0.15, height: 0.127 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -96,4 +105,5 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'porsche-919-mk2': ['#f1f1ee', '#2a2c30'],
   'toyota-ts030': ['#2446b8', '#1d1f23'],
   'toyota-ts050': ['#e9ebed', '#1d1f23'],
+  'nissan-gt-r-lm': ['#d0131c', '#f1f1ee'],
 };
