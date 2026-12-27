@@ -177,6 +177,8 @@ for (const { id, name, spec, liveries } of LMP900) {
 
 // The LMP1 cars: the same rules.
 check('the LMP1 template is 190 px per metre', LMP1_LAYOUT.pxPerM === 190, LMP1_LAYOUT.pxPerM);
+const lmp1Numbers = LMP1.flatMap((c) => c.liveries.map((l) => l.race));
+check('every LMP1 car has its own race number', !lmp1Numbers.includes(undefined) && new Set(lmp1Numbers).size === lmp1Numbers.length, lmp1Numbers);
 for (const { id, name, spec, liveries } of LMP1) {
   for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
     const file = `lmp1/${id}${end}`;

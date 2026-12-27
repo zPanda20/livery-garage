@@ -71,20 +71,22 @@ export const GTE: GteCar[] = [
     liveries: team('hornet-sports-c7r', 'Hornet Sports', ['62', '63', '64']),
   }),
   car('porsche-997', 'Porsche 911 GT3 RSR (997)', {
-    side: [0.892, 0.42, 0.1],
+    side: [0.896, 0.42, 0.36],
     top: { at: [0, 1.205, -0.16], slope: 0 },
     badge: [
       { center: [0, 0.622, 2.05], normal: [0, 0.92, 0.39], width: 0.085, height: 0.111 },
       { center: [0, 0.655, -2.175], normal: [0, 0.4, -0.92], width: 0.055, height: 0.072 },
     ],
+    liveries: team('porsche-motorsport-997', 'Porsche Motorsport', ['75', '76', '77']),
   }),
   car('porsche-911-rsr', 'Porsche 911 RSR', {
-    side: [0.9, 0.42, 0.1],
+    side: [0.895, 0.42, 0.36],
     top: { at: [0, 1.187, -0.2], slope: 0 },
     badge: [
       { center: [0, 0.532, 2.142], normal: [0, 0.9, 0.44], width: 0.08, height: 0.105 },
       { center: [0, 0.665, -2.176], normal: [0, 0.35, -0.94], width: 0.055, height: 0.072 },
     ],
+    liveries: team('porsche-motorsport-911-rsr', 'Porsche Motorsport', ['91', '92', '93']),
   }),
 ];
 
