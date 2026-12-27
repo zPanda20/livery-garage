@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const GTE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const GTE_LAYOUT = liveryLayout(GTE_BOX);
 
-export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr';
+export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr' | 'ford-gt-late';
 export type GteCar = SeriesCar<GteId>;
 type Vec3 = [number, number, number];
 
@@ -31,7 +31,7 @@ const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = 
     ],
     lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
-  // The mirrors, the wing, the 488's blade along the sill and the C7.R's panel behind the gill have the second colour, as on the real cars. Partners' logos are not decided for these cars.
+  // The mirrors, the wing, the 488's blade along the sill, the C7.R's panel behind the gill and the Ford's narrow tail have the second colour, as on the real cars. Partners' logos are not decided for these cars.
   return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GTE_LAYOUT }, spaces: [] };
 };
 
@@ -90,6 +90,14 @@ export const GTE: GteCar[] = [
     ],
     liveries: team('porsche-motorsport-911-rsr', 'Porsche Motorsport', ['91', '92', '93']),
   }),
+  car('ford-gt-late', 'Ford GT (2016)', {
+    side: [0.905, 0.36, 0.3],
+    top: { at: [0, 1.024, -0.16], slope: 0 },
+    badge: [
+      { center: [0, 0.496, 2.055], normal: [0, 0.923, 0.385], width: 0.24, height: 0.0905 },
+      { center: [0, 0.426, -2.1], normal: [0, 0, -1], width: 0.13, height: 0.049 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -100,4 +108,5 @@ export const GTE_COLOURS: Record<GteId, [string, string]> = {
   'corvette-c7r': ['#f0c419', '#5a5e64'],
   'porsche-997': ['#eceef0', '#1d1f23'],
   'porsche-911-rsr': ['#eceef0', '#1d1f23'],
+  'ford-gt-late': ['#1f4fb0', '#eceef0'],
 };

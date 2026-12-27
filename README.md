@@ -67,7 +67,7 @@ GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars
 
 ## The GTE cars
 
-The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first drafts in plain paint: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997) and Porsche 911 RSR. They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
+The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first drafts in plain paint: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997), Porsche 911 RSR and Ford GT (2016). They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
 
 ## The single seaters
 
