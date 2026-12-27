@@ -88,10 +88,11 @@ export function audiR18Evo(detail: Detail): Node[] {
     m.plate('Paint', [[0.145, 0.232, 2.16], [0.36, 0.232, 2.09], [0.36, 0.232, 2.0], [0.145, 0.232, 2.0]], [0, 0.02, 0]);
     m.plate('Paint', [[0.36, 0.232, 2.09], [0.58, 0.232, 2.11], [0.58, 0.232, 2.0], [0.36, 0.232, 2.0]], [0, 0.02, 0]);
     // The mirrors sit low, on the back of the front wings.
-    for (const x of [0.74]) {
-      const pod = (z: number, w: number, h: number): P[] => [[x - w, 0.7, z], [x + w, 0.7, z], [x + w, 0.7 + h, z], [x - w, 0.7 + h, z]];
-      m.hexa('Paint2', [...pod(0.98, 0.045, 0.05), ...pod(0.76, 0.085, 0.095)]);
-      m.face('Dark', pod(0.757, 0.075, 0.085), { dir: [0, 0, -1] });
+    {
+      const x = 0.74;
+      const pod = (z: number, w: number, foot: number, top: number): P[] => [[x - w, foot, z], [x + w, foot, z], [x + w, top, z], [x - w, top, z]];
+      m.hexa('Paint2', [...pod(0.98, 0.045, 0.675, 0.75), ...pod(0.76, 0.085, 0.615, 0.795)]);
+      m.face('Dark', pod(0.757, 0.075, 0.7, 0.785), { dir: [0, 0, -1] });
     }
   }
 

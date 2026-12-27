@@ -9,13 +9,14 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Garage: <https://zpanda20.github.io/livery-garage/garage.html>
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
+- LMP1 cars: <https://zpanda20.github.io/livery-garage/lmp1.html>
 - GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, GT1, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -23,11 +24,11 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
-The Teams page has a card for every team, with its cars from Class 1, LMP900, GT1, GT3, RallyX Manager and Parc Fermé. Teams in the most series come first. Choose a series, or search for a team or a car.
+The Teams page has a card for every team, with its cars from Class 1, LMP900, LMP1, GT1, GT3, RallyX Manager and Parc Fermé. Teams in the most series come first. Choose a series, or search for a team or a car.
 
 A card opens the team: all its cars together in 3D, a row for each series, or as a pack on the track. Show one series, or tap a car to see it alone.
 
@@ -53,6 +54,10 @@ The BYD has a second team as well, Red Lantern Racing, with two cars.
 ## The LMP900 cars
 
 Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi R8, the Panoz LMP-1 Roadster-S with its engine in front of the driver, and the closed Bentley Speed 8 of 2003. The Porsche LMP2000, which never raced, and the BMW V12 LMR of 1999 followed. They share size, wheels, floor and driver. Each has its own template, and the page works like the Class 1 page.
+
+## The LMP1 cars
+
+The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Audi R18 of 2011, and the Audi R18 of 2016, which is called R18 Evo here. They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
 
 ## The GT1 cars
 
