@@ -21,7 +21,7 @@ import { STOCK, STOCK_BOX } from './stockCar';
 import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,single-seater,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,single-seater,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
 const paintings = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
