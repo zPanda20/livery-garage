@@ -116,7 +116,8 @@ export const LMP1: Lmp1Car[] = [
   }),
   // The 908 HDi FAP of 2010, from before the rules asked for a fin.
   car('peugeot-908', 'Peugeot 908', {
-    side: [0.985, 0.33, -0.83],
+    liveries: team('peugeot-sport-908', 'Peugeot Sport', ['94', '95', '96']),
+    side: [0.985, 0.33, 0.78],
     top: { at: [0, 0.568, 1.5], slope: 0.3, width: 0.34 },
     badge: [
       { center: [0, 0.409, 1.99], normal: [0, 0.955, 0.297], width: 0.135, height: 0.18 },
@@ -125,6 +126,7 @@ export const LMP1: Lmp1Car[] = [
   }),
   // An invented car: the 908 as Peugeot might have raced it around 2016, had it not left before the season of 2012.
   car('peugeot-908-evo', 'Peugeot 908 Evo', {
+    liveries: team('peugeot-sport-908-evo', 'Peugeot Sport', ['97', '98', '99']),
     side: [0.982, 0.36, 0.83],
     top: { at: [0, 0.519, 1.5], slope: 0.31, width: 0.32 },
     badge: [
@@ -134,23 +136,26 @@ export const LMP1: Lmp1Car[] = [
   }),
   // Two invented cars with the face of the DPi-V.R, as if Cadillac had come back in 2012. The real prototypes were the LMP-00 to LMP-02.
   car('cadillac-lmp-12', 'Cadillac LMP-12', {
-    side: [0.982, 0.36, 0.84],
-    top: { at: [0, 0.57, 1.42], slope: 0.25 },
+    side: [0.985, 0.36, -0.94],
+    top: { at: [0, 0.624, 1.2], slope: 0.25, width: 0.32 },
     badge: [
       { center: [0, 0.301, 2.145], normal: [0, 0.788, 0.616], width: 0.15, height: 0.12 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.11, height: 0.088 },
     ],
+    liveries: team('cadillac-racing-lmp-12', 'Cadillac Racing', ['31', '32', '33']),
   }),
   car('cadillac-lmp-12-evo', 'Cadillac LMP-12 Evo', {
-    side: [0.982, 0.36, 0.85],
-    top: { at: [0, 0.58, 1.43], slope: 0.28, width: 0.3 },
+    side: [0.985, 0.36, -0.94],
+    top: { at: [0, 0.638, 1.21], slope: 0.28, width: 0.28 },
     badge: [
       { center: [0, 0.289, 2.154], normal: [0, 0.747, 0.665], width: 0.21, height: 0.079 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.18, height: 0.068 },
     ],
+    liveries: team('cadillac-racing-lmp-12-evo', 'Cadillac Racing', ['45', '46', '47']),
   }),
   // Two invented cars, after Acura's DPi cars: the first with the face of the ARX-05, the Evo with that of the ARX-06.
   car('acura-arx-lm', 'Acura ARX-LM', {
+    liveries: team('strakka-racing-arx-lm', 'Strakka Racing', ['42', '43', '44']),
     side: [0.982, 0.36, 0.84],
     top: { at: [0, 0.549, 1.58], slope: 0.25, width: 0.34 },
     badge: [
@@ -159,6 +164,7 @@ export const LMP1: Lmp1Car[] = [
     ],
   }),
   car('acura-arx-lm-evo', 'Acura ARX-LM Evo', {
+    liveries: team('strakka-racing-arx-lm-evo', 'Strakka Racing', ['60', '61', '62']),
     side: [0.982, 0.37, 0.84],
     top: { at: [0, 0.56, 1.55], slope: 0.26, width: 0.34 },
     badge: [

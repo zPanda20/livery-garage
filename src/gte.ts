@@ -15,6 +15,8 @@ type Vec3 = [number, number, number];
 interface Own {
   /** The middle of the left side's plate: just outside the bodywork, up, and along the car. */
   side: Vec3;
+  /** How far the side plate turns to the back, for one that stands where the flank widens towards the front wheel. */
+  turn?: number;
   /** The plate that is seen from above, on the roof, read from in front of the car: its middle, how far it slopes to the front, and its width. */
   top: { at: Vec3; slope: number; width?: number };
   badge: GteCar['badge'];
@@ -22,11 +24,11 @@ interface Own {
 }
 /** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`, with the race number of each car. No two cars of the class share a number. */
 export const team = (id: string, name: string, races: string[]): GteCar['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
-const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): GteCar => {
+const car = (id: GteId, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): GteCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
     plates: [
-      ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, 0], up: [0, 1, 0], width: 0.34 })),
+      ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, -turn], up: [0, 1, 0], width: 0.34 })),
       { name: 'roof', center: top.at, normal: [0, 1, top.slope], up: [0, 0, -1], width: top.width ?? 0.36 },
     ],
     lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
@@ -91,20 +93,24 @@ export const GTE: GteCar[] = [
     liveries: team('porsche-motorsport-911-rsr', 'Porsche Motorsport', ['91', '92', '93']),
   }),
   car('ford-gt-early', 'Ford GT (2011)', {
-    side: [0.901, 0.42, 0.12],
+    side: [0.934, 0.45, 0.72],
+    turn: 0.13,
     top: { at: [0, 1.097, -0.2], slope: 0 },
     badge: [
       { center: [0, 0.528, 2.11], normal: [0, 0.976, 0.217], width: 0.18, height: 0.068 },
       { center: [0, 0.6, -2.147], normal: [0, -0.2, -0.98], width: 0.2, height: 0.075 },
     ],
+    liveries: team('ford-performance-gt-early', 'Ford Performance Racing', ['40', '41', '42']),
   }),
   car('ford-gt-late', 'Ford GT (2016)', {
-    side: [0.905, 0.36, 0.3],
+    side: [0.93, 0.45, 0.735],
+    turn: 0.13,
     top: { at: [0, 1.024, -0.16], slope: 0 },
     badge: [
       { center: [0, 0.496, 2.055], normal: [0, 0.923, 0.385], width: 0.24, height: 0.0905 },
       { center: [0, 0.426, -2.1], normal: [0, 0, -1], width: 0.13, height: 0.049 },
     ],
+    liveries: team('ford-performance-gt-late', 'Ford Performance Racing', ['66', '67', '68']),
   }),
 ];
 
