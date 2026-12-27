@@ -115,6 +115,7 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'ferrari-488': { name: 'Ferrari', about: '488 GTE', palette: ['#c4111a', W, [K, '#ffd21f', K]] },
   'corvette-c6r': { name: 'Corvette', about: 'C6.R', palette: ['#f0c419', K, [K, W, K]] },
   'corvette-c7r': { name: 'Corvette', about: 'C7.R', palette: ['#1d1f22', W, ['#f0c419', '#c8202a', '#f0c419']] },
+  'ford-gt-early': { name: 'Ford', about: 'GT (2011)', palette: MAKES.ford },
   'ford-gt-late': { name: 'Ford', about: 'GT (2016)', palette: MAKES.ford },
 };
 /** The single seaters stand by era. */

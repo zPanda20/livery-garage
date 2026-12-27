@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo' | 'acura-arx-lm' | 'acura-arx-lm-evo';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -149,6 +149,23 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.18, height: 0.068 },
     ],
   }),
+  // Two invented cars, after Acura's DPi cars: the first with the face of the ARX-05, the Evo with that of the ARX-06.
+  car('acura-arx-lm', 'Acura ARX-LM', {
+    side: [0.982, 0.36, 0.84],
+    top: { at: [0, 0.549, 1.58], slope: 0.25, width: 0.34 },
+    badge: [
+      { center: [0, 0.396, 2.055], normal: [0, 0.922, 0.387], width: 0.14, height: 0.14 },
+      { center: [0, 0.262, -2.313], normal: [0, 0, -1], width: 0.095, height: 0.095 },
+    ],
+  }),
+  car('acura-arx-lm-evo', 'Acura ARX-LM Evo', {
+    side: [0.982, 0.37, 0.84],
+    top: { at: [0, 0.56, 1.55], slope: 0.26, width: 0.34 },
+    badge: [
+      { center: [0, 0.367, 2.11], normal: [0, 0.924, 0.383], width: 0.15, height: 0.15 },
+      { center: [0, 0.319, -2.263], normal: [0, 0, -1], width: 0.066, height: 0.066 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -165,4 +182,6 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'peugeot-908-evo': ['#1d4fae', '#e9ebed'],
   'cadillac-lmp-12': ['#b4b9c0', '#17181b'],
   'cadillac-lmp-12-evo': ['#23252a', '#c4141c'],
+  'acura-arx-lm': ['#f1f1ee', '#e8502a'],
+  'acura-arx-lm-evo': ['#f1f1ee', '#e8502a'],
 };
