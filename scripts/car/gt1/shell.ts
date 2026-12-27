@@ -45,6 +45,11 @@ export interface GtSpec {
   crisp?: boolean;
   /** The nose has as many columns as the bonnet has points: join them point to point. A crisp car always does. */
   even?: boolean;
+  /**
+   * The car's own file draws what lies behind here, but for the side below its top edge, the wheel wells and the cabin: the top, the
+   * tail, and the side's upper half between these two places. For a body with an open tunnel beside the cabin.
+   */
+  open?: [from: number, to: number];
   /** How far the skirt of the arch stands out of the side: 0 for a smooth car. */
   flare?: { front: number; rear: number };
   /** Another class's wheels, how far in their wells go, the lower edge of its paint along the car, and how many flat pieces make a wheel arch. None: the GT1 cars'. */
@@ -58,6 +63,8 @@ export class Shell {
   readonly m = new Mesh();
   readonly near: boolean;
   readonly line: Record<keyof GtLines, (z: number) => number>;
+  /** Where the skin was measured, front to rear. */
+  stations: number[] = [];
   private readonly foot: P[];
   private readonly axles: { front: Axle; rear: Axle; well: number };
   /** The lower edge of the paint at a place along the car. */
@@ -78,7 +85,7 @@ export class Shell {
   }
 
   /** The side of the car at one place, five points from `bottom` up to its top edge. */
-  private side(z: number, bottom: number): P[] {
+  side(z: number, bottom: number): P[] {
     const { line: l, spec, axles } = this;
     const [y1, y2] = [l.beltY(z), l.edgeY(z)];
     const profile: Pt[] = [[l.sill(z), this.under(z)], [l.belt(z), y1], [l.edge(z), y2]];
@@ -139,6 +146,8 @@ export class Shell {
       rows.push([f, under(f)], ...flat.filter(([z, y]) => y > radius + 0.001 && z < f - 1e-4 && z > b + 1e-4), [b, under(b)]);
     }
     rows.sort((a, b) => b[0] - a[0]);
+    this.stations = [...new Set(rows.map(([z]) => z))];
+    const { open } = spec;
     const atEdge = (z: number) => arches.find((a) => Math.abs(Math.abs(z - a.z) - a.arch) < 1e-6);
     const inside = (z: number) => arches.find((a) => Math.abs(z - a.z) < a.arch - 1e-6);
     for (let i = 1; i < rows.length; i++) {
@@ -146,7 +155,8 @@ export class Shell {
       const within = inside((z0 + z1) / 2);
       const bottom = (z: number, y: number) => (within && atEdge(z) ? within.radius : y);
       const [a, b] = [this.side(z0, bottom(z0, y0)), this.side(z1, bottom(z1, y1))];
-      for (let k = 1; k < a.length; k++) this.quad('Paint', a[k - 1], b[k - 1], b[k], a[k]);
+      for (let k = 1; k < a.length; k++) if (!open || k < 3 || z0 > open[0] || z1 < open[1]) this.quad('Paint', a[k - 1], b[k - 1], b[k], a[k]);
+      if (open && z0 <= open[0]) continue;
       const [s, t] = [this.top(z0), this.top(z1)];
       for (let k = 1; k < s.length; k++) {
         if (k >= s.length - (near ? 2 : 1) && z0 < spec.hidden[0] && z1 > spec.hidden[1]) continue;
@@ -159,14 +169,15 @@ export class Shell {
     const [zf, zr] = [rows[0][0], rows[rows.length - 1][0]];
     const nose = [...every(spec.nose), this.side(zf, under(zf))];
     const tail = [...every(spec.tail), this.side(zr, under(zr))];
-    for (const [end, s] of [[nose, 1], [tail, -1]] as const)
+    const ends = [[nose, 1, zf], [tail, -1, zr]] as const;
+    for (const [end, s] of open ? ends.slice(0, 1) : ends)
       for (let i = 1; i < end.length; i++)
         for (let k = 1; k < 5; k++) {
           const [a, b, c, d] = [end[i - 1][k - 1], end[i][k - 1], end[i][k], end[i - 1][k]];
           if (s === 1) this.quad('Paint', a, b, c, d);
           else this.quad('Paint', b, a, d, c);
         }
-    for (const [end, z] of [[nose, zf], [tail, zr]] as const) this.join(end.map((c) => c[4]), [...this.top(z)].reverse());
+    for (const [end, , z] of open ? ends.slice(0, 1) : ends) this.join(end.map((c) => c[4]), [...this.top(z)].reverse());
 
     // The wells. Their roof comes down a little towards the inside, to stay under the bonnet.
     for (const { z: cz, radius, arch: r, flat } of arches) {
@@ -236,7 +247,7 @@ export class Shell {
   }
 
   /** Four corners in order, folded along the shorter diagonal. */
-  private quad(mat: Mat, a: P, b: P, c: P, d: P) {
+  quad(mat: Mat, a: P, b: P, c: P, d: P) {
     const far = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
     const tris: [P, P, P][] = far(a, c) <= far(b, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
     for (const t of tris) this.m.tri(mat, ...t, { dir: normalOf(t) });

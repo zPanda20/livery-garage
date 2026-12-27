@@ -115,6 +115,7 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'ferrari-488': { name: 'Ferrari', about: '488 GTE', palette: ['#c4111a', W, [K, '#ffd21f', K]] },
   'corvette-c6r': { name: 'Corvette', about: 'C6.R', palette: ['#f0c419', K, [K, W, K]] },
   'corvette-c7r': { name: 'Corvette', about: 'C7.R', palette: ['#1d1f22', W, ['#f0c419', '#c8202a', '#f0c419']] },
+  'ford-gt-late': { name: 'Ford', about: 'GT (2016)', palette: MAKES.ford },
 };
 /** The single seaters stand by era. */
 const ERAS: Partial<Record<SingleSeaterId, Named>> = {
@@ -126,6 +127,7 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'early-2010s-fin': { name: 'Early 2010s', about: 'Shark fin', palette: ['#f2c21a', K, ['#0f6b3c', K, '#0f6b3c']] },
   'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
+  'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
