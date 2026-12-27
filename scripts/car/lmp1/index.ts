@@ -6,6 +6,17 @@ import { nissanGtrLm } from './nissan';
 import { nissanR392 } from './nissanR392';
 import { porsche919 } from './porsche919';
 import { porsche919Mk2 } from './porsche919Mk2';
+import { toyotaTs030 } from './toyotaTs030';
+import { toyotaTs050 } from './toyotaTs050';
 
 /** Every LMP1 car's generator. What the engine needs to know about each is in src/lmp1.ts. */
-export const lmp1: Record<Lmp1Id, (detail: Detail) => Node[]> = { 'audi-r18': audiR18, 'audi-r18-evo': audiR18Evo, 'porsche-919': porsche919, 'porsche-919-mk2': porsche919Mk2, 'nissan-gt-r-lm': nissanGtrLm, 'nissan-r392': nissanR392 };
+export const lmp1: Record<Lmp1Id, (detail: Detail) => Node[]> = {
+  'audi-r18': audiR18,
+  'audi-r18-evo': audiR18Evo,
+  'porsche-919': porsche919,
+  'porsche-919-mk2': porsche919Mk2,
+  'toyota-ts030': toyotaTs030,
+  'toyota-ts050': toyotaTs050,
+  'nissan-gt-r-lm': nissanGtrLm,
+  'nissan-r392': nissanR392,
+};
