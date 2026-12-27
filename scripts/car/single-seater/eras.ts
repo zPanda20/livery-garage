@@ -86,3 +86,30 @@ export const LATE_90S: Era = {
   duct: [0.12, 0.12],
   rims: 'silver',
 };
+
+/**
+ * About 2006 to 2008: the longest of them, on grooved tyres. The axles are 3.13 m apart. The numbers were measured in Luke's
+ * photos like the others; the tracks are a little wider than the real 1.8 m, so that each era is a step wider than the one before.
+ */
+export const LATE_2000S: Era = {
+  size: { nose: 2.47, tail: -2.4, half: 0.94, height: 1.135 },
+  front: { z: 1.35, x: 0.76, radius: 0.33, halfWidth: 0.18, rim: 0.186, grooves: 4, spokes: 7 },
+  rear: { z: -1.78, x: 0.745, radius: 0.33, halfWidth: 0.195, rim: 0.186, grooves: 4, spokes: 7 },
+  rods: [
+    // The front wishbones, high on the nose, the push rod and the steering.
+    [[0.12, 0.49, 1.5], [0.6, 0.45, 1.36], 0.028, 0.008],
+    [[0.17, 0.5, 1.02], [0.6, 0.45, 1.34], 0.028, 0.008],
+    [[0.1, 0.27, 1.5], [0.6, 0.19, 1.36], 0.028, 0.008],
+    [[0.15, 0.24, 1.0], [0.6, 0.19, 1.34], 0.028, 0.008],
+    [[0.17, 0.575, 1.24], [0.58, 0.22, 1.35], 0.014, 0.013],
+    [[0.12, 0.44, 1.56], [0.6, 0.4, 1.5], 0.014, 0.008],
+    // The rear, and the driveshaft.
+    [[0.17, 0.42, -1.45], [0.56, 0.45, -1.76], 0.026, 0.008],
+    [[0.07, 0.38, -2.02], [0.56, 0.45, -1.8], 0.026, 0.008],
+    [[0.2, 0.2, -1.42], [0.56, 0.19, -1.76], 0.026, 0.008],
+    [[0.08, 0.2, -2.02], [0.56, 0.19, -1.8], 0.026, 0.008],
+    [[0.12, 0.43, -1.62], [0.55, 0.22, -1.77], 0.014, 0.013],
+    [[0.08, 0.3, -1.78], [0.56, 0.33, -1.78], 0.02, 0.02],
+  ],
+  duct: [0.14, 0.13],
+};
