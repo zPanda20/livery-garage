@@ -20,8 +20,8 @@ interface Own {
   badge: Lmp1Car['badge'];
   liveries?: Lmp1Car['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`. */
-export const team = (id: string, name: string, cars: number): Lmp1Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`, with the race number of each car. No two cars of the class share a number. */
+export const team = (id: string, name: string, races: string[]): Lmp1Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
 const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): Lmp1Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
