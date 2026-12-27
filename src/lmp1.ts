@@ -80,8 +80,9 @@ export const LMP1: Lmp1Car[] = [
     ],
   }),
   car('toyota-ts050', 'Toyota TS050', {
-    side: [0.985, 0.42, -0.85],
-    top: { at: [0, 0.555, 1.4], slope: 0.28, width: 0.32 },
+    liveries: team('toyota-gazoo-ts050', 'Toyota Gazoo Racing', ['4', '5', '6']),
+    side: [0.985, 0.4, 0.71],
+    top: { at: [0, 0.48, 1.66], slope: 0.32, width: 0.3 },
     badge: [
       { center: [0, 0.35, 2.07], normal: [0, 0.86, 0.5], width: 0.15, height: 0.102 },
       { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
