@@ -22,8 +22,9 @@ interface Own {
   helmet?: Vec3;
   liveries?: Lmp900Car['liveries'];
 }
-/** One team's liveries, most of them from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. */
-const team = (id: string, name: string, cars: number): Lmp900Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/** One team's liveries, most of them from Luke's "LMP900 liveries" pages: `<id>-1.webp` and on, in `liveries/lmp900/`. `cars` is how many, or the race number of each. */
+const team = (id: string, name: string, cars: number | string[]): Lmp900Car['liveries'] =>
+  typeof cars === 'number' ? Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name })) : cars.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
 const car = (id: Lmp900Id, name: string, { side: [z, y], top, badge, helmet, liveries = [] }: Own): Lmp900Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -68,7 +69,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('cadillac', 'Cadillac LMP-02', {
-    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Palanca Negra Racing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2)],
+    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Palanca Negra Racing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2), ...team('cadillac-racing-lmp-02', 'Cadillac Racing', ['5', '6', '7'])],
     side: [0.77, 0.36],
     top: { at: [0, 0.695, 1.14], slope: 0.25 },
     helmet: [-0.17, 0.835, 0.2],
@@ -118,7 +119,7 @@ export const LMP900: Lmp900Car[] = [
   }),
   car('porsche', 'Porsche LMP2000', {
     liveries: team('porsche-motorsport', 'Porsche Motorsport', 3),
-    side: [0.3, 0.4],
+    side: [0.3, 0.43],
     top: { at: [0, 0.306, 1.79], slope: 0.33 },
     helmet: [-0.17, 0.85, 0.3],
     badge: [
