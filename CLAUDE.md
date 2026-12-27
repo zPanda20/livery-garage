@@ -377,6 +377,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 ## The drivers' helmets
 
 - Paint schemes for the driver of the open LMP900 cars, on `helmets.html`; on the LMP900 page they are under **Driver's helmet**. Luke asked for them, after a sheet of real helmets: Senna, James Hunt and two of Márquez's ants. Sponsors stay out.
+- **Dovi** is Andrea Dovizioso's Suomy helmet, after Luke's four pictures of it. Its left half is white and its right half black, the same drawing with the two swapped. Suomy's ovals are on it, because they are part of that design (Claude's choice). The side is traced from the picture and fitted to our helmet, which has no scoop on top, so the broken letters fill that space.
 - A helmet belongs to a driver, not to a car or a team: one template (`assets/helmet-template.png`, 1335 px per metre) fits every open car. The paintings are `liveries/helmets/<id>.webp` (quality 92), named in `src/helmets.ts`. A new one appears on both pages by itself.
 - `helmet` in `src/lmp900.ts` is the middle of the helmet in each open car. It repeats the `driver(…)` line in the car's file; `npm run check` compares them.
 - `src/helmetPaint.ts` puts a painting on: the engine's livery shader, with the panels moved to the helmet. The visor, its strip and the hinges are the car's own materials, so a painting can't colour them.
