@@ -104,6 +104,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.255, 2.214], normal: [0, 0, 1], width: 0.15, height: 0.128 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.1, height: 0.086 },
     ],
+    liveries: team('nismo-r392', 'Nismo', ['24', '25', '26']),
   }),
 ];
 
