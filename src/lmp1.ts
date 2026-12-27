@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'toyota-ts030' | 'toyota-ts050';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -52,7 +52,28 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
     ],
   }),
+  car('toyota-ts030', 'Toyota TS030', {
+    side: [0.985, 0.36, -0.85],
+    top: { at: [0, 0.575, 1.38], slope: 0.3, width: 0.32 },
+    badge: [
+      { center: [0, 0.37, 2.0], normal: [0, 0.92, 0.39], width: 0.16, height: 0.109 },
+      { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
+    ],
+  }),
+  car('toyota-ts050', 'Toyota TS050', {
+    side: [0.985, 0.42, -0.85],
+    top: { at: [0, 0.555, 1.4], slope: 0.28, width: 0.32 },
+    badge: [
+      { center: [0, 0.35, 2.07], normal: [0, 0.86, 0.5], width: 0.15, height: 0.102 },
+      { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'], 'audi-r18-evo': ['#5a5e64', '#c4141c'] };
+export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
+  'audi-r18': ['#b9bec4', '#1d1f23'],
+  'audi-r18-evo': ['#5a5e64', '#c4141c'],
+  'toyota-ts030': ['#2446b8', '#1d1f23'],
+  'toyota-ts050': ['#e9ebed', '#1d1f23'],
+};

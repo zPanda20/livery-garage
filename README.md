@@ -57,7 +57,7 @@ Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi 
 
 ## The LMP1 cars
 
-The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Audi R18 of 2011, and the Audi R18 of 2016, which is called R18 Evo here. They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
+The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Audi R18 of 2011, and the Audi R18 of 2016, which is called R18 Evo here, and Toyota's TS030 (2012) and TS050 (2018). They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
 
 ## The GT1 cars
 
