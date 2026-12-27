@@ -241,7 +241,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - `Paint2` is the R18's bonnet, scoop, fin and end plates, and the Evo's nose, mirrors, scoop, fin and blades. On the 919 it is the mirrors, end plates and wing, on the Mk2 the front and rear ends as well. On the GT-R LM it is the fin, the end plates and the wing. Plain paint shows it in the car's second colour.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet.
 - **Liveries:** `liveries: team(id, name, ['1', '2', '3'])` on the car in `src/lmp1.ts`, one race number for each car, and `liveries/lmp1/<id>-<car>.webp` (quality 92). `npm run check` fails if two cars of the class share a number. A make with an early and a late car gives both the same team name and different ids (`audi-sport-r18`, `audi-sport-r18-evo`). Addresses: `lmp1.html#audi-r18/2`, `#audi-r18/team`.
-- Race numbers (Claude's choice): Audi R18 1 to 3 and Evo 7 to 9, Porsche 919 14, 19, 20 and Mk2 16 to 18, Toyota TS030 10 to 12 and TS050 4 to 6, Nissan GT-R LM 21 to 23 and R392 24 to 26.
+- Race numbers (Claude's choice): Audi R18 1 to 3 and Evo 7 to 9, Porsche 919 17 to 19 and Mk2 14, 16, 20, Toyota TS030 10 to 12 and TS050 4 to 6, Nissan GT-R LM 21 to 23 and R392 24 to 26.
+- The Audi R18 has its factory team, Audi Sport (3, `lmp1.html#audi-r18/team`): the team of the Class 1 and LMP900 Audis, drawn new for this car, in the same three colour schemes (grey and red, black and white, white and black). New: every cut leans like the black blade in the car's flank and is one flat cut through the whole car, so the bars meet over every edge, and the fin carries the name. The red edges of the bonnet are the frame of Audi's grille. The rings stand between the blade and the number plate. The foot of the fin shares its paint with the side just above the rear wheel, so that strip is one colour.
 
 ## The GT1 cars
 
