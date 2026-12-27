@@ -9,7 +9,7 @@ type View = Pick<Cut, 'axis' | 'from' | 'zone'>;
 export const ribbon = (pts: Pt[], w: number): Pt[][] => pts.slice(1).map(([x, y], i): Pt[] => [[pts[i][0], pts[i][1] - w / 2], [x, y - w / 2], [x, y + w / 2], [pts[i][0], pts[i][1] + w / 2]]);
 
 /** One hole made of convex shapes that share an edge: the walls between them, where `across` is one of `at`, come out again. */
-export function joined(b: Shell, cut: Omit<Cut, 'shape'>, shapes: Pt[][], across: 0 | 1, at: number[]) {
+export function joined(b: Pick<Shell, 'm' | 'cut'>, cut: Omit<Cut, 'shape'>, shapes: Pt[][], across: 0 | 1, at: number[]) {
   const { m } = b;
   const before = new Set(m.tris);
   for (const shape of shapes) b.cut({ ...cut, shape });
