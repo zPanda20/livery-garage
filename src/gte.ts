@@ -131,20 +131,22 @@ export const GTE: GteCar[] = [
     liveries: team('aston-martin-amr-late', 'Aston Martin AMR', ['90', '96', '99'], [['#d6ee1a', '#f0482a'], ['#0c5a4e', '#f0482a'], ['#1d2423', '#f0482a']]),
   }),
   car('bmw-m3', 'BMW M3 GT2', {
-    side: [0.905, 0.42, 0.02],
+    side: [0.905, 0.42, 0.34],
     top: { at: [0, 1.206, -0.36], slope: 0 },
     badge: [
       { center: [0, 0.674, 2.01], normal: [0, 0.96, 0.29], width: 0.085, height: 0.085 },
       { center: [0, 0.775, -2.201], normal: [0, 0.1, -0.99], width: 0.078, height: 0.078 },
     ],
+    liveries: team('bmw-works-racing-m3', 'BMW Works Racing', ['78', '79', '80']),
   }),
   car('bmw-m8', 'BMW M8 GTE', {
-    side: [0.9, 0.45, 0.3],
-    top: { at: [0, 1.182, -0.3], slope: 0 },
+    side: [0.9, 0.47, 0.385],
+    top: { at: [0, 1.182, -0.12], slope: 0.08 },
     badge: [
       { center: [0, 0.582, 1.992], normal: [0, 0.905, 0.425], width: 0.085, height: 0.085 },
       { center: [0, 0.713, -2.215], normal: [0, 0, -1], width: 0.1, height: 0.1 },
     ],
+    liveries: team('bmw-works-racing-m8', 'BMW Works Racing', ['24', '25', '26']),
   }),
 ];
 
