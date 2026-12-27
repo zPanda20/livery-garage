@@ -40,7 +40,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
 | `src/voltx.ts` | The same as `src/singleSeater.ts` for VoltX's cars. `src/voltxPage.ts` is their page, `scripts/car/voltx.ts` reads their models for the scripts |
 | `src/singleSeaterTeams.ts` | The teams that run through all the single seaters' eras |
-| `scripts/livery/` | Painting a single seater by script, with checks on the lettering, and pictures of the result |
+| `scripts/livery/` | Painting a single seater or a VoltX car by script, with checks on the lettering, and pictures of the result |
 | `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
 | `src/slabDigits.ts` | The outlines of the `slab` numbers, out of the open typeface Alfa Slab One |
 | `src/frakturDigits.ts` | The outlines of the `fraktur` numbers, out of the open typeface New Rocker |
@@ -444,9 +444,10 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **They are made in VoltX, not here.** `assets/voltx/<id>.glb` and `-far.glb` are exact copies of its `assets/cars/` (from commit 6e0bbf7). Never change them here. When a car changes there, copy both files again, compare the plates, sizes and seat in `src/voltx.ts` with its `assets/cars/cars.ts` and `build/`, and run `npm run template && npm run test-livery && npm run check`. `npm run car` leaves them alone.
 - The livery box is the game's own, 5 × 1.9 × 1.2 m at 197 px per metre (`VOLTX_BOX`), so a livery painted here fits the game as it is. Don't change it.
 - 2,500 to 3,500 triangles near, 600 to 800 far. `Screen` is their see-through windscreen; `Tire` and `Metal` are called `Tyre` and `Steel` in our scripts.
-- No makers' names or badges: the game keeps those out of its models and adds them itself. `badge` is empty, so no badge file is needed. Liveries don't carry a maker's badge or name either (VoltX's rule).
+- No makers' names or badges: the game keeps those out of its models and adds them itself. `badge` is empty, so no badge file is needed. **The factory teams' liveries here do carry their maker's name and emblem (Luke, December 2026)**, though VoltX's own notes say its liveries never do.
+- The Bruiser has its first team, Jaguar Racing (2, `voltx.html#bruiser/team`): the team of the Class 1 Jaguar, drawn new for this car, after its cars 1 and 2: black carbon, turquoise bands with a thin second line, and a hook round the rear wheel. Car 1 is black with the bands, car 2 is turquoise ahead of the driver and on the wing. The leaping cat fills the engine cover (Luke wants the branding), and JAGUAR is on the flanks behind the front wheels, the nose, the back of the wing and its plates. The deck under the wing shares its paint with the wing, so on car 2 it is turquoise too. They race with 20 and 51 (Claude's choice).
 - Claude's choices: the colours of plain paint (those of the first team on each chassis in the game) and the posters. The pieces for damage (`-parts.glb`) stayed in the game.
-- Liveries work as for the GTE cars: `liveries` in `src/voltx.ts`, `liveries/voltx/<id>.webp`. A driver's helmet fits.
+- Liveries work as for the GTE cars: `team(id, name, race numbers, colours)` in `src/voltx.ts`, `liveries/voltx/<id>-<car>.webp`. A team has two cars. `scripts/livery/` paints them too (`docs/LIVERY-PAINTING.md`). A driver's helmet fits.
 
 ## Extreme Speed Motorsports
 

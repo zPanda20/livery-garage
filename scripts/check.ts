@@ -367,6 +367,8 @@ for (const { id, spec, liveries } of VOLTX) {
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
+const streetNumbers = VOLTX.flatMap((c) => c.liveries.map((l) => l.race));
+check('no two VoltX cars share a race number', new Set(streetNumbers).size === streetNumbers.length, streetNumbers);
 
 // The driver's helmet: one template, and in every open car it lies on the helmet.
 check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);

@@ -1,17 +1,19 @@
 /**
- * Pictures of painted Single Seaters, without a browser.
+ * Pictures of painted Single Seaters and VoltX cars, without a browser.
  *   npx tsx scripts/livery/preview.ts row <folder> <team id> <out.jpg>          its eight eras in one row, from the front and from behind
  *   npx tsx scripts/livery/preview.ts car <folder> <team id> <era> <out.jpg>    one car from both sides, front, rear and top, and close up
  *   npx tsx scripts/livery/preview.ts parts <out.jpg>                           what each part is called, on every era
+ *   npx tsx scripts/livery/preview.ts voltx <folder> <arrow|bruiser|delta> <team id> <out.jpg>   a team's VoltX cars, one in each column
+ *   npx tsx scripts/livery/preview.ts voltx-parts <out.jpg>                     what each part is called, on VoltX's cars
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { type Canvas, createCanvas, loadImage } from '@napi-rs/canvas';
-import { SINGLE, type SingleSeaterId } from '../../src/singleSeater';
+import type { SingleSeaterId } from '../../src/singleSeater';
 import { type Era, SINGLE_TEAMS } from '../../src/singleSeaterTeams';
-import { singleSeater } from '../car/single-seater';
+import { VOLTX, type VoltxId } from '../../src/voltx';
 import { draw, look, type Shot } from '../picture';
 import { pixelsOf } from '../pictured';
-import { paint, PART_COLOURS } from './paint';
+import { type CarId, carOf, nodesOf, paint, PART_COLOURS } from './paint';
 
 const ERA_IDS: Era[] = ['early-90s', 'late-90s', 'early-2000s', 'late-2000s', 'early-2010s', 'late-2010s', 'early-2020s', 'late-2020s'];
 const SHOTS: Record<string, Shot> = {
@@ -26,11 +28,11 @@ const SHOTS: Record<string, Shot> = {
 const [what, ...rest] = process.argv.slice(2);
 
 /** @param painting a file, or none for the parts. */
-async function shoot(id: SingleSeaterId, painting: string, race: string | undefined, shot: Shot, width: number): Promise<Canvas> {
-  const own = SINGLE.find((c) => c.id === id)!;
-  const badge = { image: await loadImage(readFileSync(new URL(`../../assets/single-seater/badges/${id}.png`, import.meta.url))), spots: own.badge };
+async function shoot(id: CarId, painting: string, race: string | undefined, shot: Shot, width: number): Promise<Canvas> {
+  const own = carOf(id);
+  const badge = own.badge.length ? { image: await loadImage(readFileSync(new URL(`../../assets/single-seater/badges/${id}.png`, import.meta.url))), spots: own.badge } : undefined;
   // Magenta under the painting: a place without paint can't be missed.
-  return draw(look(singleSeater[id]('near'), shot, width), { spec: own.spec, painting: await pixelsOf(new URL(`file://${painting}`), own.spec.layout), paint: '#ff00ff', paint2: '#ff00ff', number: race, badge });
+  return draw(look(nodesOf(id), shot, width), { spec: own.spec, painting: await pixelsOf(new URL(`file://${painting}`), own.spec.layout), paint: '#ff00ff', paint2: '#ff00ff', number: race, badge });
 }
 function sheet(rows: Canvas[][], file: string): void {
   const width = Math.max(...rows.map((r) => r.reduce((s, c) => s + c.width, 0)));
@@ -73,4 +75,17 @@ if (what === 'row') {
     for (const view of ['front34', 'rear34']) cards.push(await shoot(car, `/tmp/single-seater-parts/${id}.webp`, undefined, { ...SHOTS[view], height: 330 }, 560));
   }
   sheet([0, 4, 8, 12].map((i) => cards.slice(i, i + 4)), rest[0]);
-} else console.log('row <folder> <team> <out>  |  car <folder> <team> <era> <out>  |  parts <out>');
+} else if (what === 'voltx') {
+  const [folder, car, id, out] = rest;
+  const numbers = [1, 2, 3, 4].filter((n) => existsSync(`${full(folder)}${id}-${n}.webp`));
+  const raced = (n: number) => carOf(car as VoltxId).liveries.find((l) => l.id === `${id}-${n}`)?.race ?? String(n);
+  const see = (view: string) => Promise.all(numbers.map((n) => shoot(car as VoltxId, `${full(folder)}${id}-${n}.webp`, raced(n), SHOTS[view], 960)));
+  sheet([await see('front34'), await see('left'), await see('rear34'), await see('right'), await see('front'), await see('rear'), await see('above')], out);
+} else if (what === 'voltx-parts') {
+  const cards: Canvas[] = [];
+  for (const { id } of VOLTX) {
+    paint(id, '/tmp/voltx-parts', id, (_, part) => PART_COLOURS[part]);
+    for (const view of ['front34', 'rear34']) cards.push(await shoot(id, `/tmp/voltx-parts/${id}.webp`, undefined, SHOTS[view], 800));
+  }
+  sheet([0, 2, 4].map((i) => cards.slice(i, i + 2)), rest[0]);
+} else console.log('row <folder> <team> <out>  |  car <folder> <team> <era> <out>  |  parts <out>  |  voltx <folder> <car> <team> <out>  |  voltx-parts <out>');
