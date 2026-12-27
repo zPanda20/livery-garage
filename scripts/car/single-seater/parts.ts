@@ -204,7 +204,7 @@ export function driver(m: Mesh, detail: Detail, seat: Seat): void {
  */
 export function halo(m: Mesh, detail: Detail, { x, y, z }: Seat, mat: Mat = 'Paint2'): void {
   const near = detail === 'near';
-  const path: P[] = [[0, 0.176, 0.42], [0.105, 0.178, 0.397], [0.21, 0.174, 0.312], [0.28, 0.16, 0.17], [0.306, 0.132, -0.02], [0.303, 0.075, -0.18], [0.285, -0.02, -0.28]];
+  const path: P[] = [[0, 0.186, 0.42], [0.105, 0.188, 0.397], [0.21, 0.184, 0.312], [0.28, 0.168, 0.17], [0.306, 0.138, -0.02], [0.303, 0.08, -0.18], [0.285, -0.02, -0.28]];
   const pts = (near ? path : path.filter((_, i) => i % 2 === 0)).map(([a, b, c]): P => [x + a, y + b, z + c]);
   const rings = pts.map((p, i): P[] => {
     const [a, b] = [pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]];
@@ -213,7 +213,7 @@ export function halo(m: Mesh, detail: Detail, { x, y, z }: Seat, mat: Mat = 'Pai
     const side = unit(cross([0, 1, 0], along));
     const up = cross(along, side);
     return (near ? [0, 60, 120, 180, 240, 300] : [0, 90, 180, 270]).map((turn) => {
-      const [c, s] = [Math.cos((turn * Math.PI) / 180) * 0.036, Math.sin((turn * Math.PI) / 180) * 0.03];
+      const [c, s] = [Math.cos((turn * Math.PI) / 180) * 0.047, Math.sin((turn * Math.PI) / 180) * 0.04];
       return p.map((v, k) => v + side[k] * c + up[k] * s) as P;
     });
   });
@@ -225,7 +225,7 @@ export function halo(m: Mesh, detail: Detail, { x, y, z }: Seat, mat: Mat = 'Pai
     });
   }
   const strut = (h: number, ahead: number, wide: number, long: number): P[] => ([[0, long], [wide, 0], [wide * 0.7, -long], [0, -long]] as Pt[]).map(([a, b]) => [x + a, y + h, z + ahead + b]);
-  const [foot, head] = [strut(-0.09, 0.74, 0.032, 0.06), strut(0.17, 0.425, 0.016, 0.032)];
+  const [foot, head] = [strut(-0.09, 0.74, 0.044, 0.085), strut(0.17, 0.425, 0.026, 0.05)];
   for (let k = 0; k < 3; k++) m.face(mat, [foot[k], foot[k + 1], head[k + 1], head[k]], { from: [x, y + 0.04, z + 0.58] });
 }
 
