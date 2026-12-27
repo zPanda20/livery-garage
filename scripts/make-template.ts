@@ -36,7 +36,7 @@ for (const { id, name, spec, spaces } of GT1)
 for (const { id, name, spec, spaces } of GTE)
   write(`gte/${id}-template.png`, drawTemplate({ nodes: gte[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GTE LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of SINGLE)
-  write(`single-seater/${id}-template.png`, drawTemplate({ nodes: singleSeater[id]('near'), spec, spaces, title: `${name.toUpperCase()} · SINGLE SEATER LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+  write(`single-seater/${id}-template.png`, drawTemplate({ nodes: singleSeater[id]('near'), spec, spaces, title: `${name.toUpperCase()} · SINGLE SEATER LIVERY TEMPLATE 2048 × 1024`, note: id === 'early-2010s-fin' ? 'It fits the car without the fin too.' : id === 'early-2010s' ? 'For the car with the shark fin, use its own.' : 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of STOCK)
   write(`stock-car/${id}-template.png`, drawTemplate({ nodes: stock[id]('near'), spec, spaces, title: `${name.toUpperCase()} · STOCK CAR LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.', bigNumbers: true, wheel: { at: WHEEL_AT, pxPerM: WHEEL_PX }, hint: 'Transparent pixels show the two car colours. The spoiler takes its paint from FRONT and REAR, where the windows are.' }));
 write('helmet-template.png', drawTemplate({ nodes: helmetAlone('near'), spec: HELMET_SPEC, title: 'DRIVER\u2019S HELMET \u00b7 PAINT TEMPLATE 2048 \u00d7 1024', note: 'It fits the driver of every open LMP900 car and Single Seater.', hint: 'Transparent pixels stay white. The visor, its strip, the hinges and the slots are never painted.', at: [1035, 72] }));

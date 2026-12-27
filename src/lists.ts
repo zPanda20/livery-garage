@@ -16,6 +16,8 @@ export interface GameCar {
   bigNumbers?: boolean;
   /** Attributes in the model that say where a corner takes its paint from, when that isn't where it is. */
   paintFrom?: { position?: string; normal?: string };
+  /** The box its livery template covers (m), if it isn't the list's. */
+  template?: LiveryBox;
   /** A picture on the bodywork that belongs to the car, not to the livery. */
   badge?: { image: string; spots: { center: [number, number, number]; normal: [number, number, number]; width: number; height: number }[] };
 }

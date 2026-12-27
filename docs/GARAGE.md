@@ -87,6 +87,10 @@ Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 t
 
 **Early 90s:** 4.41 m from nose to tail, 2.1 m wide, 1 m high, 2.9 m between the axles. No picture shows the back, so the tail is made up in the style of the time.
 
+**Early 2010s:** after Luke's eight pictures of 2010 to 2015: "long and look narrow", with less aerodynamic complexity than the car before, and a shark fin variant. **Default:** 5.08 m long, 1.8 m wide, 3.32 m between the axles. With and without the fin are two cars in the list, `early-2010s` and `early-2010s-fin`, but only the fin differs and one livery fits both.
+
+**Late 2010s:** after Luke's nine pictures of 2018 and 2019: "much much bigger and aggressive". **Default:** its real size, 5.6 m long, 2 m wide and 3.66 m between the axles, with a halo. It is too long for the class's livery box, so it has one of 5.8 × 2 × 1.2 m, at 170 px per metre.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.

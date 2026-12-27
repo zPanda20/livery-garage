@@ -3,7 +3,7 @@ import { readdirSync, readFileSync } from 'node:fs';
 import { createCanvas, loadImage } from '@napi-rs/canvas';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import * as THREE from 'three';
-import { prepareCar } from 'race-manager-3d-engine/render';
+import { liveryLayout, prepareCar } from 'race-manager-3d-engine/render';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { GT1, GT1_LAYOUT } from '../src/gt1';
@@ -18,7 +18,7 @@ import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/libr
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
 import { carsOf, pictured } from '../src/pictures';
 import { HALLS, paletteFrom } from '../src/stands';
-import { SINGLE, SINGLE_LAYOUT } from '../src/singleSeater';
+import { LONG_BOX, SINGLE, SINGLE_BOX, SINGLE_LAYOUT } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
@@ -250,7 +250,10 @@ for (const { id, name, spec, liveries } of GTE) {
 
 // The Single Seaters: the same rules, but each era has its own size and wheels.
 check('the Single Seater template is 190 px per metre', SINGLE_LAYOUT.pxPerM === 190, SINGLE_LAYOUT.pxPerM);
-for (const { id, name, spec, liveries } of SINGLE) {
+check('the long Single Seater template is 170 px per metre', liveryLayout(LONG_BOX).pxPerM === 170, liveryLayout(LONG_BOX).pxPerM);
+for (const { id, name, spec, box: own, liveries } of SINGLE) {
+  const { nose: ahead, tail: behind } = ERAS[id].size;
+  check(`${id} is inside its livery box`, Math.max(ahead, -behind) <= (own ?? SINGLE_BOX).length / 2 && spec.layout.panels[0].widthM === (own ?? SINGLE_BOX).length, [ahead, behind]);
   for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
     const file = `single-seater/${id}${end}`;
     const { root } = prepareCar(await load(file, name, singleSeater[id], detail, range), spec);

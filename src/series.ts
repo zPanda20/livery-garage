@@ -7,6 +7,8 @@ export interface SeriesCar<Id extends string = string> {
   id: Id;
   name: string;
   spec: CarSpec & { layout: LiveryLayout };
+  /** The box of its livery template, if it isn't the class's. `spec.layout` is made from it. */
+  box?: LiveryBox;
   badge: NonNullable<GameCar['badge']>['spots'];
   spaces: Space[];
   /** The liveries of the teams that run the car, team by team and car 1 first, each a file in the class's folder in `liveries/`. A team is every livery with the same name. A car with none shows in plain paint. */
@@ -53,7 +55,7 @@ export const listOf = (id: string, name: string, template: LiveryBox, cars: Seri
   game: { id, name },
   files: location.href,
   template,
-  cars: cars.map(({ id, name, spec, badge, bigNumbers, paintFrom }) => ({ id, name, file: asset(`${id}.glb`), livery: spec.livery, plates: spec.plates, lamps: spec.lamps, bigNumbers, paintFrom, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
+  cars: cars.map(({ id, name, spec, box, badge, bigNumbers, paintFrom }) => ({ id, name, file: asset(`${id}.glb`), template: box, livery: spec.livery, plates: spec.plates, lamps: spec.lamps, bigNumbers, paintFrom, badge: { image: asset(`badges/${id}.png`), spots: badge } })),
   teams: [],
   liveries: [],
 });

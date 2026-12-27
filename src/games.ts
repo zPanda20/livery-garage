@@ -59,7 +59,7 @@ export function loadModel(list: GameList, car: GameCar): Promise<CarTemplate> {
   if (!loading) {
     loading = (async () => {
       const { scene } = await new GLTFLoader().loadAsync(url);
-      const template = prepareCar(scene, { livery: car.livery, layout: liveryLayout(list.template), plates: car.bigNumbers ? [] : car.plates, lamps: car.lamps });
+      const template = prepareCar(scene, { livery: car.livery, layout: liveryLayout(car.template ?? list.template), plates: car.bigNumbers ? [] : car.plates, lamps: car.lamps });
       if (car.badge) await addBadges(template, new URL(car.badge.image, list.files).href, car.badge.spots).catch((error) => console.warn(error));
       madeFrom.set(template, car);
       return template;

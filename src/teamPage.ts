@@ -66,7 +66,8 @@ async function paint({ series, car }: Shown, size: number): Promise<{ texture: T
     return { texture: await load(url, size), bare: false };
   } catch (error) {
     console.error(error);
-    const layout = liveryLayout(lists.get(series.id)!.template);
+    const list = lists.get(series.id)!;
+    const layout = liveryLayout(list.cars.find((c) => c.id === car.model)?.template ?? list.template);
     const canvas = Object.assign(document.createElement('canvas'), { width: layout.width, height: layout.height });
     drawFallbackLivery(canvas.getContext('2d')!, layout, car.paint, car.paint2);
     const texture = new THREE.CanvasTexture(canvas);
