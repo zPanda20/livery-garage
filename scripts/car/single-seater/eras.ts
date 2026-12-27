@@ -13,6 +13,8 @@ export interface Axle {
   spokes?: number;
   /** Two arcs of coloured letters on the wall, too small to read, as on the tyres of the early 90s. */
   letters?: boolean;
+  /** Two coloured bands round the wall, beside the letters, as on the tyres of the late 2010s. */
+  bands?: boolean;
 }
 
 /** One rod of the suspension: where it is held on the body, where it meets the wheel, and half its depth and thickness. */
@@ -139,4 +141,31 @@ export const EARLY_2010S: Era = {
     [[0.08, 0.3, -1.93], [0.53, 0.33, -1.93], 0.02, 0.02],
   ],
   duct: [0.14, 0.13],
+};
+
+/**
+ * About 2018 and 2019, at their real size: by far the longest and widest of them, on wide slicks. The axles are 3.66 m apart. The
+ * numbers were measured in Luke's photos like the others.
+ */
+export const LATE_2010S: Era = {
+  size: { nose: 2.86, tail: -2.74, half: 1, height: 1.17 },
+  front: { z: 1.62, x: 0.8475, radius: 0.335, halfWidth: 0.1525, rim: 0.182, spokes: 9, letters: true, bands: true },
+  rear: { z: -2.04, x: 0.8, radius: 0.335, halfWidth: 0.2, rim: 0.182, spokes: 9, letters: true, bands: true },
+  rods: [
+    // The front wishbones, high on the nose, the push rod and the steering.
+    [[0.17, 0.6, 1.82], [0.69, 0.5, 1.64], 0.03, 0.009],
+    [[0.2, 0.62, 1.2], [0.69, 0.5, 1.6], 0.03, 0.009],
+    [[0.15, 0.4, 1.86], [0.69, 0.21, 1.65], 0.03, 0.009],
+    [[0.2, 0.36, 1.12], [0.69, 0.21, 1.6], 0.03, 0.009],
+    [[0.19, 0.65, 1.42], [0.67, 0.24, 1.62], 0.015, 0.014],
+    [[0.16, 0.5, 1.92], [0.69, 0.42, 1.78], 0.016, 0.009],
+    // The rear, and the driveshaft.
+    [[0.16, 0.5, -1.6], [0.6, 0.49, -2], 0.03, 0.009],
+    [[0.07, 0.46, -2.34], [0.6, 0.49, -2.07], 0.03, 0.009],
+    [[0.18, 0.25, -1.6], [0.6, 0.2, -2.02], 0.03, 0.009],
+    [[0.07, 0.24, -2.34], [0.6, 0.2, -2.06], 0.03, 0.009],
+    [[0.13, 0.52, -1.82], [0.59, 0.24, -2.03], 0.015, 0.014],
+    [[0.08, 0.34, -2.04], [0.6, 0.335, -2.04], 0.024, 0.024],
+  ],
+  duct: [0.17, 0.15],
 };

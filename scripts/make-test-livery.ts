@@ -11,7 +11,7 @@ import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { GTE, GTE_LAYOUT } from '../src/gte';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
-import { SINGLE, SINGLE_LAYOUT } from '../src/singleSeater';
+import { SINGLE } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import type { P } from './car/mesh';
@@ -145,8 +145,8 @@ for (const [series, layout, car] of [...GT1.map(({ id }) => ['gt1', GT1_LAYOUT, 
     label('rear', 'R', [-0.75, 0.48, 0], 0.08);
   });
 
-for (const { id: car } of SINGLE)
-  await draw(SINGLE_LAYOUT, `single-seater/${car}-template.png`, `single-seater/${car}-test.png`, ({ label, arrow }) => {
+for (const { id: car, spec } of SINGLE)
+  await draw(spec.layout, `single-seater/${car}-template.png`, `single-seater/${car}-test.png`, ({ label, arrow }) => {
     for (const id of ['left', 'right'] as const) {
       label(id, id.toUpperCase(), [0, 0.3, -0.1], 0.1);
       arrow(id, [0, 0.16, -0.35], [0, 0.16, 0.15], 0.05);
