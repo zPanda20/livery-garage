@@ -338,7 +338,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The GT3 cars after real makes
 
-- The GT racers from about 2023 on, the class after the GTE cars, on `gt3.html`. Built: Aston Martin Vantage GT3 (2024), after Luke's pictures, in plain paint. Luke has not reviewed its shape yet.
+- The GT racers from about 2023 on, the class after the GTE cars, on `gt3.html`. Built: Aston Martin Vantage GT3 (2024), after Luke's pictures, in plain paint. Luke approved the shape: keep it.
 - **They are not the studio's GT3** (`scripts/car/gt3.ts`, `studio.html`): that invented car has RallyX's template and must not change. Both are in the GT3 hall and under GT3 on `grid.html`, the real makes first. In the code, `studio` or `onStudioCar` marks what belongs to the invented one.
 - One size, wheels, floor and wing blade for all: 4.66 m long without the wing, 2 m wide, 2.72 m between the axles, up to 1.24 m high (`scripts/car/gt3-makes/chassis.ts`). These numbers are Claude's choice, close to the average of the real cars. Their livery box is 5.2 × 2 × 1.25 m (`GT3_BOX`), and each car has its own template.
 - What makes them GT3 beside the GTE cars: a tall wing on swan's necks that stands steep, slats over the front wheels, two dive planes on each front corner, a board along the sill, a diffuser that hangs free, five pairs of thin spokes.
