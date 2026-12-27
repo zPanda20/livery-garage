@@ -172,14 +172,18 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
     }));
     note.textContent = alone() ? `${describe()}. Drag to turn, scroll or pinch to zoom.` : `${describe()}. ${track ? 'Tap a car and the cameras follow it.' : 'Tap a car to see which it is.'}`;
   }
-  /** The form shows the team's own number style when one of its cars comes into the picture. After that it can be changed there. */
+  /** The teams of the class have given their cars race numbers. */
+  const raced = all.some((c) => c.liveries.some((l) => l.race));
+  /** The form shows the car's own number, and on cars with big ones its style, when it comes into the picture. After that they can be changed there. */
   function styleForm(): void {
-    if (!numberColour || !numberOutline) return;
+    if (!raced && !numberColour) return;
     const livery = shown.length === 1 && look === 'factory' ? shown[0].livery?.id : undefined;
     if (livery === styled) return;
     styled = livery;
-    const { design, colour, outline } = (livery && styleOf(shown[0])) || PLAIN_NUMBER;
-    [plate.value, numberColour.value, numberOutline.value] = [design, colour, outline];
+    if (numberColour && numberOutline) {
+      const { design, colour, outline } = (livery && styleOf(shown[0])) || PLAIN_NUMBER;
+      [plate.value, numberColour.value, numberOutline.value] = [design, colour, outline];
+    }
     number.value = (livery && shown[0].livery?.race) || number.defaultValue;
     typed = false;
   }

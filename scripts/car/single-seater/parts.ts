@@ -1,4 +1,4 @@
-import { Mesh, mix, unit, cross, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
+import { Mesh, mix, normalOf, unit, cross, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
 import { helmet, type Seat } from '../lmp900/chassis';
 import type { Axle, Era } from './eras';
 
@@ -42,6 +42,48 @@ export function plane(m: Mesh, detail: Detail, top: Mat, under: Mat, root: Secti
     m.face(k < uppers ? top : under, [ends[0][k], ends[0][n], ends[1][n], ends[1][k]], { from: middle });
   });
   m.face(under, ends[1], { dir: [1, 0, 0] });
+}
+
+/** The skin between rows of points that run from the bottom, round the outside, to the top; front to rear. */
+export function loft(m: Mesh, mat: Mat, rows: P[][]) {
+  const far = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  for (let i = 1; i < rows.length; i++)
+    for (let k = 1; k < rows[i].length; k++) {
+      const [a, b, c, d] = [rows[i - 1][k - 1], rows[i][k - 1], rows[i][k], rows[i - 1][k]];
+      const tris: [P, P, P][] = far(a, c) <= far(b, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+      for (const t of tris) m.tri(mat, ...t, { dir: normalOf(t) });
+    }
+}
+/** A row across the car at one place along it. */
+export const across = (z: number, pts: Pt[]): P[] => pts.map(([x, y]) => [x, y, z]);
+
+/** A bent sheet: rows of points, and what to add to each for its other side. Far away it has no edges. */
+export function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Mat = mat) {
+  const r = rows;
+  const other = (p: P): P => [p[0] + thick[0], p[1] + thick[1], p[2] + thick[2]];
+  const away: P = [-thick[0], -thick[1], -thick[2]];
+  for (let i = 1; i < r.length; i++)
+    for (let k = 1; k < r[i].length; k++) {
+      const q = [r[i - 1][k - 1], r[i][k - 1], r[i][k], r[i - 1][k]];
+      m.face(mat, q, { dir: away });
+      m.face(back, near ? q.map(other) : q, { dir: thick });
+    }
+  if (!near) return;
+  const last = r.length - 1;
+  const rim = [...r[0], ...r.slice(1).map((x) => x[x.length - 1]), ...r[last].slice(0, -1).reverse(), ...r.slice(1, -1).map((x) => x[0]).reverse()];
+  const c = rim.reduce((s, p): P => [s[0] + p[0] / rim.length, s[1] + p[1] / rim.length, s[2] + p[2] / rim.length], [0, 0, 0] as P);
+  rim.forEach((p, i) => {
+    const n = rim[(i + 1) % rim.length];
+    // No edge down the middle of the car.
+    if (p[0] === 0 && n[0] === 0) return;
+    m.face(mat, [p, n, other(n), other(p)], { from: c });
+  });
+}
+/** A wing's blade from the middle outwards: at each x its [z, y] from front to rear. */
+export type Span = [x: number, ...chord: Pt[]];
+export function blade(m: Mesh, near: boolean, spans: Span[], thick = 0.01, top: Mat = 'Paint2', under: Mat = 'Trim') {
+  const pick = near ? spans : [spans[0], ...spans.slice(1, -1).filter((_, i) => i % 2), spans[spans.length - 1]];
+  sheet(m, near, top, pick.map(([x, ...c]) => (near ? c : [c[0], c[c.length - 1]]).map(([z, y]): P => [x, y, z])), [0, -thick, 0], under);
 }
 
 /** An upright plate along the car: its outline as [z, y], how far out it stands, and which way is out. */

@@ -1,8 +1,7 @@
 import { curve, type Line } from '../lmp900/body';
 import { Mesh, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
 import { EARLY_2020S } from './eras';
-import { blade, loft, sheet, type Span } from './late2000s';
-import { assemble, box, driver, halo, rod, suspension, upright } from './parts';
+import { assemble, blade, box, driver, halo, loft, rod, sheet, suspension, upright, type Span } from './parts';
 
 /**
  * The early 2020s single seater: an invented car, its lines measured in Luke's pictures of 2023. It makes its grip under the

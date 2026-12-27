@@ -20,8 +20,8 @@ interface Own {
   badge: Lmp1Car['badge'];
   liveries?: Lmp1Car['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`. */
-export const team = (id: string, name: string, cars: number): Lmp1Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`, with the race number of each car. No two cars of the class share a number. */
+export const team = (id: string, name: string, races: string[]): Lmp1Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
 const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): Lmp1Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -43,6 +43,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.35, 1.88], normal: [0, 0.94, 0.33], width: 0.36, height: 0.149 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.15, height: 0.062 },
     ],
+    liveries: team('audi-sport-r18', 'Audi Sport', ['1', '2', '3']),
   }),
   car('audi-r18-evo', 'Audi R18 Evo', {
     side: [0.985, 0.4, -0.95],
@@ -51,6 +52,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.435, 2.04], normal: [0, 0.965, 0.26], width: 0.23, height: 0.095 },
       { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
     ],
+    liveries: team('audi-sport-r18-evo', 'Audi Sport', ['7', '8', '9']),
   }),
   // The car of 2014.
   car('porsche-919', 'Porsche 919', {
