@@ -1,7 +1,7 @@
 import { curve, type Line } from '../lmp900/body';
-import { driver } from '../lmp900/chassis';
 import { Mesh, normalOf, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
-import { FRONT, REAR, wheels } from './late90sWheels';
+import { LATE_90S as ERA } from './eras';
+import { assemble, driver, rod, suspension, upright } from './parts';
 
 /**
  * The late 1990s single seater: an invented car, its lines measured from Luke's pictures of 1996 to 1999. Still round, with flat
@@ -69,12 +69,6 @@ function podRow(z: number): P[] {
   return at(z, [[inner, low], [out - 0.05, low], [out - 0.012, low + 0.035], [out, top - 0.075], [out - 0.022, top - 0.022], [out - 0.07, top], [inner, top + 0.03]]);
 }
 
-/** An upright plate, seen from the left. Far away it is only its two faces. */
-function upright(m: Mesh, near: boolean, mat: Mat, x: number, shape: Pt[], thick: number) {
-  const pts = shape.map(([z, y]): P => [x, y, z]);
-  if (near) m.plate(mat, pts, [thick, 0, 0]);
-  else for (const dir of [1, -1]) m.face(mat, pts, { dir: [dir, 0, 0] });
-}
 /** A blade across the car, from x0 to x1: [z, y, half its thickness] from front to rear, at either end. */
 function blade(m: Mesh, near: boolean, mat: Mat, [x0, x1]: Pt, inner: number[][], outer = inner, under: Mat = 'Trim') {
   const pick = (r: number[][]) => (near ? r : [r[0], r[r.length - 1]]);
@@ -83,12 +77,6 @@ function blade(m: Mesh, near: boolean, mat: Mat, [x0, x1]: Pt, inner: number[][]
   for (let i = 1; i < a.length; i++) for (const s of [1, -1]) m.face(s > 0 ? mat : under, [p(x0, a[i - 1], s), p(x0, a[i], s), p(x1, b[i], s), p(x1, b[i - 1], s)], { dir: [0, s, 0] });
   for (const [i, dir] of [[0, 1], [a.length - 1, -1]]) m.face(mat, [p(x0, a[i], 1), p(x1, b[i], 1), p(x1, b[i], -1), p(x0, a[i], -1)], { dir: [0, 0, dir] });
 }
-/** A flat rod: an arm of the suspension. */
-function rod(m: Mesh, near: boolean, a: P, b: P, w = 0.022, h = 0.007) {
-  if (near) m.hexa('Trim', [a, b].flatMap(([x, y, z]): P[] => [[x, y - h, z - w], [x, y - h, z + w], [x, y + h, z + w], [x, y + h, z - w]]));
-  else m.face('Trim', [[a[0], a[1], a[2] - w], [a[0], a[1], a[2] + w], [b[0], b[1], b[2] + w], [b[0], b[1], b[2] - w]], { dir: [0, 1, 0] });
-}
-
 function body(m: Mesh, detail: Detail) {
   const near = detail === 'near';
   const stations = near ? [2.47, 2.455, 2.42, 2.36, 2.24, 2.08, 1.88, 1.66, 1.42, 1.18, 0.98, 0.8, 0.68, 0.58, 0.46, 0.32, 0.18, 0.04, -0.1, -0.24] : [2.47, 2.4, 2, 1.4, 0.8, 0.6, 0.3, -0.24];
@@ -125,7 +113,8 @@ function body(m: Mesh, detail: Detail) {
   m.face('Dark', podRow(-1.86), { dir: [0, 0, -1] });
 }
 
-function underside(m: Mesh, near: boolean) {
+function underside(m: Mesh, detail: Detail) {
+  const near = detail === 'near';
   const flat = (pts: Pt[], y: number, thick: number) => {
     const p = pts.map(([x, z]): P => [x, y, z]);
     if (near) m.plate('Trim', p, [0, thick, 0]);
@@ -139,29 +128,31 @@ function underside(m: Mesh, near: boolean) {
   m.face('Dark', [[0, 0.055, z0], [out, 0.055, z0], [out, top, z1], [0, top, z1]], { dir: [0, -1, -0.4] });
   m.face('Trim', [[0, 0.075, z0], [out, 0.075, z0], [out, top + 0.012, z1], [0, top + 0.012, z1]], { dir: [0, 1, 0.3] });
   m.face('Trim', [[0, top, z1], [out, top, z1], [out, top + 0.012, z1], [0, top + 0.012, z1]], { dir: [0, 0, -1] });
-  for (const x of near ? [0.13, 0.3, out] : [out]) upright(m, near, 'Trim', x, [[z0, 0.05], [z1, 0.075], [z1, top + 0.03], [z0, 0.08]], 0.01);
+  for (const x of near ? [0.13, 0.3, out] : [out]) upright(m, detail, 'Trim', x, [[z0, 0.05], [z1, 0.075], [z1, top + 0.03], [z0, 0.08]], 0.01);
 }
 
-function wings(m: Mesh, near: boolean) {
+function wings(m: Mesh, detail: Detail) {
+  const near = detail === 'near';
   // The front wing hangs under the nose on two pillars.
   const tip = 0.675;
   blade(m, near, 'Paint2', [0, tip], [[2.25, 0.125, 0.006], [2.19, 0.128, 0.018], [2.08, 0.122, 0.015], [1.97, 0.13, 0.004]], [[2.21, 0.095, 0.006], [2.15, 0.1, 0.018], [2.04, 0.1, 0.015], [1.93, 0.112, 0.004]]);
   // The flap leaves out the middle, where the air goes under the car.
   blade(m, near, 'Paint2', [0.15, tip], [[1.985, 0.145, 0.004], [1.9, 0.163, 0.009], [1.8, 0.19, 0.003]], [[1.955, 0.135, 0.004], [1.84, 0.185, 0.01], [1.72, 0.25, 0.003]]);
-  upright(m, near, 'Paint2', tip, [[2.235, 0.06], [2.235, 0.2], [2.19, 0.265], [1.7, 0.285], [1.65, 0.265], [1.65, 0.06]], 0.014);
+  upright(m, detail, 'Paint2', tip, [[2.235, 0.06], [2.235, 0.2], [2.19, 0.265], [1.7, 0.285], [1.65, 0.265], [1.65, 0.06]], 0.014);
   if (near) m.plate('Paint2', [[tip, 0.06, 2.17], [tip + 0.06, 0.06, 2.08], [tip + 0.06, 0.06, 1.65], [tip, 0.06, 1.65]], [0, 0.01, 0]);
-  upright(m, near, 'Paint', 0.078, [[2.34, 0.4], [2.02, 0.36], [1.99, 0.13], [2.18, 0.13]], 0.016);
+  upright(m, detail, 'Paint', 0.078, [[2.34, 0.4], [2.02, 0.36], [1.99, 0.13], [2.18, 0.13]], 0.016);
 
   // The rear wing: low, with plates that reach down to the diffuser.
   const half = 0.49;
   blade(m, near, 'Paint2', [0, half], [[-1.68, 0.765, 0.006], [-1.75, 0.755, 0.02], [-1.88, 0.77, 0.017], [-1.99, 0.81, 0.004]]);
   blade(m, near, 'Paint2', [0, half], [[-1.985, 0.835, 0.005], [-2.07, 0.875, 0.012], [-2.17, 0.95, 0.004]], undefined, 'Paint2');
   blade(m, near, 'Paint2', [0, half], [[-1.9, 0.415, 0.006], [-1.98, 0.42, 0.014], [-2.13, 0.465, 0.004]]);
-  upright(m, near, 'Paint2', half, [[-1.67, 0.71], [-1.67, 0.89], [-1.75, 0.965], [-2.2, 0.965], [-2.2, 0.71]], 0.016);
-  upright(m, near, 'Paint2', half, [[-1.84, 0.71], [-2.2, 0.71], [-2.2, 0.36], [-1.98, 0.36]], 0.016);
+  upright(m, detail, 'Paint2', half, [[-1.67, 0.71], [-1.67, 0.89], [-1.75, 0.965], [-2.2, 0.965], [-2.2, 0.71]], 0.016);
+  upright(m, detail, 'Paint2', half, [[-1.84, 0.71], [-2.2, 0.71], [-2.2, 0.36], [-1.98, 0.36]], 0.016);
 }
 
-function details(m: Mesh, near: boolean) {
+function details(m: Mesh, detail: Detail) {
+  const near = detail === 'near';
   // The boards that steer the air past the sidepods: flat plates, bent twice.
   for (let i = 1; i < BOARD.length; i++) {
     const [[[x0, z0], [b0, t0]], [[x1, z1], [b1, t1]]] = [BOARD[i - 1], BOARD[i]];
@@ -171,33 +162,15 @@ function details(m: Mesh, near: boolean) {
   }
   // The small wings ahead of the rear wheels.
   m.hexa('Paint', [[0.42, 0.46, -1.08], [0.64, 0.45, -1.08], [0.64, 0.464, -1.08], [0.42, 0.474, -1.08], [0.3, 0.57, -1.35], [0.64, 0.57, -1.35], [0.64, 0.58, -1.35], [0.3, 0.58, -1.35]]);
-  upright(m, near, 'Paint', 0.64, [[-1.03, 0.41], [-1.05, 0.49], [-1.3, 0.64], [-1.36, 0.64], [-1.36, 0.5], [-1.2, 0.41]], 0.012);
+  upright(m, detail, 'Paint', 0.64, [[-1.03, 0.41], [-1.05, 0.49], [-1.3, 0.64], [-1.36, 0.64], [-1.36, 0.5], [-1.2, 0.41]], 0.012);
 
-  // Suspension: two wishbones and a push rod in front, the same behind.
-  const f: P = [0.6, 0.45, FRONT.z];
-  const g: P = [0.6, 0.2, FRONT.z];
-  rod(m, near, [0.12, 0.54, FRONT.z + 0.13], f);
-  rod(m, near, [0.16, 0.55, FRONT.z - 0.3], f);
-  rod(m, near, [0.1, 0.3, FRONT.z + 0.13], g);
-  rod(m, near, [0.14, 0.25, FRONT.z - 0.32], g);
-  const r: P = [0.56, 0.44, REAR.z];
-  const s: P = [0.56, 0.2, REAR.z];
-  rod(m, near, [0.15, 0.4, REAR.z + 0.3], r);
-  rod(m, near, [0.08, 0.38, REAR.z - 0.08], r);
-  rod(m, near, [0.2, 0.23, REAR.z + 0.32], s);
-  rod(m, near, [0.09, 0.22, REAR.z - 0.08], s);
-  // The drive shaft.
-  rod(m, near, [0.1, 0.32, REAR.z], [0.56, 0.33, REAR.z], 0.024, 0.02);
   if (!near) return;
-  rod(m, near, [0.14, 0.57, FRONT.z - 0.02], [0.57, 0.23, FRONT.z], 0.012, 0.012);
-  rod(m, near, [0.12, 0.45, FRONT.z + 0.17], [0.6, 0.37, FRONT.z + 0.13], 0.012, 0.007);
-  rod(m, near, [0.14, 0.45, REAR.z + 0.1], [0.55, 0.22, REAR.z + 0.02], 0.012, 0.012);
   // Air for the front brakes.
   m.hexa('Trim', [[0.52, 0.2, 1.46], [0.58, 0.2, 1.44], [0.58, 0.4, 1.44], [0.52, 0.4, 1.46], [0.55, 0.22, 1.25], [0.62, 0.22, 1.25], [0.62, 0.42, 1.25], [0.55, 0.42, 1.25]]);
   m.face('Dark', [[0.527, 0.215, 1.4605], [0.573, 0.215, 1.4485], [0.573, 0.385, 1.4485], [0.527, 0.385, 1.4605]], { dir: [0, 0, 1] });
 
   // Mirrors.
-  rod(m, near, [0.24, 0.62, 0.42], [0.345, 0.69, 0.42], 0.016, 0.006);
+  rod(m, 'Trim', [0.24, 0.62, 0.42], [0.345, 0.69, 0.42], 0.016, 0.008);
   const pod = (z: number, w: number, h: number): P[] => [[0.375 - w, 0.7 - h, z], [0.375 + w, 0.7 - h, z], [0.375 + w, 0.7 + h, z], [0.375 - w, 0.7 + h, z]];
   m.hexa('Paint2', [...pod(0.475, 0.04, 0.018), ...pod(0.39, 0.068, 0.032)]);
   m.face('Dark', pod(0.387, 0.06, 0.025), { dir: [0, 0, -1] });
@@ -207,13 +180,13 @@ function details(m: Mesh, near: boolean) {
 }
 
 export function late90s(detail: Detail): Node[] {
-  const near = detail === 'near';
   const half = new Mesh();
   body(half, detail);
-  underside(half, near);
-  wings(half, near);
-  details(half, near);
+  underside(half, detail);
+  wings(half, detail);
+  details(half, detail);
+  suspension(half, detail, ERA);
   const m = half.mirrored();
   driver(m, detail, { x: 0, y: 0.7, z: 0.07 });
-  return [{ name: 'Body', mesh: m }, ...wheels(detail)];
+  return assemble(m, detail, ERA);
 }
