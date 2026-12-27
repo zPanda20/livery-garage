@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const SINGLE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const SINGLE_LAYOUT = liveryLayout(SINGLE_BOX);
 
-export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s';
+export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s' | 'early-2020s';
 export type SingleSeaterCar = SeriesCar<SingleSeaterId>;
 type Vec3 = [number, number, number];
 
@@ -64,7 +64,14 @@ export const SINGLE: SingleSeaterCar[] = [
     helmet: [0, 0.71, -0.06],
     badge: [{ center: [0, 0.484, 1.95], normal: [0, 0.92, 0.38], width: 0.1, height: 0.1 }],
   }),
+  // About 2022 to 2024. The plate is on the end of the rear wing here too.
+  car('early-2020s', 'Early 2020s', {
+    side: { at: [0.574, 0.665, -2.24], width: 0.27 },
+    top: { at: [0, 0.578, 1.6], slope: 0.24, width: 0.21 },
+    helmet: [0, 0.665, -0.07],
+    badge: [{ center: [0, 0.41, 2.12], normal: [0, 0.92, 0.38], width: 0.12, height: 0.12 }],
+  }),
 ];
 
 /** Two colours for each car to start with. */
-export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'] };
+export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'], 'early-2020s': ['#14705a', '#c9dc3b'] };

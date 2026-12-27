@@ -11,6 +11,8 @@ export interface Axle {
   grooves?: number;
   /** Five if left out. */
   spokes?: number;
+  /** A closed cover over the rim, in place of spokes. */
+  cover?: boolean;
   /** Two arcs of coloured letters on the wall, too small to read, as on the tyres of the early 90s. */
   letters?: boolean;
 }
@@ -112,4 +114,31 @@ export const LATE_2000S: Era = {
     [[0.08, 0.3, -1.78], [0.56, 0.33, -1.78], 0.02, 0.02],
   ],
   duct: [0.14, 0.13],
+};
+
+/**
+ * About 2022 to 2024: grip from the floor, on low tyres with covered wheels. The real cars are 5.6 m long; this one is 5.15 m, to
+ * fit in the livery box, with everything on it made smaller by the same amount, except its width.
+ */
+export const EARLY_2020S: Era = {
+  size: { nose: 2.58, tail: -2.57, half: 0.98, height: 1.1 },
+  front: { z: 1.4, x: 0.825, radius: 0.34, halfWidth: 0.155, rim: 0.222, cover: true, letters: true },
+  rear: { z: -1.95, x: 0.78, radius: 0.34, halfWidth: 0.2, rim: 0.222, cover: true, letters: true },
+  rods: [
+    // The front wishbones, the push rod and the steering.
+    [[0.17, 0.52, 1.6], [0.67, 0.47, 1.42], 0.036, 0.009],
+    [[0.22, 0.54, 1.05], [0.67, 0.47, 1.39], 0.036, 0.009],
+    [[0.14, 0.34, 1.55], [0.67, 0.21, 1.42], 0.036, 0.009],
+    [[0.17, 0.28, 1.02], [0.67, 0.21, 1.39], 0.036, 0.009],
+    [[0.2, 0.55, 1.24], [0.65, 0.24, 1.4], 0.018, 0.014],
+    [[0.17, 0.42, 1.58], [0.67, 0.36, 1.52], 0.02, 0.008],
+    // The rear, and the driveshaft.
+    [[0.24, 0.45, -1.5], [0.59, 0.46, -1.93], 0.032, 0.009],
+    [[0.1, 0.42, -2.1], [0.59, 0.46, -1.97], 0.032, 0.009],
+    [[0.24, 0.24, -1.5], [0.59, 0.2, -1.93], 0.032, 0.009],
+    [[0.08, 0.31, -2.16], [0.59, 0.2, -1.97], 0.032, 0.009],
+    [[0.2, 0.48, -1.62], [0.58, 0.23, -1.94], 0.016, 0.014],
+    [[0.1, 0.33, -1.95], [0.59, 0.34, -1.95], 0.022, 0.022],
+  ],
+  duct: [0.17, 0.17],
 };
