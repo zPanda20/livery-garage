@@ -55,9 +55,9 @@ export const LMP1: Lmp1Car[] = [
   // The car of 2014.
   car('porsche-919', 'Porsche 919', {
     side: [0.982, 0.36, 0.74],
-    top: { at: [0, 0.572, 1.45], slope: 0.22 },
+    top: { at: [0, 0.618, 1.42], slope: 0.21 },
     badge: [
-      { center: [0, 0.406, 2.065], normal: [0, 0.94, 0.34], width: 0.085, height: 0.111 },
+      { center: [0, 0.426, 1.995], normal: [0, 0.872, 0.49], width: 0.085, height: 0.111 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
     ],
   }),
