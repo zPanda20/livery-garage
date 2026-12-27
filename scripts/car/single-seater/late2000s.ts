@@ -34,11 +34,11 @@ const POD = {
   bottom: [[0.16, 0.09], [-1.1, 0.09], [-1.4, 0.13], [-1.9, 0.2]],
 } satisfies Record<string, Line>;
 
-const lines = <K extends string>(l: Record<K, Line>) => Object.fromEntries(Object.entries<Line>(l).map(([k, v]) => [k, curve(v)])) as Record<K, (z: number) => number>;
+export const lines = <K extends string>(l: Record<K, Line>) => Object.fromEntries(Object.entries<Line>(l).map(([k, v]) => [k, curve(v)])) as Record<K, (z: number) => number>;
 const [tub, cover, pod] = [lines(TUB), lines(COVER), lines(POD)];
 
 /** The skin between rows of points that run from the bottom, round the outside, to the top; front to rear. */
-function loft(m: Mesh, mat: Mat, rows: P[][]) {
+export function loft(m: Mesh, mat: Mat, rows: P[][]) {
   const far = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
   for (let i = 1; i < rows.length; i++)
     for (let k = 1; k < rows[i].length; k++) {
@@ -47,10 +47,10 @@ function loft(m: Mesh, mat: Mat, rows: P[][]) {
       for (const t of tris) m.tri(mat, ...t, { dir: normalOf(t) });
     }
 }
-const at = (z: number, pts: Pt[]): P[] => pts.map(([x, y]) => [x, y, z]);
+export const at = (z: number, pts: Pt[]): P[] => pts.map(([x, y]) => [x, y, z]);
 
 /** A bent sheet: rows of points, and what to add to each for its other side. Far away it has no edges. */
-function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Mat = mat) {
+export function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Mat = mat) {
   const r = rows;
   const other = (p: P): P => [p[0] + thick[0], p[1] + thick[1], p[2] + thick[2]];
   const away: P = [-thick[0], -thick[1], -thick[2]];
@@ -72,8 +72,8 @@ function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Ma
   });
 }
 /** A wing's blade from the middle outwards: at each x its [z, y] from front to rear. */
-type Span = [x: number, ...chord: Pt[]];
-function blade(m: Mesh, near: boolean, spans: Span[], thick = 0.01, top: Mat = 'Paint2', under: Mat = 'Trim') {
+export type Span = [x: number, ...chord: Pt[]];
+export function blade(m: Mesh, near: boolean, spans: Span[], thick = 0.01, top: Mat = 'Paint2', under: Mat = 'Trim') {
   const pick = near ? spans : [spans[0], ...spans.slice(1, -1).filter((_, i) => i % 2), spans[spans.length - 1]];
   sheet(m, near, top, pick.map(([x, ...c]) => (near ? c : [c[0], c[c.length - 1]]).map(([z, y]): P => [x, y, z])), [0, -thick, 0], under);
 }
