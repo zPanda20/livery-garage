@@ -10,7 +10,7 @@ export const SIZE = { nose: 2.325, tail: -2.325, half: 0.975, height: 1.1 };
 export const FRONT = { z: 1.45, x: 0.8, radius: 0.35, halfWidth: 0.158, arch: 0.374 };
 export const REAR = { z: -1.52, x: 0.8, radius: 0.35, halfWidth: 0.158, arch: 0.374 };
 /** What the body needs to know of it. */
-export const CHASSIS = { front: FRONT, rear: REAR, well: 0.622 };
+export const CHASSIS = { front: FRONT, rear: REAR, well: 0.636 };
 /** The underside of the body. The floor and the splitter lie below it. */
 export const FLOOR = 0.075;
 const BLADE = 0.045;

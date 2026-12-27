@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -44,7 +44,15 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.15, height: 0.062 },
     ],
   }),
+  car('audi-r18-evo', 'Audi R18 Evo', {
+    side: [0.985, 0.4, -0.95],
+    top: { at: [0, 0.59, 1.3], slope: 0.25, width: 0.3 },
+    badge: [
+      { center: [0, 0.435, 2.04], normal: [0, 0.965, 0.26], width: 0.23, height: 0.095 },
+      { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'] };
+export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'], 'audi-r18-evo': ['#5a5e64', '#c4141c'] };

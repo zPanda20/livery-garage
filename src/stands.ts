@@ -77,6 +77,7 @@ const PROTOTYPES: Partial<Record<Lmp900Id, Named>> = {
 };
 const HYBRIDS: Partial<Record<Lmp1Id, Named>> = {
   'audi-r18': { name: 'Audi', about: 'R18', palette: MAKES.audi },
+  'audi-r18-evo': { name: 'Audi', about: 'R18 Evo', palette: ['#c4111a', W, [K, '#8b9096', K]] },
 };
 const STOCKS: Partial<Record<StockId, Named>> = {
   chevrolet: { name: 'Chevrolet', about: 'Camaro', palette: ['#c8202a', W, ['#d8a13a', W, '#d8a13a']] },
@@ -295,7 +296,7 @@ const plain = (palettes: Record<string, Palette>) => Object.fromEntries(Object.e
 const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: PicturedClass): Stand[] }> = {
   'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
   lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
-  lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-r18-plain', stands: (c) => makersHall(c, HYBRIDS) },
+  lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-r18-evo-plain', stands: (c) => makersHall(c, HYBRIDS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },

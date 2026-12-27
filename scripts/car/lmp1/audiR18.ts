@@ -33,8 +33,8 @@ export function audiR18(detail: Detail): Node[] {
   const { m, near } = b;
   // The windscreen wraps round the front of the drop; the side window runs to a point behind and ahead.
   const cabin = (p: P) => p[1] > 0.61 && p[0] < 0.47 && p[2] < 1.0 && p[2] > -0.5;
-  b.cut({ axis: 1, mat: 'Glass', depth: 0.008, shape: [[0, 0.945], [0.2, 0.925], [0.345, 0.84], [0.405, 0.72], [0.36, 0.5], [0.2, 0.46], [0, 0.45]], zone: cabin });
-  b.cut({ axis: 0, mat: 'Glass', depth: 0.008, shape: [[0.62, 0.715], [0.42, 0.85], [0.24, 0.905], [0.06, 0.88], [-0.12, 0.715]], zone: cabin });
+  b.cut({ axis: 1, mat: 'Glass', depth: 0.008, shape: [[0, 0.945], [0.2, 0.925], [0.345, 0.85], [0.39, 0.74], [0.35, 0.56], [0.2, 0.48], [0, 0.465]], zone: cabin });
+  b.cut({ axis: 0, mat: 'Glass', depth: 0.008, shape: [[0.57, 0.715], [0.42, 0.84], [0.24, 0.905], [0.06, 0.88], [-0.12, 0.715]], zone: cabin });
 
   // The lamps: a tall leaning cover, dark, with two columns of light behind it.
   const nose = { axis: 2 as const, zone: (p: P) => p[2] > 1.6 && p[0] > 0.6 };
@@ -50,7 +50,7 @@ export function audiR18(detail: Detail): Node[] {
   b.cut({ axis: 0, mat: 'Dark', wall: 'Dark', depth: 0.09, shape: [[1.07, 0.1], [1.07, 0.36], [0.66, 0.33], [0.6, 0.1]], zone: flank });
   if (near) m.sticker({ axis: 0, mat: 'Trim', depth: 0.004, shape: [[0.5, 0.45], [0.22, 0.45], [-0.32, 0.1], [0.12, 0.1]], zone: (p) => p[0] > 0.75 });
   // The round exhaust behind the door.
-  if (near) for (const [mat, r, d] of [['Steel', 0.042, 0.004], ['Dark', 0.026, 0.007]] as const) m.sticker({ axis: 0, mat, depth: d, shape: disc(-0.24, 0.655, r, 9), zone: cabin });
+  if (near) for (const [mat, r, d] of [['Steel', 0.042, 0.004], ['Dark', 0.026, 0.007]] as const) m.sticker({ axis: 0, mat, depth: d, shape: disc(-0.27, 0.665, r, 9), zone: (p) => p[0] < 0.6 && p[1] > 0.45 });
   b.louvres([0.69, 0.9], [1.6, 1.3], 4);
   b.louvres([0.69, 0.9], [-1.4, -1.7], 4);
 
