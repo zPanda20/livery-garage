@@ -31,25 +31,25 @@ const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = 
     ],
     lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
-  // The mirrors, the wing and the 488's blade along the sill are dark on the real cars. Partners' logos are not decided for these cars.
+  // The mirrors, the wing, the 488's blade along the sill and the C7.R's panel behind the gill have the second colour, as on the real cars. Partners' logos are not decided for these cars.
   return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GTE_LAYOUT }, spaces: [] };
 };
 
 export const GTE: GteCar[] = [
   car('ferrari-458', 'Ferrari 458 GTE', {
-    side: [0.922, 0.42, 0.1],
-    top: { at: [0, 1.162, -0.16], slope: 0 },
+    side: [0.902, 0.42, 0.1],
+    top: { at: [0, 1.163, -0.16], slope: 0 },
     badge: [
-      { center: [0, 0.535, 2.1], normal: [0, 0.944, 0.33], width: 0.1, height: 0.134 },
-      { center: [0, 0.72, -2.156], normal: [0, 0, -1], width: 0.09, height: 0.121 },
+      { center: [0, 0.53, 2.1], normal: [0, 0.925, 0.38], width: 0.1, height: 0.134 },
+      { center: [0, 0.72, -2.137], normal: [0, 0, -1], width: 0.09, height: 0.121 },
     ],
   }),
   car('ferrari-488', 'Ferrari 488 GTE', {
-    side: [0.92, 0.45, 0.2],
-    top: { at: [0, 1.16, -0.16], slope: 0 },
+    side: [0.908, 0.45, 0.2],
+    top: { at: [0, 1.136, -0.16], slope: 0 },
     badge: [
-      { center: [0, 0.518, 2.1], normal: [0, 0.944, 0.33], width: 0.1, height: 0.134 },
-      { center: [0, 0.755, -2.158], normal: [0, -0.24, -0.97], width: 0.09, height: 0.121 },
+      { center: [0, 0.489, 2.1], normal: [0, 0.922, 0.387], width: 0.1, height: 0.134 },
+      { center: [0, 0.812, -2.161], normal: [0, -0.39, -0.92], width: 0.075, height: 0.1 },
     ],
   }),
   car('corvette-c6r', 'Corvette C6.R', {
@@ -61,11 +61,11 @@ export const GTE: GteCar[] = [
     ],
   }),
   car('corvette-c7r', 'Corvette C7.R', {
-    side: [0.91, 0.42, 0.1],
-    top: { at: [0, 1.177, -0.34], slope: 0 },
+    side: [0.902, 0.42, 0.05],
+    top: { at: [0, 1.16, -0.34], slope: 0 },
     badge: [
-      { center: [0, 0.566, 2.1], normal: [0, 0.944, 0.33], width: 0.23, height: 0.085 },
-      { center: [0, 0.77, -2.176], normal: [0, -0.25, -0.97], width: 0.2, height: 0.074 },
+      { center: [0, 0.493, 2.1], normal: [0, 0.915, 0.403], width: 0.23, height: 0.085 },
+      { center: [0, 0.7, -2.163], normal: [0, 0.11, -0.99], width: 0.2, height: 0.074 },
     ],
   }),
 ];
@@ -75,5 +75,5 @@ export const GTE_COLOURS: Record<GteId, [string, string]> = {
   'ferrari-458': ['#c8161d', '#1d1f23'],
   'ferrari-488': ['#c8161d', '#1d1f23'],
   'corvette-c6r': ['#f0c419', '#1d1f23'],
-  'corvette-c7r': ['#f0c419', '#1d1f23'],
+  'corvette-c7r': ['#f0c419', '#5a5e64'],
 };

@@ -1,8 +1,9 @@
 import type { Detail, Node, P, Pt } from '../mesh';
+import { pipe } from '../class1/drawing';
 import { front, rear, side, stroke } from '../class1/views';
 import { disc } from '../lmp900/parts';
 import { Shell, type GtSpec } from '../gt1/shell';
-import { assemble, CHASSIS, underside } from './chassis';
+import { assemble, CHASSIS, roundLamp, underside } from './chassis';
 
 /**
  * The Ferrari 458 GTE of 2011 to 2015, after Luke's pictures of AF Corse's number 71: a low mouth in three parts, long lamps that
@@ -12,47 +13,48 @@ import { assemble, CHASSIS, underside } from './chassis';
 const SPEC: GtSpec = {
   chassis: CHASSIS,
   lines: {
-    sill: [[1.8, 0.93], [1.34, 0.96], [0.95, 0.955], [0.7, 0.92], [-0.4, 0.925], [-0.95, 0.96], [-1.85, 0.93]],
-    belt: [[1.8, 0.95], [1.34, 0.987], [0.95, 0.955], [0.65, 0.9], [0.0, 0.893], [-0.5, 0.93], [-0.9, 0.968], [-1.34, 0.992], [-1.85, 0.96]],
-    beltY: [[1.8, 0.4], [0.9, 0.46], [0.0, 0.52], [-0.8, 0.6], [-1.85, 0.58]],
-    edge: [[1.8, 0.885], [1.34, 0.91], [0.95, 0.89], [0.6, 0.855], [0.0, 0.845], [-0.5, 0.87], [-0.9, 0.9], [-1.34, 0.91], [-1.85, 0.885]],
-    edgeY: [[1.8, 0.6], [1.6, 0.68], [1.34, 0.738], [1.0, 0.74], [0.5, 0.72], [0.0, 0.732], [-0.5, 0.766], [-0.9, 0.808], [-1.34, 0.832], [-1.6, 0.82], [-1.85, 0.79]],
-    crestX: [[1.8, 0.77], [1.34, 0.785], [0.9, 0.785], [0.4, 0.8], [-0.5, 0.8], [-1.34, 0.79], [-1.85, 0.77]],
-    crestY: [[1.8, 0.652], [1.6, 0.742], [1.34, 0.8], [1.0, 0.8], [0.5, 0.775], [0.0, 0.775], [-0.5, 0.812], [-0.9, 0.862], [-1.34, 0.892], [-1.6, 0.885], [-1.85, 0.862]],
-    innerX: [[1.8, 0.52], [1.34, 0.56], [0.9, 0.65], [0.5, 0.735], [-0.4, 0.745], [-0.9, 0.68], [-1.4, 0.58], [-1.85, 0.52]],
-    innerY: [[1.8, 0.585], [1.6, 0.648], [1.34, 0.706], [0.9, 0.778], [0.5, 0.79], [-0.4, 0.8], [-0.9, 0.838], [-1.4, 0.855], [-1.85, 0.852]],
-    middle: [[1.8, 0.612], [1.6, 0.668], [1.34, 0.73], [0.9, 0.825], [0.5, 0.84], [-1.0, 0.84], [-1.5, 0.855], [-1.85, 0.855]],
+    sill: [[1.8, 0.94], [1.34, 0.965], [0.95, 0.955], [0.7, 0.915], [-0.4, 0.92], [-0.95, 0.965], [-1.85, 0.915]],
+    belt: [[1.8, 0.95], [1.34, 0.988], [0.95, 0.955], [0.65, 0.893], [0.0, 0.88], [-0.45, 0.918], [-0.9, 0.972], [-1.34, 0.994], [-1.85, 0.935]],
+    beltY: [[1.8, 0.4], [0.9, 0.46], [0.0, 0.5], [-0.8, 0.6], [-1.85, 0.54]],
+    edge: [[1.8, 0.862], [1.34, 0.905], [0.95, 0.885], [0.6, 0.842], [0.0, 0.83], [-0.5, 0.852], [-0.9, 0.892], [-1.34, 0.9], [-1.85, 0.845]],
+    edgeY: [[1.8, 0.575], [1.6, 0.67], [1.34, 0.745], [1.0, 0.75], [0.5, 0.735], [0.0, 0.745], [-0.5, 0.775], [-0.9, 0.808], [-1.34, 0.812], [-1.6, 0.792], [-1.85, 0.755]],
+    crestX: [[1.8, 0.735], [1.34, 0.775], [0.9, 0.785], [0.4, 0.8], [-0.5, 0.79], [-1.34, 0.76], [-1.85, 0.715]],
+    crestY: [[1.8, 0.635], [1.6, 0.742], [1.34, 0.812], [1.0, 0.818], [0.5, 0.795], [0.0, 0.8], [-0.5, 0.835], [-0.9, 0.868], [-1.34, 0.873], [-1.6, 0.86], [-1.85, 0.835]],
+    innerX: [[1.8, 0.48], [1.34, 0.56], [1.0, 0.68], [0.7, 0.738], [-0.4, 0.74], [-0.9, 0.67], [-1.4, 0.56], [-1.85, 0.47]],
+    innerY: [[1.8, 0.578], [1.6, 0.648], [1.34, 0.715], [1.0, 0.778], [0.7, 0.8], [-0.4, 0.82], [-0.9, 0.842], [-1.4, 0.825], [-1.85, 0.802]],
+    middle: [[1.8, 0.605], [1.6, 0.68], [1.34, 0.752], [1.12, 0.8], [0.7, 0.83], [-1.0, 0.83], [-1.5, 0.815], [-1.85, 0.8]],
   },
   at: [1.8, 0.94, 0.8, 0.65, 0.5, 0.3, 0.1, -0.15, -0.4, -0.62, -0.82, -1.76, -1.85],
   keep: [1.8, 0.7, 0.3, -0.15, -0.6, -1.85],
-  // A blunt nose: the bonnet comes down in one line to an edge over the mouth, and the lip under it bows out.
+  // The bonnet comes down in one round line to a lip over the mouth. The bumper under it bows forward and runs far round the corners.
   nose: [
-    [[0, 0.1, 2.27], [0, 0.19, 2.31], [0, 0.38, 2.3], [0, 0.46, 2.265], [0, 0.53, 2.1]],
-    [[0.22, 0.1, 2.262], [0.22, 0.19, 2.302], [0.22, 0.38, 2.29], [0.22, 0.46, 2.253], [0.21, 0.53, 2.085]],
-    [[0.44, 0.1, 2.225], [0.44, 0.19, 2.265], [0.44, 0.385, 2.25], [0.44, 0.464, 2.21], [0.41, 0.532, 2.045]],
-    [[0.63, 0.1, 2.15], [0.635, 0.19, 2.185], [0.635, 0.39, 2.165], [0.625, 0.468, 2.125], [0.58, 0.54, 1.985]],
-    [[0.78, 0.1, 2.045], [0.79, 0.19, 2.07], [0.79, 0.395, 2.05], [0.775, 0.475, 2.015], [0.72, 0.562, 1.92]],
-    [[0.885, 0.1, 1.925], [0.9, 0.2, 1.94], [0.9, 0.4, 1.925], [0.875, 0.495, 1.9], [0.82, 0.59, 1.855]],
+    [[0, 0.09, 2.275], [0, 0.215, 2.307], [0, 0.35, 2.313], [0, 0.43, 2.28], [0, 0.528, 2.095]],
+    [[0.22, 0.09, 2.26], [0.22, 0.215, 2.293], [0.22, 0.35, 2.295], [0.22, 0.43, 2.26], [0.21, 0.524, 2.071]],
+    [[0.43, 0.09, 2.21], [0.43, 0.22, 2.24], [0.43, 0.352, 2.235], [0.43, 0.432, 2.2], [0.4, 0.518, 2.026]],
+    [[0.62, 0.09, 2.118], [0.625, 0.225, 2.146], [0.625, 0.36, 2.135], [0.615, 0.44, 2.095], [0.56, 0.518, 1.985]],
+    [[0.78, 0.09, 2.002], [0.79, 0.23, 2.02], [0.79, 0.375, 2.002], [0.77, 0.455, 1.974], [0.69, 0.543, 1.905]],
+    [[0.895, 0.09, 1.893], [0.91, 0.23, 1.899], [0.905, 0.395, 1.887], [0.875, 0.485, 1.87], [0.795, 0.575, 1.839]],
   ],
-  // The back leans forward, hollow under its edge, and ends high over the diffuser.
+  // The back bulges under the lamps, tucks in below them, and is cut off high over the open floor.
   tail: [
-    [[0, 0.32, -2.13], [0, 0.44, -2.2], [0, 0.56, -2.175], [0, 0.7, -2.13], [0, 0.856, -2.165]],
-    [[0.32, 0.32, -2.125], [0.32, 0.44, -2.193], [0.32, 0.56, -2.168], [0.32, 0.7, -2.122], [0.32, 0.856, -2.155]],
-    [[0.6, 0.3, -2.1], [0.61, 0.44, -2.165], [0.61, 0.56, -2.14], [0.6, 0.7, -2.1], [0.57, 0.856, -2.125]],
-    [[0.79, 0.2, -2.05], [0.81, 0.43, -2.095], [0.81, 0.56, -2.08], [0.79, 0.7, -2.06], [0.73, 0.858, -2.075]],
-    [[0.9, 0.15, -1.96], [0.925, 0.42, -1.98], [0.92, 0.56, -1.975], [0.885, 0.7, -1.97], [0.8, 0.835, -1.985]],
+    [[0, 0.385, -2.1], [0, 0.5, -2.125], [0, 0.6, -2.11], [0, 0.7, -2.125], [0, 0.812, -2.13]],
+    [[0.3, 0.385, -2.09], [0.3, 0.5, -2.115], [0.3, 0.6, -2.1], [0.3, 0.7, -2.112], [0.3, 0.812, -2.115]],
+    [[0.47, 0.385, -2.065], [0.56, 0.48, -2.075], [0.57, 0.6, -2.06], [0.56, 0.7, -2.07], [0.52, 0.822, -2.07]],
+    [[0.77, 0.165, -1.985], [0.775, 0.45, -2.01], [0.775, 0.6, -2.005], [0.755, 0.71, -2.005], [0.69, 0.846, -1.99]],
+    [[0.88, 0.14, -1.905], [0.905, 0.42, -1.925], [0.9, 0.57, -1.925], [0.865, 0.68, -1.925], [0.79, 0.81, -1.92]],
   ],
-  foot: [[0, 1.08], [0.27, 1.05], [0.5, 0.94], [0.66, 0.78], [0.742, 0.56]],
+  // A big cabin, far forward: one bow from the foot of the screen, over the doors, to the tail.
+  foot: [[0, 1.14], [0.27, 1.11], [0.5, 1.02], [0.66, 0.88], [0.738, 0.7]],
   roof: [
-    [0.22, [0.69, 0.95], [0.54, 1.085], 1.125],
-    [0.0, [0.695, 0.96], [0.55, 1.11], 1.148],
-    [-0.3, [0.685, 0.965], [0.54, 1.105], 1.15],
-    [-0.65, [0.63, 0.955], [0.485, 1.05], 1.105],
-    [-1.0, [0.56, 0.935], [0.43, 0.985], 1.035],
-    [-1.4, [0.49, 0.9], [0.39, 0.918], 0.95],
-    [-1.8, [0.43, 0.862], [0.35, 0.866], 0.876],
+    [0.36, [0.688, 0.95], [0.535, 1.078], 1.112],
+    [0.08, [0.702, 0.96], [0.56, 1.108], 1.152],
+    [-0.22, [0.697, 0.965], [0.555, 1.108], 1.155],
+    [-0.55, [0.655, 0.955], [0.51, 1.07], 1.115],
+    [-0.9, [0.585, 0.93], [0.445, 0.99], 1.03],
+    [-1.35, [0.49, 0.87], [0.385, 0.89], 0.915],
+    [-1.78, [0.42, 0.81], [0.34, 0.814], 0.822],
   ],
-  hidden: [0.45, -1.2],
+  hidden: [0.58, -1.2],
 };
 
 export function ferrari458(detail: Detail): Node[] {
@@ -63,62 +65,61 @@ export function ferrari458(detail: Detail): Node[] {
 
   b.windscreen();
   // The door's window, and a small dark one behind it that runs out in a point.
-  b.glass({ ...side, shape: [[0.52, 0.83], [0.2, 1.035], [0.0, 1.07], [-0.31, 1.065], [-0.35, 0.835]], zone: cabin });
-  b.glass({ ...side, shape: [[-0.4, 0.915], [-0.37, 1.06], [-0.56, 1.03], [-0.84, 0.955]], zone: cabin });
+  b.glass({ ...side, shape: [[0.63, 0.838], [0.32, 1.02], [0.1, 1.068], [-0.28, 1.072], [-0.36, 0.85]], zone: cabin });
+  b.glass({ ...side, shape: [[-0.42, 0.865], [-0.34, 1.065], [-0.52, 1.045], [-0.82, 0.935]], zone: cabin });
   // The engine lies under one long window.
-  b.glass({ axis: 1, shape: [[0, -0.72], [0.4, -0.76], [0.38, -1.2], [0.31, -1.66], [0, -1.7]], zone: (p) => p[1] > 0.86 && p[0] < 0.5 });
+  b.glass({ axis: 1, shape: [[0, -0.66], [0.42, -0.7], [0.385, -1.15], [0.34, -1.5], [0, -1.55]], zone: (p) => p[1] > 0.83 && p[0] < 0.5 });
 
-  // The mouth: a small part in the middle and a long one on each side, between painted struts.
-  b.cut({ ...front, mat: 'Dark', depth: 0.09, shape: [[0, 0.2], [0.17, 0.2], [0.21, 0.375], [0, 0.375]] });
-  b.cut({ ...front, mat: 'Dark', depth: 0.09, shape: [[0.23, 0.2], [0.58, 0.215], [0.68, 0.27], [0.715, 0.345], [0.68, 0.385], [0.27, 0.375]] });
-  if (near) for (const y of [0.235, 0.275, 0.315]) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.02, shape: [[0, y], [0.66, y], [0.66, y + 0.008], [0, y + 0.008]] });
-  // The extra lamp over the strut.
+  // The mouth: low and wide like a smile, a small part in the middle and a long one on each side, between painted struts.
+  b.cut({ ...front, mat: 'Dark', depth: 0.08, shape: [[0, 0.215], [0.15, 0.215], [0.155, 0.34], [0, 0.34]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.08, shape: [[0.19, 0.215], [0.52, 0.228], [0.6, 0.255], [0.665, 0.3], [0.65, 0.335], [0.57, 0.348], [0.195, 0.34]] });
+  // A dark gap between the chin and the splitter.
+  m.sticker({ ...front, mat: 'Dark', depth: 0.004, shape: [[0, 0.09], [0.6, 0.09], [0.56, 0.128], [0, 0.122]] });
+  if (near) m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.02, shape: [[0, 0.272], [0.63, 0.282], [0.63, 0.292], [0, 0.282]] });
+
+  // The lamps, seen from above: long leaves that start low beside the mouth and climb the wings. A lamp in front, a strip of light along the outside.
+  const wing = { axis: 1 as const, zone: (p: P) => p[2] > 1.2 && p[1] > 0.42 };
+  b.cut({ ...wing, mat: 'Dark', depth: 0.008, shape: [[0.56, 2.07], [0.545, 1.94], [0.765, 1.53], [0.83, 1.55], [0.835, 1.72], [0.79, 1.87], [0.72, 1.98], [0.64, 2.06]] });
+  m.sticker({ ...wing, on: ['Dark'], mat: 'Rim', depth: 0.003, shape: [[0.575, 2.045], [0.565, 1.945], [0.768, 1.56], [0.8, 1.565], [0.805, 1.71], [0.765, 1.85], [0.7, 1.96], [0.64, 2.035]] });
+  if (near) m.sticker({ ...wing, on: ['Rim'], mat: 'Steel', depth: 0.003, shape: disc(0.655, 1.93, 0.062, 10) });
+  m.sticker({ ...wing, on: near ? ['Steel'] : ['Rim'], mat: 'Headlight', depth: 0.005, shape: disc(0.655, 1.93, 0.04, near ? 8 : 6) });
+  for (const strip of [[[0.806, 1.575], [0.822, 1.58], [0.825, 1.715], [0.809, 1.71]], [[0.809, 1.71], [0.825, 1.715], [0.782, 1.86], [0.769, 1.85]]] as Pt[][]) m.sticker({ ...wing, on: ['Dark'], mat: 'Headlight', depth: 0.005, shape: strip });
   if (near) {
-    m.sticker({ ...front, mat: 'Dark', depth: 0.005, shape: disc(0.36, 0.425, 0.045, 10) });
-    m.sticker({ ...front, on: ['Dark'], mat: 'Headlight', depth: 0.006, shape: disc(0.36, 0.425, 0.034, 10) });
+    for (const t of [0.1, 0.4, 0.7]) m.sticker({ ...wing, on: ['Rim'], mat: 'Steel', depth: 0.002, shape: [[0.65 + t * 0.12, 1.79 - t * 0.21], [0.8, 1.79 - t * 0.21], [0.8, 1.775 - t * 0.21], [0.658 + t * 0.12, 1.775 - t * 0.21]] });
+    // The dark cut that runs from the lamp towards the middle, and the long slit in the wing behind it.
+    m.sticker({ ...wing, mat: 'Dark', depth: 0.003, shape: [[0.34, 2.135], [0.545, 2.07], [0.53, 1.965]] });
+    m.sticker({ ...wing, mat: 'Dark', depth: 0.003, shape: [[0.845, 1.8], [0.875, 1.64], [0.905, 1.55], [0.915, 1.58], [0.9, 1.68]] });
   }
 
-  // The lamps, seen from above: round in front, and drawn out in a long strip up the wing.
-  const wing = { axis: 1 as const, zone: (p: P) => p[2] > 1.2 && p[1] > 0.45 };
-  b.cut({ ...wing, mat: 'Dark', depth: 0.008, shape: [[0.63, 2.0], [0.745, 1.955], [0.825, 1.86], [0.835, 1.74], [0.775, 1.36], [0.71, 1.36], [0.62, 1.85]] });
-  const light = (shape: Pt[]) => m.sticker({ ...wing, on: ['Dark'], mat: 'Headlight', depth: near ? 0.008 : 0.006, shape });
-  light(disc(0.73, 1.86, 0.058, near ? 10 : 6));
-  light([[0.805, 1.74], [0.818, 1.72], [0.766, 1.38], [0.745, 1.38]]);
+  // The bonnet: two long outlets with slats that run from the nose to the windscreen, and a nostril ahead of each.
+  const bonnet = (p: P) => p[2] > 0.9 && p[1] > 0.42 && p[0] < 0.72;
+  b.cut({ axis: 1, mat: 'Dark', wall: 'Paint', depth: 0.05, shape: [[0.21, 1.9], [0.31, 1.87], [0.5, 1.36], [0.46, 1.32], [0.23, 1.34]], zone: bonnet });
   if (near) {
-    m.sticker({ ...wing, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: [[0.66, 1.79], [0.77, 1.77], [0.735, 1.39], [0.72, 1.39]] });
-    // The dark cut that leads to the lamp, and the slit in the wing behind it.
-    m.sticker({ ...wing, mat: 'Dark', depth: 0.003, shape: [[0.44, 2.02], [0.6, 1.985], [0.6, 1.93]] });
-    m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: [[0.84, 1.52], [0.865, 1.5], [0.86, 1.2], [0.83, 1.16]], zone: wing.zone });
+    for (const t of [0, 0.2, 0.4, 0.6, 0.8]) {
+      const [z, x0, x1] = [1.885 - t * 0.56, 0.21 + t * 0.022, 0.31 + t * 0.19];
+      const at = (x: number, dz: number, dy: number): P => [x, b.height(x, z - dz) + dy, z - dz];
+      m.face('Paint', [at(x0, 0, -0.002), at(x1, 0.02, -0.002), at(x1 + 0.02, 0.085, -0.032), at(x0 + 0.004, 0.065, -0.032)], { dir: [0, 1, 0] });
+    }
+    m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: [[0.12, 2.12], [0.155, 2.12], [0.185, 2.0], [0.155, 1.99]], zone: bonnet });
+    for (const [p, q] of [[[0, 2.13], [0.34, 2.135]], [[0.56, 1.86], [0.68, 1.3]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.007), zone: bonnet });
   }
 
-  // The bonnet: two deep outlets that widen towards the windscreen, a nostril ahead of each, and the edges of the lid.
-  const bonnet = (p: P) => p[2] > 0.9 && p[1] > 0.5 && p[0] < 0.72;
-  b.cut({ axis: 1, mat: 'Dark', wall: 'Paint', depth: 0.045, shape: [[0.31, 1.6], [0.37, 1.6], [0.56, 1.17], [0.5, 1.11], [0.21, 1.17]], zone: bonnet });
+  // The back: a round lamp in each corner that stands out of the body, and a panel of mesh between it and the middle.
+  b.cut({ ...rear, mat: 'Dark', depth: 0.02, shape: [[0.36, 0.788], [0.4, 0.72], [0.48, 0.668], [0.62, 0.665], [0.72, 0.7], [0.72, 0.795]] });
+  roundLamp(m, detail, [0.748, 0.77, -2.03], 0.079, 'Steel');
+  // The bumper ends in a leg on each side with a black hole in it. Between the legs the floor is open.
+  b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: [[0.825, 0.375], [0.9, 0.35], [0.89, 0.225], [0.86, 0.215], [0.835, 0.25]] });
   if (near) {
-    // The floor of each outlet is painted, and climbs to its dark end.
-    m.face('Paint', [[0.31, b.height(0.31, 1.59) - 0.012, 1.59], [0.37, b.height(0.37, 1.59) - 0.012, 1.59], [0.5, b.height(0.5, 1.28) - 0.036, 1.28], [0.24, b.height(0.24, 1.28) - 0.036, 1.28]], { dir: [0, 1, 0] });
-    m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: disc(0.255, 1.74, 0.045, 8, 0.7), zone: bonnet });
-    for (const [p, q] of [[[0, 1.99], [0.42, 1.95]], [[0.42, 1.95], [0.6, 1.62]], [[0.6, 1.62], [0.66, 1.1]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
-  }
-
-  // The back: a round lamp in each corner, and a panel of mesh between it and the middle.
-  b.cut({ ...rear, mat: 'Dark', depth: 0.02, shape: [[0.31, 0.79], [0.42, 0.6], [0.7, 0.63], [0.7, 0.8]] });
-  b.cut({ ...rear, mat: 'Dark', depth: 0.008, shape: disc(0.765, 0.735, 0.088, near ? 14 : 8, 0.95) });
-  m.sticker({ ...rear, on: ['Dark'], mat: 'Taillight', depth: near ? 0.02 : 0.006, shape: disc(0.765, 0.735, 0.076, near ? 14 : 6, 0.95) });
-  // Under the bumper it is open: dark mesh in the middle, and a black hole in each corner.
-  b.cut({ ...rear, mat: 'Dark', depth: 0.06, shape: [[0, 0.3], [0.62, 0.29], [0.57, 0.42], [0, 0.43]] });
-  b.cut({ ...rear, mat: 'Dark', depth: 0.03, shape: [[0.71, 0.22], [0.86, 0.2], [0.885, 0.37], [0.74, 0.37]] });
-  if (near) {
-    m.sticker({ ...rear, on: ['Taillight'], mat: 'Steel', depth: 0.003, shape: disc(0.765, 0.735, 0.038, 10, 0.95) });
-    m.sticker({ ...rear, on: ['Steel'], mat: 'Taillight', depth: 0.003, shape: disc(0.765, 0.735, 0.022, 8, 0.95) });
-    m.sticker({ ...rear, on: ['Dark'], mat: 'Steel', depth: 0.07, shape: disc(0.055, 0.372, 0.04, 10) });
-    m.sticker({ ...rear, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: disc(0.055, 0.372, 0.031, 10) });
-    m.sticker({ ...rear, mat: 'Dark', depth: 0.003, shape: stroke([0, 0.5], [0.8, 0.49], 0.008) });
-    m.sticker({ ...rear, mat: 'Taillight', depth: 0.005, shape: disc(0, 0.545, 0.03, 8) });
-    // The filler behind the window, and the slot at the foot of the pillar that feeds the engine.
+    // Two pipes side by side.
+    pipe(b, 0.05, 0.33, -2.04, 0.042);
+    for (const [p, q] of [[[0, 0.612], [0.5, 0.63]], [[0.5, 0.63], [0.84, 0.655]]] as [Pt, Pt][]) m.sticker({ ...rear, mat: 'Dark', depth: 0.003, shape: stroke(p, q, 0.007) });
+    m.sticker({ ...rear, mat: 'Taillight', depth: 0.005, shape: disc(0, 0.55, 0.032, 8) });
+  // The filler behind the window, and the slot at the foot of the pillar that feeds the engine.
     m.sticker({ ...side, mat: 'Steel', depth: 0.005, shape: disc(-0.98, 0.9, 0.04, 10), zone: (p) => p[1] > 0.84 && p[0] < 0.76 });
     m.sticker({ ...side, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: disc(-0.98, 0.9, 0.027, 8), zone: (p) => p[1] > 0.84 && p[0] < 0.76 });
     m.sticker({ ...side, mat: 'Dark', depth: 0.004, shape: [[-0.42, 0.862], [-0.42, 0.895], [-0.88, 0.93], [-0.92, 0.912]], zone: cabin });
+    // The small dark intake on the haunch.
+    m.inlay({ ...side, mat: 'Dark', depth: 0.03, shape: [[-0.9, 0.785], [-0.8, 0.665], [-1.0, 0.672]], zone: flank });
     // The gap behind the front wheel, two buttons, and the doors.
     m.inlay({ ...side, mat: 'Dark', depth: 0.04, shape: [[0.93, 0.18], [0.87, 0.18], [0.84, 0.5], [0.93, 0.62]], zone: flank });
     b.lines([[[0.66, 0.2], [0.58, 0.74]], [[-0.4, 0.2], [-0.42, 0.77]], [[0.66, 0.2], [-0.4, 0.2]]]);
@@ -126,13 +127,14 @@ export function ferrari458(detail: Detail): Node[] {
     // A fin on each corner of the nose.
     m.plate('Trim', [[0.8, 0.2, 2.05], [0.9, 0.22, 1.96], [0.985, 0.3, 1.78], [0.92, 0.3, 1.78]], [0, 0.012, 0]);
   }
-  b.mirror([0.9, 0.93, 0.6], [0.745, 0.8, 0.56]);
+  b.mirror([0.905, 0.87, 0.62], [0.76, 0.79, 0.62]);
   b.wiper();
   underside(m, detail, {
-    splitter: [[0, 2.36], [0.42, 2.33], [0.68, 2.235], [0.86, 2.09], [0.975, 1.88]],
-    wing: { lift: 0.02, support: { x: 0.34, shapes: [[[-2.02, 0.84], [-2.14, 0.84], [-2.27, 1.01], [-2.12, 1.0]]] } },
-    plate: [[-2.04, 0.9], [-2.04, 1.035], [-2.42, 1.08], [-2.42, 0.93]],
-    diffuser: { high: 0.17, wide: 0.72 },
+    splitter: [[0, 2.36], [0.42, 2.295], [0.66, 2.19], [0.84, 2.06], [0.965, 1.9]],
+    wing: { lift: -0.035, forward: 0.2, half: 0.845, support: { x: 0.3, shapes: [[[-1.94, 0.79], [-2.06, 0.79], [-2.03, 0.96], [-1.91, 0.95]]] } },
+    plate: [[-1.85, 0.86], [-1.85, 0.985], [-2.22, 1.03], [-2.22, 0.85], [-2.0, 0.83]],
+    diffuser: { high: 0.15, wide: 0.66, end: -2.2, fins: [] },
+    wall: [[-1.72, 0.055], [-2.12, 0.1], [-2.18, 0.168], [-1.95, 0.168]],
   });
   return assemble(m.mirrored(), detail, 'dark');
 }

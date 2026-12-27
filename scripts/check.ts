@@ -227,7 +227,7 @@ for (const { id, name, spec, liveries } of GTE) {
     const { root } = prepareCar(await load(file, name, gte[id], detail, range), spec);
     const box = new THREE.Box3().setFromObject(root, true);
     const { nose, wing, half, height } = GE.SIZE;
-    check(`${file} is the shared size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - wing) < 1e-3, box);
+    check(`${file} is the shared size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && box.min.z >= wing - 1e-3 && box.min.z < wing + 0.25, box);
     const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
     const shared = [GE.FRONT, GE.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
     check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);

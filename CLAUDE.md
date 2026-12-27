@@ -269,7 +269,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The skin is `Shell` from `scripts/car/gt1/shell.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `shell.ts` changes the GT1 cars and Stock Cars too.** Don't use `flare` here: the arches are close under the edge, and it tears a gap there.
 - What makes them GTE beside the GT1 cars: a deep black shelf of a diffuser behind the bumper, ten split spokes, a thin wing with small end plates, and lower, flatter noses.
 - A new car: a file in `scripts/car/gte/` (copy `ferrari458.ts` for an engine in the middle, `corvetteC6R.ts` for one in front, `corvetteC7R.ts` for a folded, `crisp` one), a line in its `index.ts`, an entry and colours in `src/gte.ts` and a badge in `assets/gte/badges/`.
-- What tells them apart, and has to stay: the 458's three-part mouth, long upright lamps and round rear lamps in dark hollows; the 488's one wide mouth, intake in the haunch and swan's neck wing; the C6.R's long bonnet, two round lamps under a cover and four round rear lamps; the C7.R's black outlet in the bonnet, gill that leans forward, angular rear lamps over a black bumper.
+- **Close to the photos all round (Luke, December 2026):** the first 458, 488 and C7.R were "a bit too far from the reference all around". So their lines were measured: the camera of each of Luke's photos was worked out from matching points, and the model was laid over the photo. Judge a new car like that too, not by eye.
+- What tells them apart, and has to stay:
+  - 458: a bent mouth in three parts, long leaf-shaped lamps with a line of light, two slatted outlets on the bonnet, a cabin far forward, round rear lamps that stand up out of the corners.
+  - 488: a low beak over one wide mouth with two painted struts, packs of four small lights, a big intake in the haunch with blades, a dark sill that climbs, a high tail with only black below it, a swan's neck wing.
+  - C6.R: a long bonnet, two round lamps under a cover and four round rear lamps.
+  - C7.R: wedge lamps that climb along the wing, a black panel in the bonnet between raised flaps, a gill that leans forward with a broad slanted panel behind it (`Paint2`), bent rear lamps in dark wedges, a black bumper with red bars, a black lip.
+- `Aero` also takes a wing's `forward` and `half` width, and a diffuser's `end` and `fins`. `roundLamp` in `chassis.ts` makes a rear lamp that stands out of the body.
 - The C6.R is the car for the GT2 and GTE classes, not the older GT1 one (Claude's reading of Luke's pictures). The Corvettes wear Chevrolet's badge.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 

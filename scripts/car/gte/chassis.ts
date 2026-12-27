@@ -21,20 +21,20 @@ const WING_HALF = 0.93;
 export interface Aero {
   /** The splitter's front edge from the middle outwards: [x, z]. One point has to lie at z 2.36. */
   splitter: Pt[];
-  /** How far the wing is moved up, and its two supports: how far out they stand, and convex pieces of [z, y]. They may reach over the blade, like a swan's neck. */
-  wing: { lift: number; support: { x: number; shapes: Pt[][] } };
-  /** The wing's end plates, seen from the left: [z, y]. One point has to lie at z -2.42. */
+  /** How far the wing is moved up and forward, half its width, and its two supports: how far out they stand, and convex pieces of [z, y]. They may reach over the blade, like a swan's neck. */
+  wing: { lift: number; forward?: number; half?: number; support: { x: number; shapes: Pt[][] } };
+  /** The wing's end plates, seen from the left: [z, y]. None reaches behind z -2.42. */
   plate: Pt[];
   /** The black blade along the sill, seen from the left: [z, y] of its top edge, from front to rear. */
   sill?: Pt[];
   /** The black walls at the outside of the diffuser: [z, y]. */
   wall?: Pt[];
-  /** How high the diffuser ends, and how far out. */
-  diffuser?: { high: number; wide: number };
+  /** How high the diffuser ends, how far out, how far back, and where its fins stand, as parts of its width. */
+  diffuser?: { high: number; wide: number; end?: number; fins?: number[] };
 }
 
 /** The splitter, the floor, the side blades, the diffuser and the wing, as the left half. */
-export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill = [[0.96, 0.12], [-0.95, 0.12]], wall, diffuser: { high, wide } = { high: 0.2, wide: 0.7 } }: Aero): void {
+export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill = [[0.96, 0.12], [-0.95, 0.12]], wall, diffuser: { high, wide, end = SIZE.tail, fins = [0.2, 0.46, 0.74] } = { high: 0.2, wide: 0.7 } }: Aero): void {
   const near = detail === 'near';
   const flat = (pts: Pt[], thick: number) => {
     const at = pts.map(([x, z]): P => [x, BLADE, z]);
@@ -56,22 +56,22 @@ export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill
   m.face('Trim', [[0, FLOOR - 0.03, 2.1], [0.6, FLOOR - 0.03, 2.1], [0.6, FLOOR - 0.03, -1.6], [0, FLOOR - 0.03, -1.6]], { dir: [0, -1, 0] });
 
   // The diffuser climbs from the rear axle and ends in a shelf behind the bumper: the mark of these cars from behind.
-  const [z0, end] = [-1.62, SIZE.tail];
+  const z0 = -1.62;
   m.face('Dark', [[0, 0.07, z0], [wide, 0.07, z0], [wide, high, end + 0.03], [0, high, end + 0.03]], { dir: [0, -0.4, -1] });
   // Behind the bumper it is dark: no light comes through above the diffuser.
   m.face('Dark', [[0, 0.08, -1.84], [0.84, 0.08, -1.84], [0.84, 0.5, -1.84], [0, 0.5, -1.84]], { dir: [0, 0, -1] });
   if (near) {
     m.plate('Trim', [[0, high, -1.95], [wide, high, -1.95], [wide, high, end + 0.04], [wide * 0.8, high, end], [0, high, end]], [0, 0.018, 0]);
-    for (const x of [0.2, 0.46, 0.74].map((t) => t * wide)) m.plate('Trim', [[x, 0.055, z0 - 0.12], [x, 0.065, end + 0.06], [x, high, end + 0.02], [x, 0.12, z0 - 0.12]], [0.012, 0, 0]);
+    for (const x of fins.map((t) => t * wide)) m.plate('Trim', [[x, 0.055, z0 - 0.12], [x, 0.065, end + 0.06], [x, high, end + 0.02], [x, 0.12, z0 - 0.12]], [0.012, 0, 0]);
   } else {
     m.face('Trim', [[0, high - 0.02, end], [wide, high - 0.02, end], [wide, high + 0.02, end], [0, high + 0.02, end]], { dir: [0, 0, -1] });
     m.face('Trim', [[0, high + 0.02, end], [wide, high + 0.02, end], [wide, high + 0.02, -1.95], [0, high + 0.02, -1.95]], { dir: [0, 1, 0] });
   }
   upright('Trim', wide, wall ?? [[z0 - 0.1, 0.055], [end + 0.08, 0.06], [end + 0.02, high + 0.018], [-1.95, high + 0.018]], 0.016);
 
-  const half = WING_HALF;
+  const { lift, forward = 0, half = WING_HALF } = wing;
   const rows = near ? WING : ([[WING[0][0], WING[0][1], 0.012], [WING[3][0], WING[3][1], 0.012]] as typeof WING);
-  const at = ([z, y, t]: number[]): P[] => [[0, y - t, z], [half, y - t, z], [half, y + t, z], [0, y + t, z]].map(([a, b, c]): P => [a, b + wing.lift, c]);
+  const at = ([z, y, t]: number[]): P[] => [[0, y - t, z], [half, y - t, z], [half, y + t, z], [0, y + t, z]].map(([a, b, c]): P => [a, b + lift, c + forward]);
   for (let i = 1; i < rows.length; i++) {
     const [a, b] = [at(rows[i - 1]), at(rows[i])];
     m.face('Trim', [a[0], b[0], b[1], a[1]], { dir: [0, -1, 0] });
@@ -80,9 +80,20 @@ export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill
   m.face('Trim', at(rows[0]), { dir: [0, 0, 1] });
   m.face('Paint2', at(rows[rows.length - 1]), { dir: [0, 0, -1] });
   // A small flap stands up along the rear edge: from behind it is what you see of the wing.
-  if (near) m.plate('Paint2', [[0, 1.026, -2.4], [half, 1.026, -2.4], [half, 1.052, -2.406], [0, 1.052, -2.406]].map(([x, y, z]): P => [x, y + wing.lift, z]), [0, 0, -0.008]);
+  if (near) m.plate('Paint2', [[0, 1.026, -2.4], [half, 1.026, -2.4], [half, 1.052, -2.406], [0, 1.052, -2.406]].map(([x, y, z]): P => [x, y + lift, z + forward]), [0, 0, -0.008]);
   upright('Paint2', half, plate, 0.016);
   for (const shape of wing.support.shapes) upright('Trim', wing.support.x, shape, 0.02);
+}
+
+/** A round lamp that stands out of the tail: a short tube with a ring of light, and another colour inside. */
+export function roundLamp(m: Mesh, detail: Detail, [x, y, z]: P, r: number, inside: Mat, ring = 0.62): void {
+  const n = detail === 'near' ? 14 : 8;
+  const at = (radius: number, k: number, dz: number): P => [x + radius * Math.cos((k * 2 * Math.PI) / n), y + radius * Math.sin((k * 2 * Math.PI) / n), z + dz];
+  for (let k = 0; k < n; k++) {
+    if (detail === 'near') m.face('Dark', [at(r, k, 0.12), at(r, k + 1, 0.12), at(r, k + 1, 0), at(r, k, 0)], { from: [x, y, z + 0.06] });
+    m.face('Taillight', [at(r * ring, k, 0), at(r, k, 0), at(r, k + 1, 0), at(r * ring, k + 1, 0)], { dir: [0, 0, -1] });
+  }
+  m.face(inside, Array.from({ length: n }, (_, k) => at(r * ring, k, 0.006)), { dir: [0, 0, -1] });
 }
 
 /** A wheel with ten spokes that split like a Y, as most GTE cars have. */
