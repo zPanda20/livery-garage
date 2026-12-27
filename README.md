@@ -72,7 +72,7 @@ The GT3 cars after real makes, from about 2023 on, the class that follows the GT
 
 ## The GTE cars
 
-The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, each with three cars of its factory team: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997), Porsche 911 RSR, Ford GT (2011), Ford GT (2016), Aston Martin V8 Vantage GTE and Aston Martin Vantage AMR. The BMW M3 GT2 and the BMW M8 GTE are in plain paint. They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
+The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, each with three cars of its factory team: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997), Porsche 911 RSR, Ford GT (2011), Ford GT (2016), Aston Martin V8 Vantage GTE, Aston Martin Vantage AMR, BMW M3 GT2 and BMW M8 GTE. They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
 
 ## The single seaters
 
