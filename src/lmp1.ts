@@ -71,8 +71,10 @@ export const LMP1: Lmp1Car[] = [
     badge: [
       { center: [0, 0.336, 2.035], normal: [0, 0.91, 0.41], width: 0.085, height: 0.111 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
-      ],
-    }),
+    ],
+    // 14 and 20 raced on the first 919, in 2014.
+    liveries: team('porsche-motorsport-919-mk2', 'Porsche Motorsport', ['14', '16', '20']),
+  }),
   car('toyota-ts030', 'Toyota TS030', {
     side: [0.985, 0.36, -0.85],
     top: { at: [0, 0.575, 1.38], slope: 0.3, width: 0.32 },
