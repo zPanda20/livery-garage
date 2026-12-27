@@ -8,10 +8,15 @@ import { recolour } from '../src/helmetColours';
 import { HELMETS } from '../src/helmets';
 import { glacier, halfAndHalf, lightningRod, marigold, signal, ultraviolet } from './helmets/bold';
 import { cobra, firebird, koi, moth, stagBeetle } from './helmets/creatures';
+import { ace, hotRod, pinstriper, quicksilver, tigerShark } from './helmets/customShop';
 import { bigLetter, maze, nightHeron, shard, sundown } from './helmets/designs';
+import { blueprint, crosscut } from './helmets/graphic';
+import { enso, hanami, nimbus, paperCrane, ronin } from './helmets/ink';
+import { kabuto, kitsune, luchador, oni } from './helmets/masks';
 import { type Design, paint } from './helmets/paper';
 import { azulejo, contour, dazzle, kente, woodblock } from './helmets/patterns';
 import { cassette, mustardLine, oldGuard, riviera } from './helmets/stripes';
+import { botanica, goldDragon, jungleCat, kraken } from './helmets/wild';
 
 GlobalFonts.register(readFileSync(new URL('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2', import.meta.url)), 'Anton');
 
@@ -41,6 +46,26 @@ const DESIGNS: Record<string, () => Design> = {
   'half-and-half': halfAndHalf,
   signal,
   marigold,
+  'tiger-shark': tigerShark,
+  ace,
+  'hot-rod': hotRod,
+  quicksilver,
+  pinstriper,
+  oni,
+  kabuto,
+  kitsune,
+  luchador,
+  ronin,
+  hanami,
+  enso,
+  'paper-crane': paperCrane,
+  nimbus,
+  kraken,
+  'gold-dragon': goldDragon,
+  botanica,
+  'jungle-cat': jungleCat,
+  crosscut,
+  blueprint,
 };
 
 const only = process.argv.slice(2);

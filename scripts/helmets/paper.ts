@@ -175,3 +175,75 @@ export function trace(c: Ctx, line: Pt[], close = true): void {
   line.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
   if (close) c.closePath();
 }
+
+/** A smooth line through points, as many short straight ones. */
+export function smooth(points: Pt[], close = false, steps = 14): Pt[] {
+  const n = points.length;
+  const at = (i: number) => (close ? points[wrap(i, n)] : points[Math.min(n - 1, Math.max(0, i))]);
+  const line: Pt[] = [];
+  for (let i = 0; i < (close ? n : n - 1); i++)
+    for (let k = 0; k < steps; k++) {
+      const t = k / steps;
+      const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+      line.push([0, 1].map((j) => 0.5 * (2 * b[j] + (c[j] - a[j]) * t + (2 * a[j] - 5 * b[j] + 4 * c[j] - d[j]) * t * t + (3 * b[j] - a[j] - 3 * c[j] + d[j]) * t * t * t)) as Pt);
+    }
+  if (!close) line.push(points[n - 1]);
+  return line;
+}
+/** The place on a line at `t` (0 to 1), moved `off` mm to its side. */
+export function beside(line: Pt[], t: number, off = 0): Pt {
+  const s = Math.min(1, Math.max(0, t)) * (line.length - 1);
+  const i = Math.min(line.length - 2, Math.floor(s));
+  const [a, b] = [line[i], line[i + 1]];
+  const [p, q] = [line[Math.max(0, i - 1)], line[Math.min(line.length - 1, i + 2)]];
+  const l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1;
+  return [a[0] + (b[0] - a[0]) * (s - i) - ((q[1] - p[1]) / l) * off, a[1] + (b[1] - a[1]) * (s - i) + ((q[0] - p[0]) / l) * off];
+}
+/** The outline of a line with a width: `half(t)` mm to each side of it. */
+export function tube(line: Pt[], half: (t: number) => number, steps = 90): Pt[] {
+  const edge = (s: number) => Array.from({ length: steps + 1 }, (_, i) => beside(line, i / steps, s * half(i / steps)));
+  return [...edge(1), ...edge(-1).reverse()];
+}
+/** Draw something, and its mirror image. */
+export function twice(c: Ctx, draw: () => void): void {
+  for (const s of [1, -1]) {
+    c.save();
+    c.scale(s, 1);
+    draw();
+    c.restore();
+  }
+}
+/** Fill a shape, and draw its edge if it gets a width. */
+export function fill(c: Ctx, line: Pt[], colour: string, wide = 0, edge = SHADE): void {
+  trace(c, line);
+  if (wide) {
+    c.lineWidth = wide;
+    c.strokeStyle = edge;
+    c.stroke();
+  }
+  c.fillStyle = colour;
+  c.fill();
+}
+export function draw(c: Ctx, line: Pt[], wide: number, colour: string): void {
+  trace(c, line, false);
+  c.lineWidth = wide;
+  c.strokeStyle = colour;
+  c.stroke();
+}
+export function disc(c: Ctx, [x, y]: Pt, r: number, colour: string): void {
+  c.beginPath();
+  c.arc(x, y, r, 0, 7);
+  c.fillStyle = colour;
+  c.fill();
+}
+/** Soft clouds of light and dark, from -1 to 1, `size` mm across. */
+export function drift([x, y, z]: P, size: number): number {
+  const [a, b, c] = [x / size, y / size, z / size];
+  return (Math.sin(a * 3.1 + Math.sin(b * 2.3 + c) * 1.7) + Math.sin(b * 3.7 + Math.sin(c * 2.9 + a) * 1.5) + Math.sin(c * 3.3 + Math.sin(a * 2.1 + b) * 1.9)) / 3;
+}
+/** A different number from 0 to 1 for every speck of the helmet, `size` mm big. */
+export function speck(p: P, size: number): number {
+  const [a, b, c] = p.map((v) => Math.floor(v / size));
+  const n = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453;
+  return n - Math.floor(n);
+}
