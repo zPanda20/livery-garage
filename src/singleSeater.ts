@@ -11,7 +11,7 @@ export const SINGLE_LAYOUT = liveryLayout(SINGLE_BOX);
 /** For the cars of the late 2010s and on, which are 5.6 m long. Its template has 170 px per metre in place of 190. */
 export const LONG_BOX: LiveryBox = { length: 5.8, width: 2, height: 1.2 };
 
-export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s' | 'early-2010s' | 'early-2010s-fin' | 'late-2010s';
+export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s' | 'early-2010s' | 'early-2010s-fin' | 'late-2010s' | 'early-2020s';
 export type SingleSeaterCar = SeriesCar<SingleSeaterId>;
 type Vec3 = [number, number, number];
 
@@ -88,7 +88,15 @@ export const SINGLE: SingleSeaterCar[] = [
     helmet: [0, 0.77, 0.1],
     badge: [{ center: [0, 0.409, 2.3], normal: [0, 0.938, 0.347], width: 0.12, height: 0.12 }],
   }),
+  // About 2022 to 2024. The plate is on the end of the rear wing here too.
+  car('early-2020s', 'Early 2020s', {
+    box: LONG_BOX,
+    side: { at: [0.585, 0.71, -2.4], width: 0.29 },
+    top: { at: [0, 0.62, 1.71], slope: 0.24, width: 0.22 },
+    helmet: [0, 0.735, -0.05],
+    badge: [{ center: [0, 0.44, 2.27], normal: [0, 0.92, 0.38], width: 0.12, height: 0.12 }],
+  }),
 ];
 
 /** Two colours for each car to start with. */
-export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'], 'early-2010s': ['#0f6b3c', '#f2c21a'], 'early-2010s-fin': ['#0f6b3c', '#f2c21a'], 'late-2010s': ['#f07a1c', '#23262d'] };
+export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'], 'early-2010s': ['#0f6b3c', '#f2c21a'], 'early-2010s-fin': ['#0f6b3c', '#f2c21a'], 'late-2010s': ['#f07a1c', '#23262d'], 'early-2020s': ['#4b2a8c', '#35c9c3'] };
