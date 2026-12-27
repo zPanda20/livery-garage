@@ -15,4 +15,6 @@ Number 88. From the team's RallyX cars 1 and 2 and its Class 1 Mercedes.
 | Early 2020s | Bare carbon with thin red lines, and an ivory nose |
 | Late 2020s | Bright again: ivory, one black band, a red line and a few thin ones. Red front wing |
 
+**No sponsors (Luke):** the game lays them over the livery, so that they can move and change.
+
 The front of the airbox and the rear wing share their paint on the front panel, so both have one colour there.
