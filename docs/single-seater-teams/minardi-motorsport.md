@@ -17,6 +17,6 @@ Race number 66. After the team's cars in RallyX and on the Class 1 Lamborghini, 
 
 The steps and their order are Claude's choice.
 
-- The names on the rear wing read from in front of the car, because that is where the top of the wing is seen from. The lower plane of the oldest five cars shares its paint, so the name shows there again.
+- The names on the rear wing read from in front of the car, because that is where the top of the wing is seen from. On the early 90s, late 90s and early 2010s cars the wing has no name: the lower wing lies straight under the only place where it reads well and shares its paint, so the name showed there again. On the late 2000s car two small names stand on the top edge, clear of the lower wing.
 - Under the halo's arms the tub is navy on the late 2010s and late 2020s cars: the arms take a little of their paint from there.
 - The flat tops of the early 2000s car's flicks are navy, like the front of the sidepods, because they share paint with it.

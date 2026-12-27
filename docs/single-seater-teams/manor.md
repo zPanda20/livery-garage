@@ -17,6 +17,6 @@ Race number 44. After the team's cars in RallyX, drawn fresh for these cars.
 
 The steps and their order are Claude's choice.
 
-- The names on the rear wing read from in front of the car, because that is where the top of the wing is seen from. The lower plane of the oldest five cars shares its paint, so the name shows there again.
+- The names on the rear wing read from in front of the car, because that is where the top of the wing is seen from. On the early 90s, late 90s and early 2010s cars the wing has no name: the lower wing lies straight under the only place where it reads well and shares its paint, so the name showed there again. On the late 2000s car two small names stand on the top edge, clear of the lower wing.
 - The late 2010s car's halo and mirrors are red like the rear wing, which takes its front from the same part of the sheet: a cream halo left a pale patch on it.
 - The flat tops of the early 2000s car's flicks are cream for the same reason.
