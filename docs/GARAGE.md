@@ -79,6 +79,14 @@ Asked for by Luke (December 2026) as the next generation after the GT1 cars, aft
 
 **Default:** one shared size, wheels, floor and wing blade: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high. How high the wing stands, its supports and its end plates are each car's own. The C6.R is the car of 2009 on, for the GT2 and GTE classes, not the older GT1 one. No spaces for tyre and oil partners yet.
 
+## The single seaters
+
+Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 to 1993: "an early 90s style single seater model". On `single-seater.html`, in plain paint. More eras follow, each after its own pictures.
+
+**Default:** a car stands for an era, not for a make: an original design in the style of its time, close to the proportions in the pictures but a copy of none of them. Each era has its own size, wheels, tyres, floor and suspension, because those changed the most. All share one livery box, the page, the hall and the driver with the helmet. No spaces for tyre and oil partners yet.
+
+**Early 90s:** 4.41 m from nose to tail, 2.1 m wide, 1 m high, 2.9 m between the axles. No picture shows the back, so the tail is made up in the style of the time.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
@@ -93,7 +101,7 @@ Asked for by Luke (December 2026): paint schemes for the driver's helmet, after 
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1 and GTE pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 
