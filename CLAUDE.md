@@ -286,6 +286,16 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The two Porsches (`porsche997.ts`, `porsche911RSR.ts`; Luke's pictures): the 997 follows the wide 2012 car, with its rear from the 2011 one; the 911 RSR is the mid-engined car of 2017 and 2018, and Luke's name for it is just that. What has to stay: low shoulders, tall side windows and one bow of a roof on both; the 997's round upright lamps, slot across the bonnet, black blocks over the mouth and narrow opening in the haunch; the RSR's big leaning lamps, plain bumper (`Paint2`, black in plain paint), triangle at the badge, slotted panel in place of a rear window, thin tail lamps that lie level with the ground (Luke) and high tail over the deepest diffuser. Their mirrors are `Paint`, not `Paint2`. The 997 is a different car from the GT1 class's older 997.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
+## The Single Seaters
+
+- **Early 2000s** (`scripts/car/single-seater/early2000s.ts`): an invented car after Luke's six pictures of 2000 to 2005. **Luke's words: "much more flat surfaces and a bit wider, starting to get bigger".** So every panel is one flat plane with a hard fold: keep the slopes in a row constant along the car, or the panel breaks into triangles.
+- 4.70 m long, 1.85 m wide, 3.08 m between the axles (Claude's numbers; the real cars were 1.80 m wide). What tells it from the late 90s car: a drooping nose on two pillars, a front wing that dips in the middle, sidepods cut under, chimneys and flicks ahead of the rear wheels, fins on the airbox.
+- It has its own wheel, with ten spokes, in its own file.
+- **Late 2000s** (`scripts/car/single-seater/late2000s.ts`): an invented car after Luke's eight pictures of 2006 to 2008 (McLaren, Renault, Toro Rosso). **Luke's words: "bit bigger, a bit. And more aerodynamic complexity".** Its lines were measured in six of the photos, with the camera of each worked out from the wheels. Not approved yet.
+  - 4.87 m long, 1.88 m wide, 3.13 m between the axles (Claude's numbers). It is close to the limit of 7,500 triangles, so something new on it has to replace something.
+  - What tells it from the car before, and has to stay: a front wing in layers with a bridge that arches over a low nose, fins on the nose, horns on the airbox, sidepods that are hollow below with chimneys on top, two boards and a bowed vane behind the front wheels, scoops ahead of the rear wheels, and a very tight tail.
+  - `sheet` in its file makes a bent plate out of rows of points, `blade` a wing out of its chords at several places across. The side number plate is on the end of the rear wing, because the sidepods are neither flat nor free.
+
 ## The Stock Cars
 
 - Gen 4 NASCAR type cars with modern makes, for Parc Fermé's ovals, on `stock-car.html`. Built: Chevrolet Camaro, Ford Mustang, Dodge Charger, Toyota Camry, Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC. Luke approved the body, the wheels and all ten faces: keep them, liveries are painted on them. All ten have their factory liveries. No Pontiac for now (Luke).

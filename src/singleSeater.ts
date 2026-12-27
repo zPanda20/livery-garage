@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const SINGLE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const SINGLE_LAYOUT = liveryLayout(SINGLE_BOX);
 
-export type SingleSeaterId = 'early-90s' | 'late-2000s';
+export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s';
 export type SingleSeaterCar = SeriesCar<SingleSeaterId>;
 type Vec3 = [number, number, number];
 
@@ -44,8 +44,21 @@ export const SINGLE: SingleSeaterCar[] = [
     helmet: [0, 0.725, 0.06],
     badge: [{ center: [0, 0.247, 1.96], normal: [0, 0.94, 0.34], width: 0.085, height: 0.085 }],
   }),
+  car('late-90s', 'Late 90s', {
+    side: { at: [0.676, 0.33, -0.4] },
+    top: { at: [0, 0.656, 1.45], slope: 0.08 },
+    helmet: [0, 0.7, 0.07],
+    badge: [{ center: [0, 0.529, 2.27], normal: [0, 0.97, 0.24], width: 0.085, height: 0.085 }],
+  }),
+  // About 2000 to 2005.
+  car('early-2000s', 'Early 2000s', {
+    side: { at: [0.712, 0.385, -0.25] },
+    top: { at: [0, 0.659, 1.1], slope: 0.088, width: 0.24 },
+    helmet: [0, 0.77, -0.05],
+    badge: [{ center: [0, 0.489, 1.95], normal: [0, 0.949, 0.316], width: 0.1, height: 0.1 }],
+  }),
+  // About 2006 to 2008. Its sidepods are hollow, with winglets round them, so the plate is on the end of the rear wing.
   car('late-2000s', 'Late 2000s', {
-    // On the end plate of the rear wing: the sidepods are hollow, with winglets round them.
     side: { at: [0.54, 0.64, -2.255], width: 0.26 },
     top: { at: [0, 0.572, 1.72], slope: 0.3, width: 0.17 },
     helmet: [0, 0.71, -0.06],
@@ -54,7 +67,4 @@ export const SINGLE: SingleSeaterCar[] = [
 ];
 
 /** Two colours for each car to start with. */
-export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = {
-  'early-90s': ['#c8161d', '#24262a'],
-  'late-2000s': ['#b4bac0', '#e8432b'],
-};
+export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'] };

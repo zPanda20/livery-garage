@@ -9,6 +9,8 @@ export interface Axle {
   rim: number;
   /** How many grooves run round the tread. None: a slick. */
   grooves?: number;
+  /** Five if left out. */
+  spokes?: number;
 }
 
 /** One rod of the suspension: where it is held on the body, where it meets the wheel, and half its depth and thickness. */
@@ -57,13 +59,40 @@ export const EARLY_90S: Era = {
 };
 
 /**
+ * About 1996 to 1999: narrower than before, on tyres with four grooves, as the rules asked from 1998 on. The numbers were measured
+ * in Luke's photos in the same way.
+ */
+export const LATE_90S: Era = {
+  size: { nose: 2.47, tail: -2.2, half: 0.9, height: 1.1 },
+  front: { z: 1.27, x: 0.735, radius: 0.33, halfWidth: 0.165, rim: 0.186, grooves: 4, spokes: 8 },
+  rear: { z: -1.73, x: 0.715, radius: 0.33, halfWidth: 0.185, rim: 0.186, grooves: 4, spokes: 8 },
+  rods: [
+    [[0.12, 0.54, 1.4], [0.6, 0.45, 1.28]],
+    [[0.16, 0.55, 0.97], [0.6, 0.45, 1.26]],
+    [[0.1, 0.3, 1.4], [0.6, 0.2, 1.28]],
+    [[0.14, 0.25, 0.95], [0.6, 0.2, 1.26]],
+    [[0.14, 0.57, 1.25], [0.57, 0.23, 1.27], 0.014, 0.013],
+    [[0.12, 0.45, 1.44], [0.6, 0.37, 1.38], 0.011, 0.009],
+    // The same at the rear, and the driveshaft.
+    [[0.15, 0.4, -1.43], [0.55, 0.44, -1.72]],
+    [[0.08, 0.38, -1.95], [0.55, 0.44, -1.75]],
+    [[0.2, 0.23, -1.41], [0.55, 0.2, -1.72]],
+    [[0.09, 0.22, -1.95], [0.55, 0.2, -1.75]],
+    [[0.14, 0.45, -1.63], [0.54, 0.22, -1.71], 0.014, 0.013],
+    [[0.1, 0.32, -1.73], [0.55, 0.33, -1.73], 0.022, 0.022],
+  ],
+  duct: [0.12, 0.12],
+  rims: 'silver',
+};
+
+/**
  * About 2006 to 2008: the longest of them, on grooved tyres. The axles are 3.13 m apart. The numbers were measured in Luke's
  * photos like the others; the tracks are a little wider than the real 1.8 m, so that each era is a step wider than the one before.
  */
 export const LATE_2000S: Era = {
   size: { nose: 2.47, tail: -2.4, half: 0.94, height: 1.135 },
-  front: { z: 1.35, x: 0.76, radius: 0.33, halfWidth: 0.18, rim: 0.178, grooves: 4 },
-  rear: { z: -1.78, x: 0.745, radius: 0.33, halfWidth: 0.195, rim: 0.178, grooves: 4 },
+  front: { z: 1.35, x: 0.76, radius: 0.33, halfWidth: 0.18, rim: 0.186, grooves: 4, spokes: 7 },
+  rear: { z: -1.78, x: 0.745, radius: 0.33, halfWidth: 0.195, rim: 0.186, grooves: 4, spokes: 7 },
   rods: [
     // The front wishbones, high on the nose, the push rod and the steering.
     [[0.12, 0.49, 1.5], [0.6, 0.45, 1.36], 0.028, 0.008],
