@@ -317,7 +317,7 @@ const plain = (palettes: Record<string, Palette>) => Object.fromEntries(Object.e
 const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: PicturedClass): Stand[] }> = {
   'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
   lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
-  lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-r18-evo-plain', stands: (c) => makersHall(c, HYBRIDS) },
+  lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-sport-r18-evo-1', stands: (c) => makersHall(c, HYBRIDS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-corvette-c7r-plain', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-early-90s-plain', stands: (c) => makersHall(c, ERAS) },
