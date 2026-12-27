@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const GTE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const GTE_LAYOUT = liveryLayout(GTE_BOX);
 
-export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr' | 'ford-gt-early' | 'ford-gt-late' | 'aston-martin-v8';
+export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr' | 'ford-gt-early' | 'ford-gt-late' | 'aston-martin-v8' | 'bmw-m8';
 export type GteCar = SeriesCar<GteId>;
 type Vec3 = [number, number, number];
 
@@ -33,7 +33,7 @@ const car = (id: GteId, name: string, { side: [x, y, z], turn = 0, top, badge, l
     ],
     lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
-  // The mirrors, the wing, the 488's blade along the sill, the C7.R's panel behind the gill, the Aston's bumper panel and the Ford's narrow tail have the second colour, as on the real cars. Partners' logos are not decided for these cars.
+  // The mirrors, the wing, the 488's blade along the sill, the C7.R's panel behind the gill, the Aston's bumper panel, the Ford's narrow tail and the BMW's roof have the second colour, as on the real cars. Partners' logos are not decided for these cars.
   return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GTE_LAYOUT }, spaces: [] };
 };
 
@@ -120,6 +120,14 @@ export const GTE: GteCar[] = [
       { center: [0, 0.727, -2.173], normal: [0, -0.302, -0.953], width: 0.2, height: 0.0465 },
     ],
   }),
+  car('bmw-m8', 'BMW M8 GTE', {
+    side: [0.9, 0.45, 0.3],
+    top: { at: [0, 1.182, -0.3], slope: 0 },
+    badge: [
+      { center: [0, 0.582, 1.992], normal: [0, 0.905, 0.425], width: 0.085, height: 0.085 },
+      { center: [0, 0.713, -2.215], normal: [0, 0, -1], width: 0.1, height: 0.1 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -133,4 +141,5 @@ export const GTE_COLOURS: Record<GteId, [string, string]> = {
   'ford-gt-early': ['#c4c9ce', '#1d1f23'],
   'ford-gt-late': ['#1f4fb0', '#eceef0'],
   'aston-martin-v8': ['#1f4a40', '#b9d532'],
+  'bmw-m8': ['#eceef0', '#1d1f23'],
 };

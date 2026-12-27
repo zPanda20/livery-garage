@@ -17,7 +17,7 @@ export function joined(b: Pick<Shell, 'm' | 'cut'>, cut: Omit<Cut, 'shape'>, sha
 }
 
 /** Lay shapes on the bottom of a hole, `proud` of it on the full car. */
-export function inside(b: Shell, view: View, mat: Mat, shapes: Pt[][], proud = 0.015, on: Mat[] = ['Dark']) {
+export function inside(b: Pick<Shell, 'm' | 'near'>, view: View, mat: Mat, shapes: Pt[][], proud = 0.015, on: Mat[] = ['Dark']) {
   for (const shape of shapes) b.m.sticker({ ...view, on, mat, depth: b.near ? proud : 0.006, shape });
 }
 
