@@ -122,7 +122,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
       // No factory livery yet: plain paint. Where the canvas stays empty, Paint and Paint2 show their own colours.
       ctx.fillStyle = coloursOf(car)[0];
       if (!car.twoTone) ctx.fillRect(0, 0, LAYOUT.width, LAYOUT.height);
-    } else drawFallbackLivery(ctx, LAYOUT, ...coloursOf(car));
+    } else drawFallbackLivery(ctx, car.spec.layout, ...coloursOf(car));
     return configureLiveryTexture(new THREE.CanvasTexture(canvas));
   }
 

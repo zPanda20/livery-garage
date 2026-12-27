@@ -122,6 +122,9 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'late-90s': { name: 'Late 90s', about: 'Single Seater', palette: ['#1f4fc4', W, ['#f2c21b', W, '#c8161d']] },
   'early-2000s': { name: 'Early 2000s', about: 'Single Seater', palette: ['#2f86d6', W, ['#f2c21a', K, '#f2c21a']] },
   'late-2000s': { name: 'Late 2000s', about: 'Single Seater', palette: ['#b4bac0', K, ['#e8432b', K, '#e8432b']] },
+  'early-2010s': { name: 'Early 2010s', about: 'Single Seater', palette: ['#0f6b3c', W, ['#f2c21a', W, '#f2c21a']] },
+  'early-2010s-fin': { name: 'Early 2010s', about: 'Shark fin', palette: ['#f2c21a', K, ['#0f6b3c', K, '#0f6b3c']] },
+  'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
@@ -316,7 +319,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
   lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-sport-r18-evo-1', stands: (c) => makersHall(c, HYBRIDS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
-  gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-corvette-c7r-plain', stands: (c) => makersHall(c, ENDURANCE) },
+  gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-early-90s-plain', stands: (c) => makersHall(c, ERAS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },

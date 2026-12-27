@@ -1,4 +1,4 @@
-import { Mesh, mix, unit, cross, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
+import { Mesh, mix, normalOf, unit, cross, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
 import { helmet, type Seat } from '../lmp900/chassis';
 import type { Axle, Era } from './eras';
 
@@ -44,6 +44,48 @@ export function plane(m: Mesh, detail: Detail, top: Mat, under: Mat, root: Secti
   m.face(under, ends[1], { dir: [1, 0, 0] });
 }
 
+/** The skin between rows of points that run from the bottom, round the outside, to the top; front to rear. */
+export function loft(m: Mesh, mat: Mat, rows: P[][]) {
+  const far = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+  for (let i = 1; i < rows.length; i++)
+    for (let k = 1; k < rows[i].length; k++) {
+      const [a, b, c, d] = [rows[i - 1][k - 1], rows[i][k - 1], rows[i][k], rows[i - 1][k]];
+      const tris: [P, P, P][] = far(a, c) <= far(b, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
+      for (const t of tris) m.tri(mat, ...t, { dir: normalOf(t) });
+    }
+}
+/** A row across the car at one place along it. */
+export const across = (z: number, pts: Pt[]): P[] => pts.map(([x, y]) => [x, y, z]);
+
+/** A bent sheet: rows of points, and what to add to each for its other side. Far away it has no edges. */
+export function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Mat = mat) {
+  const r = rows;
+  const other = (p: P): P => [p[0] + thick[0], p[1] + thick[1], p[2] + thick[2]];
+  const away: P = [-thick[0], -thick[1], -thick[2]];
+  for (let i = 1; i < r.length; i++)
+    for (let k = 1; k < r[i].length; k++) {
+      const q = [r[i - 1][k - 1], r[i][k - 1], r[i][k], r[i - 1][k]];
+      m.face(mat, q, { dir: away });
+      m.face(back, near ? q.map(other) : q, { dir: thick });
+    }
+  if (!near) return;
+  const last = r.length - 1;
+  const rim = [...r[0], ...r.slice(1).map((x) => x[x.length - 1]), ...r[last].slice(0, -1).reverse(), ...r.slice(1, -1).map((x) => x[0]).reverse()];
+  const c = rim.reduce((s, p): P => [s[0] + p[0] / rim.length, s[1] + p[1] / rim.length, s[2] + p[2] / rim.length], [0, 0, 0] as P);
+  rim.forEach((p, i) => {
+    const n = rim[(i + 1) % rim.length];
+    // No edge down the middle of the car.
+    if (p[0] === 0 && n[0] === 0) return;
+    m.face(mat, [p, n, other(n), other(p)], { from: c });
+  });
+}
+/** A wing's blade from the middle outwards: at each x its [z, y] from front to rear. */
+export type Span = [x: number, ...chord: Pt[]];
+export function blade(m: Mesh, near: boolean, spans: Span[], thick = 0.01, top: Mat = 'Paint2', under: Mat = 'Trim') {
+  const pick = near ? spans : [spans[0], ...spans.slice(1, -1).filter((_, i) => i % 2), spans[spans.length - 1]];
+  sheet(m, near, top, pick.map(([x, ...c]) => (near ? c : [c[0], c[c.length - 1]]).map(([z, y]): P => [x, y, z])), [0, -thick, 0], under);
+}
+
 /** An upright plate along the car: its outline as [z, y], how far out it stands, and which way is out. */
 export function upright(m: Mesh, detail: Detail, mat: Mat, x: number, shape: Pt[], thick = 0.016): void {
   // In fans round the middle, so that the outline may be hollow a little.
@@ -71,7 +113,7 @@ export function suspension(m: Mesh, detail: Detail, { rods, front, rear, duct: [
 }
 
 /** A tyre, a slick unless its axle has grooves, with its outside towards +X: a high wall and a deep dark dish with spokes. */
-export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false }: Axle): Mesh {
+export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false, bands = false }: Axle): Mesh {
   const m = new Mesh();
   const near = detail === 'near';
   const n = near ? 24 : 10;
@@ -113,6 +155,14 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
     for (let k = 0; k < 8; k++) block((k - 3.5) * 0.17, 0.062);
     for (let k = 0; k < 5; k++) block(Math.PI + (k - 2) * 0.17, 0.062);
   }
+  if (bands)
+    for (const middle of [Math.PI * 0.48, Math.PI * 1.52])
+      for (let k = -3; k < 3; k++) {
+        const [a, b] = [middle + k * 0.16, middle + (k + 1) * 0.16];
+        const [low, high] = [r + 0.044, r + 0.062];
+        const wall = (q: number) => w - 0.004 + (0.004 * (q - r)) / (R - 0.06 - r) + 0.0015;
+        m.face('Lettering', [[low, a], [high, a], [high, b], [low, b]].map(([q, turn]): P => [wall(q), q * Math.cos(turn), q * Math.sin(turn)]), { dir: [1, 0, 0] });
+      }
   const face = w - 0.05;
   for (let s = 0; s < spokes; s++) {
     const a = (2 * Math.PI * s) / spokes;
@@ -146,6 +196,37 @@ export function driver(m: Mesh, detail: Detail, seat: Seat): void {
     m.face('Accent', [[x + d * 0.045, s + 0.004, z + 0.025], [x + d * 0.095, s + 0.004, z + 0.025], [x + d * 0.1, t + 0.05, z + 0.105], [x + d * 0.05, t + 0.05, z + 0.105]], { dir: [0, 0.3, 1] });
   }
   box(m, 'Dark', [x, y - 0.19, z + 0.4], [0.13, 0.055, 0.016]);
+}
+
+/**
+ * The halo, the bar over the driver's head: a hoop round the cockpit that ends in two feet behind the driver, and a strut in front. The
+ * left half, like the bodywork. It is placed by the seat alone; the strut and the feet run on into the body, 9 and 2 cm below the seat.
+ */
+export function halo(m: Mesh, detail: Detail, { x, y, z }: Seat, mat: Mat = 'Paint2'): void {
+  const near = detail === 'near';
+  const path: P[] = [[0, 0.186, 0.42], [0.105, 0.188, 0.397], [0.21, 0.184, 0.312], [0.28, 0.168, 0.17], [0.306, 0.138, -0.02], [0.303, 0.08, -0.18], [0.285, -0.02, -0.28]];
+  const pts = (near ? path : path.filter((_, i) => i % 2 === 0)).map(([a, b, c]): P => [x + a, y + b, z + c]);
+  const rings = pts.map((p, i): P[] => {
+    const [a, b] = [pts[Math.max(0, i - 1)], pts[Math.min(pts.length - 1, i + 1)]];
+    // The two halves meet in the middle without a kink.
+    const along = i ? unit([b[0] - a[0], b[1] - a[1], b[2] - a[2]]) : ([1, 0, 0] as P);
+    const side = unit(cross([0, 1, 0], along));
+    const up = cross(along, side);
+    return (near ? [0, 60, 120, 180, 240, 300] : [0, 90, 180, 270]).map((turn) => {
+      const [c, s] = [Math.cos((turn * Math.PI) / 180) * 0.047, Math.sin((turn * Math.PI) / 180) * 0.04];
+      return p.map((v, k) => v + side[k] * c + up[k] * s) as P;
+    });
+  });
+  for (let i = 1; i < rings.length; i++) {
+    const from = mix(pts[i - 1], pts[i], 0.5);
+    rings[i].forEach((_, k) => {
+      const n = (k + 1) % rings[i].length;
+      m.face(mat, [rings[i - 1][k], rings[i - 1][n], rings[i][n], rings[i][k]], { from });
+    });
+  }
+  const strut = (h: number, ahead: number, wide: number, long: number): P[] => ([[0, long], [wide, 0], [wide * 0.7, -long], [0, -long]] as Pt[]).map(([a, b]) => [x + a, y + h, z + ahead + b]);
+  const [foot, head] = [strut(-0.09, 0.74, 0.044, 0.085), strut(0.17, 0.425, 0.026, 0.05)];
+  for (let k = 0; k < 3; k++) m.face(mat, [foot[k], foot[k + 1], head[k + 1], head[k]], { from: [x, y + 0.04, z + 0.58] });
 }
 
 /** The finished car: the whole body, and the wheels in their era's places. */
