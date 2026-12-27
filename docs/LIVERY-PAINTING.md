@@ -26,7 +26,7 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 
 **Pictures:** `npx tsx scripts/livery/preview.ts row <folder> <team> <out.jpg>` for the eight eras in a row, `… car <folder> <team> <era> <out.jpg>` for one car from all sides (`early-2010s-fin` works too). A place without paint is bright magenta.
 
-**To put a team in the garage:** copy the eight files to `liveries/single-seater/` and fill `eras` in `src/singleSeaterTeams.ts` with two colours for each era: the main colour, and that of wings and halo. They show through a little on some corners. Write what stays and what each era does in `docs/single-seater-teams/<team>.md`.
+**To put a team in the garage:** copy the eight files to `liveries/single-seater/` and fill `eras` in `src/singleSeaterTeams.ts` with two colours for each era: the main colour, and that of wings and halo. They show through a little on some corners. A team whose two cars differ has two entries with the same name, such as Dragon Racing. Write what stays and what each era does in `docs/single-seater-teams/<team>.md`.
 
 ## VoltX's cars
 

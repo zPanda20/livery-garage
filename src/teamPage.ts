@@ -20,7 +20,7 @@ import { listOf } from './series';
 import { SINGLE, SINGLE_BOX } from './singleSeater';
 import { STOCK, STOCK_BOX } from './stockCar';
 import { VOLTX, VOLTX_BOX } from './voltx';
-import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
+import { carsIn, type Team, type TeamCar, teamIdOf, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
 const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,stock-car,voltx}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,stock-car,voltx}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
@@ -212,7 +212,7 @@ function describe(): void {
 /** #phantom-talon, #phantom-talon/gt1 or #phantom-talon/gt1/2, the first two also with /track. */
 function readAddress(): void {
   const [id, ...rest] = location.hash.slice(1).split('/');
-  team = teams.find((t) => t.id === id) ?? teams[0];
+  team = teams.find((t) => t.id === id) ?? teams.find((t) => t.id === teamIdOf(id)) ?? teams[0];
   const series = team.series.find((s) => s.id === rest[0]);
   only = series?.id;
   const nth = Number(rest[1]);

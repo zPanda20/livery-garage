@@ -18,6 +18,7 @@ export interface SingleTeam {
 /**
  * Teams that run through the eras. Each has one livery for each era, on both of its cars. A team keeps something that never changes
  * (its mark, its colours, its signature shape), and every era is a step on from the one before, in the style of its time.
+ * Dragon Racing's two cars swap their colours, so each has an entry of its own here, with the same name: the pages make one team of them.
  */
 export const SINGLE_TEAMS: SingleTeam[] = [
   {
@@ -168,6 +169,36 @@ export const SINGLE_TEAMS: SingleTeam[] = [
       'late-2010s': ['#141417', '#141417'],
       'early-2020s': ['#24272b', '#24272b'],
       'late-2020s': ['#ffd60a', '#6b1f3a'],
+    },
+  },
+  {
+    id: 'dragon-racing-red',
+    name: 'Dragon Racing',
+    race: '7',
+    eras: {
+      'early-90s': ['#a3112e', '#f4f3f1'],
+      'late-90s': ['#a3112e', '#a3112e'],
+      'early-2000s': ['#a3112e', '#f4f3f1'],
+      'late-2000s': ['#a3112e', '#141216'],
+      'early-2010s': ['#a3112e', '#a3112e'],
+      'late-2010s': ['#a3112e', '#a3112e'],
+      'early-2020s': ['#a3112e', '#141216'],
+      'late-2020s': ['#d3182f', '#d3182f'],
+    },
+  },
+  {
+    id: 'dragon-racing-white',
+    name: 'Dragon Racing',
+    race: '6',
+    eras: {
+      'early-90s': ['#f4f3f1', '#a3112e'],
+      'late-90s': ['#f4f3f1', '#f4f3f1'],
+      'early-2000s': ['#f4f3f1', '#a3112e'],
+      'late-2000s': ['#f4f3f1', '#141216'],
+      'early-2010s': ['#f4f3f1', '#f4f3f1'],
+      'late-2010s': ['#f4f3f1', '#f4f3f1'],
+      'early-2020s': ['#f4f3f1', '#141216'],
+      'late-2020s': ['#f4f3f1', '#f4f3f1'],
     },
   },
 ];
