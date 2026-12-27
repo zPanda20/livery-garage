@@ -75,7 +75,7 @@ Asked for by Luke (December 2026) as the next generation after the LMP900 cars: 
 
 ## The GTE cars
 
-Asked for by Luke (December 2026) as the next generation after the GT1 cars, after Luke's pictures, in plain paint on `gte.html`: **Ferrari 458 GTE**, **Ferrari 488 GTE**, **Corvette C6.R**, **Corvette C7.R**, **Porsche 911 GT3 RSR (997)**, **Porsche 911 RSR** and **Ford GT (2016)**, the late one of two Fords.
+Asked for by Luke (December 2026) as the next generation after the GT1 cars, after Luke's pictures, in plain paint on `gte.html`: **Ferrari 458 GTE**, **Ferrari 488 GTE**, **Corvette C6.R**, **Corvette C7.R**, **Porsche 911 GT3 RSR (997)**, **Porsche 911 RSR**, **Ford GT (2011)** and **Ford GT (2016)**. Luke asked for the early Ford as the step from the GT1 car to the late one; it follows photos from Wikimedia Commons.
 
 **Default:** one shared size, wheels, floor and wing blade: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high. How high the wing stands, its supports and its end plates are each car's own. The C6.R is the car of 2009 on, for the GT2 and GTE classes, not the older GT1 one. No spaces for tyre and oil partners yet.
 
