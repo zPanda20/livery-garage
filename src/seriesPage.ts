@@ -275,7 +275,8 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   const carButtons = [all as SeriesCar[], ...all.map((c): SeriesCar[] => [c])].map((list) => [list, button(list.length === 1 ? list[0].name : 'All together', () => void show(list))] as const);
   // With all cars together the makes' buttons make way for the picture.
   const unfold = button('Choose a make…', () => fold(false));
-  $('modes').append(...carButtons.map(([, b]) => b), unfold);
+  // A class with a single car needs no button for all of them.
+  $('modes').append(...carButtons.slice(all.length > 1 ? 0 : 1).map(([, b]) => b), unfold);
   function fold(on: boolean): void {
     for (const [list, b] of carButtons) b.hidden = on && list.length === 1;
     unfold.hidden = !on;

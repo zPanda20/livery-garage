@@ -355,7 +355,7 @@ function drawPlan(): void {
     s.append(...content);
     return s;
   };
-  const sections = HALLS.map((h, i) => section(i ? `hall ${h.id}` : 'hall wide', h.palette[0], heading(h.name, i ? `${h.cars} cars` : `${h.cars} cars, ${h.stands.length} makes`), div('spots two', ...h.stands.map((s) => {
+  const sections = HALLS.map((h, i) => section(i ? `hall ${h.id}` : 'hall wide', h.palette[0], heading(h.name, i ? `${h.cars} ${h.cars === 1 ? 'car' : 'cars'}` : `${h.cars} cars, ${h.stands.length} makes`), div('spots two', ...h.stands.map((s) => {
     const tile = button([faceOf(s)], () => {
       plan.close();
       go(standName(s));
