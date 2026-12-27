@@ -59,6 +59,7 @@ export const GTE: GteCar[] = [
       { center: [0, 0.562, 2.1], normal: [0, 0.938, 0.347], width: 0.23, height: 0.085 },
       { center: [0, 0.77, -2.184], normal: [0, -0.2, -0.98], width: 0.2, height: 0.074 },
     ],
+    liveries: team('hornet-sports-c6r', 'Hornet Sports', ['72', '73', '74']),
   }),
   car('corvette-c7r', 'Corvette C7.R', {
     side: [0.902, 0.42, 0.05],
