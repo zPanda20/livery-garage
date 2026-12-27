@@ -7,6 +7,7 @@ import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import type { Entry } from '../src/library';
 import { GT1 } from '../src/gt1';
+import { GT3_CARS } from '../src/gt3';
 import { GTE } from '../src/gte';
 import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
@@ -18,6 +19,7 @@ import { class1 } from './car/class1';
 import { gt1 } from './car/gt1';
 import { gte } from './car/gte';
 import { gt3 } from './car/gt3';
+import { gt3Makes } from './car/gt3-makes';
 import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
 import { singleSeater } from './car/single-seater';
@@ -48,7 +50,7 @@ export async function pixelsOf(file: URL, { width, height }: LiveryLayout): Prom
 
 export function everyCar(): Drawn[] {
   const { liveries } = JSON.parse(readFileSync(new URL('../liveries/liveries.json', import.meta.url), 'utf8')) as { liveries: Entry[] };
-  const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 }, lmp1: { cars: LMP1, nodes: lmp1 }, gt1: { cars: GT1, nodes: gt1 }, gte: { cars: GTE, nodes: gte }, 'single-seater': { cars: SINGLE, nodes: singleSeater }, 'stock-car': { cars: STOCK, nodes: stock } };
+  const series: Record<string, { cars: SeriesCar[]; nodes: Record<string, (detail: 'near') => Node[]> }> = { 'class-1': { cars: CLASS1, nodes: class1 }, lmp900: { cars: LMP900, nodes: lmp900 }, lmp1: { cars: LMP1, nodes: lmp1 }, gt1: { cars: GT1, nodes: gt1 }, gte: { cars: GTE, nodes: gte }, gt3: { cars: GT3_CARS, nodes: gt3Makes }, 'single-seater': { cars: SINGLE, nodes: singleSeater }, 'stock-car': { cars: STOCK, nodes: stock } };
   const [drawing, digits] = ['picture.ts', '../src/bigNumbers.ts'].map((file) => readFileSync(new URL(file, import.meta.url)));
   return pictured(liveries).flatMap(({ id, makes }) =>
     makes.flatMap(carsOf).map((car): Drawn => {
