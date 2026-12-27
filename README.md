@@ -68,7 +68,7 @@ GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars
 
 ## The GT3 cars
 
-The GT3 cars after real makes, from about 2023 on, the class that follows the GTE cars. The first is the Aston Martin Vantage GT3 of 2024, in plain paint. They share their size, wheels and floor, and each has its own livery template. The garage's own invented GT3, on the Studio page, is another car with its own template, and all its liveries stay on it. Both stand in the GT3 hall of the race show.
+The GT3 cars after real makes, from about 2023 on, the class that follows the GTE cars. The first is the Aston Martin Vantage GT3 of 2024, with three cars of its factory team, Aston Martin AMR. They share their size, wheels and floor, and each has its own livery template. The garage's own invented GT3, on the Studio page, is another car with its own template, and all its liveries stay on it. Both stand in the GT3 hall of the race show.
 
 ## The GTE cars
 

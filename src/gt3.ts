@@ -23,8 +23,8 @@ interface Own {
   badge: Gt3Car['badge'];
   liveries?: Gt3Car['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. */
-export const team = (id: string, name: string, races: string[]): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. */
+export const team = (id: string, name: string, races: string[], colours: [string, string][] = []): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i] }));
 const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): Gt3Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -46,6 +46,7 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.6, 2.1], normal: [0, 0.95, 0.3], width: 0.2, height: 0.0465 },
       { center: [0, 0.75, -2.215], normal: [0, 0, -1], width: 0.2, height: 0.0465 },
     ],
+    liveries: team('aston-martin-amr-gt3', 'Aston Martin AMR', ['007', '27', '77'], [['#d8f01c', '#ff4a26'], ['#0a6154', '#ff4a26'], ['#161b1b', '#ff4a26']]),
   }),
 ];
 
