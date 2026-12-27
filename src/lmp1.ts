@@ -62,6 +62,8 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.426, 1.995], normal: [0, 0.872, 0.49], width: 0.085, height: 0.111 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
     ],
+    // The numbers of Le Mans 2015, when the white, the red and the black car ran.
+    liveries: team('porsche-motorsport-919', 'Porsche Motorsport', ['19', '17', '18']),
   }),
   // The car of 2017. The name is Luke's choice: Porsche called its record car of 2018 the 919 Hybrid Evo.
   car('porsche-919-mk2', 'Porsche 919 Mk2', {
@@ -70,8 +72,10 @@ export const LMP1: Lmp1Car[] = [
     badge: [
       { center: [0, 0.336, 2.035], normal: [0, 0.91, 0.41], width: 0.085, height: 0.111 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
-      ],
-    }),
+    ],
+    // 14 and 20 raced on the first 919, in 2014.
+    liveries: team('porsche-motorsport-919-mk2', 'Porsche Motorsport', ['14', '16', '20']),
+  }),
   car('toyota-ts030', 'Toyota TS030', {
     liveries: team('toyota-gazoo-ts030', 'Toyota Gazoo Racing', ['10', '11', '12']),
     side: [0.985, 0.36, 0.71],

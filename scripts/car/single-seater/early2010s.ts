@@ -100,9 +100,10 @@ function body(m: Mesh, near: boolean) {
 
 /** The shark fin: a thin plate that carries the top of the engine cover straight on to the rear wing. */
 function sharkFin(m: Mesh, near: boolean) {
-  const under: Pt[] = near ? [-0.55, -0.88, -1.24, -1.6, -1.86].map((z): Pt => [z, cover.top(z) - 0.03]) : [[-0.55, 0.99], [-1.24, 0.78], [-1.86, 0.52]];
-  // Behind the cover its lower edge climbs to the wing's main plane and ends in the flap.
-  const low: Pt[] = [...under, [-2.02, 0.775], [-2.3, 0.86]];
+  const under: Pt[] = (near ? [-0.55, -0.88, -1.14, -1.38] : [-0.55, -1.38]).map((z): Pt => [z, cover.top(z) - 0.03]);
+  // Then it leaves the falling cover: a deep cut-out below it (Luke), whose edge sweeps up over the wing's main plane to the flap.
+  const cut: Pt[] = near ? [[-1.47, 0.735], [-1.62, 0.79], [-1.84, 0.834], [-2.3, 0.866]] : [[-1.62, 0.79], [-2.3, 0.866]];
+  const low: Pt[] = [...under, ...cut];
   const high = low.map(([z]): Pt => [z, FIN(z)]);
   const [foot, head] = [0.016, 0.007];
   for (let i = 1; i < low.length; i++) {
