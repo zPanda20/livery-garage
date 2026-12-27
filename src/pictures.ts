@@ -71,7 +71,7 @@ function series(id: ClassId, name: string, cars: SeriesCar[], colours: Record<st
 
 /** The studio's own GT3 has no makes: its liveries stand by team, which is their first tag. The odd ones out come last. */
 function studio(liveries: Entry[]): PicturedMake[] {
-  const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing', 'chaparral', 'marc vds racing team', 'extreme speed motorsports', 'iron dames', 'iron lynx'];
+  const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing', 'chaparral', 'marc vds racing team', 'extreme speed motorsports', 'iron dames', 'iron lynx', 'dragon racing'];
   const teamOf = (l: Entry) => known.find((t) => l.tags.includes(t)) ?? 'other liveries';
   const makes = [...Map.groupBy(liveries, teamOf)].map(([team, own]): PicturedMake => {
     const name = team === 'other liveries' ? 'Other liveries' : team.replace(/^\w|(?<= )\w/g, (c) => c.toUpperCase()).replace('Vds', 'VDS');

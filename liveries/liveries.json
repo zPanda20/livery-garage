@@ -998,6 +998,88 @@
         "blue"
       ],
       "added": "2026-12-26"
+    },
+    {
+      "id": "dragon-racing-1",
+      "name": "Dragon Racing 1, white",
+      "tags": [
+        "dragon racing",
+        "gt3",
+        "dragon",
+        "red"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's white Formula E car of 2017: one deep red line frames the car. Pair with 2.",
+      "status": "idea",
+      "paint": "#f4f3f1",
+      "paint2": "#a3112e",
+      "colours": [
+        "white",
+        "red"
+      ],
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dragon-racing-2",
+      "name": "Dragon Racing 2, deep red",
+      "tags": [
+        "dragon racing",
+        "gt3",
+        "dragon",
+        "white"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the team's deep red Formula E car of 2017: the inverse of 1.",
+      "status": "idea",
+      "paint": "#a3112e",
+      "paint2": "#f4f3f1",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dragon-racing-3",
+      "name": "Dragon Racing 3, red wings",
+      "tags": [
+        "dragon racing",
+        "gt3",
+        "dragon",
+        "scales",
+        "wings"
+      ],
+      "rating": 0,
+      "notes": "After Luke's pictures of the red and white car of 2019: a scaled neck on the bonnet and an open dragon's wing on each flank. Pair with 4.",
+      "status": "idea",
+      "paint": "#f4f3f1",
+      "paint2": "#d3182f",
+      "colours": [
+        "white",
+        "red"
+      ],
+      "added": "2026-12-27"
+    },
+    {
+      "id": "dragon-racing-4",
+      "name": "Dragon Racing 4, white wings",
+      "tags": [
+        "dragon racing",
+        "gt3",
+        "dragon",
+        "scales",
+        "wings"
+      ],
+      "rating": 0,
+      "notes": "The inverse of 3: a white dragon on red.",
+      "status": "idea",
+      "paint": "#d3182f",
+      "paint2": "#f4f3f1",
+      "colours": [
+        "red",
+        "white"
+      ],
+      "added": "2026-12-27"
     }
   ]
 }

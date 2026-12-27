@@ -481,6 +481,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Small parts:** the mirrors in one bright colour. The bright cars have the same colour on the wing's ends, the dark ones the Italian flag. Sponsors stay out.
 - What the bodies changed: on the Class 1 Lamborghini and Porsche the door is too low for the name above the plate, so it stands on two lines beside it. The GT1 Lamborghini and Porsche have a bare wing, so the name lies on the deck. On the yellow car red is the leading hairline, as white does not show on it. The bolt over the rear wheel of the Class 1 cars runs above the tyre maker's space.
 
+## Dragon Racing
+
+- Luke asked for four liveries on the studio's GT3 (`dragon-racing-1` to `-4`), to move to a real make later, after his nine pictures of the team's red and white Formula E cars. **He loves cars with inverted colours, so they are two pairs.** No outside sponsors.
+- 1 and 2, after the cars of 2017: a plain body, white or deep red, framed by one line from the front corner over the wheel, along the shoulder and over the haunch, where it breaks up into bars. The team's dragon is on the bonnet and the doors.
+- 3 and 4, after the car of 2019: the car is a dragon. Its scaled neck is the bonnet, and an open wing on each flank reaches from its claw behind the front wheel to the tail. The door is low, so the wing keeps few fingers, with a clear hollow between them.
+- The dragon always carries its rose. Reds: deep `#a3112e`, bright `#d3182f`.
+
 ## The drivers' helmets
 
 - Paint schemes for the driver of the open LMP900 cars, on `helmets.html`; on the LMP900 page they are under **Driver's helmet**. Luke asked for them, after a sheet of real helmets: Senna, James Hunt and two of Márquez's ants. Sponsors stay out.
