@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const SINGLE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const SINGLE_LAYOUT = liveryLayout(SINGLE_BOX);
 
-export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s';
+export type SingleSeaterId = 'early-90s' | 'late-90s' | 'early-2000s' | 'late-2000s' | 'early-2010s' | 'early-2010s-fin';
 export type SingleSeaterCar = SeriesCar<SingleSeaterId>;
 type Vec3 = [number, number, number];
 
@@ -37,6 +37,15 @@ const car = (id: SingleSeaterId, name: string, { side, top, badge, helmet, liver
   return { id, name, liveries, badge, helmet, twoTone: true, spec: { ...spec, layout: SINGLE_LAYOUT }, spaces: [] };
 };
 
+/** About 2010 to 2015. The same car with and without its shark fin: a livery painted on the template with the fin fits both. */
+const early2010s = (id: 'early-2010s' | 'early-2010s-fin', name: string): SingleSeaterCar =>
+  car(id, name, {
+    side: { at: [0.627, 0.42, -0.1] },
+    top: { at: [0, 0.6155, 1.25], slope: 0.048, width: 0.16 },
+    helmet: [0, 0.73, 0.12],
+    badge: [{ center: [0, 0.5135, 2.25], normal: [0, 0.987, 0.16], width: 0.095, height: 0.095 }],
+  });
+
 export const SINGLE: SingleSeaterCar[] = [
   car('early-90s', 'Early 90s', {
     side: { at: [0.703, 0.3, 0.02] },
@@ -64,7 +73,9 @@ export const SINGLE: SingleSeaterCar[] = [
     helmet: [0, 0.71, -0.06],
     badge: [{ center: [0, 0.484, 1.95], normal: [0, 0.92, 0.38], width: 0.1, height: 0.1 }],
   }),
+  early2010s('early-2010s', 'Early 2010s'),
+  early2010s('early-2010s-fin', 'Early 2010s, shark fin'),
 ];
 
 /** Two colours for each car to start with. */
-export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'] };
+export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'], 'late-90s': ['#1f4fc4', '#f2f1ec'], 'early-2000s': ['#2f86d6', '#f2c21a'], 'late-2000s': ['#b4bac0', '#e8432b'], 'early-2010s': ['#0f6b3c', '#f2c21a'], 'early-2010s-fin': ['#0f6b3c', '#f2c21a'] };

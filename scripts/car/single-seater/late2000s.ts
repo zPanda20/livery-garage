@@ -1,7 +1,7 @@
 import { curve, type Line } from '../lmp900/body';
-import { Mesh, normalOf, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
+import { Mesh, type Detail, type Node, type P, type Pt } from '../mesh';
 import { LATE_2000S } from './eras';
-import { assemble, box, driver, rod, suspension, upright } from './parts';
+import { across, assemble, blade, box, driver, loft, rod, sheet, suspension, upright } from './parts';
 
 /**
  * The late 2000s single seater: an invented car, its lines measured in Luke's pictures of 2006 to 2008. A low drooping nose under
@@ -37,62 +37,21 @@ const POD = {
 const lines = <K extends string>(l: Record<K, Line>) => Object.fromEntries(Object.entries<Line>(l).map(([k, v]) => [k, curve(v)])) as Record<K, (z: number) => number>;
 const [tub, cover, pod] = [lines(TUB), lines(COVER), lines(POD)];
 
-/** The skin between rows of points that run from the bottom, round the outside, to the top; front to rear. */
-function loft(m: Mesh, mat: Mat, rows: P[][]) {
-  const far = (p: P, q: P) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
-  for (let i = 1; i < rows.length; i++)
-    for (let k = 1; k < rows[i].length; k++) {
-      const [a, b, c, d] = [rows[i - 1][k - 1], rows[i][k - 1], rows[i][k], rows[i - 1][k]];
-      const tris: [P, P, P][] = far(a, c) <= far(b, d) ? [[a, b, c], [a, c, d]] : [[a, b, d], [b, c, d]];
-      for (const t of tris) m.tri(mat, ...t, { dir: normalOf(t) });
-    }
-}
-const at = (z: number, pts: Pt[]): P[] => pts.map(([x, y]) => [x, y, z]);
-
-/** A bent sheet: rows of points, and what to add to each for its other side. Far away it has no edges. */
-function sheet(m: Mesh, near: boolean, mat: Mat, rows: P[][], thick: P, back: Mat = mat) {
-  const r = rows;
-  const other = (p: P): P => [p[0] + thick[0], p[1] + thick[1], p[2] + thick[2]];
-  const away: P = [-thick[0], -thick[1], -thick[2]];
-  for (let i = 1; i < r.length; i++)
-    for (let k = 1; k < r[i].length; k++) {
-      const q = [r[i - 1][k - 1], r[i][k - 1], r[i][k], r[i - 1][k]];
-      m.face(mat, q, { dir: away });
-      m.face(back, near ? q.map(other) : q, { dir: thick });
-    }
-  if (!near) return;
-  const last = r.length - 1;
-  const rim = [...r[0], ...r.slice(1).map((x) => x[x.length - 1]), ...r[last].slice(0, -1).reverse(), ...r.slice(1, -1).map((x) => x[0]).reverse()];
-  const c = rim.reduce((s, p): P => [s[0] + p[0] / rim.length, s[1] + p[1] / rim.length, s[2] + p[2] / rim.length], [0, 0, 0] as P);
-  rim.forEach((p, i) => {
-    const n = rim[(i + 1) % rim.length];
-    // No edge down the middle of the car.
-    if (p[0] === 0 && n[0] === 0) return;
-    m.face(mat, [p, n, other(n), other(p)], { from: c });
-  });
-}
-/** A wing's blade from the middle outwards: at each x its [z, y] from front to rear. */
-type Span = [x: number, ...chord: Pt[]];
-function blade(m: Mesh, near: boolean, spans: Span[], thick = 0.01, top: Mat = 'Paint2', under: Mat = 'Trim') {
-  const pick = near ? spans : [spans[0], ...spans.slice(1, -1).filter((_, i) => i % 2), spans[spans.length - 1]];
-  sheet(m, near, top, pick.map(([x, ...c]) => (near ? c : [c[0], c[c.length - 1]]).map(([z, y]): P => [x, y, z])), [0, -thick, 0], under);
-}
-
 function tubRow(z: number): P[] {
   const [top, low, wide, foot, drop] = [tub.top(z), tub.bottom(z), tub.wide(z), tub.foot(z), tub.drop(z)];
   const h = top - low;
-  return at(z, [[0, low], [wide * foot * 0.8, low], [wide * foot, low + h * 0.14], [wide, top - drop], [wide * 0.82, top - drop * 0.25], [0, top]]);
+  return across(z, [[0, low], [wide * foot * 0.8, low], [wide * foot, low + h * 0.14], [wide, top - drop], [wide * 0.82, top - drop * 0.25], [0, top]]);
 }
 function coverRow(z: number): P[] {
   const c = Object.fromEntries(Object.entries(cover).map(([k, f]) => [k, f(z)])) as Record<keyof typeof COVER, number>;
-  return at(z, [[c.shoulder * 1.03, c.shoulderY - 0.16], [c.shoulder, c.shoulderY - 0.02], [c.shoulder * 0.86, c.shoulderY], [c.neck + (c.shoulder - c.neck) * 0.25, c.shoulderY + (c.neckY - c.shoulderY) * 0.45], [c.neck, c.neckY], [c.ridge + (c.neck - c.ridge) * 0.55, c.neckY + (c.top - c.neckY) * 0.62], [c.ridge, c.top - 0.02], [0, c.top]]);
+  return across(z, [[c.shoulder * 1.03, c.shoulderY - 0.16], [c.shoulder, c.shoulderY - 0.02], [c.shoulder * 0.86, c.shoulderY], [c.neck + (c.shoulder - c.neck) * 0.25, c.shoulderY + (c.neckY - c.shoulderY) * 0.45], [c.neck, c.neckY], [c.ridge + (c.neck - c.ridge) * 0.55, c.neckY + (c.top - c.neckY) * 0.62], [c.ridge, c.top - 0.02], [0, c.top]]);
 }
 function podRow(z: number): P[] {
   const [out, foot, top, low] = [pod.out(z), pod.foot(z), pod.top(z), pod.bottom(z)];
   const inner = Math.min(0.24, foot * 0.7);
   const h = top - low;
   const waist = foot + (out - foot) * 0.12;
-  return at(z, [[inner, low], [foot, low], [waist, low + h * 0.28], [out - (out - foot) * 0.3, low + h * 0.5], [out, low + h * 0.68], [out - 0.004, top - 0.06], [out - 0.035, top - 0.014], [out - 0.1, top], [inner, top + 0.03]]);
+  return across(z, [[inner, low], [foot, low], [waist, low + h * 0.28], [out - (out - foot) * 0.3, low + h * 0.5], [out, low + h * 0.68], [out - 0.004, top - 0.06], [out - 0.035, top - 0.014], [out - 0.1, top], [inner, top + 0.03]]);
 }
 
 function body(m: Mesh, near: boolean) {
@@ -110,7 +69,7 @@ function body(m: Mesh, near: boolean) {
   const covers = (near ? [-0.4, -0.5, -0.65, -0.82, -1, -1.18, -1.36, -1.56, -1.8, -2.04] : [-0.4, -0.8, -1.35, -2.04]).map((z) => thin(coverRow(z), [0, 2, 4, 6, 7]));
   loft(m, 'Paint', covers);
   m.face('Paint', [[0, covers[0][0][1], -0.4], ...covers[0]], { dir: [0, 0, 1] });
-  m.face('Dark', at(-0.396, [[0, 0.835], [0.07, 0.838], [0.079, 0.862], [0.056, 0.945], [0.034, 0.985], [0, 0.99]]), { dir: [0, 0, 1] });
+  m.face('Dark', across(-0.396, [[0, 0.835], [0.07, 0.838], [0.079, 0.862], [0.056, 0.945], [0.034, 0.985], [0, 0.99]]), { dir: [0, 0, 1] });
 
   // The sidepods, hollowed out below, wrapped tightly round the engine.
   const pods = (near ? [0.16, 0, -0.25, -0.5, -0.72, -0.92, -1.1, -1.28, -1.46, -1.66, -1.9] : [0.16, -0.5, -0.95, -1.3, -1.9]).map((z) => thin(podRow(z), [0, 1, 3, 5, 7, 8]));

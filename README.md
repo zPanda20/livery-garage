@@ -71,7 +71,7 @@ The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first
 
 ## The single seaters
 
-Open-wheel cars, one for each era. They are original designs in the style of their time, not copies of real cars. The first is **Early 90s**, a first draft in plain paint: a low pointed nose that runs straight into the front wing, wide slick tyres, long sidepods and a tall airbox. Each era has its own size, wheels and template.
+Open-wheel cars, one for each era. They are original designs in the style of their time, not copies of real cars. The first is **Early 90s**, a first draft in plain paint: a low pointed nose that runs straight into the front wing, wide slick tyres, long sidepods and a tall airbox. Each era has its own size, wheels and template. The **Early 2010s** car comes with and without a shark fin; a livery painted on the template with the fin fits both.
 
 ## The Stock Cars
 

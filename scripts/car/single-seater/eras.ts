@@ -113,3 +113,30 @@ export const LATE_2000S: Era = {
   ],
   duct: [0.14, 0.13],
 };
+
+/**
+ * About 2010 to 2015: the longest of them, and narrow: the axles are 3.32 m apart, and the car is 1.8 m wide on slicks that are
+ * narrower at the front. The numbers were measured in Luke's photos like the others.
+ */
+export const EARLY_2010S: Era = {
+  size: { nose: 2.53, tail: -2.545, half: 0.901, height: 1.13 },
+  front: { z: 1.39, x: 0.75, radius: 0.33, halfWidth: 0.15, rim: 0.186, spokes: 9, letters: true },
+  rear: { z: -1.93, x: 0.71, radius: 0.33, halfWidth: 0.19, rim: 0.186, spokes: 9, letters: true },
+  rods: [
+    // The front wishbones, long because the nose is high and narrow, the push rod and the steering.
+    [[0.15, 0.53, 1.58], [0.62, 0.45, 1.4], 0.028, 0.008],
+    [[0.18, 0.54, 1.02], [0.62, 0.45, 1.38], 0.028, 0.008],
+    [[0.13, 0.35, 1.58], [0.62, 0.19, 1.4], 0.028, 0.008],
+    [[0.15, 0.31, 1.0], [0.62, 0.19, 1.38], 0.028, 0.008],
+    [[0.17, 0.57, 1.27], [0.6, 0.22, 1.39], 0.014, 0.013],
+    [[0.15, 0.47, 1.64], [0.62, 0.4, 1.53], 0.014, 0.008],
+    // The rear, with a pull rod, and the driveshaft.
+    [[0.17, 0.42, -1.58], [0.53, 0.45, -1.91], 0.026, 0.008],
+    [[0.07, 0.38, -2.15], [0.53, 0.45, -1.95], 0.026, 0.008],
+    [[0.2, 0.2, -1.56], [0.53, 0.19, -1.91], 0.026, 0.008],
+    [[0.08, 0.2, -2.15], [0.53, 0.19, -1.95], 0.026, 0.008],
+    [[0.13, 0.17, -1.78], [0.53, 0.43, -1.92], 0.014, 0.013],
+    [[0.08, 0.3, -1.93], [0.53, 0.33, -1.93], 0.02, 0.02],
+  ],
+  duct: [0.14, 0.13],
+};
