@@ -23,10 +23,11 @@ export interface HelmetPaint {
   id: string;
   name: string;
 }
-/** After Luke's sheet of helmets (December 2026). Sponsors stay out, as on the cars. */
+/** After Luke's sheet of helmets (December 2026). Sponsors stay out, as on the cars, but for Dovi's: Suomy's ovals are part of that design. */
 export const HELMETS: HelmetPaint[] = [
   { id: 'senna', name: 'Senna' },
   { id: 'hunt', name: 'James Hunt' },
   { id: 'glass-ant', name: 'Stained-glass ant' },
   { id: 'red-ant', name: 'Black and red ant' },
+  { id: 'dovi', name: 'Dovi' },
 ];
