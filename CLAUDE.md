@@ -287,6 +287,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet.
 - **Liveries:** `liveries: team(id, name, ['51', '52', '71'])` on the car in `src/gte.ts`, one race number for each car, and `liveries/gte/<id>-<car>.webp` (quality 92). `npm run check` fails if two cars of the class share a number. A make with an early and a late car gives both the same team name and different ids (`scuderia-ferrari-458`, `scuderia-ferrari-488`). Addresses: `gte.html#ferrari-458/2`, `#ferrari-458/team`.
 - Race numbers (Claude's choice): Ferrari 458 51, 52, 71 and 488 61, 82, 83, Corvette C6.R 72 to 74 and C7.R 62 to 64, Porsche 997 75 to 77 and 911 RSR 91 to 93.
+- The Ferrari 458 has its factory team, Scuderia Ferrari Works Racing (3): the team of the Class 1 and GT1 Ferraris, drawn new for this car, with the same idea for each car: a green arc, a white sweep and yellow tail corners; blue nose and tail edged in white and green; nearly all red with a thin flag along the flank. Rosso corsa, never the orange Marlboro red. The yellow band with the name lies right behind the windscreen, as on the real cars. The flag runs on over the wing, because the boot under it shares its paint. Ahead of the rear wheel the foot of the pillar shares its paint with the haunch from 0.8 m up, so the sweeps stay below that and climb behind it. The number plate stands at the front of the door.
 
 ## The Stock Cars
 

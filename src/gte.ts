@@ -37,12 +37,13 @@ const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = 
 
 export const GTE: GteCar[] = [
   car('ferrari-458', 'Ferrari 458 GTE', {
-    side: [0.902, 0.42, 0.1],
+    side: [0.912, 0.45, 0.37],
     top: { at: [0, 1.163, -0.16], slope: 0 },
     badge: [
       { center: [0, 0.53, 2.1], normal: [0, 0.925, 0.38], width: 0.1, height: 0.134 },
       { center: [0, 0.72, -2.137], normal: [0, 0, -1], width: 0.09, height: 0.121 },
     ],
+    liveries: team('scuderia-ferrari-458', 'Scuderia Ferrari Works Racing', ['51', '52', '71']),
   }),
   car('ferrari-488', 'Ferrari 488 GTE', {
     side: [0.908, 0.45, 0.2],
