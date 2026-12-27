@@ -12,12 +12,13 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - LMP1 cars: <https://zpanda20.github.io/livery-garage/lmp1.html>
 - GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
 - GTE cars: <https://zpanda20.github.io/livery-garage/gte.html>
+- Single seaters: <https://zpanda20.github.io/livery-garage/single-seater.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -25,7 +26,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -67,6 +68,10 @@ GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars
 ## The GTE cars
 
 The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first drafts in plain paint: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997) and Porsche 911 RSR. They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
+
+## The single seaters
+
+Open-wheel cars, one for each era. They are original designs in the style of their time, not copies of real cars. The first is **Early 90s**, a first draft in plain paint: a low pointed nose that runs straight into the front wing, wide slick tyres, long sidepods and a tall airbox. Each era has its own size, wheels and template.
 
 ## The Stock Cars
 

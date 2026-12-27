@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE and Stock Car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, Single Seater and Stock Car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -11,6 +11,7 @@ import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { GTE, GTE_LAYOUT } from '../src/gte';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
+import { SINGLE, SINGLE_LAYOUT } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import type { P } from './car/mesh';
@@ -142,6 +143,22 @@ for (const [series, layout, car] of [...GT1.map(({ id }) => ['gt1', GT1_LAYOUT, 
     label('front', 'R', [-0.72, 0.46, 0], 0.08);
     label('rear', 'L', [0.75, 0.48, 0], 0.08);
     label('rear', 'R', [-0.75, 0.48, 0], 0.08);
+  });
+
+for (const { id: car } of SINGLE)
+  await draw(SINGLE_LAYOUT, `single-seater/${car}-template.png`, `single-seater/${car}-test.png`, ({ label, arrow }) => {
+    for (const id of ['left', 'right'] as const) {
+      label(id, id.toUpperCase(), [0, 0.3, -0.1], 0.1);
+      arrow(id, [0, 0.16, -0.35], [0, 0.16, 0.15], 0.05);
+    }
+    label('top', 'TOP', [0, 0, -0.75], 0.14);
+    for (const x of [0.48, -0.48]) arrow('top', [x, 0, -0.35], [x, 0, 0.2], 0.07);
+    label('top', 'L', [0.4, 0, -0.55], 0.13);
+    label('top', 'R', [-0.4, 0, -0.55], 0.13);
+    label('front', 'L', [0.57, 0.3, 0], 0.08);
+    label('front', 'R', [-0.57, 0.3, 0], 0.08);
+    label('rear', 'L', [0.4, 0.93, 0], 0.06);
+    label('rear', 'R', [-0.4, 0.93, 0], 0.06);
   });
 
 /** The wheel is orange, with a white line that points up and one that points to the front of the car on its left side. */

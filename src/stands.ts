@@ -3,6 +3,7 @@ import saved from '../liveries/liveries.json';
 import type { Class1Id } from './class1';
 import type { Gt1Id } from './gt1';
 import type { GteId } from './gte';
+import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
 import { type Colour, colourName, type Entry, slug } from './library';
 import type { Lmp1Id } from './lmp1';
@@ -114,8 +115,13 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'ferrari-488': { name: 'Ferrari', about: '488 GTE', palette: ['#c4111a', W, [K, '#ffd21f', K]] },
   'corvette-c6r': { name: 'Corvette', about: 'C6.R', palette: ['#f0c419', K, [K, W, K]] },
   'corvette-c7r': { name: 'Corvette', about: 'C7.R', palette: ['#1d1f22', W, ['#f0c419', '#c8202a', '#f0c419']] },
-  'porsche-997': { name: 'Porsche', about: '911 GT3 RSR', palette: ['#c9ced4', K, ['#ffd21f', W, '#ffd21f']] },
-  'porsche-911-rsr': { name: 'Porsche', about: '911 RSR', palette: MAKES.porsche },
+};
+/** The single seaters stand by era. */
+const ERAS: Partial<Record<SingleSeaterId, Named>> = {
+  'early-90s': { name: 'Early 90s', about: 'Single Seater', palette: ['#c8161d', W, [K, '#ffd21f', K]] },
+  'late-90s': { name: 'Late 90s', about: 'Single Seater', palette: ['#1f4fc4', W, ['#f2c21b', W, '#c8161d']] },
+  'early-2000s': { name: 'Early 2000s', about: 'Single Seater', palette: ['#2f86d6', W, ['#f2c21a', K, '#f2c21a']] },
+  'late-2000s': { name: 'Late 2000s', about: 'Single Seater', palette: ['#b4bac0', K, ['#e8432b', K, '#e8432b']] },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
@@ -311,6 +317,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-r18-evo-plain', stands: (c) => makersHall(c, HYBRIDS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-corvette-c7r-plain', stands: (c) => makersHall(c, ENDURANCE) },
+  'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-early-90s-plain', stands: (c) => makersHall(c, ERAS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },
 };
