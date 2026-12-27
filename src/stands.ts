@@ -114,6 +114,8 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'ferrari-488': { name: 'Ferrari', about: '488 GTE', palette: ['#c4111a', W, [K, '#ffd21f', K]] },
   'corvette-c6r': { name: 'Corvette', about: 'C6.R', palette: ['#f0c419', K, [K, W, K]] },
   'corvette-c7r': { name: 'Corvette', about: 'C7.R', palette: ['#1d1f22', W, ['#f0c419', '#c8202a', '#f0c419']] },
+  'porsche-997': { name: 'Porsche', about: '911 GT3 RSR', palette: ['#c9ced4', K, ['#ffd21f', W, '#ffd21f']] },
+  'porsche-911-rsr': { name: 'Porsche', about: '911 RSR', palette: MAKES.porsche },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
