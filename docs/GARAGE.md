@@ -105,6 +105,10 @@ The first four are Chevrolet Camaro, Ford Mustang, Dodge Charger and Toyota Camr
 
 The faces look like the makers' cars of today (Luke), on the body of 2003. **Default:** lamps and grilles are flat, like the stickers of the real cars. Number designs: slanted, rounded and block, slab, drawn for Silver Bullet Racing, stinger, drawn for Hornet Sports, crest, drawn for Cadillac Racing, round, drawn for Mobil 1 Racing, hrc, drawn for Mugen Power, chaparral, drawn for Chaparral, cobra, drawn for Mustang Cobra Jet, nismo, drawn for Nismo, spindle, drawn for Lexus Racing, and works, drawn for BMW Works Racing. The number on the roof reads from the car's left.
 
+## The VoltX cars
+
+Asked for by Luke (December 2026): the models of his electric street racing game, on `voltx.html` and in a hall of their own. They are exact copies of the game's files, and the game stays where they are made. **Default:** they go by their shapes' names (Arrow, Bruiser, Delta), as in the game's files, and wear the colours of the first team on each chassis there. The models in pieces, for damage, stay in the game.
+
 ## The drivers' helmets
 
 Asked for by Luke (December 2026): paint schemes for the driver's helmet, after a sheet of real ones. `helmets.html` shows them, and on `lmp900.html` the drivers of the open cars can wear them. The first four are Senna, James Hunt, and two of Marc Márquez's ants: stained glass, and black and red. **Default:** a helmet belongs to a driver and fits every open car, sponsors stay out, and the cars start with the plain white helmet.
@@ -113,7 +117,7 @@ Luke's fictional drivers get 45 own designs, never a real driver's helmet. Most 
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 

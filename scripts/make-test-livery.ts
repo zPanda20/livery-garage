@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater and Stock Car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, Stock Car and VoltX car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -14,6 +14,7 @@ import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { SINGLE } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
+import { VOLTX } from '../src/voltx';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import type { P } from './car/mesh';
 
@@ -187,3 +188,19 @@ for (const { id: car } of STOCK)
     label('rear', 'L', [0.7, 0.45, 0], 0.08);
     label('rear', 'R', [-0.7, 0.45, 0], 0.08);
   }, wheel);
+
+for (const { id: car, spec } of VOLTX)
+  await draw(spec.layout, `voltx/${car}-template.png`, `voltx/${car}-test.png`, ({ label, arrow }) => {
+    for (const id of ['left', 'right'] as const) {
+      label(id, id.toUpperCase(), [0, 0.5, -0.75], 0.1);
+      arrow(id, [0, 0.62, -1.1], [0, 0.62, -0.6], 0.05);
+    }
+    label('top', 'TOP', [0, 0, -1.6], 0.16);
+    for (const x of [0.71, -0.71]) arrow('top', [x, 0, 1.2], [x, 0, 1.75], 0.07);
+    label('top', 'L', [0.71, 0, -1.6], 0.14);
+    label('top', 'R', [-0.71, 0, -1.6], 0.14);
+    label('front', 'L', [0.71, 0.5, 0], 0.08);
+    label('front', 'R', [-0.71, 0.5, 0], 0.08);
+    label('rear', 'L', [0.7, 0.68, 0], 0.07);
+    label('rear', 'R', [-0.7, 0.68, 0], 0.07);
+  });

@@ -25,6 +25,7 @@ import { SINGLE_TEAMS } from '../src/singleSeaterTeams';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
+import { VOLTX, VOLTX_BOX, VOLTX_LAYOUT, VOLTX_SIZE, VOLTX_WHEELS } from '../src/voltx';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
 import { type Detail, type Mesh, type Node, normalOf, unit, writeGlb } from './car/mesh';
@@ -44,6 +45,7 @@ import * as LMP from './car/lmp900/chassis';
 import { ERAS, singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
 import * as ST from './car/stock/chassis';
+import { voltx } from './car/voltx';
 import { everyCar } from './pictured';
 
 let failed = 0;
@@ -70,15 +72,18 @@ for (const p of LAYOUT.panels) {
 }
 
 /** Load a car's file, and check what is asked of every car. */
-async function load(file: string, name: string, car: (detail: Detail) => Node[], detail: Detail, [least, most]: [number, number]) {
+async function load(file: string, name: string, car: (detail: Detail) => Node[], detail: Detail, range: [number, number]) {
+  check(`${file}.glb is what the generator makes (npm run car)`, asset(`${file}.glb`).equals(writeGlb(name, car(detail))));
+  return open(file, range);
+}
+async function open(file: string, [least, most]: [number, number]) {
   const glb = asset(`${file}.glb`);
-  check(`${file}.glb is what the generator makes (npm run car)`, glb.equals(writeGlb(name, car(detail))));
   const { scene } = await new GLTFLoader().parseAsync(new Uint8Array(glb).buffer, '');
   let triangles = 0;
   let plain = true;
   scene.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
-    triangles += o.geometry.index!.count / 3;
+    triangles += (o.geometry.index ?? o.geometry.getAttribute('position')).count / 3;
     plain &&= !o.geometry.getAttribute('uv') && !(o.material as THREE.MeshStandardMaterial).map;
   });
   check(`${file} has ${least} to ${most} triangles`, triangles >= least && triangles <= most, triangles);
@@ -339,9 +344,33 @@ for (const { id, name, spec, liveries } of STOCK) {
   }
 }
 
+// VoltX's cars: copies of the game's files, so only their size, wheels and livery box are checked.
+check('the VoltX template is 197 px per metre', VOLTX_LAYOUT.pxPerM === 197, VOLTX_LAYOUT.pxPerM);
+for (const { id, spec, liveries } of VOLTX) {
+  for (const [end, range] of [['', [2500, 3500]], ['-far', [600, 800]]] as [string, [number, number]][]) {
+    const file = `voltx/${id}${end}`;
+    const { root } = prepareCar(await open(file, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { length, width, height, wheelbase } = VOLTX_SIZE;
+    check(`${file} is the shared size, inside the livery box and on the ground`, length < VOLTX_BOX.length && Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && Math.abs(box.max.x - box.min.x - width) < 0.01 && Math.abs(box.max.z - box.min.z - length) < 2e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const { front, rear, radius } = VOLTX_WHEELS;
+    const shared = [[front, wheelbase / 2], [rear, -wheelbase / 2]].flatMap(([x, z]) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`voltx/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/voltx/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+}
+
 // The driver's helmet: one template, and in every open car it lies on the helmet.
 check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);
-for (const { id, helmet, nodes } of [...LMP900.map((c) => ({ ...c, nodes: lmp900[c.id] })), ...SINGLE.map((c) => ({ ...c, nodes: singleSeater[c.id] }))])
+for (const { id, helmet, nodes } of [...LMP900.map((c) => ({ ...c, nodes: lmp900[c.id] })), ...SINGLE.map((c) => ({ ...c, nodes: singleSeater[c.id] })), ...VOLTX.map((c) => ({ ...c, nodes: voltx[c.id] }))])
   for (const detail of ['near', 'far'] as const) {
     const points = nodes(detail).flatMap(({ mesh }) => mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p));
     const alone = helmetAlone(detail)[0].mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p);

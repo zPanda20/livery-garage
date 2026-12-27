@@ -121,7 +121,7 @@ export function drawTemplate({ nodes, spec, title, note, spaces = [], bigNumbers
     }
     for (const { t, pts } of seen) {
       const part = share(layout, t.n, panel);
-      ctx.fillStyle = ctx.strokeStyle = t.mat === 'Glass' ? C.glass : !(t.mat in spec.livery) ? C.dark : part >= 0.5 ? C.own : part > 0.02 ? C.blend : C.other;
+      ctx.fillStyle = ctx.strokeStyle = t.mat === 'Glass' || t.mat === 'Screen' ? C.glass : !(t.mat in spec.livery) ? C.dark : part >= 0.5 ? C.own : part > 0.02 ? C.blend : C.other;
       ctx.lineWidth = 1.3; // Closes the hairline between neighbours.
       path(pts);
       ctx.fill();

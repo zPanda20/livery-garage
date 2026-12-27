@@ -14,12 +14,13 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - GTE cars: <https://zpanda20.github.io/livery-garage/gte.html>
 - GT3 cars: <https://zpanda20.github.io/livery-garage/gt3.html>
 - Single seaters: <https://zpanda20.github.io/livery-garage/single-seater.html>
+- VoltX: <https://zpanda20.github.io/livery-garage/voltx.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car, VoltX or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -27,7 +28,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car, VoltX and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -83,6 +84,10 @@ Open-wheel cars, one for each era. They are original designs in the style of the
 Cars for the ovals, in the style of NASCAR's fourth generation (about 2003) but with the faces of today's models. There are ten: Chevrolet Camaro, Ford Mustang, Dodge Charger, Toyota Camry, Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC. They share one body and the same wheels; only the face, the lamps, the name and the badge differ. Each has its own template. The Charger has two teams of four cars: Dodge Motorsports, and Silver Bullet Racing in silver with a red, blue or black band.
 
 Two things work differently here. The **wheels take paint**: paint the round picture of a wheel at the bottom left of the template, and all four wheels wear it. And the **race numbers are big and have no plate**: choose their design, colour and outline on the page. Keep the part of the door marked on the template calm enough to read a number on.
+
+## The VoltX cars
+
+The three chassis of VoltX, the electric street racing game: **Arrow**, **Bruiser** and **Delta**, with covered wheels and a see-through windscreen. They are the game's own models, so a livery painted on their templates fits the game. They share their size and wheels, and each has its own template. No liveries yet.
 
 ## The library
 

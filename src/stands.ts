@@ -6,6 +6,7 @@ import type { Gt3Id } from './gt3';
 import type { GteId } from './gte';
 import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
+import type { VoltxId } from './voltx';
 import { type Colour, colourName, type Entry, slug } from './library';
 import type { Lmp1Id } from './lmp1';
 import type { Lmp900Id } from './lmp900';
@@ -137,6 +138,12 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
   'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
+};
+/** VoltX's cars stand by chassis. */
+const STREET: Partial<Record<VoltxId, Named>> = {
+  arrow: { name: 'Arrow', about: 'VoltX', palette: ['#f2d21f', K, [K, W, K]] },
+  bruiser: { name: 'Bruiser', about: 'VoltX', palette: ['#0f7b6c', W, [K, '#f2d21f', K]] },
+  delta: { name: 'Delta', about: 'VoltX', palette: ['#d8232a', W, ['#8d9299', W, '#8d9299']] },
 };
 /** The stands of the studio's own GT3 are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
@@ -343,6 +350,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
+  voltx: { palette: ['#10204a', W, ['#f2d21f', '#2fd0e0', '#f2d21f']], hero: 'voltx-arrow-plain', stands: (c) => makersHall(c, STREET) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: gt3Hall },
 };
 export const HALLS: HallPlan[] = CLASSES.map((c, i) => {

@@ -119,6 +119,8 @@ export function look(nodes: Node[], view: View | Shot, width = WIDTH): Seen {
       const face = seen.faces.push({ n: from === car ? n : [1, 0, 0], mat, light }) - 1;
       fill(w, h, car.map((q) => project(seen, q)), (i, z, u, v) => {
         if (z >= seen.depth[i]) return;
+        // See-through glass covers two dots of three, which the shrinking blends.
+        if (mat === 'Screen' && ((i % w) + Math.floor(i / w)) % 3 === 0) return;
         seen.depth[i] = z;
         seen.which[i] = face;
         for (let k = 0; k < 3; k++) seen.place[i * 3 + k] = from[0][k] * (1 - u - v) + from[1][k] * u + from[2][k] * v;
@@ -184,7 +186,7 @@ export function draw(seen: Seen, { spec, painting, paint, paint2, number, number
     }
     // Lamps shine by themselves, and glass mirrors some sky.
     const lit = mat === 'Headlight' || mat === 'Taillight' ? 1 : light;
-    const sky = mat === 'Glass' ? 0.05 * Math.max(0, n[1]) + 0.015 : 0;
+    const sky = mat === 'Glass' || mat === 'Screen' ? 0.05 * Math.max(0, n[1]) + 0.015 : 0;
     for (let k = 0; k < 3; k++) colour[i * 3 + k] = c[k] * lit + sky;
   }
 

@@ -36,7 +36,8 @@ function bake(template: CarTemplate, far: boolean): Baked {
   template.root.traverse((o) => {
     if (!(o instanceof THREE.Mesh)) return;
     const material = o.material as THREE.MeshStandardMaterial;
-    take(o, far && !(material.name in template.spec.livery) && !material.map ? plain : material, !!material.map);
+    // A see-through windscreen stays one.
+    take(o, far && !(material.name in template.spec.livery) && !material.map && !material.transparent ? plain : material, !!material.map);
   });
   const plates = new NumberPlates(template.plates);
   plates.group.updateMatrixWorld(true);
