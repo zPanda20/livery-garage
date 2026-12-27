@@ -116,7 +116,8 @@ export const LMP1: Lmp1Car[] = [
   }),
   // The 908 HDi FAP of 2010, from before the rules asked for a fin.
   car('peugeot-908', 'Peugeot 908', {
-    side: [0.985, 0.33, -0.83],
+    liveries: team('peugeot-sport-908', 'Peugeot Sport', ['94', '95', '96']),
+    side: [0.985, 0.33, 0.78],
     top: { at: [0, 0.568, 1.5], slope: 0.3, width: 0.34 },
     badge: [
       { center: [0, 0.409, 1.99], normal: [0, 0.955, 0.297], width: 0.135, height: 0.18 },
@@ -125,6 +126,7 @@ export const LMP1: Lmp1Car[] = [
   }),
   // An invented car: the 908 as Peugeot might have raced it around 2016, had it not left before the season of 2012.
   car('peugeot-908-evo', 'Peugeot 908 Evo', {
+    liveries: team('peugeot-sport-908-evo', 'Peugeot Sport', ['97', '98', '99']),
     side: [0.982, 0.36, 0.83],
     top: { at: [0, 0.519, 1.5], slope: 0.31, width: 0.32 },
     badge: [
