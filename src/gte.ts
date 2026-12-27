@@ -20,8 +20,8 @@ interface Own {
   badge: GteCar['badge'];
   liveries?: GteCar['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`. */
-export const team = (id: string, name: string, cars: number): GteCar['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`, with the race number of each car. No two cars of the class share a number. */
+export const team = (id: string, name: string, races: string[]): GteCar['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
 const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): GteCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
