@@ -78,6 +78,8 @@ const PROTOTYPES: Partial<Record<Lmp900Id, Named>> = {
 const HYBRIDS: Partial<Record<Lmp1Id, Named>> = {
   'audi-r18': { name: 'Audi', about: 'R18', palette: MAKES.audi },
   'audi-r18-evo': { name: 'Audi', about: 'R18 Evo', palette: ['#c4111a', W, [K, '#8b9096', K]] },
+  'porsche-919': { name: 'Porsche', about: '919', palette: MAKES.porsche },
+  'porsche-919-mk2': { name: 'Porsche', about: '919 Mk2', palette: MAKES.porsche },
 };
 const STOCKS: Partial<Record<StockId, Named>> = {
   chevrolet: { name: 'Chevrolet', about: 'Camaro', palette: ['#c8202a', W, ['#d8a13a', W, '#d8a13a']] },
