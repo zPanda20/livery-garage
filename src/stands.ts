@@ -121,6 +121,7 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
 /** The single seaters stand by era. */
 const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'early-90s': { name: 'Early 90s', about: 'Single Seater', palette: ['#c8161d', W, [K, '#ffd21f', K]] },
+  'late-2000s': { name: 'Late 2000s', about: 'Single Seater', palette: ['#b4bac0', K, ['#e8432b', K, '#e8432b']] },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {

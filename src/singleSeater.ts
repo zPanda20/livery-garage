@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const SINGLE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const SINGLE_LAYOUT = liveryLayout(SINGLE_BOX);
 
-export type SingleSeaterId = 'early-90s';
+export type SingleSeaterId = 'early-90s' | 'late-2000s';
 export type SingleSeaterCar = SeriesCar<SingleSeaterId>;
 type Vec3 = [number, number, number];
 
@@ -44,7 +44,17 @@ export const SINGLE: SingleSeaterCar[] = [
     helmet: [0, 0.725, 0.06],
     badge: [{ center: [0, 0.247, 1.96], normal: [0, 0.94, 0.34], width: 0.085, height: 0.085 }],
   }),
+  car('late-2000s', 'Late 2000s', {
+    // On the end plate of the rear wing: the sidepods are hollow, with winglets round them.
+    side: { at: [0.54, 0.64, -2.255], width: 0.26 },
+    top: { at: [0, 0.572, 1.72], slope: 0.3, width: 0.17 },
+    helmet: [0, 0.71, -0.06],
+    badge: [{ center: [0, 0.484, 1.95], normal: [0, 0.92, 0.38], width: 0.1, height: 0.1 }],
+  }),
 ];
 
 /** Two colours for each car to start with. */
-export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = { 'early-90s': ['#c8161d', '#24262a'] };
+export const SINGLE_COLOURS: Record<SingleSeaterId, [string, string]> = {
+  'early-90s': ['#c8161d', '#24262a'],
+  'late-2000s': ['#b4bac0', '#e8432b'],
+};
