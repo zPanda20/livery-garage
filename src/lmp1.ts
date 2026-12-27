@@ -52,6 +52,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.435, 2.04], normal: [0, 0.965, 0.26], width: 0.23, height: 0.095 },
       { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
     ],
+    liveries: team('audi-sport-r18-evo', 'Audi Sport', ['7', '8', '9']),
   }),
   // The car of 2014.
   car('porsche-919', 'Porsche 919', {
