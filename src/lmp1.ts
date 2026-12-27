@@ -134,20 +134,22 @@ export const LMP1: Lmp1Car[] = [
   }),
   // Two invented cars with the face of the DPi-V.R, as if Cadillac had come back in 2012. The real prototypes were the LMP-00 to LMP-02.
   car('cadillac-lmp-12', 'Cadillac LMP-12', {
-    side: [0.982, 0.36, 0.84],
-    top: { at: [0, 0.57, 1.42], slope: 0.25 },
+    side: [0.985, 0.36, -0.94],
+    top: { at: [0, 0.624, 1.2], slope: 0.25, width: 0.32 },
     badge: [
       { center: [0, 0.301, 2.145], normal: [0, 0.788, 0.616], width: 0.15, height: 0.12 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.11, height: 0.088 },
     ],
+    liveries: team('cadillac-racing-lmp-12', 'Cadillac Racing', ['41', '42', '43']),
   }),
   car('cadillac-lmp-12-evo', 'Cadillac LMP-12 Evo', {
-    side: [0.982, 0.36, 0.85],
-    top: { at: [0, 0.58, 1.43], slope: 0.28, width: 0.3 },
+    side: [0.985, 0.36, -0.94],
+    top: { at: [0, 0.638, 1.21], slope: 0.28, width: 0.28 },
     badge: [
       { center: [0, 0.289, 2.154], normal: [0, 0.747, 0.665], width: 0.21, height: 0.079 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.18, height: 0.068 },
     ],
+    liveries: team('cadillac-racing-lmp-12-evo', 'Cadillac Racing', ['45', '46', '47']),
   }),
   // Two invented cars, after Acura's DPi cars: the first with the face of the ARX-05, the Evo with that of the ARX-06.
   car('acura-arx-lm', 'Acura ARX-LM', {
