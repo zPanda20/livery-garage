@@ -323,7 +323,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-sport-r18-evo-1', stands: (c) => makersHall(c, HYBRIDS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
-  'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-early-90s-plain', stands: (c) => makersHall(c, ERAS) },
+  'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },
 };
