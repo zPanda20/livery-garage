@@ -225,12 +225,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The LMP1 cars
 
-- Le Mans prototypes of about 2011 to 2017, the generation after the LMP900 cars, on `lmp1.html`. Built: Audi R18 (2011) and **Audi R18 Evo** (the 2016 car: Luke knows that isn't its real name, but wants to tell the two apart). First drafts, not approved yet.
+- Le Mans prototypes of about 2011 to 2017, the generation after the LMP900 cars, on `lmp1.html`. Built: Audi R18 (2011) and **Audi R18 Evo** (the 2016 car: Luke knows that isn't its real name, but wants to tell the two apart), Porsche 919 (2014) and **Porsche 919 Mk2** (the 2017 car: Luke chose the name, as Porsche's own 919 Hybrid Evo is the record car of 2018). Luke approved the shapes of both Audis: keep them. The Porsches are first drafts, not approved yet.
 - One size, wheels, floor, rear wing and fin for all, like the other classes: 4.65 m long, 1.95 m wide, 1.1 m high, 2.97 m between the axles (`scripts/car/lmp1/chassis.ts`). These numbers are Claude's choice. They share the LMP900 cars' livery box size, and each car has its own template.
 - The skin is `Body` from `scripts/car/lmp900/body.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `body.ts` or `parts.ts` changes the LMP900 cars too.**
 - A new make: a file in `scripts/car/lmp1/` (copy `audiR18.ts` for a broad nose, `audiR18Evo.ts` for a thin one with tunnels beside it), a line in its `index.ts`, an entry and colours in `src/lmp1.ts` and a badge in `assets/lmp1/badges/`. A place and poster colours in `src/stands.ts` only if Luke wants them.
 - What tells the Audis apart, and has to stay: the R18's shovel of a nose over a black gap, tall leaning lamps full of light, pointed side windows, hollow flanks and silver rims; the Evo's beam of a nose on two struts with tunnels beside it, blunt wings with square lamps, upright cabin, intakes in the rear wings, two slanted blades in the flank, pointed end plates and dark rims.
-- `Paint2` is the R18's bonnet, scoop, fin and end plates, and the Evo's nose, mirrors, scoop, fin and blades. Plain paint shows it in the car's second colour.
+- What tells the Porsches apart, and has to stay: the 919's square nose that floats over the splitter with one wide mouth, four round lamps in a tall dark cover, mirrors on stalks and silver rims; the Mk2's one lip from wing to wing over a black gap, square clear lamps, front wings that end in a mirror, a black hollow behind the number, tall mouths in the rear wings and dark rims. Both have a painted fin that hooks over the wing, black slatted corners at the back (`blackTail` in `porsche919.ts`) and a red strip up each end plate.
+- `Paint2` is the R18's bonnet, scoop, fin and end plates, and the Evo's nose, mirrors, scoop, fin and blades. On the 919 it is the mirrors, end plates and wing, on the Mk2 the front and rear ends as well. Plain paint shows it in the car's second colour.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
 ## The GT1 cars

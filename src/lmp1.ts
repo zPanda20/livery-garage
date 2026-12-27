@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -52,7 +52,25 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
     ],
   }),
+  // The car of 2014.
+  car('porsche-919', 'Porsche 919', {
+    side: [0.982, 0.36, 0.74],
+    top: { at: [0, 0.572, 1.45], slope: 0.22 },
+    badge: [
+      { center: [0, 0.406, 2.065], normal: [0, 0.94, 0.34], width: 0.085, height: 0.111 },
+      { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
+    ],
+  }),
+  // The car of 2017. The name is Luke's choice: Porsche called its record car of 2018 the 919 Hybrid Evo.
+  car('porsche-919-mk2', 'Porsche 919 Mk2', {
+    side: [0.982, 0.32, 0.74],
+    top: { at: [0, 0.522, 1.55], slope: 0.31 },
+    badge: [
+      { center: [0, 0.336, 2.035], normal: [0, 0.91, 0.41], width: 0.085, height: 0.111 },
+      { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.06, height: 0.078 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
-export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'], 'audi-r18-evo': ['#5a5e64', '#c4141c'] };
+export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'], 'audi-r18-evo': ['#5a5e64', '#c4141c'], 'porsche-919': ['#f1f1ee', '#2a2c30'], 'porsche-919-mk2': ['#f1f1ee', '#2a2c30'] };
