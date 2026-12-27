@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1 and Stock Car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE and Stock Car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -8,6 +8,7 @@ import { carToTemplate, type LiveryLayout, panelById, panelPixelSize, type Panel
 import { LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { GT1, GT1_LAYOUT } from '../src/gt1';
+import { GTE, GTE_LAYOUT } from '../src/gte';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
@@ -127,8 +128,8 @@ for (const [series, layout, car] of [...LMP900.map(({ id }) => ['lmp900', LMP900
     label('rear', 'R', [-0.8, 0.68, 0], 0.09);
   });
 
-for (const { id: car } of GT1)
-  await draw(GT1_LAYOUT, `gt1/${car}-template.png`, `gt1/${car}-test.png`, ({ label, arrow }) => {
+for (const [series, layout, car] of [...GT1.map(({ id }) => ['gt1', GT1_LAYOUT, id] as const), ...GTE.map(({ id }) => ['gte', GTE_LAYOUT, id] as const)])
+  await draw(layout, `${series}/${car}-template.png`, `${series}/${car}-test.png`, ({ label, arrow }) => {
     for (const id of ['left', 'right'] as const) {
       label(id, id.toUpperCase(), [0, 0.2, 0.2], 0.12);
       arrow(id, [0, 0.63, -0.3], [0, 0.63, 0.12], 0.06);

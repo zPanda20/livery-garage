@@ -704,12 +704,12 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     for (const x of [-2.6, 2.6]) inside.add(Object.assign(block(0.04, 8.45 - y, 0.04, [x, (8.45 + y) / 2, z - 0.05], '#9aa0a5', '#6d5a88')));
     return board;
   };
-  /** Walls, ceiling and lamps, down to `end`. */
-  function build(end: number): void {
+  /** Walls, ceiling and lamps, down to `end`, with the side walls so far out. */
+  function build(end: number, out = 16): void {
     const [deep, middle] = [START + 14 - end, (START + 14 + end) / 2];
-    for (const side of [-1, 1]) inside.add(block(0.3, 9, deep, [side * 16, 4.5, middle], '#d3d7da', '#3b2a52'));
-    inside.add(block(33, 0.3, deep, [0, 8.6, middle], '#e6e9eb', '#2f2144'));
-    const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(32, 0.35, 0.22), beam, Math.floor(deep / (PITCH / 2)));
+    for (const side of [-1, 1]) inside.add(block(0.3, 9, deep, [side * out, 4.5, middle], '#d3d7da', '#3b2a52'));
+    inside.add(block(out * 2 + 1, 0.3, deep, [0, 8.6, middle], '#e6e9eb', '#2f2144'));
+    const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(out * 2, 0.35, 0.22), beam, Math.floor(deep / (PITCH / 2)));
     for (let i = 0; i < beams.count; i++) beams.setMatrixAt(i, new THREE.Matrix4().makeTranslation(0, 7.7, START + 4 - (i * PITCH) / 2));
     inside.add(beams);
     for (const x of [-9.5, -3.4, 3.4, 9.5]) inside.add(mirrored(block(0.5, 0.06, deep, [x, 7.45, middle], '#ffffff', Math.abs(x) < 5 ? paint.PINK : '#7a3cff', true)));
@@ -735,9 +735,11 @@ export function createHall(canvas: HTMLCanvasElement, halls: HallPlan[], files: 
     if (which === undefined) {
       rows = longest = 0;
       END = -6.6;
-      build(END);
-      inside.add(block(32, 9, 0.2, [0, 4.5, END], '#cdd2d6', '#3a2450'));
       const long = halls.length * DOOR + 0.1;
+      // The room grows with the posters, so that none stands behind a wall.
+      const out = Math.max(16, long / 2 + 1.2);
+      build(END, out);
+      inside.add(block(out * 2, 9, 0.2, [0, 4.5, END], '#cdd2d6', '#3a2450'));
       const step = new THREE.Mesh(new THREE.BoxGeometry(long, 0.16, 5.3), plinth);
       step.position.set(0, 0.08, -3.6);
       const rim = new THREE.Mesh(new THREE.BoxGeometry(long + 0.08, 0.04, 5.38), chosenEdge);

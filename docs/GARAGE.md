@@ -73,6 +73,12 @@ Asked for by Luke (December 2026) as the next generation after the LMP900 cars: 
 
 **Decided** by Luke (December 2026): models of ten GT1 cars after Luke's pictures, all on one shared size, wheels and floor: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. One model for each make; how many of each are on the grid is for the game. The makes with a Class 1 factory team get a similar factory team here. The Nissan has Nismo: a blue, a white and a black car like its Class 1 sisters, with the slash of the real GT-R GT1 across the flank. They are on `gt1.html`. The Porsche has its team, Porsche Motorsport: a white, a red and a black car in giant cropped lettering, like its Class 1 sisters. The Ferrari has its team, Scuderia Ferrari Works Racing: three rosso corsa cars, one with a green arc and yellow tail corners, one with blue lamps and tail, one nearly all red with a thin flag along the flank. It has a second team, Extreme Speed Motorsports: two black and green Tequila Patrón cars. That team also has three GT3s in the library and two LMP900 Acuras. The Lister has Kingswood Motorsport, two cars after that team in RallyX: racing green with a cream back, and the inverse, with gold lines.
 
+## The GTE cars
+
+Asked for by Luke (December 2026) as the next generation after the GT1 cars, after Luke's pictures, in plain paint on `gte.html`: **Ferrari 458 GTE**, **Ferrari 488 GTE**, **Corvette C6.R** and **Corvette C7.R**.
+
+**Default:** one shared size, wheels, floor and wing blade: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high. How high the wing stands, its supports and its end plates are each car's own. The C6.R is the car of 2009 on, for the GT2 and GTE classes, not the older GT1 one. No spaces for tyre and oil partners yet.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
@@ -87,7 +93,7 @@ Asked for by Luke (December 2026): paint schemes for the driver's helmet, after 
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1 and GT1 pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1 and GTE pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 

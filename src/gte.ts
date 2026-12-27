@@ -1,0 +1,79 @@
+import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { SeriesCar } from './series';
+
+/**
+ * The GTE cars: the GT racers of Le Mans from about 2009 to 2022, after the GT1 cars. They share wheels, floor, wing blade and size,
+ * and so one livery box, and each has its own body, livery template and badge. A make can be here twice, with an early and a late car.
+ */
+export const GTE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
+export const GTE_LAYOUT = liveryLayout(GTE_BOX);
+
+export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r';
+export type GteCar = SeriesCar<GteId>;
+type Vec3 = [number, number, number];
+
+interface Own {
+  /** The middle of the left side's plate: just outside the bodywork, up, and along the car. */
+  side: Vec3;
+  /** The plate that is seen from above, on the roof, read from in front of the car: its middle, how far it slopes to the front, and its width. */
+  top: { at: Vec3; slope: number; width?: number };
+  badge: GteCar['badge'];
+  liveries?: GteCar['liveries'];
+}
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`. */
+export const team = (id: string, name: string, cars: number): GteCar['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+const car = (id: GteId, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): GteCar => {
+  const spec: CarSpec = {
+    livery: { Paint: 1, Paint2: 2 },
+    plates: [
+      ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, 0], up: [0, 1, 0], width: 0.34 })),
+      { name: 'roof', center: top.at, normal: [0, 1, top.slope], up: [0, 0, -1], width: top.width ?? 0.36 },
+    ],
+    lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
+  };
+  // The mirrors, the wing, the 488's blade along the sill and the C7.R's panel behind the gill have the second colour, as on the real cars. Partners' logos are not decided for these cars.
+  return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GTE_LAYOUT }, spaces: [] };
+};
+
+export const GTE: GteCar[] = [
+  car('ferrari-458', 'Ferrari 458 GTE', {
+    side: [0.902, 0.42, 0.1],
+    top: { at: [0, 1.163, -0.16], slope: 0 },
+    badge: [
+      { center: [0, 0.53, 2.1], normal: [0, 0.925, 0.38], width: 0.1, height: 0.134 },
+      { center: [0, 0.72, -2.137], normal: [0, 0, -1], width: 0.09, height: 0.121 },
+    ],
+  }),
+  car('ferrari-488', 'Ferrari 488 GTE', {
+    side: [0.908, 0.45, 0.2],
+    top: { at: [0, 1.136, -0.16], slope: 0 },
+    badge: [
+      { center: [0, 0.489, 2.1], normal: [0, 0.922, 0.387], width: 0.1, height: 0.134 },
+      { center: [0, 0.812, -2.161], normal: [0, -0.39, -0.92], width: 0.075, height: 0.1 },
+    ],
+  }),
+  car('corvette-c6r', 'Corvette C6.R', {
+    side: [0.908, 0.42, 0.2],
+    top: { at: [0, 1.177, -0.34], slope: 0 },
+    badge: [
+      { center: [0, 0.562, 2.1], normal: [0, 0.938, 0.347], width: 0.23, height: 0.085 },
+      { center: [0, 0.77, -2.184], normal: [0, -0.2, -0.98], width: 0.2, height: 0.074 },
+    ],
+  }),
+  car('corvette-c7r', 'Corvette C7.R', {
+    side: [0.902, 0.42, 0.05],
+    top: { at: [0, 1.16, -0.34], slope: 0 },
+    badge: [
+      { center: [0, 0.493, 2.1], normal: [0, 0.915, 0.403], width: 0.23, height: 0.085 },
+      { center: [0, 0.7, -2.163], normal: [0, 0.11, -0.99], width: 0.2, height: 0.074 },
+    ],
+  }),
+];
+
+/** Two colours for each car to start with, after the pictures the cars were drawn from. */
+export const GTE_COLOURS: Record<GteId, [string, string]> = {
+  'ferrari-458': ['#c8161d', '#1d1f23'],
+  'ferrari-488': ['#c8161d', '#1d1f23'],
+  'corvette-c6r': ['#f0c419', '#1d1f23'],
+  'corvette-c7r': ['#f0c419', '#5a5e64'],
+};
