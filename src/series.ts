@@ -36,6 +36,8 @@ export interface Space {
 export interface FactoryLivery {
   id: string;
   name: string;
+  /** The painting's file, if it isn't called after the livery: two versions of a car can share one. */
+  painting?: string;
   /** The team's own race numbers, on cars with big ones. */
   number?: BigNumberStyle;
   /** The number it races with, if the team has given it one. Without it the page counts. */

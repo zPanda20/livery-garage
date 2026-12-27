@@ -1,0 +1,107 @@
+import type { FactoryLivery } from './series';
+import type { SingleSeaterId } from './singleSeater';
+
+/** The eight eras. The car with the shark fin wears the livery of the one without. */
+export type Era = Exclude<SingleSeaterId, 'early-2010s-fin'>;
+
+export interface SingleTeam {
+  /** Its liveries are `liveries/single-seater/<id>-<era>.webp`. */
+  id: string;
+  /** Exactly as in the other classes and games, or the team hub makes two teams of it. */
+  name: string;
+  /** No two teams of the class share a number. */
+  race: string;
+  /** The eras it has a livery for, each with the car's own two colours under the painting: the main colour, and that of wings and halo. All eight, or none yet. */
+  eras: Partial<Record<Era, [string, string]>>;
+}
+
+/**
+ * Teams that run through the eras. Each has one livery for each era, on both of its cars. A team keeps something that never changes
+ * (its mark, its colours, its signature shape), and every era is a step on from the one before, in the style of its time.
+ */
+export const SINGLE_TEAMS: SingleTeam[] = [
+  {
+    id: 'phantom-talon',
+    name: 'Phantom Talon',
+    race: '64',
+    eras: {
+      'early-90s': ['#eceaf2', '#5f3fae'],
+      'late-90s': ['#43287f', '#bb9ceb'],
+      'early-2000s': ['#4a2c8e', '#17161d'],
+      'late-2000s': ['#bb9ceb', '#17161d'],
+      'early-2010s': ['#211435', '#bb9ceb'],
+      'late-2010s': ['#eceaf2', '#17161d'],
+      'early-2020s': ['#1b1c20', '#8a4dff'],
+      'late-2020s': ['#7544e0', '#17161d'],
+    },
+  },
+  {
+    id: 'kingswood-motorsport',
+    name: 'Kingswood Motorsport',
+    race: '5',
+    eras: {
+      'early-90s': ['#123f30', '#f3e8ce'],
+      'late-90s': ['#f3e8ce', '#123f30'],
+      'early-2000s': ['#123f30', '#f3e8ce'],
+      'late-2000s': ['#123f30', '#f3e8ce'],
+      'early-2010s': ['#f3e8ce', '#123f30'],
+      'late-2010s': ['#17503d', '#f3e8ce'],
+      'early-2020s': ['#1c5743', '#1b1d1e'],
+      'late-2020s': ['#1f7f5a', '#f3e8ce'],
+    },
+  },
+  {
+    id: 'insurgent-motorsport',
+    name: 'Insurgent Motorsport',
+    race: '71',
+    eras: {},
+  },
+  {
+    id: 'imperial-racing',
+    name: 'Imperial Racing',
+    race: '81',
+    eras: {},
+  },
+  {
+    id: 'sugar-rush-racing',
+    name: 'Sugar Rush Racing',
+    race: '48',
+    eras: {},
+  },
+  {
+    id: 'al-saqr-racing',
+    name: 'Al Saqr Racing',
+    race: '18',
+    eras: {},
+  },
+  {
+    id: 'minardi-motorsport',
+    name: 'Minardi Motorsport',
+    race: '66',
+    eras: {},
+  },
+  {
+    id: 'manor',
+    name: 'Manor',
+    race: '44',
+    eras: {},
+  },
+  {
+    id: 'monarch-works',
+    name: 'Monarch Works',
+    race: '88',
+    eras: {},
+  },
+  {
+    id: 'marc-vds-racing-team',
+    name: 'Marc VDS Racing Team',
+    race: '23',
+    eras: {},
+  },
+];
+
+/** One team's livery on a car, team by team. */
+export const liveriesOf = (car: SingleSeaterId): FactoryLivery[] => {
+  const era = car === 'early-2010s-fin' ? 'early-2010s' : car;
+  return SINGLE_TEAMS.flatMap(({ id, name, race, eras }) => (eras[era] ? [{ id: `${id}-${car}`, name, race, painting: `${id}-${era}`, colours: eras[era] }] : []));
+};

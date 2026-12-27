@@ -111,7 +111,7 @@ export async function seriesPage<Id extends string>({ id: series, name: title, b
   }
 
   async function paint({ car, livery }: Entry): Promise<THREE.Texture> {
-    const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && livery ? painting(livery.id) : undefined;
+    const url = look === 'test' ? asset(`${car.id}-test.png`) : look === 'factory' && livery ? painting(livery.painting ?? livery.id) : undefined;
     const size = sizeFor(shown.length);
     if (url) return load(url, size);
     const canvas = Object.assign(document.createElement('canvas'), { width: LAYOUT.width * size, height: LAYOUT.height * size });

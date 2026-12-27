@@ -10,7 +10,7 @@ const WIDTH = 480;
 /** Drawn this many times as big, then shrunk, for smooth edges. */
 const SCALE = 3;
 
-interface Shot {
+export interface Shot {
   eye: P;
   target: P;
   /** Metres from the left to the right edge of the picture, at the target. */
@@ -90,11 +90,13 @@ function shadowOf(faces: P[][]): (x: number, z: number) => number {
   };
 }
 
-export function look(nodes: Node[], view: View): Seen {
+/** @param view one of the page's three, or any other camera. */
+export function look(nodes: Node[], view: View | Shot, width = WIDTH): Seen {
   // All cars at one scale, but the longest are a little smaller, so that they are whole.
   const long = Math.max(...nodes.flatMap(({ mesh, at }) => mesh.tris.flatMap(({ p }) => p.map((q) => Math.abs(q[2] + (at?.[2] ?? 0))))));
-  const shot = { ...SHOTS[view], across: SHOTS[view].across * Math.max(1, long / 2.6) };
-  const [w, h] = [WIDTH * SCALE, shot.height * SCALE];
+  const wanted = typeof view === 'string' ? SHOTS[view] : view;
+  const shot = { ...wanted, across: wanted.across * Math.max(1, long / 2.6) };
+  const [w, h] = [width * SCALE, shot.height * SCALE];
   const away = sub(shot.target, shot.eye);
   const ahead = unit(away);
   const right = unit(cross(ahead, [0, 1, 0]));

@@ -36,6 +36,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/singleSeater.ts` | The same as `src/gte.ts` for the single seaters. `src/singleSeaterPage.ts` is their page |
 | `scripts/car/stock/` | The Stock Cars: `chassis.ts` (size, wheels), `body.ts` (the one body, on the GT1 `shell.ts`), `faces.ts` (what differs for each make), `letters.ts` (letters made of strokes) |
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
+| `src/singleSeaterTeams.ts` | The teams that run through all the single seaters' eras |
+| `scripts/livery/` | Painting a single seater by script, with checks on the lettering, and pictures of the result |
 | `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
 | `src/slabDigits.ts` | The outlines of the `slab` numbers, out of the open typeface Alfa Slab One |
 | `src/frakturDigits.ts` | The outlines of the `fraktur` numbers, out of the open typeface New Rocker |
@@ -354,7 +356,9 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
   - Claude's choices: the mix of the cars, spokes rather than the Ferraris' covers, silver rims, lime and dark petrol, a length a little under the real cars' so that the step is clear. The lower half of the nose and tub is `Paint2`. The side plate is on the end of the rear wing.
 - Judge a new era as this one was: work out the camera of each photo from its wheels, and draw the model from there beside the photo.
 - Claude's choices: the size, the whole back (no picture shows it), yellow letters on the tyres without a maker's name, black wings (`Paint2`, so a livery can paint them), plates on the nose and the pods.
-- 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
+- 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet.
+- **Teams run through all eight eras with a livery that evolves (Luke, December 2026).** One livery per team and era, for both of its cars: `liveries/single-seater/<team>-<era>.webp`. The teams, their race number and which eras they have are in `src/singleSeaterTeams.ts`. A team keeps an anchor from its other liveries (logo, colours, signature shape) that never changes, and every era is a clear step in the graphic style of its time. **No sponsors on them (Luke):** only the team's own name, emblem and art. Sponsors come later, laid over the livery by the game, so that they can move and change. The two early 2010s cars share one livery, painted for the one with the fin.
+- They are painted by script: `scripts/livery/paint.ts` paints and checks, `scripts/livery/preview.ts` makes pictures, `docs/LIVERY-PAINTING.md` says how. What each team's eight steps are is in `docs/single-seater-teams/<team>.md`.
 
 ## The Stock Cars
 
