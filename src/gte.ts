@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const GTE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const GTE_LAYOUT = liveryLayout(GTE_BOX);
 
-export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr' | 'ford-gt-early' | 'ford-gt-late';
+export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr' | 'ford-gt-early' | 'ford-gt-late' | 'bmw-m3';
 export type GteCar = SeriesCar<GteId>;
 type Vec3 = [number, number, number];
 
@@ -112,6 +112,14 @@ export const GTE: GteCar[] = [
     ],
     liveries: team('ford-performance-gt-late', 'Ford Performance Racing', ['66', '67', '68']),
   }),
+  car('bmw-m3', 'BMW M3 GT2', {
+    side: [0.905, 0.42, 0.02],
+    top: { at: [0, 1.206, -0.36], slope: 0 },
+    badge: [
+      { center: [0, 0.674, 2.01], normal: [0, 0.96, 0.29], width: 0.085, height: 0.085 },
+      { center: [0, 0.775, -2.201], normal: [0, 0.1, -0.99], width: 0.078, height: 0.078 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -124,4 +132,5 @@ export const GTE_COLOURS: Record<GteId, [string, string]> = {
   'porsche-911-rsr': ['#eceef0', '#1d1f23'],
   'ford-gt-early': ['#c4c9ce', '#1d1f23'],
   'ford-gt-late': ['#1f4fb0', '#eceef0'],
+  'bmw-m3': ['#eceef0', '#1d1f23'],
 };
