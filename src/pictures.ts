@@ -10,11 +10,12 @@ import { LMP900, LMP900_COLOURS } from './lmp900';
 import { type SeriesCar, teamsOf } from './series';
 import { SINGLE, SINGLE_COLOURS } from './singleSeater';
 import { STOCK, STOCK_COLOURS } from './stockCar';
+import { VOLTX, VOLTX_COLOURS } from './voltx';
 
 /** The three sides a car is drawn from. */
 export const VIEWS = { front: 'Front', rear: 'Rear', side: 'Side' } as const;
 export type View = keyof typeof VIEWS;
-export type ClassId = 'class-1' | 'lmp900' | 'lmp1' | 'gt1' | 'gte' | 'single-seater' | 'stock-car' | 'gt3';
+export type ClassId = 'class-1' | 'lmp900' | 'lmp1' | 'gt1' | 'gte' | 'single-seater' | 'stock-car' | 'voltx' | 'gt3';
 
 export interface Pictured {
   /** The class's folder and the livery, or the car if it is in plain paint. Its files are `assets/pictures/<key>-<view>.webp`. */
@@ -63,7 +64,7 @@ function series(id: ClassId, name: string, cars: SeriesCar[], colours: Record<st
       cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}${liveries.length > 1 ? `, car ${i + 1}` : ''}${l.oneOff ? ' (one-off)' : ''}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint: l.colours?.[0] ?? paint, paint2: l.colours?.[1] ?? paint2, numberStyle: l.number, race: l.race, painting: `${id}/${l.painting ?? l.id}.webp` })),
     }));
     const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: car.twoTone ? paint2 : paint };
-    return { id: `${id}-${car.id}`, name: car.name, badge: `${id}/badges/${car.id}.png`, teams, plain };
+    return { id: `${id}-${car.id}`, name: car.name, badge: car.badge.length ? `${id}/badges/${car.id}.png` : undefined, teams, plain };
   });
   return { id, name, makes };
 }
@@ -86,7 +87,7 @@ function gt3(liveries: Entry[]): PicturedClass {
   return { ...own, makes: [...own.makes, ...studio(liveries)] };
 }
 
-export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('single-seater', 'Single Seater', SINGLE, SINGLE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), gt3(liveries)];
+export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('single-seater', 'Single Seater', SINGLE, SINGLE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), series('voltx', 'VoltX', VOLTX, VOLTX_COLOURS), gt3(liveries)];
 /** On the studio's own GT3, which shares its class with the GT3 cars after real makes: it wears liveries with names, not a maker's team. */
 export const onStudioCar = ({ car }: Pick<Pictured, 'car'>): boolean => car === 'gt3';
 export const carsOf = ({ plain, teams }: PicturedMake): Pictured[] => (plain ? [plain] : teams.flatMap((t) => t.cars));

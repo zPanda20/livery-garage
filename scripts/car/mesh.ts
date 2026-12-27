@@ -32,6 +32,8 @@ export const MATERIALS = {
   Taillight: { color: '#ff2b2b', roughness: 0.3 },
   /** The series' strip across the windscreen. Only in the files of cars that have one. */
   Strip: { color: '#f2f1ec', roughness: 0.5 },
+  /** A see-through windscreen. Only in VoltX's files. */
+  Screen: { color: '#0d151d', roughness: 0.1, metalness: 0.2 },
   /** The driver's helmet. Only in the files of open cars, so that a game can give each driver a colour. */
   Helmet: { color: '#f4f4f0', roughness: 0.3 },
   /** Steel wheels that take the livery. Only in the files of the Stock Cars. */
@@ -42,7 +44,7 @@ export const MATERIALS = {
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Helmet', 'Wheel', 'Lettering', 'Name'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name'];
 
 export interface Tri {
   mat: Mat;
