@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -123,6 +123,15 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.368, -2.324], normal: [0, 0, -1], width: 0.054, height: 0.072 },
     ],
   }),
+  // An invented car: the 908 as Peugeot might have raced it around 2016, had it not left before the season of 2012.
+  car('peugeot-908-evo', 'Peugeot 908 Evo', {
+    side: [0.982, 0.36, 0.83],
+    top: { at: [0, 0.519, 1.5], slope: 0.31, width: 0.32 },
+    badge: [
+      { center: [0, 0.332, 2.035], normal: [0, 0.952, 0.305], width: 0.125, height: 0.136 },
+      { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.09, height: 0.098 },
+    ],
+  }),
   // Two invented cars with the face of the DPi-V.R, as if Cadillac had come back in 2012. The real prototypes were the LMP-00 to LMP-02.
   car('cadillac-lmp-12', 'Cadillac LMP-12', {
     side: [0.982, 0.36, 0.84],
@@ -153,6 +162,7 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'nissan-gt-r-lm': ['#d0131c', '#f1f1ee'],
   'nissan-r392': ['#cf1626', '#f1f1ee'],
   'peugeot-908': ['#1f46b4', '#1d1f23'],
+  'peugeot-908-evo': ['#1d4fae', '#e9ebed'],
   'cadillac-lmp-12': ['#b4b9c0', '#17181b'],
   'cadillac-lmp-12-evo': ['#23252a', '#c4141c'],
 };
