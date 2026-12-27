@@ -22,8 +22,8 @@ interface Own {
   badge: GteCar['badge'];
   liveries?: GteCar['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`, with the race number of each car. No two cars of the class share a number. */
-export const team = (id: string, name: string, races: string[]): GteCar['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gte/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. */
+export const team = (id: string, name: string, races: string[], colours: [string, string][] = []): GteCar['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i] }));
 const car = (id: GteId, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): GteCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -119,6 +119,7 @@ export const GTE: GteCar[] = [
       { center: [0, 0.555, 2.098], normal: [0, 0.873, 0.487], width: 0.22, height: 0.051 },
       { center: [0, 0.727, -2.173], normal: [0, -0.302, -0.953], width: 0.2, height: 0.0465 },
     ],
+    liveries: team('aston-martin-amr-v8', 'Aston Martin AMR', ['95', '97', '98'], [['#cfe61c', '#0c5a4e'], ['#0c5a4e', '#cfe61c'], ['#121716', '#cfe61c']]),
   }),
   car('aston-martin-amr', 'Aston Martin Vantage AMR', {
     side: [0.906, 0.53, -0.05],
@@ -127,6 +128,7 @@ export const GTE: GteCar[] = [
       { center: [0, 0.507, 2.196], normal: [0, 0.664, 0.747], width: 0.24, height: 0.056 },
       { center: [0, 0.735, -2.133], normal: [0, -0.09, -1], width: 0.22, height: 0.051 },
     ],
+    liveries: team('aston-martin-amr-late', 'Aston Martin AMR', ['90', '96', '99'], [['#d6ee1a', '#f0482a'], ['#0c5a4e', '#f0482a'], ['#1d2423', '#f0482a']]),
   }),
   car('bmw-m3', 'BMW M3 GT2', {
     side: [0.905, 0.42, 0.02],
