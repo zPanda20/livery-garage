@@ -198,3 +198,31 @@ export const EARLY_2020S: Era = {
   ],
   duct: [0.18, 0.18],
 };
+
+/**
+ * About 2026: smaller at last. 40 cm shorter than the cars before, 10 cm narrower, on narrower tyres, and with open wheels again.
+ * The axles are 3.32 m apart. The proportions were measured in Luke's photos like the others.
+ */
+export const LATE_2020S: Era = {
+  size: { nose: 2.595, tail: -2.595, half: 0.952, height: 1.144 },
+  front: { z: 1.41, x: 0.81, radius: 0.353, halfWidth: 0.14, rim: 0.235, spokes: 7, letters: true },
+  rear: { z: -1.91, x: 0.7625, radius: 0.355, halfWidth: 0.1875, rim: 0.235, spokes: 7, letters: true },
+  rods: [
+    // The front wishbones, the push rod and the steering.
+    [[0.17, 0.52, 1.66], [0.66, 0.49, 1.43], 0.034, 0.009],
+    [[0.21, 0.55, 1.04], [0.66, 0.49, 1.4], 0.034, 0.009],
+    [[0.13, 0.32, 1.62], [0.66, 0.215, 1.43], 0.034, 0.009],
+    [[0.16, 0.3, 1.02], [0.66, 0.215, 1.4], 0.034, 0.009],
+    [[0.19, 0.58, 1.25], [0.64, 0.25, 1.41], 0.018, 0.014],
+    [[0.16, 0.42, 1.66], [0.66, 0.38, 1.55], 0.018, 0.008],
+    // The rear, and the driveshaft.
+    [[0.24, 0.5, -1.45], [0.565, 0.49, -1.89], 0.032, 0.009],
+    [[0.09, 0.42, -2.12], [0.565, 0.49, -1.93], 0.032, 0.009],
+    [[0.19, 0.25, -1.45], [0.565, 0.21, -1.89], 0.032, 0.009],
+    [[0.08, 0.31, -2.15], [0.565, 0.21, -1.93], 0.032, 0.009],
+    [[0.19, 0.52, -1.6], [0.555, 0.24, -1.9], 0.016, 0.014],
+    [[0.1, 0.35, -1.91], [0.565, 0.355, -1.91], 0.022, 0.022],
+  ],
+  duct: [0.18, 0.17],
+  rims: 'silver',
+};
