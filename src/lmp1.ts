@@ -140,7 +140,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.301, 2.145], normal: [0, 0.788, 0.616], width: 0.15, height: 0.12 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.11, height: 0.088 },
     ],
-    liveries: team('cadillac-racing-lmp-12', 'Cadillac Racing', ['41', '42', '43']),
+    liveries: team('cadillac-racing-lmp-12', 'Cadillac Racing', ['31', '32', '33']),
   }),
   car('cadillac-lmp-12-evo', 'Cadillac LMP-12 Evo', {
     side: [0.985, 0.36, -0.94],
