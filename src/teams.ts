@@ -37,7 +37,7 @@ export interface Team {
 }
 
 /** Teams that have another name in a game than here, by their id there. */
-const ALSO: Record<string, string> = { 'mercedes-motorsport': 'Mercedes Factory Motorsports', 'ctic-team': 'CTIC Racing', mugen: 'Mugen Power', 'cobra-jet': 'Mustang Cobra Jet', 'phantom-circuit-racing': 'Phantom Talon' };
+const ALSO: Record<string, string> = { 'mercedes-motorsport': 'Mercedes Factory Motorsports', 'ctic-team': 'CTIC Racing', mugen: 'Mugen Power', 'cobra-jet': 'Mustang Cobra Jet', 'phantom-circuit-racing': 'Phantom Talon', ralliart: 'Mitsubishi Motorsports', 'sauber-racing': 'Alfa Corse', 'veyra-motorsport': 'Veyra Korvex' };
 export const teamIdOf = (name: string) => slug(name);
 
 /** Those in the most series first, then by name. */

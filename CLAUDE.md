@@ -86,8 +86,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 ## The team hub
 
 - `teams.html` is every team, `team.html#phantom-talon` one of them with all its cars in 3D (also `#phantom-talon/gt1`, `#phantom-talon/gt1/2`, `#phantom-talon/track`). Luke asked for it: teams run cars in several series.
-- `src/teams.ts` joins the lists of `src/pictures.ts` with the games' `garage.json`, so a new car or team appears by itself. A team is found by its name: **give a team exactly the same name in every class.** A GT3 team also has to be named in `studio()` in `src/pictures.ts`. If a game calls a team something else, add it to `ALSO`.
-- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the one in RallyX or Parc Fermé (linked, not copied), else the maker's badge for the factory teams in `FACTORY`. A team without any just shows its name.
+- `src/teams.ts` joins the lists of `src/pictures.ts` with the games' `garage.json`, so a new car or team appears by itself. A team is found by its name: **give a team exactly the same name in every class.** A GT3 team also has to be named in `studio()` in `src/pictures.ts`. If a game calls a team something else, add it to `ALSO`: RallyX's Ralliart is Mitsubishi Motorsports here and its Sauber Racing is Alfa Corse (Luke).
+- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the maker's badge for the factory teams in `FACTORY`, else the one in RallyX or Parc Fermé (linked, not copied). A team without any just shows its name.
 - `src/lists.ts` fetches the games' lists without the 3D code.
 
 ## The cinematic view
