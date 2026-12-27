@@ -43,6 +43,9 @@ export const STUDIO: GameList = {
   liveries: (saved as { liveries: StudioLivery[] }).liveries.map(({ id, name, paint, paint2 }) => ({ id, name, paint, paint2, image: pictures[`../liveries/${id}.webp`], picture: pictures[`../liveries/thumbs/${id}.webp`], number: { value: '27' } })),
 };
 
+/** The GT3 class has the cars after real makes and the studio's own car, which has a livery box of its own. */
+export const withStudioCar = (list: GameList): GameList => ({ ...list, cars: [...list.cars, { ...STUDIO.cars[0], template: STUDIO.template }] });
+
 /** Everything there is to see. */
 export async function loadGames(): Promise<{ all: Exhibit[]; missing: string[] }> {
   const { lists, missing } = await loadLists();

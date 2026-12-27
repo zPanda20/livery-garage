@@ -5,7 +5,7 @@ import { carsOf, type ClassId, type Pictured, pictured, type PicturedClass, type
 import { teamIdOf } from './teams';
 
 const files = import.meta.glob<string>('../assets/pictures/**/*.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const badges = import.meta.glob<string>('../assets/{class-1,lmp900,lmp1,gt1,gte,single-seater,stock-car}/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' });
+const badges = import.meta.glob<string>('../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,stock-car}/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' });
 const pictureOf = ({ key }: Pictured, view: View) => files[`../assets/pictures/${key}-${view}.webp`];
 const SIZE: Record<View, [number, number]> = { front: [480, 254], rear: [480, 254], side: [480, 142] };
 
@@ -69,10 +69,10 @@ function card(m: PicturedMake, team?: PicturedTeam): HTMLElement {
 function section({ id, name, makes }: PicturedClass): HTMLElement {
   const cars = makes.flatMap(carsOf).length;
   const teams = makes.reduce((sum, m) => sum + m.teams.length, 0);
-  const facts = id === 'gt3' ? count(cars, 'livery').replace('liverys', 'liveries') : `${count(makes.length, 'make')}, ${count(teams, 'team')}, ${count(cars, 'car')}`;
+  const facts = id === 'gt3' ? count(cars, 'car') : `${count(makes.length, 'make')}, ${count(teams, 'team')}, ${count(cars, 'car')}`;
   const cards = makes.flatMap((m) => (m.plain ? [card(m)] : m.teams.map((t) => card(m, t))));
   return make('section', { id: `cars-${id}` },
-    make('div', { className: 'title' }, make('div', {}, make('h2', {}, name), make('p', {}, facts)), ...(id === 'gt3' ? [] : [make('a', { href: `./${id}.html#all/every` }, 'See them together in 3D')])),
+    make('div', { className: 'title' }, make('div', {}, make('h2', {}, name), make('p', {}, facts)), ...[make('a', { href: `./${id}.html#all/every` }, 'See them together in 3D')]),
     overview(makes),
     make('div', { className: 'cards' }, ...cards));
 }

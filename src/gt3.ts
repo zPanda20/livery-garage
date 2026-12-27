@@ -1,0 +1,55 @@
+import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { SeriesCar } from './series';
+
+/**
+ * The GT3 cars after real makes, from about 2023 on: the class that follows the GTE cars. They share wheels, floor, wing blade and
+ * size, and so one livery box, and each has its own body, livery template and badge. The studio's own invented GT3 is another car,
+ * with RallyX's box (car.ts): its liveries don't fit these, nor theirs it.
+ */
+export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
+export const GT3_LAYOUT = liveryLayout(GT3_BOX);
+
+export type Gt3Id = 'aston-martin-vantage';
+export type Gt3Car = SeriesCar<Gt3Id>;
+type Vec3 = [number, number, number];
+
+interface Own {
+  /** The middle of the left side's plate: just outside the bodywork, up, and along the car. */
+  side: Vec3;
+  /** How far the side plate turns to the back, for one that stands where the flank widens towards the front wheel. */
+  turn?: number;
+  /** The plate that is seen from above, on the roof, read from in front of the car: its middle, how far it slopes to the front, and its width. */
+  top: { at: Vec3; slope: number; width?: number };
+  badge: Gt3Car['badge'];
+  liveries?: Gt3Car['liveries'];
+}
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. */
+export const team = (id: string, name: string, races: string[]): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
+const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): Gt3Car => {
+  const spec: CarSpec = {
+    livery: { Paint: 1, Paint2: 2 },
+    plates: [
+      ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, -turn], up: [0, 1, 0], width: 0.34 })),
+      { name: 'roof', center: top.at, normal: [0, 1, top.slope], up: [0, 0, -1], width: top.width ?? 0.36 },
+    ],
+    lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
+  };
+  // The mirrors and the Aston's grille frame and thin edges have the second colour, as on the real cars. Partners' logos are not decided for these cars.
+  return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GT3_LAYOUT }, spaces: [] };
+};
+
+export const GT3_CARS: Gt3Car[] = [
+  car('aston-martin-vantage', 'Aston Martin Vantage GT3', {
+    side: [0.9, 0.46, 0.2],
+    top: { at: [0, 1.2, -0.4], slope: 0 },
+    badge: [
+      { center: [0, 0.6, 2.1], normal: [0, 0.95, 0.3], width: 0.2, height: 0.0465 },
+      { center: [0, 0.75, -2.215], normal: [0, 0, -1], width: 0.2, height: 0.0465 },
+    ],
+  }),
+];
+
+/** Two colours for each car to start with, after the pictures the cars were drawn from. */
+export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
+  'aston-martin-vantage': ['#0f6b63', '#b4dc32'],
+};

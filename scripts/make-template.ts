@@ -1,8 +1,9 @@
-/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE, Single Seater and Stock Car and of the driver's helmet. */
+/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater and Stock Car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
+import { GT3_CARS } from '../src/gt3';
 import { GTE } from '../src/gte';
 import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
@@ -10,6 +11,7 @@ import { SINGLE } from '../src/singleSeater';
 import { STOCK } from '../src/stockCar';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import { gt3 } from './car/gt3';
+import { gt3Makes } from './car/gt3-makes';
 import { class1 } from './car/class1';
 import { gt1 } from './car/gt1';
 import { gte } from './car/gte';
@@ -35,6 +37,8 @@ for (const { id, name, spec, spaces } of GT1)
   write(`gt1/${id}-template.png`, drawTemplate({ nodes: gt1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of GTE)
   write(`gte/${id}-template.png`, drawTemplate({ nodes: gte[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GTE LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of GT3_CARS)
+  write(`gt3/${id}-template.png`, drawTemplate({ nodes: gt3Makes[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT3 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of SINGLE)
   write(`single-seater/${id}-template.png`, drawTemplate({ nodes: singleSeater[id]('near'), spec, spaces, title: `${name.toUpperCase()} · SINGLE SEATER LIVERY TEMPLATE 2048 × 1024`, note: id === 'early-2010s-fin' ? 'It fits the car without the fin too.' : id === 'early-2010s' ? 'For the car with the shark fin, use its own.' : 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of STOCK)

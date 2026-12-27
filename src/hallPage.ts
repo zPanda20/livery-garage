@@ -1,8 +1,9 @@
 /** The page of the race show: pick a hall at the entrance, walk it, stop at a stand, see a car up close, and find any car on the floor plan. */
 import gt3Far from '../assets/gt3-far.glb?url&no-inline';
 import { CLASS1, CLASS1_BOX } from './class1';
-import { loadModel, STUDIO } from './games';
+import { loadModel, withStudioCar } from './games';
 import { GT1, GT1_BOX } from './gt1';
+import { GT3_BOX, GT3_CARS } from './gt3';
 import { GTE, GTE_BOX } from './gte';
 import { createHall, type Hall, type Picked } from './hall';
 import type { LiveryBox } from 'race-manager-3d-engine/render';
@@ -19,9 +20,9 @@ import { teamIdOf } from './teams';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const urls = <T extends string>(files: Record<string, T>) => (name: string) => files[name];
-const models = urls(import.meta.glob<string>(['../assets/class-1/*.glb', '../assets/lmp900/*.glb', '../assets/lmp1/*.glb', '../assets/gt1/*.glb', '../assets/gte/*.glb', '../assets/single-seater/*.glb', '../assets/stock-car/*.glb'], { eager: true, query: '?url&no-inline', import: 'default' }));
+const models = urls(import.meta.glob<string>(['../assets/class-1/*.glb', '../assets/lmp900/*.glb', '../assets/lmp1/*.glb', '../assets/gt1/*.glb', '../assets/gte/*.glb', '../assets/gt3/*.glb', '../assets/single-seater/*.glb', '../assets/stock-car/*.glb'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const badges = urls(import.meta.glob<string>('../assets/*/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' }));
-const paintings = urls(import.meta.glob<string>(['../liveries/*.webp', '../liveries/class-1/*.webp', '../liveries/lmp900/*.webp', '../liveries/lmp1/*.webp', '../liveries/gt1/*.webp', '../liveries/gte/*.webp', '../liveries/single-seater/*.webp', '../liveries/stock-car/*.webp'], { eager: true, query: '?url&no-inline', import: 'default' }));
+const paintings = urls(import.meta.glob<string>(['../liveries/*.webp', '../liveries/class-1/*.webp', '../liveries/lmp900/*.webp', '../liveries/lmp1/*.webp', '../liveries/gt1/*.webp', '../liveries/gte/*.webp', '../liveries/gt3/*.webp', '../liveries/single-seater/*.webp', '../liveries/stock-car/*.webp'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const logos = urls(import.meta.glob<string>('../assets/logos/*-on-light.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictures = urls(import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictureOf = (car: Pictured) => pictures(`../assets/pictures/${car.key}-front.webp`);
@@ -60,7 +61,7 @@ const img = (src: string | undefined, lazy = true) => Object.assign(new Image(),
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const series = (id: ClassId, name: string, box: LiveryBox, cars: SeriesCar[]) => listOf(id, name, box, cars, (file) => (file.startsWith('badges/') ? badges : models)(`../assets/${id}/${file}`));
-const lists: Record<ClassId, GameList> = { 'class-1': series('class-1', 'Class 1', CLASS1_BOX, CLASS1), lmp900: series('lmp900', 'LMP900', LMP900_BOX, LMP900), lmp1: series('lmp1', 'LMP1', LMP1_BOX, LMP1), gt1: series('gt1', 'GT1', GT1_BOX, GT1), gte: series('gte', 'GTE', GTE_BOX, GTE), 'single-seater': series('single-seater', 'Single Seater', SINGLE_BOX, SINGLE), 'stock-car': series('stock-car', 'Stock Car', STOCK_BOX, STOCK), gt3: STUDIO };
+const lists: Record<ClassId, GameList> = { 'class-1': series('class-1', 'Class 1', CLASS1_BOX, CLASS1), lmp900: series('lmp900', 'LMP900', LMP900_BOX, LMP900), lmp1: series('lmp1', 'LMP1', LMP1_BOX, LMP1), gt1: series('gt1', 'GT1', GT1_BOX, GT1), gte: series('gte', 'GTE', GTE_BOX, GTE), 'single-seater': series('single-seater', 'Single Seater', SINGLE_BOX, SINGLE), 'stock-car': series('stock-car', 'Stock Car', STOCK_BOX, STOCK), gt3: withStudioCar(series('gt3', 'GT3', GT3_BOX, GT3_CARS)) };
 /** In which other classes a team races. */
 const elsewhere = (name: string, here: ClassId) => CLASSES.filter((c) => c.id !== here && c.makes.some((m) => m.id !== 'gt3-other-liveries' && m.teams.some((t) => teamIdOf(t.name) === teamIdOf(name)))).map((c) => c.name);
 
@@ -213,8 +214,8 @@ function furnish(): void {
   stop.hidden = true;
   $('top').append(button([icon('left'), narrowPage.matches ? 'Stand' : 'Back to the stand'], () => go(standName(s, team))), span('', 'space'), look, button([icon('play'), 'Cinematic'], () => film(true), 'dark'), stop);
   const others = elsewhere(t.name, s.hall);
-  const name = div('name', Object.assign(document.createElement('strong'), {}), span(s.hall === 'gt3' ? 'GT3' : `${s.title}, ${place.name}`));
-  if (s.hall === 'gt3') name.firstElementChild!.append(t.cars[car].name);
+  const name = div('name', Object.assign(document.createElement('strong'), {}), span(s.studio ? 'GT3' : `${s.title}, ${place.name}`));
+  if (s.studio) name.firstElementChild!.append(t.cars[car].name);
   else name.firstElementChild!.append(`${t.name}, car `, span(String(car + 1), 'pixel'), ' of ', span(String(t.cars.length), 'pixel'));
   $('card').replaceChildren(
     div('cars', ...t.cars.map((c, n) => {
@@ -223,17 +224,17 @@ function furnish(): void {
       return b;
     })),
     name,
-    div('more', link([s.hall === 'gt3' ? 'Open in the garage' : 'Colours and template'], t.cars[car].link), ...(others.length ? [link([`Its ${others.join(' and ')} cars`, icon('on')], `./team.html#${teamIdOf(t.name)}`, 'dark')] : [])),
+    div('more', link([s.studio ? 'Open in the garage' : 'Colours and template'], t.cars[car].link), ...(others.length ? [link([`Its ${others.join(' and ')} cars`, icon('on')], `./team.html#${teamIdOf(t.name)}`, 'dark')] : [])),
   );
 }
-/** What the buttons call a car: its number, or in the GT3 hall its livery. */
+/** What the buttons call a car: its number, or on the studio's GT3 its livery. */
 const label = (s: Stand, c: StandCar): (string | Node)[] => {
-  if (s.hall !== 'gt3') return ['Car ', span(String(c.number), 'pixel')];
+  if (!s.studio) return ['Car ', span(String(c.number), 'pixel')];
   const team = [s.teams[0].name, s.name].find((t) => c.name.startsWith(`${t} `));
   const own = team ? c.name.slice(team.length + 1) : c.name;
   return [own[0].toUpperCase() + own.slice(1)];
 };
-const carName = (s: Stand, c: StandCar) => (s.hall === 'gt3' ? c.name : `${s.name}, ${c.name}`);
+const carName = (s: Stand, c: StandCar) => (s.studio ? c.name : `${s.name}, ${c.name}`);
 
 const GUESTS = () => ['RallyX', 'Parc Fermé'].map((name) => link([name], './garage.html'));
 /** At the entrance: a button under each poster. Upright there is one poster at a time. */
@@ -336,8 +337,8 @@ interface Find {
 }
 const plainText = (text: string) => text.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase();
 const finds: Find[] = HALLS.flatMap((h) => h.stands.flatMap((stand) => stand.teams.map((t, team): Find => ({
-  stand, title: t.name, about: `${stand.hall !== 'gt3' ? `${stand.title}, ` : ''}${h.name}${stand.hall === 'gt3' && stand.about ? `, ${stand.about}` : ''}, ${plural(t.cars.length, 'car')}`, picture: pictureOf(t.cars[0]), team: teamIdOf(t.name), cars: t.cars.length,
-  text: plainText(`${t.name} ${stand.title} ${h.name} ${stand.hall === 'gt3' ? t.cars.map((x) => x.name).join(' ') : ''}`),
+  stand, title: t.name, about: `${!stand.studio ? `${stand.title}, ` : ''}${h.name}${stand.studio && stand.about ? `, ${stand.about}` : ''}, ${plural(t.cars.length, 'car')}`, picture: pictureOf(t.cars[0]), team: teamIdOf(t.name), cars: t.cars.length,
+  text: plainText(`${t.name} ${stand.title} ${h.name} ${stand.studio ? t.cars.map((x) => x.name).join(' ') : ''}`),
   open() {
     plan.close();
     go(standName(stand, team));
@@ -475,7 +476,7 @@ try {
     template: ({ car: id, key }, far) => {
       const list = lists[key.split('/')[0] as ClassId];
       const car = list.cars.find((c) => c.id === id)!;
-      return loadModel(list, far ? { ...car, file: list === STUDIO ? gt3Far : models(`../assets/${list.game.id}/${id}-far.glb`) } : car);
+      return loadModel(list, far ? { ...car, file: id === 'gt3' ? gt3Far : models(`../assets/${list.game.id}/${id}-far.glb`) } : car);
     },
     painting: (car) => car.painting && paintings(`../liveries/${car.painting}`),
     badge: (s) => s.badge && badges(`../assets/${s.badge}`),
