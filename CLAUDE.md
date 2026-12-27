@@ -290,11 +290,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The single seaters
 
-- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, a first draft after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke has not approved its shape yet.
+- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, a first draft after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke has not approved its shape yet. And **Late 90s**, see below.
 - **A car stands for an era, not a make.** It is an original design in the style of its time (Claude's reading of "an early 90s style single seater"), so it has no maker's badge: the roundel on the nose is drawn for it.
 - Tyres, width, floor and suspension differ from era to era, so they are each era's own, in `eras.ts`. The livery box (`SINGLE_BOX`, the size of the LMP900 cars'), the page, the hall and the plates are shared. **`parts.ts` belongs to every era:** a change there changes all of them.
 - A new era: an `Era` in `eras.ts`, a file like `early90s.ts`, a line in `index.ts`, an entry and colours in `src/singleSeater.ts`, a badge in `assets/single-seater/badges/`, and if wanted poster colours in `src/stands.ts`. `helmet` in `src/singleSeater.ts` repeats the seat in the car's file; `npm run check` compares them. The LMP900 helmets fit.
 - What makes it early 90s, and has to stay: a nose that sinks in one line to a point just above the ground and carries the front wing on its flanks, wide slicks without grooves, thin rods with the wheels far out, a cockpit without high sides, a tall round airbox that falls to a narrow tail, long pods with an upright mouth, a boxy rear wing between large plates.
+- **Late 90s** (`late90s.ts`) is after Luke's seven pictures (Williams FW18 and FW19, Benetton B197 and B199, Stewart SF2, McLaren MP4-14). Luke approved its shape: keep it. Luke's brief: still rounder shapes, but a higher nose and the first flat surfaces. What makes it late 90s, and has to stay: a blunt nose held high over the front wing, a flat-sided tub, high cockpit sides, boards behind the front wheels, narrower tyres with four grooves, silver rims with eight spokes.
 - Judge a new era as this one was: work out the camera of each photo from its wheels, and draw the model from there beside the photo.
 - Claude's choices: the size, the whole back (no picture shows it), yellow letters on the tyres without a maker's name, black wings (`Paint2`, so a livery can paint them), plates on the nose and the pods.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.

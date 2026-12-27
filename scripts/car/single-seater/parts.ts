@@ -70,8 +70,8 @@ export function suspension(m: Mesh, detail: Detail, { rods, front, rear, duct: [
   for (const axle of [front, rear]) box(m, 'Dark', [axle.x - axle.halfWidth - 0.005, axle.radius - 0.02, axle.z], [0.03, high, long]);
 }
 
-/** A tyre, a slick unless its axle has grooves, with its outside towards +X: a high wall and a deep dark dish with five spokes. */
-export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, letters = false }: Axle): Mesh {
+/** A tyre, a slick unless its axle has grooves, with its outside towards +X: a high wall and a deep dark dish with spokes. */
+export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false }: Axle): Mesh {
   const m = new Mesh();
   const near = detail === 'near';
   const n = near ? 24 : 10;
@@ -86,7 +86,7 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
         [-w, R - 0.06, 'Tyre', 'right'],
         [-w + 0.022, R - 0.012, 'Tyre', 'out'],
         [-w + 0.05, R, 'Tyre', 'out'],
-        ...Array.from({ length: grooves }, (_, i) => -w + 0.05 + ((2 * w - 0.1) * (i + 1)) / (grooves + 1)).flatMap((x): Ring[] => [[x - 0.007, R, 'Dark', 'out'], [x, R - 0.006, 'Dark', 'out'], [x + 0.007, R, 'Tyre', 'out']]),
+        ...Array.from({ length: grooves }, (_, i) => -w + 0.05 + ((2 * w - 0.1) * (i + 1)) / (grooves + 1)).flatMap((x): Ring[] => [[x - 0.008, R, 'Dark', 'out'], [x + 0.008, R, 'Tyre', 'out']]),
         [w - 0.05, R, 'Tyre', 'out'],
         [w - 0.022, R - 0.012, 'Tyre', 'out'],
         [w, R - 0.06, 'Tyre', 'left'],
@@ -114,10 +114,10 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
     for (let k = 0; k < 5; k++) block(Math.PI + (k - 2) * 0.17, 0.062);
   }
   const face = w - 0.05;
-  for (let s = 0; s < 5; s++) {
-    const a = (2 * Math.PI * s) / 5;
+  for (let s = 0; s < spokes; s++) {
+    const a = (2 * Math.PI * s) / spokes;
     const p = (x: number, q: number, turn: number): P => [x, q * Math.cos(a + turn), q * Math.sin(a + turn)];
-    const [i0, i1, o0, o1] = [p(face, 0.045, -0.6), p(face, 0.045, 0.6), p(face - 0.02, r - 0.024, -0.17), p(face - 0.02, r - 0.024, 0.17)];
+    const [i0, i1, o0, o1] = [p(face, 0.045, -3 / spokes), p(face, 0.045, 3 / spokes), p(face - 0.02, r - 0.024, -0.85 / spokes), p(face - 0.02, r - 0.024, 0.85 / spokes)];
     m.face('Rim', [i0, o0, o1, i1], { dir: [1, 0, 0] });
     const middle = mix(mix(i0, i1, 0.5), mix(o0, o1, 0.5), 0.5);
     const behind = (q: P): P => [q[0] - 0.03, q[1], q[2]];

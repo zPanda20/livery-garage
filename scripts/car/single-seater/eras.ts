@@ -9,6 +9,8 @@ export interface Axle {
   rim: number;
   /** How many grooves run round the tread. None: a slick. */
   grooves?: number;
+  /** Five if left out. */
+  spokes?: number;
   /** Two arcs of coloured letters on the wall, too small to read, as on the tyres of the early 90s. */
   letters?: boolean;
 }
@@ -56,4 +58,31 @@ export const EARLY_90S: Era = {
     [[0.08, 0.29, -1.69], [0.64, 0.33, -1.69], 0.022, 0.022],
   ],
   duct: [0.13, 0.12],
+};
+
+/**
+ * About 1996 to 1999: narrower than before, on tyres with four grooves, as the rules asked from 1998 on. The numbers were measured
+ * in Luke's photos in the same way.
+ */
+export const LATE_90S: Era = {
+  size: { nose: 2.47, tail: -2.2, half: 0.9, height: 1.1 },
+  front: { z: 1.27, x: 0.735, radius: 0.33, halfWidth: 0.165, rim: 0.186, grooves: 4, spokes: 8 },
+  rear: { z: -1.73, x: 0.715, radius: 0.33, halfWidth: 0.185, rim: 0.186, grooves: 4, spokes: 8 },
+  rods: [
+    [[0.12, 0.54, 1.4], [0.6, 0.45, 1.28]],
+    [[0.16, 0.55, 0.97], [0.6, 0.45, 1.26]],
+    [[0.1, 0.3, 1.4], [0.6, 0.2, 1.28]],
+    [[0.14, 0.25, 0.95], [0.6, 0.2, 1.26]],
+    [[0.14, 0.57, 1.25], [0.57, 0.23, 1.27], 0.014, 0.013],
+    [[0.12, 0.45, 1.44], [0.6, 0.37, 1.38], 0.011, 0.009],
+    // The same at the rear, and the driveshaft.
+    [[0.15, 0.4, -1.43], [0.55, 0.44, -1.72]],
+    [[0.08, 0.38, -1.95], [0.55, 0.44, -1.75]],
+    [[0.2, 0.23, -1.41], [0.55, 0.2, -1.72]],
+    [[0.09, 0.22, -1.95], [0.55, 0.2, -1.75]],
+    [[0.14, 0.45, -1.63], [0.54, 0.22, -1.71], 0.014, 0.013],
+    [[0.1, 0.32, -1.73], [0.55, 0.33, -1.73], 0.022, 0.022],
+  ],
+  duct: [0.12, 0.12],
+  rims: 'silver',
 };
