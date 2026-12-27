@@ -58,7 +58,7 @@ export const GT1: Gt1Car[] = [
   }),
   car('porsche', 'Porsche 911 GT3 RSR', {
     liveries: [...team('porsche-motorsport-gt1', 'Porsche Motorsport', 3), ...iron('porsche')],
-    // At the front of the door, so that the team's words fit behind it.
+    // At the front of the door, above the factory cars' band along the sill.
     side: [0.905, 0.46, 0.37],
     top: { at: [0, 1.172, -0.16], slope: 0 },
     badge: [
