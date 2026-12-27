@@ -27,3 +27,11 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 **Pictures:** `npx tsx scripts/livery/preview.ts row <folder> <team> <out.jpg>` for the eight eras in a row, `… car <folder> <team> <era> <out.jpg>` for one car from all sides (`early-2010s-fin` works too). A place without paint is bright magenta.
 
 **To put a team in the garage:** copy the eight files to `liveries/single-seater/` and fill `eras` in `src/singleSeaterTeams.ts` with two colours for each era: the main colour, and that of wings and halo. They show through a little on some corners. Write what stays and what each era does in `docs/single-seater-teams/<team>.md`.
+
+## Traps
+
+- **Where does a name fit?** `spot(era, panel, parts, aspect, { from, to })` finds the biggest free place for something `aspect` times as wide as it is high: its middle, width and height. For a name across the car on top, ask for 1 / aspect: its width there is along the car.
+- **The airbox and the rear wing share the front panel**, and so do the low fronts of the sidepods and the front wing. Give the faces of the airbox that look forward (`n[2] > 0.6`) the rear wing's colour, or the wing gets a patch.
+- **The halo and the back of the rear wing share the rear panel.** A name on the back of the wing shows on the halo of the late 2010s, early and late 2020s.
+- On the wings of the early 90s and the 2010s a name on top looks cut in two from in front.
+- **The lower rear wing lies straight below the upper one and wears the same paint**, so a name on top of the wing shows there a second time, and nothing warns you. The lower wing covers z -2.135 to -1.86 in the early 90s, -2.13 to -1.90 in the late 90s, -2.26 to -1.98 in the late 2000s and -2.42 to -2.16 in the early 2010s. Keep a name clear of that with `from` and `to` of `spot`. On the late 90s car the tail lies under the rest of the wing, so there the name is better on the back only.

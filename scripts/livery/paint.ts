@@ -270,8 +270,8 @@ export function paint(id: SingleSeaterId, folder: string, name: string, colour: 
       const side = p[0][0] + p[1][0] + p[2][0] < 0 ? -1 : 1;
       const way = mirror(n);
       spread(layout, panel, K, p, (i, q, near) => {
-        // The nearest face has the say, but not one that hardly takes any paint from here.
-        const r = near - (s < 0.1 ? 10 : 0) - (yields(part, q[1]) ? 5 : 0);
+        // The nearest face has the say. Among faces that hardly take any paint from here, it is the one that takes most.
+        const r = s < 0.1 ? s - 20 : near - (yields(part, q[1]) ? 5 : 0);
         if (r <= rank[i]) return;
         rank[i] = r;
         image.data.set(rgb(colour(mirror(q), part, way, Math.abs(q[0]) < 1e-4 ? side : q[0] < 0 ? -1 : 1, car)), i * 4);

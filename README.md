@@ -59,7 +59,7 @@ Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi 
 
 ## The LMP1 cars
 
-The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Audi R18 of 2011, the Audi R18 of 2016, which is called R18 Evo here, the Porsche 919 Hybrid of 2014, the one of 2017, which is called 919 Mk2 here, Toyota's TS030 (2012) and TS050 (2018), and the front-engined Nissan GT-R LM Nismo of 2015. One car is invented: the Nissan R392, the ordinary prototype Nissan might have built after it. They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
+The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Peugeot 908 HDi FAP of 2010, the Audi R18 of 2011, the Audi R18 of 2016, which is called R18 Evo here, the Porsche 919 Hybrid of 2014, the one of 2017, which is called 919 Mk2 here, Toyota's TS030 (2012) and TS050 (2018), and the front-engined Nissan GT-R LM Nismo of 2015. Four cars are invented: the Nissan R392, the ordinary prototype Nissan might have built after it, the Peugeot 908 Evo, the 908 as Peugeot might have raced it around 2016, and the Cadillac LMP-12 and LMP-12 Evo, an early and a late LMP1 with the face of Cadillac's DPi-V.R. They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
 
 ## The GT1 cars
 
@@ -67,7 +67,7 @@ GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars
 
 ## The GTE cars
 
-The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first drafts in plain paint: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997) and Porsche 911 RSR. They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
+The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, first drafts in plain paint: Ferrari 458 GTE, Ferrari 488 GTE, Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997), Porsche 911 RSR and Ford GT (2016). They share size, wheels, floor and wing blade. Each has its own template, and the page works like the Class 1 page.
 
 ## The single seaters
 
