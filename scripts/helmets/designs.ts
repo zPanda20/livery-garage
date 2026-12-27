@@ -2,12 +2,7 @@
  * The helmets of Luke's fictional drivers (December 2026): own designs, in the spirit of his pictures. One big idea that reads from
  * the side, few colours, and a fine pattern in the ground. No real driver's helmet, no names, no sponsors.
  */
-import { type Ctx, type Design, dice, hex, mix, over, type P, type Pt, sheet, side, step } from './paper';
-
-// The colours of a map: see `recolour` in src/helmetColours.ts.
-const [GROUND, MARK, ACCENT, SHADE] = ['#000000', '#ff0000', '#00ff00', '#0000ff'];
-const [ground, mark, accent, shade] = [GROUND, MARK, ACCENT, SHADE].map(hex);
-const away = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+import { ACCENT, accent, away, type Ctx, type Design, dice, GROUND, ground, hex, MARK, mark, mix, over, type P, type Pt, shade, sheet, side, step } from './paper';
 
 /** A heron's wing in thin lines, opening from the jaw over the back, under a full moon whose light ripples over the whole shell. */
 export function nightHeron(): Design {

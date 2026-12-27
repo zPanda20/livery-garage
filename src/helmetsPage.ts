@@ -33,10 +33,14 @@ interface Shown {
   name: string;
   /** Holds the helmet, and is what turns. */
   object: THREE.Object3D;
+  /** Its painting at half size, and where the full one is. */
+  small?: THREE.Texture;
+  file?: string;
   /** On a helmet that can change colour. */
   ink?: { id: string; own: HelmetColours; now: HelmetColours; map?: ImageData; canvas?: HTMLCanvasElement };
 }
 const all: Shown[] = [];
+const loader = new THREE.TextureLoader();
 /** The helmet that is shown alone. */
 let alone: number | undefined;
 const STEP = 0.42;
@@ -66,10 +70,36 @@ function show(which: number | undefined): void {
   arrange();
   list();
   colours();
+  void sharpen();
   const name = which === undefined ? undefined : all[which].name;
   press($('modes').children, name ?? 'All together');
   note.textContent = `${name ?? `${all.length} helmets`}. Drag to turn.`;
   history.replaceState(null, '', which !== undefined && HELMETS[which] ? `#${HELMETS[which].id}` : location.pathname + location.search);
+}
+/** The one full painting on the graphics card, besides those with changed colours. */
+let full: { of: Shown; texture: THREE.Texture } | undefined;
+/** Give the helmet that is shown alone its full painting, and the one before it the small one again. */
+async function sharpen(): Promise<void> {
+  const one = alone === undefined ? undefined : all[alone];
+  if (full?.of === one) return;
+  if (full) {
+    if (!full.of.ink?.canvas) wearHelmet(full.of.object.children[0], [0, 0, 0], full.of.small!);
+    full.texture.dispose();
+    full = undefined;
+  }
+  if (!one?.file || one.ink?.canvas) return;
+  const texture = configureLiveryTexture(await loader.loadAsync(one.file));
+  // Another helmet, or another colour, may have been picked meanwhile.
+  if (all[alone ?? -1] !== one || one.ink?.canvas || full) return texture.dispose();
+  full = { of: one, texture };
+  wearHelmet(one.object.children[0], [0, 0, 0], texture);
+}
+/** A painting at half size: all the helmets together would be too much for a phone. */
+async function halved(file: string): Promise<THREE.Texture> {
+  const image = await new THREE.ImageLoader().loadAsync(file);
+  const canvas = Object.assign(document.createElement('canvas'), { width: image.width / 2, height: image.height / 2 });
+  canvas.getContext('2d')!.drawImage(image, 0, 0, canvas.width, canvas.height);
+  return new THREE.CanvasTexture(canvas);
 }
 function list(): void {
   $('modes').replaceChildren(button('All together', () => show(undefined)), ...all.map(({ name }, i) => button(name, () => show(i))));
@@ -171,7 +201,7 @@ async function useFile(file: File | undefined): Promise<void> {
   if (!file || !model) return;
   const url = URL.createObjectURL(file);
   try {
-    const texture = await new THREE.TextureLoader().loadAsync(url);
+    const texture = await loader.loadAsync(url);
     if (mine) {
       scene.remove(mine.shown.object);
       mine.texture.dispose();
@@ -206,10 +236,9 @@ addEventListener('drop', (e) => {
 });
 
 try {
-  const loader = new THREE.TextureLoader();
-  const [gltf, ...textures] = await Promise.all([new GLTFLoader().loadAsync(modelUrl), ...HELMETS.map(({ id }) => loader.loadAsync(files[`../liveries/helmets/${id}.webp`]))] as const);
+  const [gltf, ...textures] = await Promise.all([new GLTFLoader().loadAsync(modelUrl), ...HELMETS.map(({ id }) => halved(files[`../liveries/helmets/${id}.webp`]))] as const);
   model = gltf.scene;
-  all.push(...HELMETS.map(({ id, name, colours: own }, i) => ({ ...add(name, textures[i]), ink: own && { id, own, now: [...own] as HelmetColours } })));
+  all.push(...HELMETS.map(({ id, name, colours: own }, i) => ({ ...add(name, textures[i]), small: textures[i], file: files[`../liveries/helmets/${id}.webp`], ink: own && { id, own, now: [...own] as HelmetColours } })));
   const start = HELMETS.findIndex(({ id }) => id === location.hash.slice(1));
   stand('Angle');
   show(start < 0 ? undefined : start);

@@ -6,8 +6,12 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { createCanvas, GlobalFonts } from '@napi-rs/canvas';
 import { recolour } from '../src/helmetColours';
 import { HELMETS } from '../src/helmets';
+import { glacier, halfAndHalf, lightningRod, marigold, signal, ultraviolet } from './helmets/bold';
+import { cobra, firebird, koi, moth, stagBeetle } from './helmets/creatures';
 import { bigLetter, maze, nightHeron, shard, sundown } from './helmets/designs';
 import { type Design, paint } from './helmets/paper';
+import { azulejo, contour, dazzle, kente, woodblock } from './helmets/patterns';
+import { cassette, mustardLine, oldGuard, riviera } from './helmets/stripes';
 
 GlobalFonts.register(readFileSync(new URL('../node_modules/@fontsource/anton/files/anton-latin-400-normal.woff2', import.meta.url)), 'Anton');
 
@@ -17,6 +21,26 @@ const DESIGNS: Record<string, () => Design> = {
   shard,
   'big-letter': () => bigLetter('K'),
   sundown,
+  firebird,
+  koi,
+  cobra,
+  'stag-beetle': stagBeetle,
+  moth,
+  riviera,
+  'mustard-line': mustardLine,
+  cassette,
+  'old-guard': oldGuard,
+  dazzle,
+  woodblock,
+  kente,
+  contour,
+  azulejo,
+  ultraviolet,
+  glacier,
+  'lightning-rod': lightningRod,
+  'half-and-half': halfAndHalf,
+  signal,
+  marigold,
 };
 
 const only = process.argv.slice(2);

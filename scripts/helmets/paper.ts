@@ -17,6 +17,12 @@ export const hex = (c: string): Rgb => [1, 3, 5].map((i) => parseInt(c.slice(i, 
 export const mix = (a: Rgb, b: Rgb, t: number): Rgb => a.map((v, k) => v + (b[k] - v) * t) as Rgb;
 /** 0 below `a`, 1 above `b`. */
 export const step = (a: number, b: number, v: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+export const away = (a: P, b: P) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+/** What is left of a division, never below 0. */
+export const wrap = (v: number, by = 1) => ((v % by) + by) % by;
+/** The colours of a map as a sheet wants them, and as a design does: see `recolour` in src/helmetColours.ts. */
+export const [GROUND, MARK, ACCENT, SHADE] = ['#000000', '#ff0000', '#00ff00', '#0000ff'];
+export const [ground, mark, accent, shade] = [GROUND, MARK, ACCENT, SHADE].map(hex);
 /** The same numbers every time, so that a helmet can be painted again. */
 export function dice(seed: number): () => number {
   return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
@@ -85,6 +91,18 @@ export function paint(design: Design): Uint8ClampedArray<ArrayBuffer> {
   return Uint8ClampedArray.from(sum, (v, i) => (i % 4 === 3 ? v * 255 : Math.round(v)));
 }
 
+/** `count` points on the painted shell, never closer to each other than `gap` mm, or fewer if they don't fit. */
+export function spots(random: () => number, count: number, gap: number): P[] {
+  const found: P[] = [];
+  for (let tries = 0; tries < 400_000 && found.length < count; tries++) {
+    const i = Math.floor(random() * W * H) * 3;
+    if (Number.isNaN(place[i])) continue;
+    const p: P = [place[i], place[i + 1], place[i + 2]];
+    if (found.every((q) => away(p, q) >= gap)) found.push(p);
+  }
+  return found;
+}
+
 /** The left side pressed flat from its middle: across to the back, down. True to size in the middle; the middle line of the helmet is a circle of 177 round it. */
 export const side = ([x, y, z]: P): Pt => {
   const flat = Math.hypot(y, z) || 1e-9;
@@ -97,6 +115,31 @@ export const crown = ([x, y, z]: P): Pt => {
   const r = 250 * Math.sin(Math.atan2(flat, y) / 2);
   return [(x / flat) * r, (z / flat) * r];
 };
+/** `side`, but level at the front: a line along it stays at one height round the chin and the brow. */
+export function level(p: P): Pt {
+  const [u, v] = side(p);
+  const k = step(-30, 40, p[2]);
+  return [u, v + (-p[1] - v) * k];
+}
+/** The back pressed flat, seen from behind: across to the driver's right, down. */
+export const rear = ([x, y, z]: P): Pt => {
+  const flat = Math.hypot(x, y) || 1e-9;
+  const r = 250 * Math.sin(Math.atan2(flat, -z) / 2);
+  return [(-x / flat) * r, (-y / flat) * r];
+};
+/** The face pressed flat, seen from in front: across to the driver's left, down. */
+export const face = ([x, y, z]: P): Pt => {
+  const flat = Math.hypot(x, y) || 1e-9;
+  const r = 250 * Math.sin(Math.atan2(flat, z) / 2);
+  return [(x / flat) * r, (-y / flat) * r];
+};
+/** Round the helmet (turns, 0 at the chin, a quarter on the driver's left) and down from the crown (radians), and how many mm one of each is here. */
+export function globe([x, y, z]: P): { round: number; down: number; wide: number; high: number } {
+  const flat = Math.hypot(x, z);
+  return { round: wrap(Math.atan2(x, z) / (Math.PI * 2)), down: Math.atan2(flat, y + 8), wide: flat * Math.PI * 2, high: Math.hypot(flat, y + 8) };
+}
+/** How far it is to the line through the middle of the visor, which ends at the hinge. */
+export const fromVisor = ([, y, z]: P) => Math.hypot(Math.min(0, z + 14), y - 8);
 
 export interface Sheet {
   dots: Uint8ClampedArray;
