@@ -119,6 +119,8 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'ford-gt-early': { name: 'Ford', about: 'GT (2011)', palette: MAKES.ford },
   'ford-gt-late': { name: 'Ford', about: 'GT (2016)', palette: MAKES.ford },
   'aston-martin-v8': { name: 'Aston Martin', about: 'V8 Vantage GTE', palette: MAKES['aston-martin'] },
+  'aston-martin-amr': { name: 'Aston Martin', about: 'Vantage AMR', palette: MAKES['aston-martin'] },
+  'bmw-m3': { name: 'BMW', about: 'M3 GT2', palette: MAKES.bmw },
   'bmw-m8': { name: 'BMW', about: 'M8 GTE', palette: MAKES.bmw },
 };
 const MODERN: Partial<Record<Gt3Id, Named>> = {
