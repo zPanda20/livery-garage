@@ -41,7 +41,7 @@ export const SINGLE: SingleSeaterCar[] = [
   car('early-90s', 'Early 90s', {
     side: { at: [0.703, 0.3, 0.02] },
     top: { at: [0, 0.462, 1.4], slope: 0.36 },
-    helmet: [0, 0.725, 0.06],
+    helmet: [0, 0.712, 0.07],
     badge: [{ center: [0, 0.247, 1.96], normal: [0, 0.94, 0.34], width: 0.085, height: 0.085 }],
   }),
 ];

@@ -9,6 +9,8 @@ export interface Axle {
   rim: number;
   /** How many grooves run round the tread. None: a slick. */
   grooves?: number;
+  /** Two arcs of coloured letters on the wall, too small to read, as on the tyres of the early 90s. */
+  letters?: boolean;
 }
 
 /** One rod of the suspension: where it is held on the body, where it meets the wheel, and half its depth and thickness. */
@@ -35,8 +37,8 @@ export interface Era {
  */
 export const EARLY_90S: Era = {
   size: { nose: 2.21, tail: -2.2, half: 1.06, height: 1 },
-  front: { z: 1.21, x: 0.9, radius: 0.32, halfWidth: 0.155, rim: 0.178 },
-  rear: { z: -1.69, x: 0.84, radius: 0.33, halfWidth: 0.215, rim: 0.178 },
+  front: { z: 1.21, x: 0.9, radius: 0.32, halfWidth: 0.155, rim: 0.178, letters: true },
+  rear: { z: -1.69, x: 0.84, radius: 0.33, halfWidth: 0.215, rim: 0.178, letters: true },
   rods: [
     // The front wishbones, the push rod from the foot of the wheel to the top of the body, and the steering.
     [[0.13, 0.385, 1.43], [0.75, 0.405, 1.22]],
