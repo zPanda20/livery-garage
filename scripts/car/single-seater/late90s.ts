@@ -11,9 +11,9 @@ const TUB: Record<'top' | 'bottom' | 'wide' | 'edge' | 'foot', Line> = {
   top: [[2.47, 0.44], [2.42, 0.474], [2.3, 0.517], [2, 0.583], [1.6, 0.637], [1.2, 0.665], [0.78, 0.69], [0.68, 0.688], [0.5, 0.625], [0.32, 0.605], [0.12, 0.655], [-0.04, 0.715], [-0.24, 0.735]],
   bottom: [[2.47, 0.368], [2.42, 0.35], [2.3, 0.342], [1.95, 0.31], [1.6, 0.285], [1.2, 0.25], [0.85, 0.17], [0.55, 0.09], [-0.24, 0.08]],
   /** Half the width at the edge between the flat side and the round top. */
-  wide: [[2.47, 0.074], [2.42, 0.098], [2.3, 0.115], [2, 0.133], [1.6, 0.152], [1.2, 0.17], [0.78, 0.225], [0.3, 0.285], [-0.24, 0.32]],
+  wide: [[2.47, 0.074], [2.42, 0.098], [2.3, 0.115], [2, 0.133], [1.6, 0.152], [1.2, 0.17], [0.78, 0.225], [0.3, 0.285], [-0.08, 0.316], [-0.24, 0.3]],
   /** How high that edge lies between bottom and top. */
-  edge: [[2.47, 0.55], [2.3, 0.64], [1.9, 0.74], [1.6, 0.77], [0.9, 0.78], [0.5, 0.86], [-0.24, 0.88]],
+  edge: [[2.47, 0.55], [2.3, 0.64], [1.9, 0.74], [1.6, 0.77], [0.9, 0.78], [0.5, 0.86], [-0.1, 0.93], [-0.24, 0.95]],
   /** Half the width at the bottom, as a part of `wide`. */
   foot: [[2.47, 0.8], [2, 0.86], [1.2, 0.84], [0.5, 0.9], [-0.24, 0.95]],
 };
@@ -25,7 +25,7 @@ const COVER: Record<'top' | 'spine' | 'neck' | 'neckY' | 'shoulder' | 'shoulderY
   neckY: [[-0.17, 0.79], [-0.42, 0.765], [-0.8, 0.705], [-1.3, 0.575], [-1.86, 0.43]],
   /** The shelf that runs back from the sides of the cockpit. */
   shoulder: [[-0.17, 0.315], [-0.5, 0.31], [-0.9, 0.262], [-1.3, 0.185], [-1.86, 0.1]],
-  shoulderY: [[-0.17, 0.69], [-0.5, 0.672], [-0.9, 0.612], [-1.3, 0.515], [-1.86, 0.395]],
+  shoulderY: [[-0.17, 0.722], [-0.24, 0.72], [-0.5, 0.685], [-0.9, 0.612], [-1.3, 0.515], [-1.86, 0.395]],
 };
 const POD: Record<'out' | 'top' | 'bottom', Line> = {
   out: [[0.02, 0.655], [-0.5, 0.67], [-0.8, 0.645], [-1.05, 0.555], [-1.3, 0.4], [-1.55, 0.275], [-1.86, 0.17]],
@@ -76,11 +76,11 @@ function upright(m: Mesh, near: boolean, mat: Mat, x: number, shape: Pt[], thick
   else for (const dir of [1, -1]) m.face(mat, pts, { dir: [dir, 0, 0] });
 }
 /** A blade across the car, from x0 to x1: [z, y, half its thickness] from front to rear, at either end. */
-function blade(m: Mesh, near: boolean, mat: Mat, [x0, x1]: Pt, inner: number[][], outer = inner) {
+function blade(m: Mesh, near: boolean, mat: Mat, [x0, x1]: Pt, inner: number[][], outer = inner, under: Mat = 'Trim') {
   const pick = (r: number[][]) => (near ? r : [r[0], r[r.length - 1]]);
   const [a, b] = [pick(inner), pick(outer)];
   const p = (x: number, [z, y, t]: number[], s: number): P => [x, y + t * s, z];
-  for (let i = 1; i < a.length; i++) for (const s of [1, -1]) m.face(s > 0 ? mat : 'Trim', [p(x0, a[i - 1], s), p(x0, a[i], s), p(x1, b[i], s), p(x1, b[i - 1], s)], { dir: [0, s, 0] });
+  for (let i = 1; i < a.length; i++) for (const s of [1, -1]) m.face(s > 0 ? mat : under, [p(x0, a[i - 1], s), p(x0, a[i], s), p(x1, b[i], s), p(x1, b[i - 1], s)], { dir: [0, s, 0] });
   for (const [i, dir] of [[0, 1], [a.length - 1, -1]]) m.face(mat, [p(x0, a[i], 1), p(x1, b[i], 1), p(x1, b[i], -1), p(x0, a[i], -1)], { dir: [0, 0, dir] });
 }
 /** A flat rod: an arm of the suspension. */
@@ -155,7 +155,7 @@ function wings(m: Mesh, near: boolean) {
   // The rear wing: low, with plates that reach down to the diffuser.
   const half = 0.49;
   blade(m, near, 'Paint2', [0, half], [[-1.68, 0.765, 0.006], [-1.75, 0.755, 0.02], [-1.88, 0.77, 0.017], [-1.99, 0.81, 0.004]]);
-  blade(m, near, 'Paint2', [0, half], [[-1.985, 0.835, 0.005], [-2.07, 0.875, 0.012], [-2.17, 0.95, 0.004]]);
+  blade(m, near, 'Paint2', [0, half], [[-1.985, 0.835, 0.005], [-2.07, 0.875, 0.012], [-2.17, 0.95, 0.004]], undefined, 'Paint2');
   blade(m, near, 'Paint2', [0, half], [[-1.9, 0.415, 0.006], [-1.98, 0.42, 0.014], [-2.13, 0.465, 0.004]]);
   upright(m, near, 'Paint2', half, [[-1.62, 0.7], [-1.62, 0.88], [-1.7, 0.965], [-2.2, 0.965], [-2.2, 0.7]], 0.016);
   upright(m, near, 'Paint2', half, [[-1.78, 0.7], [-2.2, 0.7], [-2.2, 0.36], [-1.98, 0.36]], 0.016);
