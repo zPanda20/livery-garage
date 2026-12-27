@@ -36,9 +36,10 @@ export interface Team {
   gameLogo?: string;
 }
 
-/** Teams that have another name in a game than here, by their id there. */
-const ALSO: Record<string, string> = { 'mercedes-motorsport': 'Mercedes Factory Motorsports', 'ctic-team': 'CTIC Racing', mugen: 'Mugen Power', 'cobra-jet': 'Mustang Cobra Jet', 'phantom-circuit-racing': 'Phantom Talon', ralliart: 'Mitsubishi Motorsports', 'sauber-racing': 'Alfa Corse', 'veyra-motorsport': 'Veyra Korvex' };
-export const teamIdOf = (name: string) => slug(name);
+/** Teams that have another name in a game than here, by their id there, or in one of the classes here. */
+const ALSO: Record<string, string> = { 'mercedes-motorsport': 'Mercedes Factory Motorsports', 'ctic-team': 'CTIC Racing', mugen: 'Mugen Power', 'cobra-jet': 'Mustang Cobra Jet', 'phantom-circuit-racing': 'Phantom Talon', ralliart: 'Mitsubishi Motorsports', 'sauber-racing': 'Alfa Corse', 'veyra-motorsport': 'Veyra Korvex', 'faraday-future-dragon-racing': 'Dragon Racing' };
+const nameOf = (name: string) => ALSO[slug(name)] ?? name;
+export const teamIdOf = (name: string) => slug(nameOf(name));
 
 /** Those in the most series first, then by name. */
 export function teamsFrom(classes: PicturedClass[], games: GameList[]): Team[] {
@@ -58,7 +59,7 @@ export function teamsFrom(classes: PicturedClass[], games: GameList[]): Team[] {
       for (const team of make.teams)
         team.cars.forEach((car, i) => {
           const called = car.number ? `${make.name}${team.cars.length > 1 ? `, car ${car.number}` : ''}` : car.name.startsWith(`${team.name} `) ? car.name.slice(team.name.length + 1) : car.name;
-          put(teamIdOf(team.name), team.name, series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: car.race ?? String(car.number ?? i + 1), plate: 'white' }, numberStyle: car.numberStyle, link: car.link });
+          put(teamIdOf(team.name), nameOf(team.name), series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: car.race ?? String(car.number ?? i + 1), plate: 'white' }, numberStyle: car.numberStyle, link: car.link });
         });
     }
 
