@@ -287,6 +287,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet.
 - **Liveries:** `liveries: team(id, name, ['51', '52', '71'])` on the car in `src/gte.ts`, one race number for each car, and `liveries/gte/<id>-<car>.webp` (quality 92). `npm run check` fails if two cars of the class share a number. A make with an early and a late car gives both the same team name and different ids (`scuderia-ferrari-458`, `scuderia-ferrari-488`). Addresses: `gte.html#ferrari-458/2`, `#ferrari-458/team`.
 - Race numbers (Claude's choice): Ferrari 458 51, 52, 71 and 488 61, 82, 83, Corvette C6.R 72 to 74 and C7.R 62 to 64, Porsche 997 75 to 77 and 911 RSR 91 to 93.
+- Both Porsches have their factory team, Porsche Motorsport (75 to 77 on the 997, 91 to 93 on the 911 RSR): the team of the Class 1, LMP900 and GT1 Porsches (white, red and black, after the 919 Hybrids), drawn new for each body. Porsche Intelligent Performance lies over the car in giant letters, and the flanks stay plain, with the plate at the front of the door and the three words behind it. In INTELLIGENT the I is a bar under the crest and the N stands whole on the bonnet, behind the 997's slot: an N cut off at the front reads as a 7. The RSR's bumper is black on all three. The wing is black with a red PORSCHE, but its front strip has the body's colour, because the top of the tail shares its paint.
 
 ## The Stock Cars
 
