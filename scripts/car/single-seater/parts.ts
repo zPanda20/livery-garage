@@ -113,7 +113,7 @@ export function suspension(m: Mesh, detail: Detail, { rods, front, rear, duct: [
 }
 
 /** A tyre, a slick unless its axle has grooves, with its outside towards +X: a high wall and a deep dark dish with spokes. */
-export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false, bands = false }: Axle): Mesh {
+export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves = 0, spokes = 5, letters = false, bands = false, cover = false }: Axle): Mesh {
   const m = new Mesh();
   const near = detail === 'near';
   const n = near ? 24 : 10;
@@ -134,8 +134,9 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
         [w, R - 0.06, 'Tyre', 'left'],
         [w - 0.004, r, 'Rim', 'left'],
         [w - 0.012, r - 0.014, 'Rim', 'in'],
-        [w - 0.085, r - 0.026, 'Dark', 'left'],
-        [w - 0.095, 0, 'Dark', 'left'],
+        ...(cover
+          ? ([[w - 0.03, r - 0.018, 'Rim', 'left'], [w - 0.014, r - 0.05, 'Rim', 'left'], [w - 0.03, 0.075, 'Dark', 'left'], [w - 0.055, 0.045, 'Dark', 'left'], [w - 0.055, 0, 'Dark', 'left']] satisfies Ring[])
+          : ([[w - 0.085, r - 0.026, 'Dark', 'left'], [w - 0.095, 0, 'Dark', 'left']] satisfies Ring[])),
       ]
     : [[-w, 0, 'Dark', 'right'], [-w, r, 'Tyre', 'right'], [-w, R, 'Tyre', 'out'], [w, R, 'Tyre', 'left'], [w, r, 'Rim', 'left'], [w, 0, 'Rim', 'left']];
   for (let i = 1; i < rings.length; i++) {
@@ -149,11 +150,13 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
   if (!near) return m;
   if (letters) {
     // Blocks for letters: the maker's name above the rim, a shorter one below it.
-    const [low, high] = [r + 0.034, r + 0.066];
+    const [low, high] = cover ? [r + 0.022, r + 0.046] : [r + 0.034, r + 0.066];
     const wall = (q: number) => w - 0.004 + (0.004 * (q - r)) / (R - 0.06 - r) + 0.0015;
     const block = (a: number, wide: number) => m.face('Lettering', [[low, a - wide], [high, a - wide], [high, a + wide], [low, a + wide]].map(([q, turn]): P => [wall(q), q * Math.cos(turn), q * Math.sin(turn)]), { dir: [1, 0, 0] });
     for (let k = 0; k < 8; k++) block((k - 3.5) * 0.17, 0.062);
     for (let k = 0; k < 5; k++) block(Math.PI + (k - 2) * 0.17, 0.062);
+    // On the low tyres of the 2020s a stripe joins the two words on either side.
+    if (cover) for (const s of [1, -1]) for (let k = 0; k < 5; k++) block(s * (1.05 + k * 0.29), 0.146);
   }
   if (bands)
     for (const middle of [Math.PI * 0.48, Math.PI * 1.52])
@@ -164,6 +167,20 @@ export function wheel(detail: Detail, { radius: R, halfWidth: w, rim: r, grooves
         m.face('Lettering', [[low, a], [high, a], [high, b], [low, b]].map(([q, turn]): P => [wall(q), q * Math.cos(turn), q * Math.sin(turn)]), { dir: [1, 0, 0] });
       }
   const face = w - 0.05;
+  if (cover) {
+    // Small holes round the cover, and the nut in its middle.
+    const p = (x: number, q: number, a: number): P => [x, q * Math.cos(a), q * Math.sin(a)];
+    for (let k = 0; k < 10; k++) {
+      const a = (2 * Math.PI * k) / 10;
+      m.face('Dark', [p(w - 0.0125, r - 0.062, a), p(w - 0.0125, r - 0.071, a + 0.055), p(w - 0.0125, r - 0.08, a), p(w - 0.0125, r - 0.071, a - 0.055)], { dir: [1, 0, 0] });
+    }
+    for (let k = 0; k < 6; k++) {
+      const [a, b] = [(k * Math.PI) / 3, ((k + 1) * Math.PI) / 3];
+      m.face('Steel', [p(w - 0.055, 0.03, a), p(w - 0.055, 0.03, b), p(w - 0.02, 0.022, b), p(w - 0.02, 0.022, a)], { from: [0, 0, 0] });
+      m.tri('Steel', [w - 0.02, 0, 0], p(w - 0.02, 0.022, a), p(w - 0.02, 0.022, b), { dir: [1, 0, 0] });
+    }
+    return m;
+  }
   for (let s = 0; s < spokes; s++) {
     const a = (2 * Math.PI * s) / spokes;
     const p = (x: number, q: number, turn: number): P => [x, q * Math.cos(a + turn), q * Math.sin(a + turn)];
