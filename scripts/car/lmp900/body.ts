@@ -62,6 +62,8 @@ export interface BodySpec {
   hem?: Line;
   /** Another material than paint, for a part of the car at a place along it. */
   mat?: (part: Part, z: number) => Mat | undefined;
+  /** Another class's wheels, and how far in their wells go. None: the LMP900 cars'. */
+  chassis?: { front: Axle; rear: Axle; well: number };
 }
 
 /** How far in the wheel wells go: just past the tyre. */
@@ -83,18 +85,21 @@ export class Body {
   readonly m = new Mesh();
   readonly near: boolean;
   readonly line: Record<keyof Lines, (z: number) => number>;
+  private readonly axles: { front: Axle; rear: Axle; well: number };
 
   constructor(
     readonly spec: BodySpec,
     readonly detail: Detail,
   ) {
     this.near = detail === 'near';
+    this.axles = spec.chassis ?? { front: FRONT, rear: REAR, well: WELL };
     this.line = Object.fromEntries(Object.entries(spec.lines).map(([k, l]) => [k, curve(l)])) as Body['line'];
     this.skin();
   }
 
   /** One row across the car, from the bottom of the side to the middle. */
   private row(z: number, bottom: number): P[] {
+    const { front, rear } = this.axles;
     const { line: l, near, spec } = this;
     const [side, cx, cy, wx, fx, v, bx, ux, uy, mid] = [l.side(z), l.crestX(z), l.crestY(z), l.wingX(z), l.footX(z), l.valley(z), l.baseX(z), l.bodyX(z), l.bodyY(z), l.middle(z)];
     const edge = Math.max(cy - (spec.round ?? 0.05), bottom + 0.012);
@@ -114,18 +119,19 @@ export class Body {
       [0, mid],
     ];
     // The sweep of the nose and the tail bends the rows, and is gone where the wheel arches begin.
-    const fade = Math.max(0, z - (FRONT.z + FRONT.arch)) / (spec.at[0] - FRONT.z - FRONT.arch);
+    const fade = Math.max(0, z - (front.z + front.arch)) / (spec.at[0] - front.z - front.arch);
     const last = spec.at[spec.at.length - 1];
-    const fadeTail = Math.max(0, REAR.z - REAR.arch - z) / (REAR.z - REAR.arch - last);
+    const fadeTail = Math.max(0, rear.z - rear.arch - z) / (rear.z - rear.arch - last);
     const [nose, tail] = [lerp(spec.sweep), lerp(spec.tailSweep ?? [[0, 0]])];
     return pts.map(([x, y]): P => [x, y, z - nose(x) * fade + tail(x) * fadeTail]);
   }
 
   private skin() {
     const { m, near, spec } = this;
+    const { front, rear, well: WELL } = this.axles;
     const hem = curve(spec.hem ?? [[2.3, FLOOR], [-2.3, FLOOR]]);
     const steps = near ? 12 : 4;
-    const arches = ([FRONT, REAR] as Axle[]).map((a) => {
+    const arches = [front, rear].map((a) => {
       const low = Math.asin((FLOOR + 0.01 - a.radius) / a.arch);
       const flat = Array.from({ length: steps + 1 }, (_, k): Pt => {
         const t = (Math.PI * k) / steps;

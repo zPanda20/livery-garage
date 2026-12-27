@@ -2,7 +2,7 @@
 
 Read `docs/GARAGE.md` first: it is the spec. Ask Luke before changing anything marked **Decided** there. He can overrule a **Default**.
 
-Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia, Lotus and BYD, Ferrari and McLaren, and Cupra and Mitsubishi. Then the first drafts of Lexus and Subaru, and Volkswagen and Hyundai. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW), eight race teams for four of them, and Porsche's factory team. Then ten GT1 cars, and ten Stock Cars (Chevrolet, Ford, Dodge, Toyota, then Honda, Nissan, Hyundai, BMW, Cadillac and Lexus). Don't start something new, such as another make, unless Luke asks.
+Built so far: its whole build order (the GT3 car, the template, the preview page, the library, compare, grid and TV view, the garage, and export to a game). After it came the first Class 1 cars (Mazda, Lamborghini, Peugeot), then first drafts of Volvo, Polestar and Lynk & Co, of Renault and Alpine, of MG and Wuling, of Mercedes, of Jaguar, of Kia, of BMW, Toyota and Nissan, of Honda, Citroën and Maserati, of Alfa Romeo, Aston Martin and Dodge Viper, and of Ford, Porsche and Audi. Later, Lancia and Dacia, Lotus and BYD, Ferrari and McLaren, and Cupra and Mitsubishi. Then the first drafts of Lexus and Subaru, and Volkswagen and Hyundai. Then the first LMP900 cars (Audi, Panoz, Bentley, Toyota, Cadillac, Acura, Chrysler, Nissan, Porsche, BMW), eight race teams for four of them, and Porsche's factory team. Then ten GT1 cars, and ten Stock Cars (Chevrolet, Ford, Dodge, Toyota, then Honda, Nissan, Hyundai, BMW, Cadillac and Lexus). Then the first LMP1 cars, two Audis. Don't start something new, such as another make, unless Luke asks.
 
 ## Rules
 
@@ -26,6 +26,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/class1.ts` | The same as `src/car.ts` for each Class 1 car, plus its badge and the partners' spaces |
 | `scripts/car/lmp900/` | The LMP900 cars: `chassis.ts` (size, wheels, floor, wing, driver), `body.ts` (skin from smooth lines), `parts.ts` (cockpit, fairing, hoop, mirrors), one file per make |
 | `src/lmp900.ts` | The same as `src/class1.ts` for the LMP900 cars |
+| `scripts/car/lmp1/` | The LMP1 cars: `chassis.ts` (size, wheels, floor, wing, fin), one file per make. Their skin is the LMP900 cars' `body.ts` |
+| `src/lmp1.ts` | The same as `src/lmp900.ts` for the LMP1 cars. `src/lmp1Page.ts` is their page |
 | `scripts/car/gt1/` | The GT1 cars: `chassis.ts` (size, wheels, floor, wing), `shell.ts` (skin from smooth lines, nose and tail columns, cabin), one file per make |
 | `src/gt1.ts` | The same as `src/lmp900.ts` for the GT1 cars. `src/gt1Page.ts` is their page |
 | `scripts/car/stock/` | The Stock Cars: `chassis.ts` (size, wheels), `body.ts` (the one body, on the GT1 `shell.ts`), `faces.ts` (what differs for each make), `letters.ts` (letters made of strokes) |
@@ -68,12 +70,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The race show
 
-- `index.html`, the garage's front page (Luke, December 2026): an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** `hall.html`, its first address, sends you on to it.
-- **A new car, team or livery needs nothing here (Luke: no work for the halls each time).** The halls read the lists in `src/class1.ts`, `src/lmp900.ts`, `src/gt1.ts`, `src/stockCar.ts` and `liveries.json`. A make or team without a line in `src/stands.ts` stands at the end of its hall, with poster colours from its own painting (`paletteFrom`). Only add a line there if Luke wants another place or other colours.
+- `index.html`, the garage's front page (Luke, December 2026): an entrance with a big poster for each class, and behind it a hall for Class 1, LMP900, LMP1, GT1, Stock Car and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. Luke picked it in December 2026 as the garage's new look: a showroom with race posters and **slight** Panda Hub flair. **Never the panda itself (Luke).** `hall.html`, its first address, sends you on to it.
+- **A new car, team or livery needs nothing here (Luke: no work for the halls each time).** The halls read the lists in `src/class1.ts`, `src/lmp900.ts`, `src/lmp1.ts`, `src/gt1.ts`, `src/stockCar.ts` and `liveries.json`. A make or team without a line in `src/stands.ts` stands at the end of its hall, with poster colours from its own painting (`paletteFrom`). Only add a line there if Luke wants another place or other colours.
 - **The flair Luke chose:** the name on the poster flickers in magenta and cyan when a car opens; a thin glowing magenta line on the floor; pixel letters only for car and stand numbers; the striped sunset at the end of each hall; and a surprise: a click on that sun puts the lights out. There is no button or hint for it, so don't add one. No hard shadows.
 - Four cars fit on a stand. A team with more in the halls of the makers is there in parts, named after their race numbers (`inParts`).
 - `src/stands.ts` has the halls, the order of the stands and the poster colours. In GT3 every car is the same make, so there a stand is a team, and a team with many cars has several stands. Posters and signs are drawn in `src/posters.ts`, the 3D is `src/hall.ts`, and the buttons, addresses and floor plan are in `src/hallPage.ts`.
-- Addresses: `index.html#entrance`, a hall `#class-1`, `#lmp900`, `#gt1`, `#stock-car`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
+- Addresses: `index.html#entrance`, a hall `#class-1`, `#lmp900`, `#lmp1`, `#gt1`, `#stock-car`, `#gt3`, a stand `#mazda`, `#porsche-manthey-racing` (with another team), a car by its livery `#manthey-racing-1`. The last three have the class in front outside Class 1: `#gt1-ford`.
 - **Keep it light for a phone:** only one hall is built at a time, and only the stands in sight have cars. Those near the camera have the full model, the others `-far.glb` and a small painting. `src/showCar.ts` joins a car's parts by material. There is no shadow map, and nothing is drawn while nothing moves: set `dirty` when the picture changes. `hall.info()` in the console counts draws and textures.
 
 ## The page with every car
@@ -220,6 +222,16 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The tail under the wing takes its paint from the same part of TOP as the wing, so a name on the wing shows there again.
 - Partner logos (tyre, oil) are not decided for these cars.
 - The scripts redraw every car's template and test livery. Only commit those of cars that changed: letters come out a little different on another computer.
+
+## The LMP1 cars
+
+- Le Mans prototypes of about 2011 to 2017, the generation after the LMP900 cars, on `lmp1.html`. Built: Audi R18 (2011) and **Audi R18 Evo** (the 2016 car: Luke knows that isn't its real name, but wants to tell the two apart). First drafts, not approved yet.
+- One size, wheels, floor, rear wing and fin for all, like the other classes: 4.65 m long, 1.95 m wide, 1.1 m high, 2.97 m between the axles (`scripts/car/lmp1/chassis.ts`). These numbers are Claude's choice. They share the LMP900 cars' livery box size, and each car has its own template.
+- The skin is `Body` from `scripts/car/lmp900/body.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `body.ts` or `parts.ts` changes the LMP900 cars too.**
+- A new make: a file in `scripts/car/lmp1/` (copy `audiR18.ts` for a broad nose, `audiR18Evo.ts` for a thin one with tunnels beside it), a line in its `index.ts`, an entry and colours in `src/lmp1.ts` and a badge in `assets/lmp1/badges/`. A place and poster colours in `src/stands.ts` only if Luke wants them.
+- What tells the Audis apart, and has to stay: the R18's shovel of a nose over a black gap, tall leaning lamps full of light, pointed side windows, hollow flanks and silver rims; the Evo's beam of a nose on two struts with tunnels beside it, blunt wings with square lamps, upright cabin, intakes in the rear wings, two slanted blades in the flank, pointed end plates and dark rims.
+- `Paint2` is the R18's bonnet, scoop, fin and end plates, and the Evo's nose, mirrors, scoop, fin and blades. Plain paint shows it in the car's second colour.
+- 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
 ## The GT1 cars
 

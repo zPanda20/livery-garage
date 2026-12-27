@@ -1,7 +1,8 @@
-/** npm run car: writes the GT3, the Class 1 cars, the LMP900 cars, the GT1 cars, the Stock Cars and the driver's helmet into assets/, each with a light version for far away. */
+/** npm run car: writes the GT3, the Class 1 cars, the LMP900 and LMP1 cars, the GT1 cars, the Stock Cars and the driver's helmet into assets/, each with a light version for far away. */
 import { writeFileSync } from 'node:fs';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
+import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
 import { STOCK } from '../src/stockCar';
 import { gt3 } from './car/gt3';
@@ -9,6 +10,7 @@ import { type Detail, type Node, writeGlb } from './car/mesh';
 import { class1 } from './car/class1';
 import { gt1 } from './car/gt1';
 import { helmetAlone } from './car/helmet';
+import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
 import { stock } from './car/stock';
 
@@ -23,6 +25,7 @@ function write(file: string, name: string, car: (detail: Detail) => Node[]) {
 write('gt3', 'GT3', gt3);
 for (const { id, name } of CLASS1) write(`class-1/${id}`, name, class1[id]);
 for (const { id, name } of LMP900) write(`lmp900/${id}`, name, lmp900[id]);
+for (const { id, name } of LMP1) write(`lmp1/${id}`, name, lmp1[id]);
 for (const { id, name } of GT1) write(`gt1/${id}`, name, gt1[id]);
 for (const { id, name } of STOCK) write(`stock-car/${id}`, name, stock[id]);
 write('helmet', 'Helmet', helmetAlone);

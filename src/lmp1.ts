@@ -1,0 +1,58 @@
+import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import type { SeriesCar } from './series';
+
+/**
+ * The LMP1 cars: the closed Le Mans prototypes of 2011 to 2020, after the LMP900 cars. They share wheels, floor, wing and size,
+ * and so one livery box, and each has its own body, livery template and badge. A make can be here twice, with an early and a late car.
+ */
+export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
+export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
+
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo';
+export type Lmp1Car = SeriesCar<Lmp1Id>;
+type Vec3 = [number, number, number];
+
+interface Own {
+  /** The middle of the left side's plate: just outside the bodywork, up, and along the car. */
+  side: Vec3;
+  /** The plate that is seen from above, on the nose or the roof, read from in front of the car: its middle, how far it slopes to the front, and its width. */
+  top: { at: Vec3; slope: number; width?: number };
+  badge: Lmp1Car['badge'];
+  liveries?: Lmp1Car['liveries'];
+}
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`. */
+export const team = (id: string, name: string, cars: number): Lmp1Car['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
+const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): Lmp1Car => {
+  const spec: CarSpec = {
+    livery: { Paint: 1, Paint2: 2 },
+    plates: [
+      ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, 0], up: [0, 1, 0], width: 0.34 })),
+      { name: 'roof', center: top.at, normal: [0, 1, top.slope], up: [0, 0, -1], width: top.width ?? 0.36 },
+    ],
+    lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
+  };
+  // The fin and other parts are dark on the real cars. Partners' logos are not decided for these cars.
+  return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: LMP1_LAYOUT }, spaces: [] };
+};
+
+export const LMP1: Lmp1Car[] = [
+  car('audi-r18', 'Audi R18', {
+    side: [0.985, 0.36, -0.95],
+    top: { at: [0, 0.525, 1.33], slope: 0.3 },
+    badge: [
+      { center: [0, 0.35, 1.88], normal: [0, 0.94, 0.33], width: 0.36, height: 0.149 },
+      { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.15, height: 0.062 },
+    ],
+  }),
+  car('audi-r18-evo', 'Audi R18 Evo', {
+    side: [0.985, 0.4, -0.95],
+    top: { at: [0, 0.59, 1.3], slope: 0.25, width: 0.3 },
+    badge: [
+      { center: [0, 0.435, 2.04], normal: [0, 0.965, 0.26], width: 0.23, height: 0.095 },
+      { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
+    ],
+  }),
+];
+
+/** Two colours for each car to start with, after the pictures the cars were drawn from. */
+export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = { 'audi-r18': ['#b9bec4', '#1d1f23'], 'audi-r18-evo': ['#5a5e64', '#c4141c'] };

@@ -1,8 +1,9 @@
-/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, GT1 and Stock Car and of the driver's helmet. */
+/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1 and Stock Car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
+import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
 import { STOCK } from '../src/stockCar';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
@@ -10,6 +11,7 @@ import { gt3 } from './car/gt3';
 import { class1 } from './car/class1';
 import { gt1 } from './car/gt1';
 import { HELMET_SPEC, helmetAlone } from './car/helmet';
+import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
 import { stock } from './car/stock';
 import { drawTemplate } from './template';
@@ -23,6 +25,8 @@ for (const { id, name, spec, spaces } of CLASS1)
   write(`class-1/${id}-template.png`, drawTemplate({ nodes: class1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · CLASS 1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of LMP900)
   write(`lmp900/${id}-template.png`, drawTemplate({ nodes: lmp900[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP900 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of LMP1)
+  write(`lmp1/${id}-template.png`, drawTemplate({ nodes: lmp1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of GT1)
   write(`gt1/${id}-template.png`, drawTemplate({ nodes: gt1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of STOCK)
