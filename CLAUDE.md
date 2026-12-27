@@ -290,7 +290,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The single seaters
 
-- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke approved the shape: keep it. And **Late 90s**, **Early 2000s** and **Late 2000s**, see below.
+- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke approved the shape: keep it. And **Late 90s**, **Early 2000s**, **Late 2000s** and **Early 2010s**, see below.
 - **A car stands for an era, not a make.** It is an original design in the style of its time (Claude's reading of "an early 90s style single seater"), so it has no maker's badge: the roundel on the nose is drawn for it.
 - Tyres, width, floor and suspension differ from era to era, so they are each era's own, in `eras.ts`. The livery box (`SINGLE_BOX`, the size of the LMP900 cars'), the page, the hall and the plates are shared. **`parts.ts` belongs to every era:** a change there changes all of them.
 - A new era: an `Era` in `eras.ts`, a file like `early90s.ts`, a line in `index.ts`, an entry and colours in `src/singleSeater.ts`, a badge in `assets/single-seater/badges/`, and if wanted poster colours in `src/stands.ts`. `helmet` in `src/singleSeater.ts` repeats the seat in the car's file; `npm run check` compares them. The LMP900 helmets fit.
@@ -300,7 +300,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Late 2000s** (`scripts/car/single-seater/late2000s.ts`): an invented car after Luke's eight pictures of 2006 to 2008 (McLaren, Renault, Toro Rosso). **Luke's words: "bit bigger, a bit. And more aerodynamic complexity".** Its lines were measured in six of the photos, with the camera of each worked out from the wheels. Luke approved the shape: keep it.
   - 4.87 m long, 1.88 m wide, 3.13 m between the axles (Claude's numbers). It is close to the limit of 7,500 triangles, so something new on it has to replace something.
   - What tells it from the car before, and has to stay: a front wing in layers with a bridge that arches over a low nose, fins on the nose, horns on the airbox, sidepods that are hollow below with chimneys on top, two boards and a bowed vane behind the front wheels, scoops ahead of the rear wheels, and a very tight tail.
-  - `sheet` in its file makes a bent plate out of rows of points, `blade` a wing out of its chords at several places across. The side number plate is on the end of the rear wing, because the sidepods are neither flat nor free.
+  - The side number plate is on the end of the rear wing, because the sidepods are neither flat nor free.
+- **Early 2010s** (`scripts/car/single-seater/early2010s.ts`): an invented car after Luke's eight pictures of 2010 to 2015 (Red Bull, McLaren, Ferrari, HRT, Mercedes). A first draft. **Luke's words: "long and look narrow. Aerodynamic complexity is lower", with a shark fin variant.**
+  - 5.08 m long, 1.8 m wide, 3.32 m between the axles (Claude's numbers): the longest, and narrower than the car before.
+  - **Two cars in the list, one model:** `early-2010s` and `early-2010s-fin`. Only `sharkFin` differs, so change the body once and both change. A livery painted on the template with the fin fits both.
+  - What tells it from the car before, and has to stay: a high nose with two low ridges on two pillars, a front wing as wide as the car with a plain middle, slicks that are narrower at the front, a tall narrow rear wing whose plates reach down to the diffuser, plain sidepods, and no winglets, chimneys or horns.
+  - Claude's choices: the high nose of 2010 and 2011 rather than the stepped or low ones after it, green and yellow, yellow letters on the tyres, the whole back.
+- `loft`, `sheet` and `blade` in `parts.ts` make a skin, a bent plate and a wing out of rows of points, for any era.
 - Judge a new era as this one was: work out the camera of each photo from its wheels, and draw the model from there beside the photo.
 - Claude's choices: the size, the whole back (no picture shows it), yellow letters on the tyres without a maker's name, black wings (`Paint2`, so a livery can paint them), plates on the nose and the pods.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
