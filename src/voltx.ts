@@ -41,7 +41,9 @@ export const VOLTX: VoltxCar[] = [
   ),
   car(
     'bruiser', 'Bruiser', [0, 0.81, 0.05], { center: [0, 0.4905, 1.225], normal: [0, 1, 0.2404], width: 0.25 }, { center: [0.77, 0.422, -0.15], normal: [1, 0, -0.06], width: 0.25 },
-    [],
+    [
+      ...team('jaguar-racing-voltx', 'Jaguar Racing', ['20', '51'], [['#111416', '#38dcd7'], ['#38dcd7', '#111416']]),
+    ],
   ),
   car(
     'delta', 'Delta', [0, 0.81, 0.05], { center: [0, 0.496, 1.225], normal: [0, 1, 0.232], width: 0.25 }, { center: [0.823, 0.36, -0.905], normal: [1, 0, 0.15], width: 0.24 },

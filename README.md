@@ -87,7 +87,7 @@ Two things work differently here. The **wheels take paint**: paint the round pic
 
 ## The VoltX cars
 
-The three chassis of VoltX, the electric street racing game: **Arrow**, **Bruiser** and **Delta**, with covered wheels and a see-through windscreen. They are the game's own models, so a livery painted on their templates fits the game. They share their size and wheels, and each has its own template. No liveries yet.
+The three chassis of VoltX, the electric street racing game: **Arrow**, **Bruiser** and **Delta**, with covered wheels and a see-through windscreen. They are the game's own models, so a livery painted on their templates fits the game. They share their size and wheels, and each has its own template. Their liveries are coming in team by team: Jaguar Racing on the Bruiser is the first.
 
 ## The library
 
