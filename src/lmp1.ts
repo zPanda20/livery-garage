@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908-evo';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -114,6 +114,15 @@ export const LMP1: Lmp1Car[] = [
     ],
     liveries: team('nismo-r392', 'Nismo', ['24', '25', '26']),
   }),
+  // An invented car: the 908 as Peugeot might have raced it around 2016, had it not left before the season of 2012.
+  car('peugeot-908-evo', 'Peugeot 908 Evo', {
+    side: [0.982, 0.36, 0.83],
+    top: { at: [0, 0.622, 1.43], slope: 0.2, width: 0.32 },
+    badge: [
+      { center: [0, 0.449, 2.095], normal: [0, 0.905, 0.425], width: 0.125, height: 0.136 },
+      { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.09, height: 0.098 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -126,4 +135,5 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'toyota-ts050': ['#e9ebed', '#1d1f23'],
   'nissan-gt-r-lm': ['#d0131c', '#f1f1ee'],
   'nissan-r392': ['#cf1626', '#f1f1ee'],
+  'peugeot-908-evo': ['#1d4fae', '#e9ebed'],
 };
