@@ -108,16 +108,16 @@ export function kabuto(): Design {
     if (y > rim) {
       // Ribs from the crown down, each with its rivets.
       const { round, down, wide, high } = globe(p);
-      const rib = Math.abs(wrap(round * 28) - 0.5) * 2;
-      const mm = ((1 - rib) * wide) / 56;
+      const rib = Math.abs(wrap(round * 22) - 0.5) * 2;
+      const mm = ((1 - rib) * wide) / 44;
       c = mix(ground, shade, 0.75 * step(0.95, 0.2, rib));
-      c = mix(c, accent, step(1.3, 0.8, mm) * step(0.2, 0.28, down));
-      c = mix(c, accent, step(2.5, 1.9, Math.hypot(((wrap(round * 28 + 0.5) - 0.5) * wide) / 28, (wrap(down / 0.17) - 0.5) * 0.17 * high)) * step(0.24, 0.3, down));
+      c = mix(c, accent, step(2, 1.4, mm) * step(0.2, 0.28, down));
+      c = mix(c, accent, step(3.6, 3, Math.hypot(((wrap(round * 22 + 0.5) - 0.5) * wide) / 22, (wrap(down / 0.17) - 0.5) * 0.17 * high)) * step(0.24, 0.3, down));
       if (down < 0.26) c = down > 0.22 ? shade : mix(accent, shade, 0.35 * step(0.1, 0.02, down) + (wrap(round * 16) < 0.5 ? 0.22 : 0));
       if (y < rim + 9) c = y > rim + 7.4 || y < rim + 1.6 ? shade : accent;
     } else {
       // Plates of the neck guard, laced together.
-      const ROW = 24;
+      const ROW = 27;
       const n = Math.floor((rim - y) / ROW);
       const f = rim - y - n * ROW;
       const cord = wrap(a / (Math.PI * 118 / 34) + (n % 2) * 0.5);
@@ -125,10 +125,10 @@ export function kabuto(): Design {
       const tone = n === 2 ? accent : mark;
       c = mix(shade, ground, 0.6);
       if (f > 5.4) {
-        const twill = Math.abs(wrap((f + Math.abs(cord - 0.5) * 10) / 6.2) - 0.5) * 2;
-        c = Math.abs(cord - 0.5) < 0.42 ? mix(tone, shade, step(0.55, 1, twill) * 0.34 + step(16, 24, f) * 0.25) : shade;
-      } else if (f > 3.8 || f < 0.9) c = accent;
-      else if (Math.hypot((cord - 0.5) * 10.9, f - 2.4) < 1) c = shade;
+        const twill = Math.abs(wrap((f + Math.abs(cord - 0.5) * 10) / 9.3) - 0.5) * 2;
+        c = Math.abs(cord - 0.5) < 0.43 ? mix(tone, shade, step(0.2, 1, twill) * 0.3 + step(18, 27, f) * 0.25) : mix(tone, shade, 0.8);
+      } else if (f > 2.6) c = accent;
+      else c = shade;
     }
     c = over(c, ear, side(p));
     return z > 0 && y > 20 ? over(c, crest, face(p)) : c;
