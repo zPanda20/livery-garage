@@ -203,11 +203,57 @@ function mapOf(id: SingleSeaterId, layout: LiveryLayout): Map2 {
   return map;
 }
 
+/** What nothing may be drawn over: the number plates and the badge, as boxes on a panel. */
+function blockedOn(id: SingleSeaterId, layout: LiveryLayout, panel: Panel) {
+  const own = SINGLE.find((c) => c.id === id)!;
+  const all = [...own.spec.plates.map((s) => ({ what: 'the number plate', center: s.center as P, normal: s.normal as P, up: s.up as P, w: s.width, h: s.width / PLATE_ASPECT })), ...own.badge.map((b) => ({ what: 'the badge', center: b.center as P, normal: b.normal as P, up: [0, 0, -1] as P, w: b.width, h: b.height }))];
+  return all.filter(({ normal }) => dot(unit(normal), panel.normal) > 0.85).map(({ what, center, normal, up, w, h }) => {
+    const n = unit(normal);
+    const r = unit(cross(up, n));
+    const u = cross(n, r);
+    const corners = [[-1, -1], [1, 1]].map(([a, b]) => carToTemplate(layout, panel, center.map((c, i) => c + (a * w * r[i]) / 2 + (b * h * u[i]) / 2) as P));
+    return { what, x: corners.map((c) => c[0]).sort((a, b) => a - b), y: corners.map((c) => c[1]).sort((a, b) => a - b) };
+  });
+}
+/**
+ * The biggest free place for lettering on some parts of a car: smooth paint that can be seen, clear of plates and badge.
+ * @param aspect how many times as wide as high the lettering is. On `top`, for lettering across the car (turned by 90 or -90), pass 1 / aspect.
+ * @param from,to where along the car to look, if not everywhere.
+ * @returns the middle, for the pen, and the size in centimetres as it lies on the panel.
+ */
+export function spot(id: SingleSeaterId, panelId: PanelId, parts: Part[], aspect: number, { from = -9, to = 9 } = {}): { at: P; width: number; height: number } {
+  const real = id === 'early-2010s' ? 'early-2010s-fin' : id;
+  const { layout } = SINGLE.find((c) => c.id === real)!.spec;
+  const panel = panelById(layout, panelId);
+  const map = mapOf(real, layout);
+  const [x0, y0, w, h] = [Math.round(panel.x), Math.round(panel.y), Math.round(panel.widthM * layout.pxPerM), Math.round(panel.heightM * layout.pxPerM)];
+  const boxes = blockedOn(real, layout, panel);
+  const place = (x: number, y: number) => [0, 1, 2].map((k) => panel.uAxis[k] * (panel.u0 + (x - panel.x) / layout.pxPerM) + panel.vAxis[k] * (panel.v0 + (y - panel.y) / layout.pxPerM)) as P;
+  const sum = new Int32Array((w + 1) * (h + 1));
+  for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+    const i = (y0 + y) * layout.width + x0 + x;
+    const [px, py] = [x0 + x, y0 + y];
+    const z = place(px, py)[2];
+    const good = parts.includes(map.part[i]!) && map.share[i] > 0.5 && !map.covered[i] && (panelId === 'front' || panelId === 'rear' || (z >= from && z <= to)) && !boxes.some((b) => px >= b.x[0] - 3 && px <= b.x[1] + 3 && py >= b.y[0] - 3 && py <= b.y[1] + 3);
+    sum[(y + 1) * (w + 1) + x + 1] = +good + sum[y * (w + 1) + x + 1] + sum[(y + 1) * (w + 1) + x] - sum[y * (w + 1) + x];
+  }
+  let best = { a: 0, b: 0, w: 0, h: 0 };
+  for (let y = 0; y < h; y += 2) for (let x = 0; x < w; x += 2)
+    for (let b = best.w + 1; ; b++) {
+      const t = Math.max(1, Math.round(b / aspect));
+      if (x + b > w || y + t > h) break;
+      const good = sum[(y + t) * (w + 1) + x + b] - sum[y * (w + 1) + x + b] - sum[(y + t) * (w + 1) + x] + sum[y * (w + 1) + x];
+      if (good < b * t * 0.985) break;
+      best = { a: x, b: y, w: b, h: t };
+    }
+  return { at: place(x0 + best.a + best.w / 2, y0 + best.b + best.h / 2), width: (best.w / layout.pxPerM) * 100, height: (best.h / layout.pxPerM) * 100 };
+}
+
 /** Paint one livery and write it as `<name>.webp` in the folder (and as a PNG beside it, for the project's files). */
 export function paint(id: SingleSeaterId, folder: string, name: string, colour: Colour, marks: (pen: Pen, car: CarFacts) => void = () => {}): void {
   // The car with the shark fin has everything that the one without has, so a livery for both is painted on that one.
   const own = SINGLE.find((c) => c.id === (id === 'early-2010s' ? 'early-2010s-fin' : id))!;
-  const { layout, plates } = own.spec;
+  const { layout } = own.spec;
   const { size, front, rear } = ERAS[own.id];
   const car: CarFacts = { id, ...size, front: front.z, rear: rear.z };
   const [W, H] = [layout.width * K, layout.height * K];
@@ -251,7 +297,6 @@ export function paint(id: SingleSeaterId, folder: string, name: string, colour: 
   ctx.putImageData(image, 0, 0);
 
   const map = mapOf(own.id, layout);
-  const blocked = [...plates.map((s) => ({ what: 'the number plate', center: s.center as P, normal: s.normal as P, up: s.up as P, w: s.width, h: s.width / PLATE_ASPECT })), ...own.badge.map((b) => ({ what: 'the badge', center: b.center as P, normal: b.normal as P, up: [0, 0, -1] as P, w: b.width, h: b.height }))];
   let count = 0;
   const pen: Pen = (panelId, at, turn, draw, { on, loose, name: called } = {}) => {
     const panel = panelById(layout, panelId);
@@ -286,13 +331,7 @@ export function paint(id: SingleSeaterId, folder: string, name: string, colour: 
     const found = { all: 0, off: 0, turned: 0, covered: 0 };
     const under = new Map<string, number>();
     const again = new Map<string, number>();
-    const boxes = blocked.filter(({ normal }) => dot(unit(normal), panel.normal) > 0.85).map(({ what, center, normal, up, w, h }) => {
-      const n = unit(normal);
-      const r = unit(cross(up, n));
-      const u = cross(n, r);
-      const corners = [[-1, -1], [1, 1]].map(([a, b]) => carToTemplate(layout, panel, center.map((c, i) => c + (a * w * r[i]) / 2 + (b * h * u[i]) / 2) as P));
-      return { what, x: corners.map((c) => c[0]).sort((a, b) => a - b), y: corners.map((c) => c[1]).sort((a, b) => a - b) };
-    });
+    const boxes = blockedOn(own.id, layout, panel);
     for (let i = 0; i < layout.width * layout.height; i++) {
       if (data[i * 4 + 3] < 128) continue;
       const [x, y] = [i % layout.width, Math.floor(i / layout.width)];
