@@ -68,6 +68,7 @@ export const GTE: GteCar[] = [
       { center: [0, 0.493, 2.1], normal: [0, 0.915, 0.403], width: 0.23, height: 0.085 },
       { center: [0, 0.7, -2.163], normal: [0, 0.11, -0.99], width: 0.2, height: 0.074 },
     ],
+    liveries: team('hornet-sports-c7r', 'Hornet Sports', ['62', '63', '64']),
   }),
   car('porsche-997', 'Porsche 911 GT3 RSR (997)', {
     side: [0.892, 0.42, 0.1],
