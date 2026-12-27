@@ -126,6 +126,7 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'early-2010s-fin': { name: 'Early 2010s', about: 'Shark fin', palette: ['#f2c21a', K, ['#0f6b3c', K, '#0f6b3c']] },
   'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
+  'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
 };
 /** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
