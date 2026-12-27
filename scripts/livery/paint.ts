@@ -1,5 +1,5 @@
 /**
- * Paints liveries for the Single Seaters by script. A design is a colour for each point ON the car, in metres, so a line runs on over
+ * Paints liveries for the Single Seaters and VoltX's cars by script. A design is a colour for each point ON the car, in metres, so a line runs on over
  * an edge without a seam. Lettering and logos are drawn on the panels afterwards, and each one is checked: `npx tsx <painter>` warns
  * when art is cut off by the edge of a part, lies under a number plate, or can't be seen. See `docs/LIVERY-PAINTING.md`.
  */
@@ -7,17 +7,21 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { type Canvas, createCanvas, type Image, loadImage, type SKRSContext2D } from '@napi-rs/canvas';
 import { carToTemplate, type LiveryLayout, type Panel, panelById, PLATE_ASPECT } from 'race-manager-3d-engine/render';
 import { SINGLE, type SingleSeaterId } from '../../src/singleSeater';
+import { VOLTX, VOLTX_SIZE, type VoltxId } from '../../src/voltx';
 import { ERAS, singleSeater } from '../car/single-seater';
-import { cross, normalOf, type P, type Tri, unit } from '../car/mesh';
+import { cross, type Node, normalOf, type P, type Tri, unit } from '../car/mesh';
+import { voltx } from '../car/voltx';
 
+/** The cars that can be painted. */
+export type CarId = SingleSeaterId | VoltxId;
 export type Ctx = SKRSContext2D;
 export type Art = Canvas | Image;
 export type PanelId = 'left' | 'right' | 'top' | 'front' | 'rear';
-/** `nose` is the whole tub with the cockpit's edge, `cover` the engine cover with the airbox, `pod` the sidepods. `aero` is every small vane and winglet. */
-export type Part = 'nose' | 'cover' | 'pod' | 'fin' | 'front-wing' | 'front-plate' | 'rear-wing' | 'rear-plate' | 'mirror' | 'halo' | 'aero';
+/** `nose` is the whole tub with the cockpit's edge, `cover` the engine cover with the airbox, `pod` the sidepods. `aero` is every small vane and winglet. VoltX's cars also have covers over their wheels. */
+export type Part = 'nose' | 'cover' | 'pod' | 'fin' | 'front-wing' | 'front-plate' | 'rear-wing' | 'rear-plate' | 'mirror' | 'halo' | 'aero' | 'front-cover' | 'rear-cover';
 /** What a design may want to know about the car it is on: its size and where its axles are, in metres. */
 export interface CarFacts {
-  id: SingleSeaterId;
+  id: CarId;
   nose: number;
   tail: number;
   half: number;
@@ -101,6 +105,16 @@ export function lay(c: Ctx, art: Art, w: number, h = Infinity): void {
 /** A small winglet above the bodywork shares its paint with what is under it. The bodywork has the say there, or its paint would get a patch. */
 const yields = (part: Part, y: number) => part === 'aero' && y > 0.45;
 
+const isStreet = (id: CarId): id is VoltxId => VOLTX.some((c) => c.id === id);
+/** A car's entry in its class's list, its model and its measures. */
+export const carOf = (id: CarId) => [...SINGLE, ...VOLTX].find((c) => c.id === id)!;
+export const nodesOf = (id: CarId): Node[] => (isStreet(id) ? voltx[id]('near') : singleSeater[id]('near'));
+function factsOf(id: CarId): CarFacts {
+  if (!isStreet(id)) return { id, ...ERAS[id].size, front: ERAS[id].front.z, rear: ERAS[id].rear.z };
+  const { length, width, height, wheelbase } = VOLTX_SIZE;
+  return { id, nose: length / 2, tail: -length / 2, half: width / 2, height, front: wheelbase / 2, rear: -wheelbase / 2 };
+}
+
 interface Piece extends Tri {
   n: P;
   part: Part;
@@ -121,11 +135,23 @@ function partOf(id: SingleSeaterId, mat: string, low: P, high: P): Part {
   if (low[1] > 0.55 && x0 > 0.2 && low[2] > 0.3 && high[2] < 0.7 && long < 0.15) return 'mirror';
   return 'aero';
 }
-const built = new Map<SingleSeaterId, { painted: Piece[]; other: Tri[] }>();
-function piecesOf(id: SingleSeaterId) {
+/** The same for VoltX's cars. Their pods and rear covers are one piece (on the Delta the nose too), so there the place of the face has the say. */
+function streetPartOf(mat: string, low: P, high: P, face: P[]): Part {
+  const x0 = high[0] < 0.001 ? -high[0] : Math.max(0, low[0]);
+  if (low[2] > 1.7) return 'front-wing';
+  if (mat === 'Paint2' && low[1] > 0.6 && low[2] > 0.3) return 'mirror';
+  if (low[1] > 0.65 && high[2] < -1.4) return x0 > 0.6 ? 'rear-plate' : 'rear-wing';
+  if (low[2] > 0.4) return x0 > 0.5 ? 'front-cover' : mat === 'Paint' ? 'aero' : 'nose';
+  if (high[1] > 0.8 && Math.max(high[0], -low[0]) < 0.55) return 'cover';
+  if (low[2] > -0.3) return 'nose';
+  const z = face.reduce((s, q) => s + q[2], 0) / 3;
+  return z < -0.95 ? 'rear-cover' : z > 0.45 ? 'nose' : 'pod';
+}
+const built = new Map<CarId, { painted: Piece[]; other: Tri[] }>();
+function piecesOf(id: CarId) {
   const had = built.get(id);
   if (had) return had;
-  const all = singleSeater[id]('near').flatMap(({ mesh, at = [0, 0, 0], turned }) => {
+  const all = nodesOf(id).flatMap(({ mesh, at = [0, 0, 0], turned }) => {
     const s = turned ? -1 : 1;
     return mesh.tris.map(({ mat, p }): Tri => ({ mat, p: p.map(([x, y, z]): P => [s * x + at[0], y + at[1], s * z + at[2]]) as Tri['p'] }));
   });
@@ -146,7 +172,7 @@ function piecesOf(id: SingleSeaterId) {
     for (const q of p) for (let k = 0; k < 3; k++) [box[0][k], box[1][k]] = [Math.min(box[0][k], q[k]), Math.max(box[1][k], q[k])];
     boxes.set(root(i), box);
   });
-  const painted = tris.map((t, i): Piece => ({ ...t, n: unit(normalOf(t.p)), part: partOf(id, t.mat, ...boxes.get(root(i))!) }));
+  const painted = tris.map((t, i): Piece => ({ ...t, n: unit(normalOf(t.p)), part: isStreet(id) ? streetPartOf(t.mat, ...boxes.get(root(i))!, t.p) : partOf(id, t.mat, ...boxes.get(root(i))!) }));
   const made = { painted, other: all.filter(({ mat }) => mat !== 'Paint' && mat !== 'Paint2') };
   built.set(id, made);
   return made;
@@ -180,8 +206,8 @@ interface Map2 {
   covered: Uint8Array;
   behind: (Part | undefined)[];
 }
-const maps = new Map<SingleSeaterId, Map2>();
-function mapOf(id: SingleSeaterId, layout: LiveryLayout): Map2 {
+const maps = new Map<CarId, Map2>();
+function mapOf(id: CarId, layout: LiveryLayout): Map2 {
   const had = maps.get(id);
   if (had) return had;
   const size = layout.width * layout.height;
@@ -204,8 +230,8 @@ function mapOf(id: SingleSeaterId, layout: LiveryLayout): Map2 {
 }
 
 /** What nothing may be drawn over: the number plates and the badge, as boxes on a panel. */
-function blockedOn(id: SingleSeaterId, layout: LiveryLayout, panel: Panel) {
-  const own = SINGLE.find((c) => c.id === id)!;
+function blockedOn(id: CarId, layout: LiveryLayout, panel: Panel) {
+  const own = carOf(id);
   const all = [...own.spec.plates.map((s) => ({ what: 'the number plate', center: s.center as P, normal: s.normal as P, up: s.up as P, w: s.width, h: s.width / PLATE_ASPECT })), ...own.badge.map((b) => ({ what: 'the badge', center: b.center as P, normal: b.normal as P, up: [0, 0, -1] as P, w: b.width, h: b.height }))];
   return all.filter(({ normal }) => dot(unit(normal), panel.normal) > 0.85).map(({ what, center, normal, up, w, h }) => {
     const n = unit(normal);
@@ -221,9 +247,9 @@ function blockedOn(id: SingleSeaterId, layout: LiveryLayout, panel: Panel) {
  * @param from,to where along the car to look, if not everywhere.
  * @returns the middle, for the pen, and the size in centimetres as it lies on the panel.
  */
-export function spot(id: SingleSeaterId, panelId: PanelId, parts: Part[], aspect: number, { from = -9, to = 9 } = {}): { at: P; width: number; height: number } {
+export function spot(id: CarId, panelId: PanelId, parts: Part[], aspect: number, { from = -9, to = 9 } = {}): { at: P; width: number; height: number } {
   const real = id === 'early-2010s' ? 'early-2010s-fin' : id;
-  const { layout } = SINGLE.find((c) => c.id === real)!.spec;
+  const { layout } = carOf(real).spec;
   const panel = panelById(layout, panelId);
   const map = mapOf(real, layout);
   const [x0, y0, w, h] = [Math.round(panel.x), Math.round(panel.y), Math.round(panel.widthM * layout.pxPerM), Math.round(panel.heightM * layout.pxPerM)];
@@ -250,12 +276,11 @@ export function spot(id: SingleSeaterId, panelId: PanelId, parts: Part[], aspect
 }
 
 /** Paint one livery and write it as `<name>.webp` in the folder (and as a PNG beside it, for the project's files). */
-export function paint(id: SingleSeaterId, folder: string, name: string, colour: Colour, marks: (pen: Pen, car: CarFacts) => void = () => {}): void {
+export function paint(id: CarId, folder: string, name: string, colour: Colour, marks: (pen: Pen, car: CarFacts) => void = () => {}): void {
   // The car with the shark fin has everything that the one without has, so a livery for both is painted on that one.
-  const own = SINGLE.find((c) => c.id === (id === 'early-2010s' ? 'early-2010s-fin' : id))!;
+  const own = carOf(id === 'early-2010s' ? 'early-2010s-fin' : id);
   const { layout } = own.spec;
-  const { size, front, rear } = ERAS[own.id];
-  const car: CarFacts = { id, ...size, front: front.z, rear: rear.z };
+  const car: CarFacts = { ...factsOf(own.id), id };
   const [W, H] = [layout.width * K, layout.height * K];
   const big = createCanvas(W, H);
   const ctx = big.getContext('2d');
@@ -363,4 +388,4 @@ export function paint(id: SingleSeaterId, folder: string, name: string, colour: 
 }
 
 /** For the preview: every part in a colour of its own. */
-export const PART_COLOURS: Record<Part, string> = { nose: '#e9eaec', cover: '#f2c21a', pod: '#2f86d6', fin: '#18a548', 'front-wing': '#e3262c', 'front-plate': '#ff8fb0', 'rear-wing': '#8a2be2', 'rear-plate': '#35c9c3', mirror: '#ff7a00', halo: '#7a4a1e', aero: '#23262d' };
+export const PART_COLOURS: Record<Part, string> = { nose: '#e9eaec', cover: '#f2c21a', pod: '#2f86d6', fin: '#18a548', 'front-wing': '#e3262c', 'front-plate': '#ff8fb0', 'rear-wing': '#8a2be2', 'rear-plate': '#35c9c3', mirror: '#ff7a00', halo: '#7a4a1e', aero: '#23262d', 'front-cover': '#e9a0ff', 'rear-cover': '#9fe07a' };

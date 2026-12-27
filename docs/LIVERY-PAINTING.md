@@ -1,4 +1,4 @@
-# Painting the Single Seaters by script
+# Painting the Single Seaters and VoltX's cars by script
 
 ```ts
 import { along, inside, lay, mix, paint, picture, tint } from '<repo>/scripts/livery/paint.ts';
@@ -27,6 +27,13 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 **Pictures:** `npx tsx scripts/livery/preview.ts row <folder> <team> <out.jpg>` for the eight eras in a row, `… car <folder> <team> <era> <out.jpg>` for one car from all sides (`early-2010s-fin` works too). A place without paint is bright magenta.
 
 **To put a team in the garage:** copy the eight files to `liveries/single-seater/` and fill `eras` in `src/singleSeaterTeams.ts` with two colours for each era: the main colour, and that of wings and halo. They show through a little on some corners. Write what stays and what each era does in `docs/single-seater-teams/<team>.md`.
+
+## VoltX's cars
+
+- `paint('bruiser', folder, 'my-team-voltx-1', …)` works the same way, for `arrow`, `bruiser` and `delta`. Two more parts: `front-cover` and `rear-cover`, the bodywork over the wheels. See them with `preview.ts voltx-parts <out.jpg>`.
+- **Pictures:** `npx tsx scripts/livery/preview.ts voltx <folder> <car> <team> <out.jpg>` puts a team's cars side by side, from all sides.
+- **To put a team in the garage:** copy `<team>-1.webp` and on to `liveries/voltx/`, and add `...team('<team>', 'Its Name', ['8', '9'], [[main, second], …])` to the car's list in `src/voltx.ts`. No two cars share a race number. Every page then has them.
+- No maker's name or badge in the paint: the game adds those.
 
 ## Traps
 

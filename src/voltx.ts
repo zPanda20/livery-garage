@@ -14,7 +14,13 @@ export const VOLTX_WHEELS = { front: 0.71, rear: 0.69, radius: 0.33 };
 export type VoltxId = 'arrow' | 'bruiser' | 'delta';
 export type VoltxCar = SeriesCar<VoltxId>;
 
-const car = (id: VoltxId, name: string, helmet: [number, number, number], nose: Omit<PlateSpot, 'name' | 'up'>, { center: [x, y, z], normal, width }: Omit<PlateSpot, 'name' | 'up'>): VoltxCar => {
+/**
+ * One team's liveries, one for each of its cars: `<id>-1.webp` and on, in `liveries/voltx/`, with the race number of each car. No two
+ * cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners.
+ */
+export const team = (id: string, name: string, races: string[], colours: [string, string][] = []): VoltxCar['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i] }));
+
+const car = (id: VoltxId, name: string, helmet: [number, number, number], nose: Omit<PlateSpot, 'name' | 'up'>, { center: [x, y, z], normal, width }: Omit<PlateSpot, 'name' | 'up'>, liveries: VoltxCar['liveries'] = []): VoltxCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
     plates: [
@@ -24,14 +30,23 @@ const car = (id: VoltxId, name: string, helmet: [number, number, number], nose: 
     ],
     lamps: { Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
-  // No badge: the game has no place for one yet. No liveries either.
-  return { id, name, liveries: [], badge: [], helmet, twoTone: true, spec: { ...spec, layout: VOLTX_LAYOUT }, spaces: [] };
+  // No badge: the game has no place for one yet.
+  return { id, name, liveries, badge: [], helmet, twoTone: true, spec: { ...spec, layout: VOLTX_LAYOUT }, spaces: [] };
 };
 
 export const VOLTX: VoltxCar[] = [
-  car('arrow', 'Arrow', [0, 0.81, 0.05], { center: [0, 0.47, 1.225], normal: [0, 1, 0.2356], width: 0.25 }, { center: [0.66, 0.395, -0.12], normal: [1, 0, 0], width: 0.28 }),
-  car('bruiser', 'Bruiser', [0, 0.81, 0.05], { center: [0, 0.4905, 1.225], normal: [0, 1, 0.2404], width: 0.25 }, { center: [0.77, 0.422, -0.15], normal: [1, 0, -0.06], width: 0.25 }),
-  car('delta', 'Delta', [0, 0.81, 0.05], { center: [0, 0.496, 1.225], normal: [0, 1, 0.232], width: 0.25 }, { center: [0.823, 0.36, -0.905], normal: [1, 0, 0.15], width: 0.24 }),
+  car(
+    'arrow', 'Arrow', [0, 0.81, 0.05], { center: [0, 0.47, 1.225], normal: [0, 1, 0.2356], width: 0.25 }, { center: [0.66, 0.395, -0.12], normal: [1, 0, 0], width: 0.28 },
+    [],
+  ),
+  car(
+    'bruiser', 'Bruiser', [0, 0.81, 0.05], { center: [0, 0.4905, 1.225], normal: [0, 1, 0.2404], width: 0.25 }, { center: [0.77, 0.422, -0.15], normal: [1, 0, -0.06], width: 0.25 },
+    [],
+  ),
+  car(
+    'delta', 'Delta', [0, 0.81, 0.05], { center: [0, 0.496, 1.225], normal: [0, 1, 0.232], width: 0.25 }, { center: [0.823, 0.36, -0.905], normal: [1, 0, 0.15], width: 0.24 },
+    [],
+  ),
 ];
 
 /** Two colours for each car to start with: those of the first team on that chassis in the game. */

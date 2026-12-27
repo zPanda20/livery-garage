@@ -40,7 +40,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/stockCar.ts` | The same as `src/gt1.ts` for the Stock Cars. `src/stockCarPage.ts` is their page, `src/stockWheel.ts` their livery box and the wheel on the sheet |
 | `src/voltx.ts` | The same as `src/singleSeater.ts` for VoltX's cars. `src/voltxPage.ts` is their page, `scripts/car/voltx.ts` reads their models for the scripts |
 | `src/singleSeaterTeams.ts` | The teams that run through all the single seaters' eras |
-| `scripts/livery/` | Painting a single seater by script, with checks on the lettering, and pictures of the result |
+| `scripts/livery/` | Painting a single seater or a VoltX car by script, with checks on the lettering, and pictures of the result |
 | `src/bigNumbers.ts` | The Stock Cars' race numbers: their designs, drawn on a canvas and laid over the bodywork |
 | `src/slabDigits.ts` | The outlines of the `slab` numbers, out of the open typeface Alfa Slab One |
 | `src/frakturDigits.ts` | The outlines of the `fraktur` numbers, out of the open typeface New Rocker |
@@ -446,7 +446,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - 2,500 to 3,500 triangles near, 600 to 800 far. `Screen` is their see-through windscreen; `Tire` and `Metal` are called `Tyre` and `Steel` in our scripts.
 - No makers' names or badges: the game keeps those out of its models and adds them itself. `badge` is empty, so no badge file is needed. Liveries don't carry a maker's badge or name either (VoltX's rule).
 - Claude's choices: the colours of plain paint (those of the first team on each chassis in the game) and the posters. The pieces for damage (`-parts.glb`) stayed in the game.
-- Liveries work as for the GTE cars: `liveries` in `src/voltx.ts`, `liveries/voltx/<id>.webp`. A driver's helmet fits.
+- Liveries work as for the GTE cars: `team(id, name, race numbers, colours)` in `src/voltx.ts`, `liveries/voltx/<id>-<car>.webp`. A team has two cars. `scripts/livery/` paints them too (`docs/LIVERY-PAINTING.md`). A driver's helmet fits.
 
 ## Extreme Speed Motorsports
 
