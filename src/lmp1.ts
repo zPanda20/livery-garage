@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -114,6 +114,15 @@ export const LMP1: Lmp1Car[] = [
     ],
     liveries: team('nismo-r392', 'Nismo', ['24', '25', '26']),
   }),
+  // The 908 HDi FAP of 2010, from before the rules asked for a fin.
+  car('peugeot-908', 'Peugeot 908', {
+    side: [0.985, 0.33, -0.83],
+    top: { at: [0, 0.568, 1.5], slope: 0.3, width: 0.34 },
+    badge: [
+      { center: [0, 0.409, 1.99], normal: [0, 0.955, 0.297], width: 0.135, height: 0.18 },
+      { center: [0, 0.368, -2.324], normal: [0, 0, -1], width: 0.054, height: 0.072 },
+    ],
+  }),
   // Two invented cars with the face of the DPi-V.R, as if Cadillac had come back in 2012. The real prototypes were the LMP-00 to LMP-02.
   car('cadillac-lmp-12', 'Cadillac LMP-12', {
     side: [0.982, 0.36, 0.84],
@@ -143,6 +152,7 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'toyota-ts050': ['#e9ebed', '#1d1f23'],
   'nissan-gt-r-lm': ['#d0131c', '#f1f1ee'],
   'nissan-r392': ['#cf1626', '#f1f1ee'],
+  'peugeot-908': ['#1f46b4', '#1d1f23'],
   'cadillac-lmp-12': ['#b4b9c0', '#17181b'],
   'cadillac-lmp-12-evo': ['#23252a', '#c4141c'],
 };
