@@ -49,7 +49,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('panoz', 'Panoz LMP-1', {
-    liveries: [...team('ici-paris-xl', 'ICI Paris XL', 3), ...team('gulfstream', 'Gulfstream', 2)],
+    liveries: [...team('ici-paris-xl', 'Sugar Rush Racing', 3), ...team('gulfstream', 'Al Saqr Racing', 2)],
     side: [0.71, 0.4],
     top: { at: [0, 0.812, 0.98], slope: 0.12 },
     helmet: [0.2, 0.885, -0.84],
@@ -68,7 +68,7 @@ export const LMP900: Lmp900Car[] = [
     ],
   }),
   car('cadillac', 'Cadillac LMP-02', {
-    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Blackwing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2)],
+    liveries: [...team('hornet-sports', 'Hornet Sports', 3), ...team('blackwing', 'Palanca Negra Racing', 2), ...team('ironmile-racing', 'Ironmile Racing', 2)],
     side: [0.77, 0.36],
     top: { at: [0, 0.695, 1.14], slope: 0.25 },
     helmet: [-0.17, 0.835, 0.2],
