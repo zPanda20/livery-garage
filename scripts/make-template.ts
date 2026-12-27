@@ -1,4 +1,4 @@
-/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE and Stock Car and of the driver's helmet. */
+/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE, Single Seater and Stock Car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
@@ -6,6 +6,7 @@ import { GT1 } from '../src/gt1';
 import { GTE } from '../src/gte';
 import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
+import { SINGLE } from '../src/singleSeater';
 import { STOCK } from '../src/stockCar';
 import { WHEEL_AT, WHEEL_PX } from '../src/stockWheel';
 import { gt3 } from './car/gt3';
@@ -15,6 +16,7 @@ import { gte } from './car/gte';
 import { HELMET_SPEC, helmetAlone } from './car/helmet';
 import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
+import { singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
 import { drawTemplate } from './template';
 
@@ -33,6 +35,8 @@ for (const { id, name, spec, spaces } of GT1)
   write(`gt1/${id}-template.png`, drawTemplate({ nodes: gt1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of GTE)
   write(`gte/${id}-template.png`, drawTemplate({ nodes: gte[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GTE LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of SINGLE)
+  write(`single-seater/${id}-template.png`, drawTemplate({ nodes: singleSeater[id]('near'), spec, spaces, title: `${name.toUpperCase()} · SINGLE SEATER LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of STOCK)
   write(`stock-car/${id}-template.png`, drawTemplate({ nodes: stock[id]('near'), spec, spaces, title: `${name.toUpperCase()} · STOCK CAR LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.', bigNumbers: true, wheel: { at: WHEEL_AT, pxPerM: WHEEL_PX }, hint: 'Transparent pixels show the two car colours. The spoiler takes its paint from FRONT and REAR, where the windows are.' }));
-write('helmet-template.png', drawTemplate({ nodes: helmetAlone('near'), spec: HELMET_SPEC, title: 'DRIVER\u2019S HELMET \u00b7 PAINT TEMPLATE 2048 \u00d7 1024', note: 'It fits the driver of every open LMP900 car.', hint: 'Transparent pixels stay white. The visor, its strip, the hinges and the slots are never painted.', at: [1035, 72] }));
+write('helmet-template.png', drawTemplate({ nodes: helmetAlone('near'), spec: HELMET_SPEC, title: 'DRIVER\u2019S HELMET \u00b7 PAINT TEMPLATE 2048 \u00d7 1024', note: 'It fits the driver of every open LMP900 car and Single Seater.', hint: 'Transparent pixels stay white. The visor, its strip, the hinges and the slots are never painted.', at: [1035, 72] }));
