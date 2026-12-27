@@ -155,6 +155,7 @@ export const LMP1: Lmp1Car[] = [
   }),
   // Two invented cars, after Acura's DPi cars: the first with the face of the ARX-05, the Evo with that of the ARX-06.
   car('acura-arx-lm', 'Acura ARX-LM', {
+    liveries: team('strakka-racing-arx-lm', 'Strakka Racing', ['42', '43', '44']),
     side: [0.982, 0.36, 0.84],
     top: { at: [0, 0.549, 1.58], slope: 0.25, width: 0.34 },
     badge: [
@@ -163,6 +164,7 @@ export const LMP1: Lmp1Car[] = [
     ],
   }),
   car('acura-arx-lm-evo', 'Acura ARX-LM Evo', {
+    liveries: team('strakka-racing-arx-lm-evo', 'Strakka Racing', ['60', '61', '62']),
     side: [0.982, 0.37, 0.84],
     top: { at: [0, 0.56, 1.55], slope: 0.26, width: 0.34 },
     badge: [
