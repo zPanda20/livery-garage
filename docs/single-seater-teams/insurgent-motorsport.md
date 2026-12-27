@@ -18,3 +18,5 @@ After the team's cars 1 and 2 in RallyX and its Class 1 Toyotas. One livery for 
 **Claude's choices:** the race number, and all eight ideas.
 
 **Watch out for:** the name lies on the flattest place of each car, because it fades where the bodywork turns away. The shield has no place on the end plates of the late 2000s and 2020s (slots and the number plate are there), so it is on the front plates, the sidepod or the engine cover. On the late 2010s car the camera and the winglet hide the middle of the rear wing, so there is no name on it. Seen from the front, airbox and wing flap take their paint from the same place, so the foremost edge of the airbox has the flap's colour.
+
+**The name on the rear wing** is only on the back of it in the late 90s and late 2000s, and the early 90s car has none there: on top it would show a second time on the lower wing.

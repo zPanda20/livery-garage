@@ -18,3 +18,5 @@ After the team's cars in RallyX. One livery for each era, for both cars, race nu
 **Claude's choices:** the race number, and all eight ideas.
 
 **Watch out for:** the crowns of the late 2000s lie flat on the sides and flat on the top, and the engine cover stays plain for the name. The huge crown of the late 2010s has its body on the sidepod and its points on the engine cover. The end plates of the late 2000s and 2020s have no crown, because the number plate is there. On the late 2010s car there is no name on the rear wing: the camera and the winglet would hide its middle.
+
+**The name on the rear wing** is only on the back of it in the late 90s and late 2000s, and the early 90s car has none there: on top it would show a second time on the lower wing.
