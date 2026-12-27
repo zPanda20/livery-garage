@@ -285,6 +285,12 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - The C6.R is the car for the GT2 and GTE classes, not the older GT1 one (Claude's reading of Luke's pictures). The Corvettes wear Chevrolet's badge.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
+## The Single Seaters
+
+- **Early 2000s** (`scripts/car/single-seater/early2000s.ts`): an invented car after Luke's six pictures of 2000 to 2005. **Luke's words: "much more flat surfaces and a bit wider, starting to get bigger".** So every panel is one flat plane with a hard fold: keep the slopes in a row constant along the car, or the panel breaks into triangles.
+- 4.70 m long, 1.85 m wide, 3.08 m between the axles (Claude's numbers; the real cars were 1.80 m wide). What tells it from the late 90s car: a drooping nose on two pillars, a front wing that dips in the middle, sidepods cut under, chimneys and flicks ahead of the rear wheels, fins on the airbox.
+- It has its own wheel, with ten spokes, in its own file.
+
 ## The Stock Cars
 
 - Gen 4 NASCAR type cars with modern makes, for Parc Fermé's ovals, on `stock-car.html`. Built: Chevrolet Camaro, Ford Mustang, Dodge Charger, Toyota Camry, Honda Accord, Nissan Z, Hyundai Ioniq 6, BMW M4, Cadillac CT5 and Lexus RC. Luke approved the body, the wheels and all ten faces: keep them, liveries are painted on them. All ten have their factory liveries. No Pontiac for now (Luke).
