@@ -2,7 +2,7 @@
 
 Race number 66. After the team's cars in RallyX and on the Class 1 Lamborghini, drawn fresh for these cars.
 
-**Never changes:** navy and yellow, the lion, the name in its slanted letters. The slanted dashes of RallyX's car 1 come back in four eras. FILA and MAHLE come from RallyX.
+**Never changes:** navy and yellow, the lion, the name in its slanted letters. The slanted dashes of RallyX's car 1 come back in four eras. No sponsors (Luke): the game will lay them over the livery, so that they can change.
 
 | Era | The step |
 |---|---|

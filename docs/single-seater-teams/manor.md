@@ -2,7 +2,7 @@
 
 Race number 44. After the team's cars in RallyX, drawn fresh for these cars.
 
-**Never changes:** cream, orange and red, the rose, the name. The five stripes (orange, red, orange, red, orange) and the torn shards of RallyX's cars take turns. GSK and Mastercard come from RallyX.
+**Never changes:** cream, orange and red, the rose, the name. The five stripes (orange, red, orange, red, orange) and the torn shards of RallyX's cars take turns. No sponsors (Luke): the game will lay them over the livery, so that they can change.
 
 | Era | The step |
 |---|---|
