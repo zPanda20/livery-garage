@@ -73,16 +73,18 @@ export const LMP1: Lmp1Car[] = [
       ],
     }),
   car('toyota-ts030', 'Toyota TS030', {
-    side: [0.985, 0.36, -0.85],
-    top: { at: [0, 0.575, 1.38], slope: 0.3, width: 0.32 },
+    liveries: team('toyota-gazoo-ts030', 'Toyota Gazoo Racing', ['10', '11', '12']),
+    side: [0.985, 0.36, 0.71],
+    top: { at: [0, 0.505, 1.65], slope: 0.33, width: 0.32 },
     badge: [
       { center: [0, 0.37, 2.0], normal: [0, 0.92, 0.39], width: 0.16, height: 0.109 },
       { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
     ],
   }),
   car('toyota-ts050', 'Toyota TS050', {
-    side: [0.985, 0.42, -0.85],
-    top: { at: [0, 0.555, 1.4], slope: 0.28, width: 0.32 },
+    liveries: team('toyota-gazoo-ts050', 'Toyota Gazoo Racing', ['4', '5', '6']),
+    side: [0.985, 0.4, 0.71],
+    top: { at: [0, 0.48, 1.66], slope: 0.32, width: 0.3 },
     badge: [
       { center: [0, 0.35, 2.07], normal: [0, 0.86, 0.5], width: 0.15, height: 0.102 },
       { center: [0, 0.23, -2.324], normal: [0, 0, -1], width: 0.12, height: 0.082 },
@@ -90,6 +92,7 @@ export const LMP1: Lmp1Car[] = [
   }),
   // The car of 2015, with its engine in front.
   car('nissan-gt-r-lm', 'Nissan GT-R LM', {
+    liveries: team('nismo-gt-r-lm', 'Nismo', ['21', '22', '23']),
     side: [0.982, 0.34, 0.6],
     top: { at: [0, 0.608, 1.2], slope: 0.11, width: 0.38 },
     badge: [
@@ -105,6 +108,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.255, 2.214], normal: [0, 0, 1], width: 0.15, height: 0.128 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.1, height: 0.086 },
     ],
+    liveries: team('nismo-r392', 'Nismo', ['24', '25', '26']),
   }),
 ];
 
