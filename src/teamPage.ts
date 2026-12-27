@@ -4,8 +4,9 @@ import { drawFallbackLivery, liveryLayout, type RaceCar } from 'race-manager-3d-
 import * as THREE from 'three';
 import saved from '../liveries/liveries.json';
 import { CLASS1, CLASS1_BOX } from './class1';
-import { buildCar, type GameList, loadLists, STUDIO } from './games';
+import { buildCar, type GameList, loadLists, withStudioCar } from './games';
 import { GT1, GT1_BOX } from './gt1';
+import { GT3_BOX, GT3_CARS } from './gt3';
 import { GTE, GTE_BOX } from './gte';
 import type { Entry } from './library';
 import { groupedRows } from './lineup';
@@ -21,7 +22,7 @@ import { STOCK, STOCK_BOX } from './stockCar';
 import { carsIn, type Team, type TeamCar, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,single-seater,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,single-seater,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,stock-car}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,stock-car}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
 const paintings = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -36,7 +37,7 @@ const lists = new Map<string, GameList>([
   ['gte', listOf('gte', 'GTE', GTE_BOX, GTE, asset('gte'))],
   ['single-seater', listOf('single-seater', 'Single Seater', SINGLE_BOX, SINGLE, asset('single-seater'))],
   ['stock-car', listOf('stock-car', 'Stock Car', STOCK_BOX, STOCK, asset('stock-car'))],
-  ['gt3', STUDIO],
+  ['gt3', withStudioCar(listOf('gt3', 'GT3', GT3_BOX, GT3_CARS, asset('gt3')))],
 ]);
 
 interface Shown {
@@ -147,7 +148,7 @@ function choose(index: number | undefined): void {
   mark(alone === undefined ? index : undefined);
   $('chosen').hidden = !pick;
   if (!pick) return;
-  const where = pick.car.key && pick.series.id !== 'gt3' ? `on the ${pick.series.name} page` : 'in the garage';
+  const where = pick.car.key && pick.car.model !== 'gt3' ? `on the ${pick.series.name} page` : 'in the garage';
   $('chosen').replaceChildren(
     Object.assign(document.createElement('span'), { textContent: nameOf(pick) }),
     alone === undefined ? button('Show alone', () => single(pick)) : Object.assign(document.createElement('a'), { href: pick.car.link, textContent: `Open ${where}` }),

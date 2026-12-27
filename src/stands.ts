@@ -2,13 +2,14 @@
 import saved from '../liveries/liveries.json';
 import type { Class1Id } from './class1';
 import type { Gt1Id } from './gt1';
+import type { Gt3Id } from './gt3';
 import type { GteId } from './gte';
 import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
 import { type Colour, colourName, type Entry, slug } from './library';
 import type { Lmp1Id } from './lmp1';
 import type { Lmp900Id } from './lmp900';
-import { type ClassId, carsOf, type Pictured, pictured, type PicturedClass, type PicturedMake } from './pictures';
+import { type ClassId, carsOf, onStudioCar, type Pictured, pictured, type PicturedClass, type PicturedMake } from './pictures';
 
 /** A poster's ground, its lettering, and three stripes from top to bottom. */
 export type Palette = [ground: string, ink: string, stripes: [string, string, string]];
@@ -122,6 +123,9 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'bmw-m3': { name: 'BMW', about: 'M3 GT2', palette: MAKES.bmw },
   'bmw-m8': { name: 'BMW', about: 'M8 GTE', palette: MAKES.bmw },
 };
+const MODERN: Partial<Record<Gt3Id, Named>> = {
+  'aston-martin-vantage': { name: 'Aston Martin', about: 'Vantage GT3', palette: MAKES['aston-martin'] },
+};
 /** The single seaters stand by era. */
 const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'early-90s': { name: 'Early 90s', about: 'Single Seater', palette: ['#c8161d', W, [K, '#ffd21f', K]] },
@@ -134,7 +138,7 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
   'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
 };
-/** The GT3's stands are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
+/** The stands of the studio's own GT3 are its teams'. One with many cars has several stands, each with a theme and its cars by livery. A livery that isn't here comes on a stand of its team without a theme. */
 interface Theme extends Named {
   team: string;
   cars?: string[];
@@ -239,6 +243,8 @@ export interface Stand {
   /** Its address in the show. */
   id: string;
   hall: ClassId;
+  /** Of a team on the studio's own GT3, whose cars go by their liveries' names. */
+  studio?: boolean;
   /** On its poster and buttons. */
   name: string;
   /** In small letters: the model, or the theme of a team's stand. */
@@ -249,7 +255,7 @@ export interface Stand {
   number: number;
   /** None: it comes from the painting of its first car. */
   palette?: Palette;
-  /** The badge's file in `assets/`. A GT3 team has none. */
+  /** The badge's file in `assets/`. A team on the studio's GT3 has none. */
   badge?: string;
   teams: StandTeam[];
 }
@@ -301,7 +307,7 @@ function teamsHall(c: PicturedClass): Stand[] {
   const put = (team: string, title: string, { name, about, palette }: Named, cars: StandCar[]) => {
     const plain = address(c.id, about ? `${team}-${slug(about)}` : team);
     const id = stands.some((s) => s.id === plain) ? `${plain}-${stands.length}` : plain;
-    if (cars.length) stands.push({ id, hall: c.id, name, about, title: about ? `${title}, ${about}` : title, palette, teams: [{ id: team, name: title, poster: name, cars, palette }] });
+    if (cars.length) stands.push({ id, hall: c.id, studio: true, name, about, title: about ? `${title}, ${about}` : title, palette, teams: [{ id: team, name: title, poster: name, cars, palette }] });
   };
   /** Four cars fit on a stand. */
   const fill = (team: string, title: string, named: Named, cars: StandCar[]) => {
@@ -321,6 +327,13 @@ function teamsHall(c: PicturedClass): Stand[] {
   return stands.map((s, i) => ({ ...s, number: i + 1 }));
 }
 
+/** The makers of the GT3 cars come first, then the teams on the studio's own car. */
+function gt3Hall(c: PicturedClass): Stand[] {
+  const studio = (m: PicturedMake) => carsOf(m).every(onStudioCar);
+  const makers = makersHall({ ...c, makes: c.makes.filter((m) => !studio(m)) }, MODERN);
+  return [...makers, ...teamsHall({ ...c, makes: c.makes.filter(studio) })].map((s, i) => ({ ...s, number: i + 1 }));
+}
+
 const plain = (palettes: Record<string, Palette>) => Object.fromEntries(Object.entries(palettes).map(([id, palette]) => [id, { name: CLASSES[0].makes.find((m) => m.id === `class-1-${id}`)!.name, about: '', palette }]));
 const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: PicturedClass): Stand[] }> = {
   'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
@@ -330,7 +343,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
-  gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: teamsHall },
+  gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: gt3Hall },
 };
 export const HALLS: HallPlan[] = CLASSES.map((c, i) => {
   const { palette, hero, stands: from } = POSTERS[c.id];

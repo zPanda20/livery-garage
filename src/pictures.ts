@@ -1,6 +1,7 @@
 /** The small pictures on the page with every car: which there are and what their files are called. `npm run pictures` draws them. */
 import { CLASS1, CLASS1_COLOURS } from './class1';
 import { GT1, GT1_COLOURS } from './gt1';
+import { GT3_CARS, GT3_COLOURS } from './gt3';
 import { GTE, GTE_COLOURS } from './gte';
 import type { BigNumberStyle } from './bigNumbers';
 import type { Entry } from './library';
@@ -52,7 +53,7 @@ export interface PicturedClass {
   makes: PicturedMake[];
 }
 
-function series(id: Exclude<ClassId, 'gt3'>, name: string, cars: SeriesCar[], colours: Record<string, [string, string]>): PicturedClass {
+function series(id: ClassId, name: string, cars: SeriesCar[], colours: Record<string, [string, string]>): PicturedClass {
   const page = `./${id}.html`;
   const makes = cars.map((car): PicturedMake => {
     const [paint, paint2] = colours[car.id];
@@ -67,8 +68,8 @@ function series(id: Exclude<ClassId, 'gt3'>, name: string, cars: SeriesCar[], co
   return { id, name, makes };
 }
 
-/** The GT3 has no makes: its liveries stand by team, which is their first tag. The odd ones out come last. */
-function studio(liveries: Entry[]): PicturedClass {
+/** The studio's own GT3 has no makes: its liveries stand by team, which is their first tag. The odd ones out come last. */
+function studio(liveries: Entry[]): PicturedMake[] {
   const known = ['flying lizard motorsports', 'huber motorsport', 'proton competition', 'iron force racing', 'chaparral', 'marc vds racing team', 'extreme speed motorsports', 'iron dames', 'iron lynx'];
   const teamOf = (l: Entry) => known.find((t) => l.tags.includes(t)) ?? 'other liveries';
   const makes = [...Map.groupBy(liveries, teamOf)].map(([team, own]): PicturedMake => {
@@ -76,8 +77,16 @@ function studio(liveries: Entry[]): PicturedClass {
     const id = `gt3-${team.replaceAll(' ', '-')}`;
     return { id, name, teams: [{ id: `${id}-cars`, name, cars: own.map((l) => ({ key: `gt3/${l.id}`, name: l.name, link: `./garage.html#show=studio/${l.id}`, car: 'gt3', paint: l.paint, paint2: l.paint2, painting: `${l.id}.webp` })) }] };
   });
-  return { id: 'gt3', name: 'GT3', makes: makes.sort((a, b) => b.teams[0].cars.length - a.teams[0].cars.length) };
+  return makes.sort((a, b) => b.teams[0].cars.length - a.teams[0].cars.length);
 }
 
-export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('single-seater', 'Single Seater', SINGLE, SINGLE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), studio(liveries)];
+/** The cars after real makes first, then the studio's own car by team. */
+function gt3(liveries: Entry[]): PicturedClass {
+  const own = series('gt3', 'GT3', GT3_CARS, GT3_COLOURS);
+  return { ...own, makes: [...own.makes, ...studio(liveries)] };
+}
+
+export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('single-seater', 'Single Seater', SINGLE, SINGLE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), gt3(liveries)];
+/** On the studio's own GT3, which shares its class with the GT3 cars after real makes: it wears liveries with names, not a maker's team. */
+export const onStudioCar = ({ car }: Pick<Pictured, 'car'>): boolean => car === 'gt3';
 export const carsOf = ({ plain, teams }: PicturedMake): Pictured[] => (plain ? [plain] : teams.flatMap((t) => t.cars));
