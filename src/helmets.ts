@@ -1,4 +1,5 @@
 import { type LiveryLayout, liveryLayout } from 'race-manager-3d-engine/render';
+import type { HelmetColours } from './helmetColours';
 
 /**
  * The paint of the driver's helmet, the one in every open LMP900 car. It works like a car's livery: one template with five
@@ -22,6 +23,8 @@ export interface HelmetPaint {
   /** Its file in `liveries/helmets/`. */
   id: string;
   name: string;
+  /** Its own colours, if a driver can take others on joining another team. Then `liveries/helmets/maps/` has its colour map. */
+  colours?: HelmetColours;
 }
 /** After Luke's sheet of helmets (December 2026). Sponsors stay out, as on the cars, but for Dovi's: Suomy's ovals are part of that design. */
 export const HELMETS: HelmetPaint[] = [
@@ -30,4 +33,10 @@ export const HELMETS: HelmetPaint[] = [
   { id: 'glass-ant', name: 'Stained-glass ant' },
   { id: 'red-ant', name: 'Black and red ant' },
   { id: 'dovi', name: 'Dovi' },
+  // For Luke's fictional drivers: own designs, painted by `npm run helmets`. Where the colours are the design, they stay.
+  { id: 'night-heron', name: 'Night Heron', colours: ['#142a5c', '#dfe6ee', '#f2cf7a', '#081230'] },
+  { id: 'maze', name: 'Maze', colours: ['#17181b', '#f4f4f0', '#b6f000', '#08080a'] },
+  { id: 'shard', name: 'Shard', colours: ['#c4122a', '#f7f4ee', '#d8a53c', '#4a0612'] },
+  { id: 'big-letter', name: 'Big Letter', colours: ['#0f5a63', '#f7efe0', '#ff6a2b', '#083840'] },
+  { id: 'sundown', name: 'Sundown' },
 ];

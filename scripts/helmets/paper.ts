@@ -1,0 +1,134 @@
+/**
+ * What every painted helmet needs: which point of the helmet each dot of the template shows, sheets to draw on, and the way back
+ * to the five panels. A design gives the colour of a point on the helmet itself, so the panels always meet.
+ */
+import { createCanvas, type SKRSContext2D } from '@napi-rs/canvas';
+import { HELMET_SPEC, helmetAlone } from '../car/helmet';
+
+/** In mm from the middle of the helmet: to the driver's left, up, and forwards. */
+export type P = [x: number, y: number, z: number];
+export type Pt = [number, number];
+/** Red, green and blue, or for a colour map how much there is of mark, accent and shade (0 to 255). */
+export type Rgb = [number, number, number];
+export type Ctx = SKRSContext2D;
+export type Design = (p: P) => Rgb;
+
+export const hex = (c: string): Rgb => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)) as Rgb;
+export const mix = (a: Rgb, b: Rgb, t: number): Rgb => a.map((v, k) => v + (b[k] - v) * t) as Rgb;
+/** 0 below `a`, 1 above `b`. */
+export const step = (a: number, b: number, v: number) => Math.min(1, Math.max(0, (v - a) / (b - a)));
+/** The same numbers every time, so that a helmet can be painted again. */
+export function dice(seed: number): () => number {
+  return () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 2 ** 32;
+}
+
+/** Twice as fine as the template, for smooth edges. */
+const FINE = 2;
+const { layout } = HELMET_SPEC;
+const [W, H] = [layout.width * FINE, layout.height * FINE];
+const dot = (a: readonly number[], b: readonly number[]) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+
+/** For each fine dot of the template, the point of the helmet that it shows, or NaN. */
+const place = (() => {
+  const place = new Float32Array(W * H * 3).fill(NaN);
+  const shell = helmetAlone('near')[0].mesh.tris.filter((t) => t.mat === 'Helmet').map((t) => t.p as P[]);
+  for (const p of layout.panels) {
+    const depth = new Map<number, number>();
+    const at = (q: P) => [(p.x + (dot(q, p.uAxis) - p.u0) * layout.pxPerM) * FINE, (p.y + (dot(q, p.vAxis) - p.v0) * layout.pxPerM) * FINE];
+    for (const t of shell) {
+      const [a, b, c] = t.map(at);
+      const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+      if (Math.abs(area) < 1e-6) continue;
+      for (let y = Math.floor(Math.min(a[1], b[1], c[1])); y <= Math.max(a[1], b[1], c[1]); y++)
+        for (let x = Math.floor(Math.min(a[0], b[0], c[0])); x <= Math.max(a[0], b[0], c[0]); x++) {
+          const [px, py] = [x + 0.5 - a[0], y + 0.5 - a[1]];
+          const u = (px * (c[1] - a[1]) - (c[0] - a[0]) * py) / area;
+          const v = ((b[0] - a[0]) * py - px * (b[1] - a[1])) / area;
+          if (u < -1e-3 || v < -1e-3 || u + v > 1.001) continue;
+          const q = [0, 1, 2].map((k) => t[0][k] * (1 - u - v) + t[1][k] * u + t[2][k] * v) as P;
+          const i = y * W + x;
+          const d = dot(q, p.normal);
+          if (d <= (depth.get(i) ?? -Infinity)) continue;
+          depth.set(i, d);
+          place.set(q.map((n) => n * 1000), i * 3);
+        }
+    }
+  }
+  return place;
+})();
+
+/** Lay a design on the five panels. Gives the dots of the template, 2048 × 1024, clear where the helmet isn't. */
+export function paint(design: Design): Uint8ClampedArray<ArrayBuffer> {
+  const { width, height } = layout;
+  const sum = new Float32Array(width * height * 4);
+  for (let y = 0; y < H; y++)
+    for (let x = 0; x < W; x++) {
+      const i = (y * W + x) * 3;
+      if (Number.isNaN(place[i])) continue;
+      const c = design([place[i], place[i + 1], place[i + 2]]);
+      const j = (Math.floor(y / FINE) * width + Math.floor(x / FINE)) * 4;
+      for (let k = 0; k < 3; k++) sum[j + k] += c[k];
+      sum[j + 3]++;
+    }
+  for (let i = 0; i < sum.length; i += 4) for (let k = 0; k < 4; k++) if (sum[i + 3]) sum[i + k] /= sum[i + 3];
+  // Let the paint run past the outline, so that no edge catches an empty dot.
+  for (let pass = 0; pass < 14; pass++) {
+    const from = sum.slice();
+    for (let y = 1; y < height - 1; y++)
+      for (let x = 1; x < width - 1; x++) {
+        const i = y * width + x;
+        if (from[i * 4 + 3]) continue;
+        const near = [i - 1, i + 1, i - width, i + width].filter((j) => from[j * 4 + 3]);
+        if (near.length) for (let k = 0; k < 4; k++) sum[i * 4 + k] = near.reduce((s, j) => s + from[j * 4 + k], 0) / near.length;
+      }
+  }
+  return Uint8ClampedArray.from(sum, (v, i) => (i % 4 === 3 ? v * 255 : Math.round(v)));
+}
+
+/** The left side pressed flat from its middle: across to the back, down. True to size in the middle; the middle line of the helmet is a circle of 177 round it. */
+export const side = ([x, y, z]: P): Pt => {
+  const flat = Math.hypot(y, z) || 1e-9;
+  const r = 250 * Math.sin(Math.atan2(flat, Math.abs(x)) / 2);
+  return [(-z / flat) * r, (-y / flat) * r];
+};
+/** The crown pressed flat from above: across to the driver's left, and to the front. */
+export const crown = ([x, y, z]: P): Pt => {
+  const flat = Math.hypot(x, z) || 1e-9;
+  const r = 250 * Math.sin(Math.atan2(flat, y) / 2);
+  return [(x / flat) * r, (z / flat) * r];
+};
+
+export interface Sheet {
+  dots: Uint8ClampedArray;
+}
+/** Sheets are square, `REACH` mm from the middle to each edge. */
+const REACH = 190;
+const PER_MM = 8;
+const SIZE = REACH * 2 * PER_MM;
+export function sheet(draw: (c: Ctx) => void): Sheet {
+  const c = createCanvas(SIZE, SIZE).getContext('2d');
+  c.setTransform(PER_MM, 0, 0, PER_MM, SIZE / 2, SIZE / 2);
+  draw(c);
+  return { dots: c.getImageData(0, 0, SIZE, SIZE).data };
+}
+/** What a sheet shows at a point, laid over a colour. Between four dots, so that edges stay smooth. */
+export function over(under: Rgb, { dots }: Sheet, [u, v]: Pt): Rgb {
+  const [x, y] = [(u + REACH) * PER_MM - 0.5, (v + REACH) * PER_MM - 0.5];
+  const [i, j] = [Math.floor(x), Math.floor(y)];
+  if (i < 0 || j < 0 || i >= SIZE - 1 || j >= SIZE - 1) return under;
+  const [fx, fy] = [x - i, y - j];
+  const res: Rgb = [0, 0, 0];
+  let alpha = 0;
+  for (const [di, dj, k] of [[0, 0, (1 - fx) * (1 - fy)], [1, 0, fx * (1 - fy)], [0, 1, (1 - fx) * fy], [1, 1, fx * fy]]) {
+    const q = ((j + dj) * SIZE + i + di) * 4;
+    const a = (dots[q + 3] / 255) * k;
+    alpha += a;
+    for (let n = 0; n < 3; n++) res[n] += dots[q + n] * a;
+  }
+  return under.map((b, n) => b * (1 - alpha) + res[n]) as Rgb;
+}
+export function trace(c: Ctx, line: Pt[], close = true): void {
+  c.beginPath();
+  line.forEach(([x, y], i) => (i ? c.lineTo(x, y) : c.moveTo(x, y)));
+  if (close) c.closePath();
+}

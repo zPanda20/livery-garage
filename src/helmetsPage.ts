@@ -4,11 +4,13 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { configureLiveryTexture } from 'race-manager-3d-engine/render';
 import modelUrl from '../assets/helmet.glb?url';
 import templateUrl from '../assets/helmet-template.png?url';
+import { COLOUR_NAMES, type HelmetColours, recolour, TEAM_COLOURS } from './helmetColours';
 import { wearHelmet } from './helmetPaint';
 import { HELMETS } from './helmets';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const files = import.meta.glob<string>('../liveries/helmets/*.webp', { eager: true, query: '?url', import: 'default' });
+const maps = import.meta.glob<string>('../liveries/helmets/maps/*.webp', { eager: true, query: '?url', import: 'default' });
 const [picture, note, picker] = [$('picture'), $('note'), $<HTMLInputElement>('file')];
 $<HTMLImageElement>('template').src = $<HTMLAnchorElement>('download').href = templateUrl;
 
@@ -31,6 +33,8 @@ interface Shown {
   name: string;
   /** Holds the helmet, and is what turns. */
   object: THREE.Object3D;
+  /** On a helmet that can change colour. */
+  ink?: { id: string; own: HelmetColours; now: HelmetColours; map?: ImageData; canvas?: HTMLCanvasElement };
 }
 const all: Shown[] = [];
 /** The helmet that is shown alone. */
@@ -61,6 +65,7 @@ function show(which: number | undefined): void {
   alone = which;
   arrange();
   list();
+  colours();
   const name = which === undefined ? undefined : all[which].name;
   press($('modes').children, name ?? 'All together');
   note.textContent = `${name ?? `${all.length} helmets`}. Drag to turn.`;
@@ -69,6 +74,65 @@ function show(which: number | undefined): void {
 function list(): void {
   $('modes').replaceChildren(button('All together', () => show(undefined)), ...all.map(({ name }, i) => button(name, () => show(i))));
 }
+/** The colours of the helmet that is shown alone, if it can change them. */
+function colours(): void {
+  const one = alone === undefined ? undefined : all[alone];
+  $('colours').hidden = !one?.ink;
+  if (!one?.ink) return;
+  const { ink } = one;
+  const sets = [{ name: 'Its own', colours: ink.own }, ...TEAM_COLOURS];
+  const inUse = () => press($('sets').children, sets.find((s) => s.colours.join() === ink.now.join())?.name ?? '');
+  $('sets').replaceChildren(
+    ...sets.map(({ name, colours: set }) =>
+      button(name, () => {
+        ink.now = [...set];
+        void dye(one);
+        colours();
+      }),
+    ),
+  );
+  $('inks').replaceChildren(
+    ...COLOUR_NAMES.map((name, k) => {
+      const label = document.createElement('label');
+      const input = Object.assign(document.createElement('input'), { type: 'color', value: ink.now[k] });
+      input.oninput = () => {
+        ink.now[k] = input.value;
+        void dye(one);
+        inUse();
+      };
+      label.append(input, name);
+      return label;
+    }),
+  );
+  inUse();
+}
+/** Paint a helmet again from its colour map, which is loaded the first time. */
+async function dye({ object, ink }: Shown): Promise<void> {
+  if (!ink) return;
+  if (!ink.map) {
+    const image = await new THREE.ImageLoader().loadAsync(maps[`../liveries/helmets/maps/${ink.id}.webp`]);
+    const canvas = Object.assign(document.createElement('canvas'), { width: image.width, height: image.height });
+    const ctx = canvas.getContext('2d', { willReadFrequently: true })!;
+    ctx.drawImage(image, 0, 0);
+    ink.map = ctx.getImageData(0, 0, canvas.width, canvas.height);
+  }
+  const { map } = ink;
+  const dots = new ImageData(new Uint8ClampedArray(map.data), map.width, map.height);
+  recolour(dots.data, ink.now);
+  const first = !ink.canvas;
+  const canvas = (ink.canvas ??= Object.assign(document.createElement('canvas'), { width: map.width, height: map.height }));
+  canvas.getContext('2d')!.putImageData(dots, 0, 0);
+  if (first) object.userData.paint = configureLiveryTexture(new THREE.CanvasTexture(canvas));
+  object.userData.paint.needsUpdate = true;
+  if (first) wearHelmet(object.children[0], [0, 0, 0], object.userData.paint);
+}
+$('save-painting').onclick = async () => {
+  const one = alone === undefined ? undefined : all[alone];
+  if (!one?.ink) return;
+  await dye(one);
+  const link = Object.assign(document.createElement('a'), { href: one.ink.canvas!.toDataURL('image/png'), download: `${one.ink.id}.png` });
+  link.click();
+};
 function stand(name: string): void {
   spinning = name === 'Turntable' && !spinning;
   if (VIEWS[name]) [turned, down] = VIEWS[name];
@@ -145,7 +209,7 @@ try {
   const loader = new THREE.TextureLoader();
   const [gltf, ...textures] = await Promise.all([new GLTFLoader().loadAsync(modelUrl), ...HELMETS.map(({ id }) => loader.loadAsync(files[`../liveries/helmets/${id}.webp`]))] as const);
   model = gltf.scene;
-  all.push(...HELMETS.map(({ name }, i) => add(name, textures[i])));
+  all.push(...HELMETS.map(({ id, name, colours: own }, i) => ({ ...add(name, textures[i]), ink: own && { id, own, now: [...own] as HelmetColours } })));
   const start = HELMETS.findIndex(({ id }) => id === location.hash.slice(1));
   stand('Angle');
   show(start < 0 ? undefined : start);
