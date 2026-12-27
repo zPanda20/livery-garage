@@ -117,6 +117,7 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
   'corvette-c7r': { name: 'Corvette', about: 'C7.R', palette: ['#1d1f22', W, ['#f0c419', '#c8202a', '#f0c419']] },
   'ford-gt-early': { name: 'Ford', about: 'GT (2011)', palette: MAKES.ford },
   'ford-gt-late': { name: 'Ford', about: 'GT (2016)', palette: MAKES.ford },
+  'aston-martin-v8': { name: 'Aston Martin', about: 'V8 Vantage GTE', palette: MAKES['aston-martin'] },
   'bmw-m8': { name: 'BMW', about: 'M8 GTE', palette: MAKES.bmw },
 };
 /** The single seaters stand by era. */
