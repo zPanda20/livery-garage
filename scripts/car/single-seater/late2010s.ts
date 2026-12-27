@@ -1,13 +1,14 @@
+import { curve, type Line } from '../lmp900/body';
 import { Mesh, type Detail, type Node, type P, type Pt } from '../mesh';
 import { LATE_2010S } from './eras';
-import { at, blade, lines, loft, sheet, type Span } from './late2000s';
-import { assemble, box, driver, halo, rod, suspension, upright } from './parts';
+import { across, assemble, blade, box, driver, halo, loft, rod, sheet, suspension, upright, type Span } from './parts';
 
 /**
  * The late 2010s single seater: an invented car, its lines measured in Luke's pictures of 2018 and 2019. Real size, 5.6 m long and
  * 2 m wide: a broad flat nose with a thumb at its tip, a wide wing of stacked flaps, a halo, rows of black boards and slats ahead of
  * undercut sidepods, a long floor, and a fin that runs into a low rear wing. Lines are [z, value], front to rear.
  */
+const lines = <K extends string>(l: Record<K, Line>) => Object.fromEntries(Object.entries<Line>(l).map(([k, v]) => [k, curve(v)])) as Record<K, (z: number) => number>;
 const [tub, cover, pod] = [
   lines({
     top: [[2.68, 0.275], [2.5, 0.335], [2.12, 0.475], [1.8, 0.6], [1.55, 0.68], [1.35, 0.717], [1.08, 0.735], [0.8, 0.742], [0.5, 0.74], [0.3, 0.765], [0.1, 0.785], [-0.18, 0.8]],
@@ -40,17 +41,17 @@ const SEAT = { x: 0, y: 0.77, z: 0.1 };
 function tubRow(z: number): P[] {
   const [top, low, wide, foot] = [tub.top(z), tub.bottom(z), tub.wide(z), tub.foot(z)];
   const h = top - low;
-  return at(z, [[0, low], [wide * foot, low], [wide, low + h * 0.62], [wide * 0.985, top - Math.min(0.045, h * 0.28)], [wide * 0.86, top - 0.006], [0, top]]);
+  return across(z, [[0, low], [wide * foot, low], [wide, low + h * 0.62], [wide * 0.985, top - Math.min(0.045, h * 0.28)], [wide * 0.86, top - 0.006], [0, top]]);
 }
 function coverRow(z: number): P[] {
   const [top, ridge, neck, neckY, shoulder, shoulderY] = [cover.top(z), cover.ridge(z), cover.neck(z), cover.neckY(z), cover.shoulder(z), cover.shoulderY(z)];
-  return at(z, [[shoulder * 1.04, shoulderY - 0.17], [shoulder, shoulderY - 0.02], [shoulder * 0.86, shoulderY], [neck + (shoulder - neck) * 0.25, shoulderY + (neckY - shoulderY) * 0.45], [neck, neckY], [ridge + (neck - ridge) * 0.6, neckY + (top - neckY) * 0.65], [ridge, top - 0.015], [0, top]]);
+  return across(z, [[shoulder * 1.04, shoulderY - 0.17], [shoulder, shoulderY - 0.02], [shoulder * 0.86, shoulderY], [neck + (shoulder - neck) * 0.25, shoulderY + (neckY - shoulderY) * 0.45], [neck, neckY], [ridge + (neck - ridge) * 0.6, neckY + (top - neckY) * 0.65], [ridge, top - 0.015], [0, top]]);
 }
 function podRow(z: number): P[] {
   const [out, foot, top, low] = [pod.out(z), pod.foot(z), pod.top(z), pod.bottom(z)];
   const inner = Math.min(0.24, foot * 0.7);
   const h = top - low;
-  return at(z, [[inner, low], [foot, low], [foot + (out - foot) * 0.18, low + h * 0.25], [out - (out - foot) * 0.28, low + h * 0.48], [out, low + h * 0.69], [out - 0.006, top - 0.07], [out - 0.045, top - 0.012], [out - 0.13, top], [inner, top + 0.04]]);
+  return across(z, [[inner, low], [foot, low], [foot + (out - foot) * 0.18, low + h * 0.25], [out - (out - foot) * 0.28, low + h * 0.48], [out, low + h * 0.69], [out - 0.006, top - 0.07], [out - 0.045, top - 0.012], [out - 0.13, top], [inner, top + 0.04]]);
 }
 
 function body(m: Mesh, near: boolean) {
@@ -60,7 +61,7 @@ function body(m: Mesh, near: boolean) {
   m.face('Paint', rows[rows.length - 1], { dir: [0, 0, -1] });
   // The nose ends in a dark opening on either side of a thumb.
   m.face('Dark', rows[0], { dir: [0, 0, 1] });
-  const thumb = (z: number, w: number, low: number, top: number): P[] => at(z, [[0, low], [w * 0.75, low], [w, (low + top) / 2], [w * 0.8, top], [0, top + 0.004]]);
+  const thumb = (z: number, w: number, low: number, top: number): P[] => across(z, [[0, low], [w * 0.75, low], [w, (low + top) / 2], [w * 0.8, top], [0, top + 0.004]]);
   const tip = near ? [thumb(2.86, 0.045, 0.15, 0.19), thumb(2.835, 0.07, 0.13, 0.222), thumb(2.76, 0.088, 0.14, 0.256), thumb(2.6, 0.1, 0.18, 0.306)] : [thumb(2.86, 0.06, 0.13, 0.2), thumb(2.6, 0.1, 0.18, 0.306)];
   loft(m, 'Paint', tip);
   m.face('Paint', tip[0], { dir: [0, 0, 1] });
@@ -73,7 +74,7 @@ function body(m: Mesh, near: boolean) {
   const covers = (near ? [-0.16, -0.32, -0.52, -0.75, -0.98, -1.2, -1.42, -1.64, -1.9, -2.2] : [-0.16, -0.6, -1.2, -1.7, -2.2]).map((z) => thin(coverRow(z), [0, 2, 4, 6, 7]));
   loft(m, 'Paint', covers);
   m.face('Paint', [[0, covers[0][0][1], -0.16], ...covers[0]], { dir: [0, 0, 1] });
-  m.face('Dark', at(-0.156, [[0, 0.918], [0.066, 0.92], [0.084, 0.944], [0.074, 1], [0.045, 1.038], [0, 1.045]]), { dir: [0, 0, 1] });
+  m.face('Dark', across(-0.156, [[0, 0.918], [0.066, 0.92], [0.084, 0.944], [0.074, 1], [0.045, 1.038], [0, 1.045]]), { dir: [0, 0, 1] });
   // A slit on either side of the airbox.
   if (near) m.sticker({ axis: 0, mat: 'Dark', depth: 0.004, shape: [[-0.3, 0.965], [-0.36, 0.945], [-0.5, 0.95], [-0.54, 0.965], [-0.48, 0.982], [-0.36, 0.984]], zone: (p) => p[1] > 0.85 });
   // The fin along its spine.

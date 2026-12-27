@@ -91,7 +91,9 @@ function shadowOf(faces: P[][]): (x: number, z: number) => number {
 }
 
 export function look(nodes: Node[], view: View): Seen {
-  const shot = SHOTS[view];
+  // All cars at one scale, but the longest are a little smaller, so that they are whole.
+  const long = Math.max(...nodes.flatMap(({ mesh, at }) => mesh.tris.flatMap(({ p }) => p.map((q) => Math.abs(q[2] + (at?.[2] ?? 0))))));
+  const shot = { ...SHOTS[view], across: SHOTS[view].across * Math.max(1, long / 2.6) };
   const [w, h] = [WIDTH * SCALE, shot.height * SCALE];
   const away = sub(shot.target, shot.eye);
   const ahead = unit(away);
