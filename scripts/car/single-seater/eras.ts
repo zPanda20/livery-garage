@@ -177,7 +177,7 @@ export const LATE_2010S: Era = {
  * wheels. The axles are 3.59 m apart.
  */
 export const EARLY_2020S: Era = {
-  size: { nose: 2.761, tail: -2.75, half: 1, height: 1.177 },
+  size: { nose: 2.85, tail: -2.75, half: 1, height: 1.177 },
   front: { z: 1.5, x: 0.845, radius: 0.36, halfWidth: 0.155, rim: 0.235, cover: true, letters: true },
   rear: { z: -2.09, x: 0.8, radius: 0.36, halfWidth: 0.2, rim: 0.235, cover: true, letters: true },
   rods: [
