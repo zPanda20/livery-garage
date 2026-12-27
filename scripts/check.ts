@@ -18,6 +18,7 @@ import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/libr
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
 import { carsOf, pictured } from '../src/pictures';
 import { HALLS, paletteFrom } from '../src/stands';
+import { SINGLE, SINGLE_LAYOUT } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
@@ -35,6 +36,7 @@ import { lmp1 } from './car/lmp1';
 import * as L1 from './car/lmp1/chassis';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
+import { ERAS, singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
 import * as ST from './car/stock/chassis';
 import { everyCar } from './pictured';
@@ -223,6 +225,8 @@ for (const { id, name, spec, liveries } of GT1) {
 
 // The GTE cars: the same rules.
 check('the GTE template is 190 px per metre', GTE_LAYOUT.pxPerM === 190, GTE_LAYOUT.pxPerM);
+const gteNumbers = GTE.flatMap((c) => c.liveries.map((l) => l.race));
+check('every GTE car has its own race number', !gteNumbers.includes(undefined) && new Set(gteNumbers).size === gteNumbers.length, gteNumbers);
 for (const { id, name, spec, liveries } of GTE) {
   for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
     const file = `gte/${id}${end}`;
@@ -240,6 +244,29 @@ for (const { id, name, spec, liveries } of GTE) {
   }
   for (const livery of liveries) {
     const { width, height } = await loadImage(readFileSync(new URL(`../liveries/gte/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+}
+
+// The Single Seaters: the same rules, but each era has its own size and wheels.
+check('the Single Seater template is 190 px per metre', SINGLE_LAYOUT.pxPerM === 190, SINGLE_LAYOUT.pxPerM);
+for (const { id, name, spec, liveries } of SINGLE) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
+    const file = `single-seater/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, singleSeater[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { size: { nose, tail, half, height }, front, rear } = ERAS[id];
+    check(`${file} is its era's size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - tail) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [front, rear].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has its era's wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`single-seater/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/single-seater/${livery.id}.webp`, import.meta.url)));
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }
@@ -279,9 +306,9 @@ for (const { id, name, spec, liveries } of STOCK) {
 
 // The driver's helmet: one template, and in every open car it lies on the helmet.
 check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);
-for (const { id, helmet } of LMP900)
+for (const { id, helmet, nodes } of [...LMP900.map((c) => ({ ...c, nodes: lmp900[c.id] })), ...SINGLE.map((c) => ({ ...c, nodes: singleSeater[c.id] }))])
   for (const detail of ['near', 'far'] as const) {
-    const points = lmp900[id](detail).flatMap(({ mesh }) => mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p));
+    const points = nodes(detail).flatMap(({ mesh }) => mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p));
     const alone = helmetAlone(detail)[0].mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p);
     const box = (of: number[][]) => new THREE.Box3().setFromPoints(of.map(([x, y, z]) => new THREE.Vector3(x, y, z)));
     const [found, own] = [box(points), box(alone)];

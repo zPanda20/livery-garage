@@ -7,12 +7,13 @@ import type { Entry } from './library';
 import { LMP1, LMP1_COLOURS } from './lmp1';
 import { LMP900, LMP900_COLOURS } from './lmp900';
 import { type SeriesCar, teamsOf } from './series';
+import { SINGLE, SINGLE_COLOURS } from './singleSeater';
 import { STOCK, STOCK_COLOURS } from './stockCar';
 
 /** The three sides a car is drawn from. */
 export const VIEWS = { front: 'Front', rear: 'Rear', side: 'Side' } as const;
 export type View = keyof typeof VIEWS;
-export type ClassId = 'class-1' | 'lmp900' | 'lmp1' | 'gt1' | 'gte' | 'stock-car' | 'gt3';
+export type ClassId = 'class-1' | 'lmp900' | 'lmp1' | 'gt1' | 'gte' | 'single-seater' | 'stock-car' | 'gt3';
 
 export interface Pictured {
   /** The class's folder and the livery, or the car if it is in plain paint. Its files are `assets/pictures/<key>-<view>.webp`. */
@@ -78,5 +79,5 @@ function studio(liveries: Entry[]): PicturedClass {
   return { id: 'gt3', name: 'GT3', makes: makes.sort((a, b) => b.teams[0].cars.length - a.teams[0].cars.length) };
 }
 
-export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), studio(liveries)];
+export const pictured = (liveries: Entry[]): PicturedClass[] => [series('class-1', 'Class 1', CLASS1, CLASS1_COLOURS), series('lmp900', 'LMP900', LMP900, LMP900_COLOURS), series('lmp1', 'LMP1', LMP1, LMP1_COLOURS), series('gt1', 'GT1', GT1, GT1_COLOURS), series('gte', 'GTE', GTE, GTE_COLOURS), series('single-seater', 'Single Seater', SINGLE, SINGLE_COLOURS), series('stock-car', 'Stock Car', STOCK, STOCK_COLOURS), studio(liveries)];
 export const carsOf = ({ plain, teams }: PicturedMake): Pictured[] => (plain ? [plain] : teams.flatMap((t) => t.cars));

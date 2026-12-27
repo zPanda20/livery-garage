@@ -43,6 +43,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.35, 1.88], normal: [0, 0.94, 0.33], width: 0.36, height: 0.149 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.15, height: 0.062 },
     ],
+    liveries: team('audi-sport-r18', 'Audi Sport', ['1', '2', '3']),
   }),
   car('audi-r18-evo', 'Audi R18 Evo', {
     side: [0.985, 0.4, -0.95],
@@ -51,6 +52,7 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.435, 2.04], normal: [0, 0.965, 0.26], width: 0.23, height: 0.095 },
       { center: [0, 0.2, -2.305], normal: [0, 0, -1], width: 0.13, height: 0.054 },
     ],
+    liveries: team('audi-sport-r18-evo', 'Audi Sport', ['7', '8', '9']),
   }),
   // The car of 2014.
   car('porsche-919', 'Porsche 919', {
