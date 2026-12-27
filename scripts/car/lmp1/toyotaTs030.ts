@@ -1,4 +1,4 @@
-import { type Detail, type Node, type P } from '../mesh';
+import { normalOf, type Detail, type Mesh, type Node, type P, type Pt } from '../mesh';
 import { Body, type BodySpec } from '../lmp900/body';
 import { disc, hump, mirrors, tube } from '../lmp900/parts';
 import { assemble, CHASSIS, fin, underside } from './chassis';
@@ -16,9 +16,9 @@ const SPEC: BodySpec = {
     crestY: [[2.2, 0.21], [2.16, 0.37], [2.08, 0.51], [1.97, 0.625], [1.83, 0.71], [1.63, 0.77], [1.43, 0.79], [1.2, 0.775], [0.95, 0.72], [0.7, 0.645], [0.49, 0.58], [0.44, 0.565], [0.1, 0.575], [-0.3, 0.6], [-0.65, 0.655], [-0.95, 0.735], [-1.2, 0.79], [-1.5, 0.81], [-1.8, 0.795], [-2.05, 0.74], [-2.28, 0.655]],
     wingX: [[2.2, 0.635], [1.8, 0.62], [1.45, 0.622], [0.9, 0.62], [0.49, 0.62], [0.0, 0.62], [-0.6, 0.655], [-1.1, 0.638], [-1.9, 0.64], [-2.28, 0.68]],
     footX: [[2.2, 0.595], [1.8, 0.57], [1.45, 0.56], [0.9, 0.565], [0.49, 0.585], [0.0, 0.58], [-0.6, 0.57], [-1.1, 0.54], [-1.9, 0.545], [-2.28, 0.6]],
-    valley: [[2.2, 0.1], [1.95, 0.125], [1.6, 0.2], [1.25, 0.32], [0.95, 0.44], [0.6, 0.52], [0.2, 0.55], [-0.4, 0.58], [-0.9, 0.59], [-1.3, 0.54], [-1.8, 0.43], [-2.28, 0.345]],
-    baseX: [[2.2, 0.17], [1.8, 0.215], [1.4, 0.275], [1.1, 0.35], [0.8, 0.43], [0.4, 0.485], [0.0, 0.48], [-0.5, 0.42], [-1.0, 0.32], [-1.6, 0.21], [-2.28, 0.12]],
-    bodyX: [[2.2, 0.158], [1.8, 0.2], [1.4, 0.255], [1.1, 0.325], [0.8, 0.405], [0.4, 0.455], [0.0, 0.445], [-0.5, 0.36], [-1.0, 0.23], [-1.6, 0.115], [-2.28, 0.05]],
+    valley: [[2.2, 0.175], [2.06, 0.26], [1.95, 0.3], [1.6, 0.38], [1.25, 0.44], [0.95, 0.485], [0.6, 0.53], [0.2, 0.55], [-0.4, 0.58], [-0.9, 0.59], [-1.3, 0.54], [-1.8, 0.43], [-2.28, 0.345]],
+    baseX: [[2.2, 0.215], [1.8, 0.265], [1.4, 0.325], [1.1, 0.385], [0.8, 0.44], [0.4, 0.485], [0.0, 0.48], [-0.5, 0.42], [-1.0, 0.32], [-1.6, 0.21], [-2.28, 0.12]],
+    bodyX: [[2.2, 0.19], [1.8, 0.232], [1.4, 0.287], [1.1, 0.35], [0.8, 0.412], [0.4, 0.455], [0.0, 0.445], [-0.5, 0.36], [-1.0, 0.23], [-1.6, 0.115], [-2.28, 0.05]],
     bodyY: [[2.2, 0.235], [1.95, 0.335], [1.6, 0.455], [1.25, 0.555], [1.0, 0.605], [0.7, 0.66], [0.3, 0.69], [-0.1, 0.69], [-0.6, 0.675], [-1.1, 0.625], [-1.6, 0.505], [-2.28, 0.355]],
     middle: [[2.2, 0.27], [1.95, 0.38], [1.6, 0.505], [1.25, 0.605], [1.05, 0.645], [0.96, 0.69], [0.8, 0.8], [0.62, 0.9], [0.44, 0.965], [0.22, 0.995], [-0.02, 0.99], [-0.35, 0.935], [-0.75, 0.84], [-1.15, 0.72], [-1.6, 0.56], [-2.28, 0.375]],
   },
@@ -29,6 +29,44 @@ const SPEC: BodySpec = {
   mat: (part, z) => (part === 'valley' && z > 0.96 ? 'Trim' : part === 'side' && z < 0.49 && z > 0.44 ? 'Dark' : undefined),
 };
 
+/** The outline of a lamp from the front, [x, y]. */
+const LAMP: Pt[] = [[0.7, 0.205], [0.79, 0.195], [0.865, 0.215], [0.91, 0.3], [0.932, 0.42], [0.932, 0.54], [0.91, 0.64], [0.875, 0.69], [0.83, 0.685], [0.76, 0.615], [0.69, 0.5], [0.65, 0.375], [0.655, 0.27]];
+/** How far the glass over a lamp stands out, and which way: ahead, and a little out and up. */
+const BULGE: P = [0.02, 0.03, 0.085];
+
+/** A dome of glass over an outline seen from the front. `rings`: how far out each ring of it lies, from the edge (1) to the middle. */
+function bubble(m: Mesh, outline: Pt[], rings: number[]) {
+  const skin = m.tris.filter(({ p }) => p.every(([x, , z]) => x > 0.5 && z > 1.4) && normalOf(p)[2] > 0);
+  /** How far forward the car reaches at a place in the front view. */
+  const front = ([x, y]: Pt): number => {
+    let z = -Infinity;
+    for (const { p } of skin) {
+      const [a, b, c] = p;
+      const area = (b[0] - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (b[1] - a[1]);
+      if (area < 1e-9) continue;
+      const s = ((x - a[0]) * (c[1] - a[1]) - (c[0] - a[0]) * (y - a[1])) / area;
+      const t = ((b[0] - a[0]) * (y - a[1]) - (x - a[0]) * (b[1] - a[1])) / area;
+      if (s > -1e-6 && t > -1e-6 && s + t < 1 + 1e-6) z = Math.max(z, a[2] + s * (b[2] - a[2]) + t * (c[2] - a[2]));
+    }
+    return z;
+  };
+  const middle = outline.reduce<Pt>((s, [x, y]) => [s[0] + x / outline.length, s[1] + y / outline.length], [0, 0]);
+  const ring = (r: number): P[] =>
+    outline.map(([x, y]) => {
+      const at: Pt = [middle[0] + (x - middle[0]) * r, middle[1] + (y - middle[1]) * r];
+      const up = Math.sqrt(1 - Math.min(1, r / 0.97) ** 2);
+      return [at[0] + BULGE[0] * up, at[1] + BULGE[1] * up, front(at) + BULGE[2] * up];
+    });
+  const all = [ring(0.97), ...rings.map(ring)];
+  for (let i = 1; i < all.length; i++) outline.forEach((_, k) => {
+    const n = (k + 1) % outline.length;
+    m.face('Glass', [all[i - 1][k], all[i - 1][n], all[i][n], all[i][k]], { dir: [0, 0, 1] });
+  });
+  const top: P = [middle[0] + BULGE[0], middle[1] + BULGE[1], front(middle) + BULGE[2]];
+  const last = all[all.length - 1];
+  last.forEach((p, k) => m.tri('Glass', p, last[(k + 1) % last.length], top, { dir: [0, 0, 1] }));
+}
+
 export function toyotaTs030(detail: Detail): Node[] {
   const b = new Body(SPEC, detail);
   const { m, near } = b;
@@ -37,13 +75,15 @@ export function toyotaTs030(detail: Detail): Node[] {
   b.cut({ axis: 1, mat: 'Glass', depth: 0.008, shape: [[0, 1.02], [0.2, 0.995], [0.33, 0.9], [0.385, 0.74], [0.36, 0.53], [0.22, 0.45], [0, 0.43]], zone: cabin });
   b.cut({ axis: 0, mat: 'Glass', depth: 0.008, shape: [[0.74, 0.715], [0.53, 0.83], [0.3, 0.9], [0.08, 0.9], [-0.14, 0.725]], zone: cabin });
 
-  // The lamps: a dark leaf that stands on its broad end and points up and out, with one large light over two small ones.
+  // The lamps: a leaf that stands on its broad end and points up and out, under a glass cover that bulges like a bubble, with one
+  // large light over two small ones.
   const nose = { axis: 2 as const, zone: (p: P) => p[2] > 1.55 && p[0] > 0.58 };
-  b.cut({ ...nose, mat: 'Dark', depth: 0.01, shape: [[0.69, 0.2], [0.86, 0.21], [0.915, 0.32], [0.93, 0.52], [0.905, 0.67], [0.835, 0.685], [0.71, 0.55], [0.645, 0.34]] });
-  const lights: [number, number, number][] = [[0.822, 0.49, 0.07], [0.745, 0.312, 0.045], [0.858, 0.312, 0.043]];
+  b.cut({ ...nose, mat: 'Dark', depth: 0.006, shape: LAMP });
+  bubble(m, near ? LAMP : LAMP.filter((_, i) => i % 2 === 0), near ? [0.92, 0.78, 0.55, 0.28] : [0.75]);
+  const lights: [number, number, number][] = [[0.815, 0.49, 0.066], [0.745, 0.315, 0.043], [0.85, 0.315, 0.041]];
   for (const [x, y, r] of lights) {
-    if (near) m.sticker({ ...nose, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, y, r * 1.2, 10) });
-    m.sticker({ ...nose, on: ['Dark'], mat: 'Headlight', depth: 0.007, shape: disc(x, y, r, near ? 10 : 5) });
+    if (near) m.sticker({ ...nose, on: ['Glass'], mat: 'Steel', depth: 0.003, shape: disc(x, y, r * 1.2, 10) });
+    m.sticker({ ...nose, on: ['Glass'], mat: 'Headlight', depth: 0.006, shape: disc(x, y, r, near ? 10 : 5) });
   }
 
   // The opening on top of each front wing, slats on the rear ones, and the exhausts in the tray.
