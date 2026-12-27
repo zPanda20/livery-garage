@@ -1,7 +1,6 @@
 import type { Detail, Node, P, Pt } from '../mesh';
 import { Body, type BodySpec } from '../lmp900/body';
 import { hump, tube } from '../lmp900/parts';
-import { beak } from './acuraArxLm';
 import { assemble, CHASSIS, fin, underside } from './chassis';
 
 /**
@@ -31,6 +30,38 @@ const SPEC: BodySpec = {
   tailSweep: [[0, 0], [0.5, 0], [0.95, 0.06]],
   mat: (part, z) => ((part === 'valley' || part === 'body') && z > LIP - 0.03 ? (z > LIP ? 'Trim' : 'Dark') : (part === 'side' && z < 0.6 && z > 0.54) || (part === 'valley' && z < -1.8) ? 'Dark' : undefined),
 };
+
+/**
+ * The beak: a sheet on each side of a crease in the middle, from the bonnet out to a hard edge. The edge has a slanted
+ * face, and on it lies the line of light that starts beside the badge and grows towards the lamp. Under it is a black gap.
+ */
+function beak(b: Body, { edge, back, under, slant: [up, in_], light }: { edge: P[]; back: number; under: number; slant: Pt; light: number }) {
+  const { m, near } = b;
+  const top = ([x, y, z]: P): P => [x, y + up, z - in_];
+  const rows = edge.map((e): P[] => [[e[0], b.height(Math.min(e[0], 0.57), back) + 0.004, back], top(e), e, [e[0], e[1] - 0.012, under]]);
+  for (let i = 1; i < rows.length; i++) {
+    const [p, q] = [rows[i - 1], rows[i]];
+    m.face('Paint', [p[0], p[1], q[1], q[0]], { dir: [0, 1, 0.3] });
+    m.face('Paint', [p[1], p[2], q[2], q[1]], { dir: [0, 0, 1] });
+    m.face('Dark', [p[2], p[3], q[3], q[2]], { dir: [0, -1, 0] });
+  }
+  /** On the slanted face: how far out, how far up it, how far in front of it. */
+  const on = (x: number, t: number, d: number): P => {
+    const i = Math.max(1, edge.findIndex(([ex]) => ex >= x));
+    const [e0, e1] = [edge[i - 1], edge[i]];
+    const k = (x - e0[0]) / (e1[0] - e0[0]);
+    const [y, z] = [e0[1] + (e1[1] - e0[1]) * k, e0[2] + (e1[2] - e0[2]) * k];
+    return [x, y + up * t + d * 0.6, z - in_ * t + d];
+  };
+  const xs = [light, ...edge.map(([x]) => x).filter((x) => x > light + 0.01)];
+  const last = xs[xs.length - 1];
+  const wide = (x: number) => 0.3 + (0.7 * (x - light)) / (last - light);
+  for (let i = 1; i < xs.length; i++) {
+    const [a, c] = [xs[i - 1], xs[i]];
+    if (near) m.face('Dark', [on(a, 0.5 - 0.48 * wide(a), 0.002), on(a, 0.5 + 0.48 * wide(a), 0.002), on(c, 0.5 + 0.48 * wide(c), 0.002), on(c, 0.5 - 0.48 * wide(c), 0.002)], { dir: [0, 0, 1] });
+    m.face('Headlight', [on(a, 0.5 - 0.28 * wide(a), 0.005), on(a, 0.5 + 0.28 * wide(a), 0.005), on(c, 0.5 + 0.28 * wide(c), 0.005), on(c, 0.5 - 0.28 * wide(c), 0.005)], { dir: [0, 0, 1] });
+  }
+}
 
 /** The edge of the beak, from the middle outwards. It comes to a point at the badge and runs straight to the lamps. */
 const EDGE: P[] = [[0, 0.262, 2.285], [0.13, 0.279, 2.255], [0.38, 0.325, 2.19], [0.64, 0.38, 2.115]];
