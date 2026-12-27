@@ -266,7 +266,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The GTE cars
 
-- The GT racers of Le Mans of about 2009 to 2022, the generation after the GT1 cars, on `gte.html`. Built: Ferrari 458 GTE, Ferrari 488 GTE (the later Evo), Corvette C6.R and Corvette C7.R, each after Luke's pictures. First drafts, not approved yet.
+- The GT racers of Le Mans of about 2009 to 2022, the generation after the GT1 cars, on `gte.html`. Built: Ferrari 458 GTE, Ferrari 488 GTE (the later Evo), Corvette C6.R and Corvette C7.R, each after Luke's pictures. Luke approved the shapes: keep them.
 - One size, wheels, floor and wing blade for all: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high (`scripts/car/gte/chassis.ts`). The splitter's outline, the wing's height, supports and end plates, the blade along the sill and the size of the diffuser are each car's own (`Aero`). These numbers are Claude's choice. They share the GT1 cars' livery box size, and each car has its own template.
 - The skin is `Shell` from `scripts/car/gt1/shell.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `shell.ts` changes the GT1 cars and Stock Cars too.** Don't use `flare` here: the arches are close under the edge, and it tears a gap there.
 - What makes them GTE beside the GT1 cars: a deep black shelf of a diffuser behind the bumper, ten split spokes, a thin wing with small end plates, and lower, flatter noses.
