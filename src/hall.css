@@ -44,6 +44,7 @@ main .search { min-width: 290px; justify-content: flex-start !important; font-we
 .doors .icon { margin-left: 5px; }
 /* Seven doors stand close together: their buttons only have room for the class. */
 @media (max-width: 1600px) { .doors .long { display: none; } }
+@media (max-width: 1240px) { .doors .icon { display: none; } }
 [data-mode='lobby'] #actions { bottom: 128px; }
 .label { align-self: center; color: var(--soft); }
 #actions .hint { justify-self: center; margin: 0; padding: 10px 18px; border-radius: 22px; text-align: center; text-wrap: balance; background: var(--bar); }

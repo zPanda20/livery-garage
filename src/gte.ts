@@ -56,16 +56,16 @@ export const GTE: GteCar[] = [
     side: [0.908, 0.42, 0.2],
     top: { at: [0, 1.177, -0.34], slope: 0 },
     badge: [
-      { center: [0, 0.562, 2.1], normal: [0, 0.938, 0.347], width: 0.2, height: 0.067 },
-      { center: [0, 0.77, -2.184], normal: [0, -0.2, -0.98], width: 0.18, height: 0.06 },
+      { center: [0, 0.562, 2.1], normal: [0, 0.938, 0.347], width: 0.23, height: 0.085 },
+      { center: [0, 0.77, -2.184], normal: [0, -0.2, -0.98], width: 0.2, height: 0.074 },
     ],
   }),
   car('corvette-c7r', 'Corvette C7.R', {
     side: [0.91, 0.42, 0.1],
     top: { at: [0, 1.177, -0.34], slope: 0 },
     badge: [
-      { center: [0, 0.566, 2.1], normal: [0, 0.944, 0.33], width: 0.2, height: 0.067 },
-      { center: [0, 0.77, -2.176], normal: [0, -0.25, -0.97], width: 0.18, height: 0.06 },
+      { center: [0, 0.566, 2.1], normal: [0, 0.944, 0.33], width: 0.23, height: 0.085 },
+      { center: [0, 0.77, -2.176], normal: [0, -0.25, -0.97], width: 0.2, height: 0.074 },
     ],
   }),
 ];
