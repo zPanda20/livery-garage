@@ -1,5 +1,6 @@
 import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
 import type { SeriesCar } from './series';
+import { liveriesOf } from './singleSeaterTeams';
 
 /**
  * The Single Seaters: one invented car for each era, not a make's. Each era has its own size and wheels
@@ -23,13 +24,10 @@ interface Own {
   badge: SingleSeaterCar['badge'];
   /** The middle of the driver's helmet. */
   helmet: Vec3;
-  liveries?: SingleSeaterCar['liveries'];
   /** Its own livery box, if it doesn't fit the class's. */
   box?: LiveryBox;
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/single-seater/`. */
-export const team = (id: string, name: string, cars: number): SingleSeaterCar['liveries'] => Array.from({ length: cars }, (_, i) => ({ id: `${id}-${i + 1}`, name }));
-const car = (id: SingleSeaterId, name: string, { side, top, badge, helmet, liveries = [], box }: Own): SingleSeaterCar => {
+const car = (id: SingleSeaterId, name: string, { side, top, badge, helmet, box }: Own): SingleSeaterCar => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
     plates: [
@@ -39,7 +37,7 @@ const car = (id: SingleSeaterId, name: string, { side, top, badge, helmet, liver
     lamps: { Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
   // The wings and the mirrors have the second colour. Partners' logos are not decided for these cars.
-  return { id, name, liveries, badge, helmet, twoTone: true, spec: { ...spec, layout: box ? liveryLayout(box) : SINGLE_LAYOUT }, box, spaces: [] };
+  return { id, name, liveries: liveriesOf(id), badge, helmet, twoTone: true, spec: { ...spec, layout: box ? liveryLayout(box) : SINGLE_LAYOUT }, box, spaces: [] };
 };
 
 /** About 2010 to 2015. The same car with and without its shark fin: a livery painted on the template with the fin fits both. */
