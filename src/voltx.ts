@@ -37,7 +37,7 @@ const car = (id: VoltxId, name: string, helmet: [number, number, number], nose: 
 export const VOLTX: VoltxCar[] = [
   car(
     'arrow', 'Arrow', [0, 0.81, 0.05], { center: [0, 0.47, 1.225], normal: [0, 1, 0.2356], width: 0.25 }, { center: [0.66, 0.395, -0.12], normal: [1, 0, 0], width: 0.28 },
-    [],
+    [...team('renault-racing-voltx', 'Renault Racing', ['8', '9'], [['#ffd60a', '#141518'], ['#141518', '#ffd60a']])],
   ),
   car(
     'bruiser', 'Bruiser', [0, 0.81, 0.05], { center: [0, 0.4905, 1.225], normal: [0, 1, 0.2404], width: 0.25 }, { center: [0.77, 0.422, -0.15], normal: [1, 0, -0.06], width: 0.25 },
