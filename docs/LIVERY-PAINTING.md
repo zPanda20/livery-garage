@@ -33,7 +33,7 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 - `paint('bruiser', folder, 'my-team-voltx-1', …)` works the same way, for `arrow`, `bruiser` and `delta`. Two more parts: `front-cover` and `rear-cover`, the bodywork over the wheels. See them with `preview.ts voltx-parts <out.jpg>`.
 - **Pictures:** `npx tsx scripts/livery/preview.ts voltx <folder> <car> <team> <out.jpg>` puts a team's cars side by side, from all sides.
 - **To put a team in the garage:** copy `<team>-1.webp` and on to `liveries/voltx/`, and add `...team('<team>', 'Its Name', ['8', '9'], [[main, second], …])` to the car's list in `src/voltx.ts`. No two cars share a race number. Every page then has them.
-- No maker's name or badge in the paint: the game adds those.
+- A factory team wears its maker's name and emblem, as in the other classes. No outside sponsors.
 
 ## Traps
 
