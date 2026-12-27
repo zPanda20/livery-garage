@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const GTE_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const GTE_LAYOUT = liveryLayout(GTE_BOX);
 
-export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r';
+export type GteId = 'ferrari-458' | 'ferrari-488' | 'corvette-c6r' | 'corvette-c7r' | 'porsche-997' | 'porsche-911-rsr';
 export type GteCar = SeriesCar<GteId>;
 type Vec3 = [number, number, number];
 
@@ -68,6 +68,22 @@ export const GTE: GteCar[] = [
       { center: [0, 0.77, -2.176], normal: [0, -0.25, -0.97], width: 0.2, height: 0.074 },
     ],
   }),
+  car('porsche-997', 'Porsche 911 GT3 RSR (997)', {
+    side: [0.892, 0.42, 0.1],
+    top: { at: [0, 1.205, -0.16], slope: 0 },
+    badge: [
+      { center: [0, 0.622, 2.05], normal: [0, 0.92, 0.39], width: 0.085, height: 0.111 },
+      { center: [0, 0.655, -2.175], normal: [0, 0.4, -0.92], width: 0.055, height: 0.072 },
+    ],
+  }),
+  car('porsche-911-rsr', 'Porsche 911 RSR', {
+    side: [0.9, 0.42, 0.1],
+    top: { at: [0, 1.187, -0.2], slope: 0 },
+    badge: [
+      { center: [0, 0.532, 2.142], normal: [0, 0.9, 0.44], width: 0.08, height: 0.105 },
+      { center: [0, 0.665, -2.176], normal: [0, 0.35, -0.94], width: 0.055, height: 0.072 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -76,4 +92,6 @@ export const GTE_COLOURS: Record<GteId, [string, string]> = {
   'ferrari-488': ['#c8161d', '#1d1f23'],
   'corvette-c6r': ['#f0c419', '#1d1f23'],
   'corvette-c7r': ['#f0c419', '#1d1f23'],
+  'porsche-997': ['#eceef0', '#1d1f23'],
+  'porsche-911-rsr': ['#eceef0', '#1d1f23'],
 };

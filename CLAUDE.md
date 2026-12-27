@@ -264,13 +264,14 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The GTE cars
 
-- The GT racers of Le Mans of about 2009 to 2022, the generation after the GT1 cars, on `gte.html`. Built: Ferrari 458 GTE, Ferrari 488 GTE (the later Evo), Corvette C6.R and Corvette C7.R, each after Luke's pictures. First drafts, not approved yet.
+- The GT racers of Le Mans of about 2009 to 2022, the generation after the GT1 cars, on `gte.html`. Built: Ferrari 458 GTE, Ferrari 488 GTE (the later Evo), Corvette C6.R, Corvette C7.R, Porsche 911 GT3 RSR (997) and Porsche 911 RSR, each after Luke's pictures. First drafts, not approved yet.
 - One size, wheels, floor and wing blade for all: 4.62 m long without the wing, 2 m wide, 2.68 m between the axles, up to 1.2 m high (`scripts/car/gte/chassis.ts`). The splitter's outline, the wing's height, supports and end plates, the blade along the sill and the size of the diffuser are each car's own (`Aero`). These numbers are Claude's choice. They share the GT1 cars' livery box size, and each car has its own template.
 - The skin is `Shell` from `scripts/car/gt1/shell.ts`, told about these wheels by `chassis: CHASSIS` in `SPEC`. **A change to `shell.ts` changes the GT1 cars and Stock Cars too.** Don't use `flare` here: the arches are close under the edge, and it tears a gap there.
 - What makes them GTE beside the GT1 cars: a deep black shelf of a diffuser behind the bumper, ten split spokes, a thin wing with small end plates, and lower, flatter noses.
 - A new car: a file in `scripts/car/gte/` (copy `ferrari458.ts` for an engine in the middle, `corvetteC6R.ts` for one in front, `corvetteC7R.ts` for a folded, `crisp` one), a line in its `index.ts`, an entry and colours in `src/gte.ts` and a badge in `assets/gte/badges/`.
 - What tells them apart, and has to stay: the 458's three-part mouth, long upright lamps and round rear lamps in dark hollows; the 488's one wide mouth, intake in the haunch and swan's neck wing; the C6.R's long bonnet, two round lamps under a cover and four round rear lamps; the C7.R's black outlet in the bonnet, gill that leans forward, angular rear lamps over a black bumper.
 - The C6.R is the car for the GT2 and GTE classes, not the older GT1 one (Claude's reading of Luke's pictures). The Corvettes wear Chevrolet's badge.
+- The two Porsches (`porsche997.ts`, `porsche911RSR.ts`; Luke's pictures): the 997 follows the wide 2012 car, with its rear from the 2011 one; the 911 RSR is the mid-engined car of 2017 and 2018, and Luke's name for it is just that. What has to stay: low shoulders, tall side windows and one bow of a roof on both; the 997's round upright lamps, slot across the bonnet, black blocks over the mouth and narrow opening in the haunch; the RSR's big leaning lamps, plain bumper (`Paint2`, black in plain paint), triangle at the badge, slotted panel in place of a rear window, thin lamps and high tail over the deepest diffuser. Their mirrors are `Paint`, not `Paint2`. The 997 is a different car from the GT1 class's older 997.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet, and no liveries.
 
 ## The Stock Cars
