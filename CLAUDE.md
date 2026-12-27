@@ -290,7 +290,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The single seaters
 
-- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, a first draft after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke has not approved its shape yet. And **Late 90s** and **Early 2000s**, see below.
+- Open-wheel cars, one for each era, on `single-seater.html`. Built: **Early 90s**, after Luke's six pictures (Ferrari of 1990 and 1993, McLaren, Williams). Luke approved the shape: keep it. And **Late 90s** and **Early 2000s**, see below.
 - **A car stands for an era, not a make.** It is an original design in the style of its time (Claude's reading of "an early 90s style single seater"), so it has no maker's badge: the roundel on the nose is drawn for it.
 - Tyres, width, floor and suspension differ from era to era, so they are each era's own, in `eras.ts`. The livery box (`SINGLE_BOX`, the size of the LMP900 cars'), the page, the hall and the plates are shared. **`parts.ts` belongs to every era:** a change there changes all of them.
 - A new era: an `Era` in `eras.ts`, a file like `early90s.ts`, a line in `index.ts`, an entry and colours in `src/singleSeater.ts`, a badge in `assets/single-seater/badges/`, and if wanted poster colours in `src/stands.ts`. `helmet` in `src/singleSeater.ts` repeats the seat in the car's file; `npm run check` compares them. The LMP900 helmets fit.
