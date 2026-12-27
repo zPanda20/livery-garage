@@ -8,6 +8,7 @@ import { GT3, LAYOUT } from '../src/car';
 import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { GTE, GTE_LAYOUT } from '../src/gte';
+import { recolour } from '../src/helmetColours';
 import { HELMET_BOX, HELMETS, helmetLayout } from '../src/helmets';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
@@ -326,6 +327,25 @@ for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
   const { length, width, height } = HELMET_BOX;
   const fits = helmetAlone(detail)[0].mesh.tris.every(({ p }) => p.every(([x, y, z]) => Math.abs(x) < width / 2 && Math.abs(y) < height / 2 && Math.abs(z) < length / 2));
   check(`helmet${end} stays inside its box`, fits);
+}
+// A helmet that can change colour has a map, and in its own colours the map gives its painting.
+for (const { id, colours } of HELMETS) {
+  if (!colours) continue;
+  const [painting, map] = await Promise.all(
+    [id, `maps/${id}`].map(async (file) => {
+      const ctx = createCanvas(2048, 1024).getContext('2d');
+      ctx.drawImage(await loadImage(readFileSync(new URL(`../liveries/helmets/${file}.webp`, import.meta.url))), 0, 0);
+      return ctx.getImageData(0, 0, 2048, 1024).data;
+    }),
+  );
+  recolour(map, colours);
+  let [off, dots] = [0, 0];
+  for (let i = 0; i < map.length; i += 4) {
+    if (map[i + 3] < 255) continue; // Outside the helmet.
+    dots++;
+    for (let k = 0; k < 3; k++) off += Math.abs(map[i + k] - painting[i + k]) / 3;
+  }
+  check(`the colour map of ${id} gives its painting`, dots > 0 && off / dots < 6, off / dots);
 }
 for (const file of ['../assets/helmet-template.png', ...HELMETS.map(({ id }) => `../liveries/helmets/${id}.webp`)]) {
   const { width, height } = await loadImage(readFileSync(new URL(file, import.meta.url)));

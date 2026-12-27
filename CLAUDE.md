@@ -45,7 +45,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/ravenDigits.ts` | The outlines of the `raven` numbers, drawn for Raven Shadows |
 | `src/grifoDigits.ts` | The outlines of the `grifo` numbers, out of the open typeface UnifrakturCook |
 | `src/chaparralDigits.ts` | The outlines of the `chaparral` numbers, out of the open typeface Jost |
-| `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page |
+| `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page, `src/helmetColours.ts` gives them other colours, `scripts/helmets/` paints them |
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/`, which is not in git |
@@ -444,6 +444,9 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - A helmet belongs to a driver, not to a car or a team: one template (`assets/helmet-template.png`, 1335 px per metre) fits every open car. The paintings are `liveries/helmets/<id>.webp` (quality 92), named in `src/helmets.ts`. A new one appears on both pages by itself.
 - `helmet` in `src/lmp900.ts` is the middle of the helmet in each open car. It repeats the `driver(…)` line in the car's file; `npm run check` compares them.
 - `src/helmetPaint.ts` puts a painting on: the engine's livery shader, with the panels moved to the helmet. The visor, its strip and the hinges are the car's own materials, so a painting can't colour them.
+- **Luke's fictional drivers get helmets of their own, never a real driver's (Luke, December 2026):** 25 designs in the spirit of 20 pictures of his, with one big idea that reads from the side, few colours and a fine pattern in the ground. All 25 are painted; Luke approved the look on the first five (Night Heron, Maze, Shard, Big Letter, Sundown). No names, no sponsors, no helmet brands. Father and son designs, and ones that grow from rookie to veteran, are ideas for later (Luke).
+- They are painted by script: `npm run helmets` (or `npm run helmets maze` for one). The designs are in `scripts/helmets/` (`designs.ts`, `creatures.ts`, `stripes.ts`, `patterns.ts`, `bold.ts`); each gives the colour of a point on the helmet, so the panels always meet.
+- **Most of them can change colour (Luke),** because some drivers take their new team's colours. Such a helmet has `colours` in `src/helmets.ts` (ground, mark, accent, shade: the same four parts on all) and a colour map in `liveries/helmets/maps/`. `recolour` in `src/helmetColours.ts` makes the painting from the two; a game can copy it. Where the colours are the design there is no map: Sundown, Koi, Kente, Azulejo and Marigold (Claude's choice). Big Letter takes any letter: `bigLetter('K')`.
 - `assets/helmet.glb` is the helmet alone, its middle at the origin (`scripts/car/helmet.ts`). Its shape is `helmet` in `scripts/car/lmp900/chassis.ts`.
 - The pictures on `grid.html` show the plain white helmet.
 

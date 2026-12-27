@@ -103,6 +103,8 @@ The faces look like the makers' cars of today (Luke), on the body of 2003. **Def
 
 Asked for by Luke (December 2026): paint schemes for the driver's helmet, after a sheet of real ones. `helmets.html` shows them, and on `lmp900.html` the drivers of the open cars can wear them. The first four are Senna, James Hunt, and two of Marc Márquez's ants: stained glass, and black and red. **Default:** a helmet belongs to a driver and fits every open car, sponsors stay out, and the cars start with the plain white helmet.
 
+Luke's fictional drivers get 25 own designs, never a real driver's helmet. Most can change colour with the team; where the colours are the design, they stay. On `helmets.html` such a helmet has four colours to pick and a few teams' to try. All 25 are painted. **Default:** their names and first colours, and that Sundown, Koi, Kente, Azulejo and Marigold keep theirs.
+
 ## All cars on one page
 
 Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
