@@ -31,10 +31,12 @@ export interface Aero {
   wall?: Pt[];
   /** How high the diffuser ends, how far out, how far back, and where its fins stand, as parts of its width. */
   diffuser?: { high: number; wide: number; end?: number; fins?: number[] };
+  /** The car's own file draws the diffuser. */
+  ownDiffuser?: boolean;
 }
 
 /** The splitter, the floor, the side blades, the diffuser and the wing, as the left half. */
-export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill = [[0.96, 0.12], [-0.95, 0.12]], wall, diffuser: { high, wide, end = SIZE.tail, fins = [0.2, 0.46, 0.74] } = { high: 0.2, wide: 0.7 } }: Aero): void {
+export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill = [[0.96, 0.12], [-0.95, 0.12]], wall, ownDiffuser, diffuser: { high, wide, end = SIZE.tail, fins = [0.2, 0.46, 0.74] } = { high: 0.2, wide: 0.7 } }: Aero): void {
   const near = detail === 'near';
   const flat = (pts: Pt[], thick: number) => {
     const at = pts.map(([x, z]): P => [x, BLADE, z]);
@@ -57,17 +59,19 @@ export function underside(m: Mesh, detail: Detail, { splitter, wing, plate, sill
 
   // The diffuser climbs from the rear axle and ends in a shelf behind the bumper: the mark of these cars from behind.
   const z0 = -1.62;
-  m.face('Dark', [[0, 0.07, z0], [wide, 0.07, z0], [wide, high, end + 0.03], [0, high, end + 0.03]], { dir: [0, -0.4, -1] });
+  if (!ownDiffuser) m.face('Dark', [[0, 0.07, z0], [wide, 0.07, z0], [wide, high, end + 0.03], [0, high, end + 0.03]], { dir: [0, -0.4, -1] });
   // Behind the bumper it is dark: no light comes through above the diffuser.
   m.face('Dark', [[0, 0.08, -1.84], [0.84, 0.08, -1.84], [0.84, 0.5, -1.84], [0, 0.5, -1.84]], { dir: [0, 0, -1] });
-  if (near) {
+  if (ownDiffuser) {
+    // Nothing of the shared one.
+  } else if (near) {
     m.plate('Trim', [[0, high, -1.95], [wide, high, -1.95], [wide, high, end + 0.04], [wide * 0.8, high, end], [0, high, end]], [0, 0.018, 0]);
     for (const x of fins.map((t) => t * wide)) m.plate('Trim', [[x, 0.055, z0 - 0.12], [x, 0.065, end + 0.06], [x, high, end + 0.02], [x, 0.12, z0 - 0.12]], [0.012, 0, 0]);
   } else {
     m.face('Trim', [[0, high - 0.02, end], [wide, high - 0.02, end], [wide, high + 0.02, end], [0, high + 0.02, end]], { dir: [0, 0, -1] });
     m.face('Trim', [[0, high + 0.02, end], [wide, high + 0.02, end], [wide, high + 0.02, -1.95], [0, high + 0.02, -1.95]], { dir: [0, 1, 0] });
   }
-  upright('Trim', wide, wall ?? [[z0 - 0.1, 0.055], [end + 0.08, 0.06], [end + 0.02, high + 0.018], [-1.95, high + 0.018]], 0.016);
+  if (!ownDiffuser) upright('Trim', wide, wall ?? [[z0 - 0.1, 0.055], [end + 0.08, 0.06], [end + 0.02, high + 0.018], [-1.95, high + 0.018]], 0.016);
 
   const { lift, forward = 0, half = WING_HALF } = wing;
   const rows = near ? WING : ([[WING[0][0], WING[0][1], 0.012], [WING[3][0], WING[3][1], 0.012]] as typeof WING);
