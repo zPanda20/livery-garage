@@ -2,6 +2,8 @@ import type { Lmp1Id } from '../../../src/lmp1';
 import type { Detail, Node } from '../mesh';
 import { audiR18 } from './audiR18';
 import { audiR18Evo } from './audiR18Evo';
+import { cadillacLmp12 } from './cadillacLmp12';
+import { cadillacLmp12Evo } from './cadillacLmp12Evo';
 import { nissanGtrLm } from './nissan';
 import { nissanR392 } from './nissanR392';
 import { porsche919 } from './porsche919';
@@ -19,4 +21,6 @@ export const lmp1: Record<Lmp1Id, (detail: Detail) => Node[]> = {
   'toyota-ts050': toyotaTs050,
   'nissan-gt-r-lm': nissanGtrLm,
   'nissan-r392': nissanR392,
+  'cadillac-lmp-12': cadillacLmp12,
+  'cadillac-lmp-12-evo': cadillacLmp12Evo,
 };
