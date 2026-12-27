@@ -12,6 +12,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - LMP1 cars: <https://zpanda20.github.io/livery-garage/lmp1.html>
 - GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
 - GTE cars: <https://zpanda20.github.io/livery-garage/gte.html>
+- GT3 cars: <https://zpanda20.github.io/livery-garage/gt3.html>
 - Single seaters: <https://zpanda20.github.io/livery-garage/single-seater.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
@@ -64,6 +65,10 @@ The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, firs
 ## The GT1 cars
 
 GT racers of about 1996 to 2011, first drafts in plain paint, after the ten cars Luke picked: Viper GTS-R, Maserati MC12, Porsche 911 GT3 RSR, Ferrari 550 GTS, Lister Storm, Nissan GT-R, Ford GT, Lamborghini Murciélago R-SV, Koenigsegg CCGT and Saleen S7-R. They share size, wheels and floor. Each has its own template, and the page works like the Class 1 page.
+
+## The GT3 cars
+
+The GT3 cars after real makes, from about 2023 on, the class that follows the GTE cars. The first is the Aston Martin Vantage GT3 of 2024, in plain paint. They share their size, wheels and floor, and each has its own livery template. The garage's own invented GT3, on the Studio page, is another car with its own template, and all its liveries stay on it. Both stand in the GT3 hall of the race show.
 
 ## The GTE cars
 

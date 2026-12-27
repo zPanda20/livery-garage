@@ -72,7 +72,7 @@ function section({ id, name, makes }: PicturedClass): HTMLElement {
   const facts = id === 'gt3' ? count(cars, 'car') : `${count(makes.length, 'make')}, ${count(teams, 'team')}, ${count(cars, 'car')}`;
   const cards = makes.flatMap((m) => (m.plain ? [card(m)] : m.teams.map((t) => card(m, t))));
   return make('section', { id: `cars-${id}` },
-    make('div', { className: 'title' }, make('div', {}, make('h2', {}, name), make('p', {}, facts)), ...[make('a', { href: `./${id}.html#all/every` }, 'See them together in 3D')]),
+    make('div', { className: 'title' }, make('div', {}, make('h2', {}, name), make('p', {}, facts)), make('a', { href: `./${id}.html#all/every` }, 'See them together in 3D')),
     overview(makes),
     make('div', { className: 'cards' }, ...cards));
 }
