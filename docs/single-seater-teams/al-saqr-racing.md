@@ -2,7 +2,7 @@
 
 Drawn new for these cars, from the art of RallyX's cars 1 and 2 and of the team's LMP900 cars. Number 18.
 
-**What never changes:** desert sand or gold with navy, a bright blue line, the falcon (it looks forward on both sides), Gulfstream, InterContinental, Veuve Clicquot and Tissot.
+**What never changes:** desert sand or gold with navy, a bright blue line, the falcon (it looks forward on both sides).
 
 | Era | The step |
 |---|---|
@@ -15,4 +15,6 @@ Drawn new for these cars, from the art of RallyX's cars 1 and 2 and of the team'
 | Early 2020s | Matt navy into bare carbon, with thin bars in blue and gold. |
 | Late 2020s | Sand whose scales, like a falcon's feathers, close into a navy tail. |
 
-The race number and the look of each step are Claude's choice. Words on the rear wing read from in front of the car.
+The race number and the look of each step are Claude's choice.
+
+**No sponsors in the paint (Luke):** the game will lay them over the livery, so that they can change.
