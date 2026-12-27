@@ -42,7 +42,7 @@ main .search { min-width: 290px; justify-content: flex-start !important; font-we
 #actions .doors > * { position: absolute; translate: -50%; }
 .doors > * { gap: 5px !important; }
 .doors .icon { margin-left: 5px; }
-/* Seven doors stand close together: their buttons only have room for the class. */
+/* Eight doors stand close together: their buttons only have room for the class. */
 @media (max-width: 1600px) { .doors .long { display: none; } }
 @media (max-width: 1240px) { .doors .icon { display: none; } }
 [data-mode='lobby'] #actions { bottom: 128px; }
