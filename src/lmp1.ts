@@ -116,10 +116,10 @@ export const LMP1: Lmp1Car[] = [
   }),
   // Two invented cars, after Acura's DPi cars: the first with the face of the ARX-05, the Evo with that of the ARX-06.
   car('acura-arx-lm', 'Acura ARX-LM', {
-    side: [0.982, 0.36, 0.74],
-    top: { at: [0, 0.525, 1.6], slope: 0.27, width: 0.34 },
+    side: [0.982, 0.36, 0.84],
+    top: { at: [0, 0.542, 1.6], slope: 0.22, width: 0.34 },
     badge: [
-      { center: [0, 0.368, 2.13], normal: [0, 0.931, 0.365], width: 0.15, height: 0.15 },
+      { center: [0, 0.391, 2.14], normal: [0, 0.949, 0.316], width: 0.15, height: 0.15 },
       { center: [0, 0.262, -2.313], normal: [0, 0, -1], width: 0.095, height: 0.095 },
     ],
   }),
