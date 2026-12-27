@@ -117,9 +117,9 @@ export const LMP1: Lmp1Car[] = [
   // An invented car: the 908 as Peugeot might have raced it around 2016, had it not left before the season of 2012.
   car('peugeot-908-evo', 'Peugeot 908 Evo', {
     side: [0.982, 0.36, 0.83],
-    top: { at: [0, 0.622, 1.43], slope: 0.2, width: 0.32 },
+    top: { at: [0, 0.519, 1.5], slope: 0.31, width: 0.32 },
     badge: [
-      { center: [0, 0.449, 2.095], normal: [0, 0.905, 0.425], width: 0.125, height: 0.136 },
+      { center: [0, 0.332, 2.035], normal: [0, 0.952, 0.305], width: 0.125, height: 0.136 },
       { center: [0, 0.2, -2.324], normal: [0, 0, -1], width: 0.09, height: 0.098 },
     ],
   }),
