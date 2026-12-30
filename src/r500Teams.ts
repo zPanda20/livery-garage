@@ -96,6 +96,39 @@ export const R500_TEAMS: R500Team[] = [
       'late-2020s': ['#f2a7bb', '#111114'],
     },
   },
+  {
+    id: 'hornet-sports', name: 'Hornet Sports', race: '27',
+    eras: {
+      'early-2000s': ['#f3f4f2', '#131418'],
+      'late-2000s': ['#ffc20e', '#131418'],
+      'early-2010s': ['#131418', '#131418'],
+      'late-2010s': ['#ffc20e', '#131418'],
+      'early-2020s': ['#1b1c20', '#1b1c20'],
+      'late-2020s': ['#ffc800', '#131418'],
+    },
+  },
+  {
+    id: 'silver-bullet', name: 'Silver Bullet Racing', race: '40',
+    eras: {
+      'early-2000s': ['#a9b2b8', '#cf1f2e'],
+      'late-2000s': ['#a9b2b8', '#1d5fc0'],
+      'early-2010s': ['#a9b2b8', '#cf1f2e'],
+      'late-2010s': ['#a9b2b8', '#15181c'],
+      'early-2020s': ['#1b2025', '#1b2025'],
+      'late-2020s': ['#b9c2c9', '#15181c'],
+    },
+  },
+  {
+    id: 'ironmile-racing', name: 'Ironmile Racing', race: '8',
+    eras: {
+      'early-2000s': ['#bdc4cd', '#111318'],
+      'late-2000s': ['#111318', '#111318'],
+      'early-2010s': ['#111318', '#111318'],
+      'late-2010s': ['#bdc4cd', '#111318'],
+      'early-2020s': ['#191b1f', '#191b1f'],
+      'late-2020s': ['#d3d9e0', '#111318'],
+    },
+  },
 ];
 
 /** One team's livery on a car, team by team. */
