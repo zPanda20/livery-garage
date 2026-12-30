@@ -402,12 +402,13 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The R500 cars
 
-- The single seaters of Luke's American series, the Redline 500, on `r500.html`: one invented car for each era, after Luke's pictures of CART and IndyCar cars, in plain paint. Built: **Early 2000s**.
+- The single seaters of Luke's American series, the Redline 500, on `r500.html`: one invented car for each era, after Luke's pictures of CART and IndyCar cars, in plain paint. Built: **Early 2000s** and **Late 2000s**.
 - **Decided (Luke):** each car has a road and an oval version, with "a bit stronger contrast" than the real ones. Road: a front wing in layers with tall ends, a high wide rear wing, flicks ahead of the rear wheels, open spoked wheels. Oval: one thin blade on each side of the nose, a small low rear wing, no flicks, smooth wheel covers.
 - **Two cars in the list, one body and one livery:** `early-2000s-road` and `early-2000s-oval`. Only the wings, the flicks and the wheels differ (`Kit` in `scripts/car/r500/eras.ts`), so change the body once and both change. Liveries are painted on the road car's template. Wings and flicks take the livery.
 - `scripts/car/r500/parts.ts` is what the eras share (hoop, mirrors, sidepod mouth, wings, floor). Tyres, suspension, driver and the skin come from `scripts/car/single-seater/parts.ts`: **a change there changes the Single Seaters too.**
 - A new era: an `R500Era` in `eras.ts` (its size for each kit), a file like `early2000s.ts`, two lines in `index.ts`, an `era(…)` and colours in `src/r500.ts`, and if wanted poster colours in `src/stands.ts`. No badge file: they are invented cars.
 - What makes it early 2000s, and has to stay: an open roll hoop without an airbox (Luke), a long pointed nose close to the ground, broad flat sidepods whose tops run forward beside the driver's legs, a low engine cover.
+- What makes it late 2000s, and has to stay: a tall air scoop with a round mouth (Luke), a sharp nose like a wedge that rises to a high cockpit, high slab-sided pods that end upright at the front and are cut away below, and folds where the car before was round. Its road car has a straight deep front wing with split flaps and a tall panel like a triangle ahead of each rear wheel.
 - Claude's choices: the split of the two colours (body `Paint`, wings and mirrors `Paint2`), black rims on the road car, the whole back, yellow tyre letters.
 - 4,000 to 7,500 triangles near, 700 to 1,500 far. No partner spaces yet.
 

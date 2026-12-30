@@ -33,3 +33,20 @@ export const EARLY_2000S: R500Era = {
   ],
   duct: [0.14, 0.13],
 };
+
+/** About 2003 to 2011: the same axles and tyres, a longer pointed nose and a tall air scoop. Measured in Luke's photos like the one before. */
+export const LATE_2000S: R500Era = {
+  ...EARLY_2000S,
+  size: { road: { nose: 2.42, tail: -2.56, half: 0.996, height: 0.99 }, oval: { nose: 2.42, tail: -2.56, half: 0.996, height: 0.99 } },
+  front: { ...EARLY_2000S.front, spokes: 7 },
+  rear: { ...EARLY_2000S.rear, spokes: 7 },
+  rods: [
+    [[0.17, 0.385, 1.48], [0.74, 0.44, 1.22], 0.026, 0.01],
+    [[0.2, 0.41, 0.82], [0.74, 0.44, 1.18], 0.026, 0.01],
+    [[0.15, 0.16, 1.48], [0.74, 0.19, 1.22], 0.026, 0.01],
+    [[0.22, 0.15, 0.8], [0.74, 0.19, 1.18], 0.026, 0.01],
+    [[0.165, 0.43, 1.12], [0.72, 0.22, 1.2], 0.015, 0.014],
+    [[0.17, 0.31, 1.5], [0.74, 0.35, 1.33], 0.012, 0.009],
+    ...EARLY_2000S.rods.slice(6),
+  ],
+};

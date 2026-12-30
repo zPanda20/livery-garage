@@ -9,7 +9,8 @@ import type { SeriesCar } from './series';
 export const R500_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const R500_LAYOUT = liveryLayout(R500_BOX);
 
-export type R500Id = `${'early-2000s'}-${'road' | 'oval'}`;
+type EraId = 'early-2000s' | 'late-2000s';
+export type R500Id = `${EraId}-${'road' | 'oval'}`;
 export type R500Car = SeriesCar<R500Id>;
 type Vec3 = [number, number, number];
 
@@ -22,7 +23,7 @@ interface Own {
   helmet: Vec3;
 }
 /** One era's car on road courses and on ovals. */
-const era = (id: 'early-2000s', name: string, { side, top, helmet }: Own): R500Car[] =>
+const era = (id: EraId, name: string, { side, top, helmet }: Own): R500Car[] =>
   (['road', 'oval'] as const).map((kit) => {
     const spec: CarSpec = {
       livery: { Paint: 1, Paint2: 2 },
@@ -39,7 +40,9 @@ const era = (id: 'early-2000s', name: string, { side, top, helmet }: Own): R500C
 export const R500: R500Car[] = [
   // About 2000 to 2005, with an open roll hoop.
   ...era('early-2000s', 'Early 2000s', { side: { at: [0.757, 0.3, -0.12], width: 0.32 }, top: { at: [0, 0.562, 1.32], slope: 0.2, width: 0.2 }, helmet: [0, 0.672, 0.02] }),
+  // About 2003 to 2011, with a tall air scoop.
+  ...era('late-2000s', 'Late 2000s', { side: { at: [0.758, 0.38, -0.2], width: 0.34 }, top: { at: [0, 0.507, 1.27], slope: 0.215, width: 0.2 }, helmet: [0, 0.7, 0.04] }),
 ];
 
 /** Two colours for each car to start with. */
-export const R500_COLOURS: Record<R500Id, [string, string]> = { 'early-2000s-road': ['#c8161d', '#f3f1ea'], 'early-2000s-oval': ['#c8161d', '#f3f1ea'] };
+export const R500_COLOURS: Record<R500Id, [string, string]> = { 'early-2000s-road': ['#c8161d', '#f3f1ea'], 'early-2000s-oval': ['#c8161d', '#f3f1ea'], 'late-2000s-road': ['#f2b71f', '#1f2328'], 'late-2000s-oval': ['#f2b71f', '#1f2328'] };

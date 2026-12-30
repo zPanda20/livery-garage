@@ -145,6 +145,8 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
 const OPEN_WHEELS: Partial<Record<R500Id, Named>> = {
   'early-2000s-road': { name: 'Early 2000s', about: 'R500, road', palette: ['#c8161d', W, [K, W, K]] },
   'early-2000s-oval': { name: 'Early 2000s', about: 'R500, oval', palette: ['#17181b', W, ['#c8161d', W, '#c8161d']] },
+  'late-2000s-road': { name: 'Late 2000s', about: 'R500, road', palette: ['#f2b71f', K, [K, W, K]] },
+  'late-2000s-oval': { name: 'Late 2000s', about: 'R500, oval', palette: ['#17181b', W, ['#f2b71f', W, '#f2b71f']] },
 };
 /** VoltX's cars stand by chassis. */
 const STREET: Partial<Record<VoltxId, Named>> = {

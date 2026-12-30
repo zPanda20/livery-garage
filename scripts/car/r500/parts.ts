@@ -1,6 +1,6 @@
 import { curve, type Line } from '../lmp900/body';
 import { Mesh, mix, type Detail, type Mat, type Node, type P, type Pt } from '../mesh';
-import { across, assemble, blade, driver, rod, suspension, upright, type Span } from '../single-seater/parts';
+import { across, assemble, blade, driver, loft, rod, suspension, upright, type Span } from '../single-seater/parts';
 import type { Seat } from '../lmp900/chassis';
 import type { Kit, R500Era } from './eras';
 
@@ -42,6 +42,26 @@ export function hoop(m: Mesh, near: boolean, path: [x: number, y: number, front:
     m.face('Dark', [at(i - 1, 2, true), at(i, 2, true), at(i, 3, true), at(i - 1, 3, true)], { dir: [-out[0], -out[1], 0] });
     for (const [end, d] of [[2, 1], [3, -1]] as const) m.face('Paint', [at(i - 1, end), at(i, end), at(i, end, true), at(i - 1, end, true)], { dir: [0, 0, d] });
   }
+}
+
+/** A tall air scoop, as rows of [z, half width, foot, top] from its round mouth back into the engine cover. */
+export function scoop(m: Mesh, near: boolean, rows: [z: number, wide: number, foot: number, top: number][], front: number): void {
+  const row = ([z, w, foot, top]: (typeof rows)[number]): P[] => across(z, near ? [[w * 0.94, foot], [w, top - w * 0.95], [w * 0.8, top - w * 0.42], [w * 0.42, top - w * 0.1], [0, top]] : [[w, foot], [w, top - w * 0.8], [0, top]]);
+  loft(m, 'Paint', rows.map(row));
+  // The mouth: a round lip round a dark hole.
+  const [, w, , top] = rows[0];
+  const ring = Array.from({ length: near ? 9 : 5 }, (_, i): Pt => { const a = (Math.PI * i) / (near ? 8 : 4) - Math.PI / 2; return [Math.cos(a) * w, top - w * 1.08 + Math.sin(a) * w * 1.08]; });
+  const at = (s: number, z: number) => ring.map(([x, y]): P => [x * s, top - w * 1.08 + (y - top + w * 1.08) * s, z]);
+  const [back, lip, hole, deep] = [at(1, rows[0][0]), at(0.97, front), at(0.8, front + 0.004), at(0.74, front - 0.05)];
+  for (let i = 1; i < ring.length; i++) {
+    const out: P = [ring[i][0] + ring[i - 1][0], ring[i][1] + ring[i - 1][1] - 2 * (top - w * 1.08), 0];
+    m.face('Paint', [back[i - 1], back[i], lip[i], lip[i - 1]], { dir: out });
+    m.face('Paint', [lip[i - 1], lip[i], hole[i], hole[i - 1]], { dir: [0, 0, 1] });
+    if (near) m.face('Dark', [hole[i - 1], hole[i], deep[i], deep[i - 1]], { dir: [-out[0], -out[1], 0] });
+  }
+  m.face('Dark', near ? deep : hole, { dir: [0, 0, 1] });
+  // What stands under the mouth.
+  m.face('Paint', [[0, rows[0][2], rows[0][0]], [w * 0.94, rows[0][2], rows[0][0]], [w, top - w * 1.08, rows[0][0]], [0, top - w * 1.08, rows[0][0]]], { dir: [0, 0, 1] });
 }
 
 /** A mirror on a stalk: its foot on the bodywork, and the middle of the glass. */

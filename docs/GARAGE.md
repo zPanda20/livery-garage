@@ -107,6 +107,8 @@ Asked for by Luke (December 2026): the cars of the Redline 500 (R500), the Ameri
 
 **Early 2000s:** 4.84 m from nose to tail, 1.99 m wide, 0.95 m high with the wing, 3.05 m between the axles, measured in Luke's photos.
 
+**Late 2000s:** the same axles and tyres, 4.98 m from nose to tail, 0.99 m high, also measured in the photos.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
