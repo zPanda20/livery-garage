@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -104,6 +104,22 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.755, -2.278], normal: [0, -0.3, -0.95], width: 0.075, height: 0.075 },
     ],
   }),
+  car('aston-martin-v12-gt3', 'Aston Martin V12 Vantage GT3', {
+    side: [0.905, 0.46, 0.1],
+    top: { at: [0, 1.21, -0.45], slope: 0 },
+    badge: [
+      { center: [0, 0.604, 2.0], normal: [0, 0.94, 0.34], width: 0.18, height: 0.0418 },
+      { center: [0, 0.75, -2.222], normal: [0, 0.25, -0.97], width: 0.17, height: 0.0395 },
+    ],
+  }),
+  car('bentley-continental', 'Bentley Continental GT3', {
+    side: [0.91, 0.47, 0.1],
+    top: { at: [0, 1.225, -0.45], slope: 0 },
+    badge: [
+      { center: [0, 0.752, 2.06], normal: [0, 0.97, 0.2], width: 0.17, height: 0.0535 },
+      { center: [0, 0.735, -2.25], normal: [0, 0.2, -0.98], width: 0.17, height: 0.0535 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -116,4 +132,6 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'audi-r8-gt3': ['#d5d9dc', '#2a2d31'],
   'mercedes-sls': ['#cdd2d6', '#17191c'],
   'bmw-z4': ['#eceef0', '#1b3f8f'],
+  'aston-martin-v12-gt3': ['#c9ced0', '#16191b'],
+  'bentley-continental': ['#eef0f0', '#0d3b2a'],
 };
