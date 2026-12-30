@@ -1,0 +1,10 @@
+import type { R500Id } from '../../../src/r500';
+import type { Detail, Node } from '../mesh';
+import type { Era } from '../single-seater/eras';
+import { early2000sOval, early2000sRoad } from './early2000s';
+import { EARLY_2000S, type Kit, type R500Era } from './eras';
+
+export const r500: Record<R500Id, (detail: Detail) => Node[]> = { 'early-2000s-road': early2000sRoad, 'early-2000s-oval': early2000sOval };
+const of = (era: R500Era, kit: Kit): Pick<Era, 'size' | 'front' | 'rear'> => ({ ...era, size: era.size[kit] });
+/** The size and the wheels that each car has to have. */
+export const R500_ERAS: Record<R500Id, Pick<Era, 'size' | 'front' | 'rear'>> = { 'early-2000s-road': of(EARLY_2000S, 'road'), 'early-2000s-oval': of(EARLY_2000S, 'oval') };

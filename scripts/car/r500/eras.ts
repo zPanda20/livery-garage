@@ -1,0 +1,35 @@
+import type { Era } from '../single-seater/eras';
+
+/** What the car wears: big wings and open wheels for road courses, thin blades and covered wheels for ovals. The bodywork is the same. */
+export type Kit = 'road' | 'oval';
+/** The size without `nose` and `tail`, which the wings decide: they are given for each kit. */
+export interface R500Era extends Omit<Era, 'size'> {
+  size: Record<Kit, Era['size']>;
+}
+
+/**
+ * About 2000 to 2005. The axles are 3.05 m apart and the car is 1.99 m wide, as the rules of the real series asked. The rest was measured
+ * in Luke's photos, with the camera of each photo worked out from the wheels.
+ */
+export const EARLY_2000S: R500Era = {
+  size: { road: { nose: 2.34, tail: -2.5, half: 0.996, height: 0.945 }, oval: { nose: 2.34, tail: -2.5, half: 0.996, height: 0.921 } },
+  front: { z: 1.2, x: 0.858, radius: 0.325, halfWidth: 0.137, rim: 0.196, spokes: 9, letters: true },
+  rear: { z: -1.85, x: 0.808, radius: 0.35, halfWidth: 0.187, rim: 0.196, spokes: 9, letters: true },
+  rods: [
+    // The front wishbones, the push rod and the steering.
+    [[0.17, 0.44, 1.5], [0.74, 0.44, 1.22], 0.024, 0.009],
+    [[0.22, 0.46, 0.86], [0.74, 0.44, 1.18], 0.024, 0.009],
+    [[0.14, 0.15, 1.5], [0.74, 0.19, 1.22], 0.024, 0.009],
+    [[0.2, 0.14, 0.82], [0.74, 0.19, 1.18], 0.024, 0.009],
+    [[0.19, 0.5, 1.16], [0.72, 0.22, 1.2], 0.015, 0.014],
+    [[0.16, 0.36, 1.52], [0.74, 0.35, 1.33], 0.012, 0.009],
+    // The rear, and the driveshaft.
+    [[0.16, 0.42, -1.5], [0.63, 0.46, -1.83], 0.026, 0.01],
+    [[0.09, 0.4, -2.05], [0.63, 0.46, -1.88], 0.026, 0.01],
+    [[0.2, 0.17, -1.45], [0.63, 0.2, -1.83], 0.026, 0.01],
+    [[0.1, 0.18, -2.08], [0.63, 0.2, -1.88], 0.026, 0.01],
+    [[0.14, 0.45, -1.66], [0.62, 0.23, -1.84], 0.015, 0.014],
+    [[0.1, 0.31, -1.85], [0.63, 0.35, -1.85], 0.024, 0.024],
+  ],
+  duct: [0.14, 0.13],
+};
