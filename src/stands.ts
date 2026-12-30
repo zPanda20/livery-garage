@@ -130,6 +130,8 @@ const MODERN: Partial<Record<Gt3Id, Named>> = {
   'porsche-997-gt3': { name: 'Porsche', about: '911 GT3 R (997)', palette: MAKES.porsche },
   'ferrari-458-gt3': { name: 'Ferrari', about: '458 GT3', palette: MAKES.ferrari },
   'mclaren-12c-gt3': { name: 'McLaren', about: 'MP4-12C GT3', palette: MAKES.mclaren },
+  'lamborghini-gallardo-gt3': { name: 'Lamborghini', about: 'Gallardo GT3', palette: MAKES.lamborghini },
+  'audi-r8-gt3': { name: 'Audi', about: 'R8 LMS', palette: MAKES.audi },
 };
 /** The single seaters stand by era. */
 const ERAS: Partial<Record<SingleSeaterId, Named>> = {
