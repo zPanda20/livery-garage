@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -56,6 +56,22 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.655, -2.271], normal: [0, 0.24, -0.97], width: 0.055, height: 0.072 },
     ],
   }),
+  car('ferrari-458-gt3', 'Ferrari 458 GT3', {
+    side: [0.905, 0.45, 0.2],
+    top: { at: [0, 1.163, -0.1], slope: 0 },
+    badge: [
+      { center: [0, 0.562, 2.0], normal: [0, 0.967, 0.253], width: 0.1, height: 0.134 },
+      { center: [0, 0.69, -2.168], normal: [0, 0.1, -0.995], width: 0.09, height: 0.121 },
+    ],
+  }),
+  car('mclaren-12c-gt3', 'McLaren MP4-12C GT3', {
+    side: [0.895, 0.44, 0.35],
+    top: { at: [0, 1.14, -0.15], slope: 0 },
+    badge: [
+      { center: [0, 0.563, 1.93], normal: [0, 0.975, 0.22], width: 0.15, height: 0.085 },
+      { center: [0, 0.69, -2.1], normal: [0, 0.2, -0.98], width: 0.15, height: 0.085 },
+    ],
+  }),
   car('lamborghini-gallardo-gt3', 'Lamborghini Gallardo GT3', {
     side: [0.92, 0.43, 0.3],
     top: { at: [0, 1.125, -0.25], slope: 0 },
@@ -78,6 +94,8 @@ export const GT3_CARS: Gt3Car[] = [
 export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'aston-martin-vantage': ['#0f6b63', '#b4dc32'],
   'porsche-997-gt3': ['#eceef0', '#c01f2c'],
+  'ferrari-458-gt3': ['#c8161d', '#1d1f23'],
+  'mclaren-12c-gt3': ['#f07a10', '#1b1d20'],
   'lamborghini-gallardo-gt3': ['#a9cfe6', '#ee6a1c'],
   'audi-r8-gt3': ['#d5d9dc', '#2a2d31'],
 };

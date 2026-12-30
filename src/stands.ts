@@ -4,6 +4,7 @@ import type { Class1Id } from './class1';
 import type { Gt1Id } from './gt1';
 import type { Gt3Id } from './gt3';
 import type { GteId } from './gte';
+import type { R500Id } from './r500';
 import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
 import type { VoltxId } from './voltx';
@@ -127,6 +128,8 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
 const MODERN: Partial<Record<Gt3Id, Named>> = {
   'aston-martin-vantage': { name: 'Aston Martin', about: 'Vantage GT3', palette: MAKES['aston-martin'] },
   'porsche-997-gt3': { name: 'Porsche', about: '911 GT3 R (997)', palette: MAKES.porsche },
+  'ferrari-458-gt3': { name: 'Ferrari', about: '458 GT3', palette: MAKES.ferrari },
+  'mclaren-12c-gt3': { name: 'McLaren', about: 'MP4-12C GT3', palette: MAKES.mclaren },
   'lamborghini-gallardo-gt3': { name: 'Lamborghini', about: 'Gallardo GT3', palette: MAKES.lamborghini },
   'audi-r8-gt3': { name: 'Audi', about: 'R8 LMS', palette: MAKES.audi },
 };
@@ -141,6 +144,15 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
   'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
+};
+/** The R500 cars stand by era, the road and the oval version side by side. */
+const OPEN_WHEELS: Partial<Record<R500Id, Named>> = {
+  'early-2000s-road': { name: 'Early 2000s', about: 'R500, road', palette: ['#c8161d', W, [K, W, K]] },
+  'early-2000s-oval': { name: 'Early 2000s', about: 'R500, oval', palette: ['#17181b', W, ['#c8161d', W, '#c8161d']] },
+  'late-2000s-road': { name: 'Late 2000s', about: 'R500, road', palette: ['#f2b71f', K, [K, W, K]] },
+  'late-2000s-oval': { name: 'Late 2000s', about: 'R500, oval', palette: ['#17181b', W, ['#f2b71f', W, '#f2b71f']] },
+  'early-2010s-road': { name: 'Early 2010s', about: 'R500, road', palette: ['#1b4fb8', W, ['#f06a1e', W, '#f06a1e']] },
+  'early-2010s-oval': { name: 'Early 2010s', about: 'R500, oval', palette: ['#f06a1e', W, ['#1b4fb8', W, '#1b4fb8']] },
 };
 /** VoltX's cars stand by chassis. */
 const STREET: Partial<Record<VoltxId, Named>> = {
@@ -352,6 +364,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
+  r500: { palette: ['#c8161d', W, [K, W, '#1f57b0']], hero: 'r500-early-2000s-road-plain', stands: (c) => makersHall(c, OPEN_WHEELS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   voltx: { palette: ['#10204a', W, ['#f2d21f', '#2fd0e0', '#f2d21f']], hero: 'voltx-arrow-plain', stands: (c) => makersHall(c, STREET) },
   gt3: { palette: ['#17181b', W, ['#ff3d7f', W, '#ff3d7f']], hero: 'gt3-iron-dames-pink', stands: gt3Hall },

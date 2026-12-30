@@ -14,6 +14,7 @@ import type { ClassId, Pictured } from './pictures';
 import { fontsReady, PINK } from './posters';
 import { listOf, type SeriesCar } from './series';
 import { CLASSES, HALLS, type Stand, type StandCar } from './stands';
+import { R500, R500_BOX } from './r500';
 import { SINGLE, SINGLE_BOX } from './singleSeater';
 import { STOCK, STOCK_BOX } from './stockCar';
 import { teamIdOf } from './teams';
@@ -21,9 +22,9 @@ import { VOLTX, VOLTX_BOX } from './voltx';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const urls = <T extends string>(files: Record<string, T>) => (name: string) => files[name];
-const models = urls(import.meta.glob<string>(['../assets/class-1/*.glb', '../assets/lmp900/*.glb', '../assets/lmp1/*.glb', '../assets/gt1/*.glb', '../assets/gte/*.glb', '../assets/gt3/*.glb', '../assets/single-seater/*.glb', '../assets/stock-car/*.glb', '../assets/voltx/*.glb'], { eager: true, query: '?url&no-inline', import: 'default' }));
+const models = urls(import.meta.glob<string>(['../assets/class-1/*.glb', '../assets/lmp900/*.glb', '../assets/lmp1/*.glb', '../assets/gt1/*.glb', '../assets/gte/*.glb', '../assets/gt3/*.glb', '../assets/single-seater/*.glb', '../assets/r500/*.glb', '../assets/stock-car/*.glb', '../assets/voltx/*.glb'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const badges = urls(import.meta.glob<string>('../assets/*/badges/*.png', { eager: true, query: '?url&no-inline', import: 'default' }));
-const paintings = urls(import.meta.glob<string>(['../liveries/*.webp', '../liveries/class-1/*.webp', '../liveries/lmp900/*.webp', '../liveries/lmp1/*.webp', '../liveries/gt1/*.webp', '../liveries/gte/*.webp', '../liveries/gt3/*.webp', '../liveries/single-seater/*.webp', '../liveries/stock-car/*.webp', '../liveries/voltx/*.webp'], { eager: true, query: '?url&no-inline', import: 'default' }));
+const paintings = urls(import.meta.glob<string>(['../liveries/*.webp', '../liveries/class-1/*.webp', '../liveries/lmp900/*.webp', '../liveries/lmp1/*.webp', '../liveries/gt1/*.webp', '../liveries/gte/*.webp', '../liveries/gt3/*.webp', '../liveries/single-seater/*.webp', '../liveries/r500/*.webp', '../liveries/stock-car/*.webp', '../liveries/voltx/*.webp'], { eager: true, query: '?url&no-inline', import: 'default' }));
 const logos = urls(import.meta.glob<string>('../assets/logos/*-on-light.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictures = urls(import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' }));
 const pictureOf = (car: Pictured) => pictures(`../assets/pictures/${car.key}-front.webp`);
@@ -62,7 +63,7 @@ const img = (src: string | undefined, lazy = true) => Object.assign(new Image(),
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? '' : 's'}`;
 
 const series = (id: ClassId, name: string, box: LiveryBox, cars: SeriesCar[]) => listOf(id, name, box, cars, (file) => (file.startsWith('badges/') ? badges : models)(`../assets/${id}/${file}`));
-const lists: Record<ClassId, GameList> = { 'class-1': series('class-1', 'Class 1', CLASS1_BOX, CLASS1), lmp900: series('lmp900', 'LMP900', LMP900_BOX, LMP900), lmp1: series('lmp1', 'LMP1', LMP1_BOX, LMP1), gt1: series('gt1', 'GT1', GT1_BOX, GT1), gte: series('gte', 'GTE', GTE_BOX, GTE), 'single-seater': series('single-seater', 'Single Seater', SINGLE_BOX, SINGLE), 'stock-car': series('stock-car', 'Stock Car', STOCK_BOX, STOCK), voltx: series('voltx', 'VoltX', VOLTX_BOX, VOLTX), gt3: withStudioCar(series('gt3', 'GT3', GT3_BOX, GT3_CARS)) };
+const lists: Record<ClassId, GameList> = { 'class-1': series('class-1', 'Class 1', CLASS1_BOX, CLASS1), lmp900: series('lmp900', 'LMP900', LMP900_BOX, LMP900), lmp1: series('lmp1', 'LMP1', LMP1_BOX, LMP1), gt1: series('gt1', 'GT1', GT1_BOX, GT1), gte: series('gte', 'GTE', GTE_BOX, GTE), 'single-seater': series('single-seater', 'Single Seater', SINGLE_BOX, SINGLE), r500: series('r500', 'R500', R500_BOX, R500), 'stock-car': series('stock-car', 'Stock Car', STOCK_BOX, STOCK), voltx: series('voltx', 'VoltX', VOLTX_BOX, VOLTX), gt3: withStudioCar(series('gt3', 'GT3', GT3_BOX, GT3_CARS)) };
 /** In which other classes a team races. */
 const elsewhere = (name: string, here: ClassId) => CLASSES.filter((c) => c.id !== here && c.makes.some((m) => m.id !== 'gt3-other-liveries' && m.teams.some((t) => teamIdOf(t.name) === teamIdOf(name)))).map((c) => c.name);
 
