@@ -51,6 +51,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 | `src/grifoDigits.ts` | The outlines of the `grifo` numbers, out of the open typeface UnifrakturCook |
 | `src/chaparralDigits.ts` | The outlines of the `chaparral` numbers, out of the open typeface Jost |
 | `src/helmets.ts` | The drivers' helmets: their template and which there are. `src/helmetsPage.ts` is their page, `src/helmetColours.ts` gives them other colours, `scripts/helmets/` paints them |
+| `scripts/trophies/` | The trophies of the Triple Crown. `src/trophies.ts` names them, `src/trophiesPage.ts` is their page |
 | `src/seriesPage.ts` | What the Class 1, LMP900 and GT1 pages do. `src/class1Page.ts`, `src/lmp900Page.ts` and `src/gt1Page.ts` say which cars |
 | `src/gridPage.ts` | The page with every car (`grid.html`), from pictures. `src/pictures.ts` says which cars and teams are on it |
 | `scripts/picture.ts` | Draws those pictures without a browser. `npm run pictures` writes them to `assets/pictures/`, which is not in git |
@@ -535,6 +536,14 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - **Most of them can change colour (Luke),** because some drivers take their new team's colours. Such a helmet has `colours` in `src/helmets.ts` (ground, mark, accent, shade: the same four parts on all) and a colour map in `liveries/helmets/maps/`. `recolour` in `src/helmetColours.ts` makes the painting from the two; a game can copy it. Where the colours are the design there is no map: Sundown, Koi, Kente, Azulejo, Marigold, Hanami and Jungle Cat (Claude's choice). The main shape has to be mark or accent: on a dark team's ground, shade disappears. No rays from one point round a red disc: it reads as the rising sun flag. Big Letter takes any letter: `bigLetter('K')`.
 - `assets/helmet.glb` is the helmet alone, its middle at the origin (`scripts/car/helmet.ts`). Its shape is `helmet` in `scripts/car/lmp900/chassis.ts`.
 - The pictures on `grid.html` show the plain white helmet.
+
+## The trophies
+
+- The three trophies of the Triple Crown on `trophies.html`, after Luke's pictures (December 2026): Monaco, Le Mans and Indianapolis. Their first home is the Triple Crown page of Motorsport World's career; an office with a trophy shelf may come later (Luke).
+- `scripts/trophies/`: one file each, `shapes.ts` has the turned, pressed and swept shapes. `src/trophies.ts` names them, with the ids Motorsport World uses for its crown jewels. `npm run car` writes `assets/trophies/<id>.glb` and `-far.glb`, one node `Trophy`, front +Z, metres, on the ground.
+- Flat-shaded, no textures. About 4,500 triangles near for Monaco and Le Mans, about 11,000 for Indianapolis because of its 120 faces; 700 to 2,200 far.
+- **The metals need something to mirror:** without an environment map in the scene, gold and silver are nearly black. `src/trophiesPage.ts` builds a small studio for that.
+- Claude's choices: Monaco is the cup of 2022 with the medallion, its royal monogram replaced by a crown over an M and its plate without a year; the faces on the Indianapolis cup are made up, never real drivers; the man with the flag wears shorts and is kept plain; the plates at Le Mans carry dashes in place of names; the heights of Monaco (0.55 m) and Le Mans (1.2 m).
 
 ## The GT3
 

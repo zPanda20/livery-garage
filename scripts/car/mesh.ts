@@ -43,10 +43,25 @@ export const MATERIALS = {
   /** The letters on the tyres, and the car's name on its nose: a game can recolour or hide them. */
   Lettering: { color: '#f3c51d', roughness: 0.6 },
   Name: { color: '#f2f1ec', roughness: 0.5 },
+  /** Only in the files of the trophies (`scripts/trophies/`). */
+  Gold: { color: '#e3a540', roughness: 0.26, metalness: 0.95 },
+  Silver: { color: '#dcdfe3', roughness: 0.18, metalness: 0.95 },
+  /** Silver one tone darker: the other squares of a chequered pattern, and grounds behind lettering. */
+  Pewter: { color: '#969ba3', roughness: 0.28, metalness: 0.9 },
+  Bronze: { color: '#5a3825', roughness: 0.42, metalness: 0.7 },
+  Ebony: { color: '#15161b', roughness: 0.3, metalness: 0.1 },
+  Carbon: { color: '#2b2d31', roughness: 0.5, metalness: 0.25 },
+  /** The other threads of the carbon's weave. */
+  Weave: { color: '#222428', roughness: 0.6, metalness: 0.25 },
+  Clear: { color: '#dfe8ee', roughness: 0.08, metalness: 0.1, opacity: 0.3 },
+  White: { color: '#f4f3ee', roughness: 0.45 },
+  Black: { color: '#101114', roughness: 0.5 },
+  Red: { color: '#c8142a', roughness: 0.45 },
+  Blue: { color: '#1440a8', roughness: 0.45 },
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Silver', 'Pewter', 'Bronze', 'Ebony', 'Carbon', 'Weave', 'Clear', 'White', 'Black', 'Red', 'Blue'];
 
 export interface Tri {
   mat: Mat;
@@ -241,10 +256,10 @@ export interface Node {
   paintAt?: (p: P) => P;
 }
 
-/** One root node with the parts under it; one primitive per material; flat normals; no UVs. */
-export function writeGlb(name: string, parts: Node[]): Buffer {
+/** One root node with the parts under it; one primitive per material; flat normals; no UVs. `onlyUsed` leaves out the car materials it doesn't need. */
+export function writeGlb(name: string, parts: Node[], onlyUsed = false): Buffer {
   const used = new Set(parts.flatMap(({ mesh }) => mesh.tris.map((t) => t.mat)));
-  const mats = (Object.keys(MATERIALS) as Mat[]).filter((mat) => !OPTIONAL.includes(mat) || used.has(mat));
+  const mats = (Object.keys(MATERIALS) as Mat[]).filter((mat) => used.has(mat) || (!onlyUsed && !OPTIONAL.includes(mat)));
   const chunks: Buffer[] = [];
   let length = 0;
   const bufferViews: object[] = [];

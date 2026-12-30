@@ -18,6 +18,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - VoltX: <https://zpanda20.github.io/livery-garage/voltx.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
+- The trophies of the Triple Crown: <https://zpanda20.github.io/livery-garage/trophies.html>
 
 ## All cars on one page
 

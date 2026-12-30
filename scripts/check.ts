@@ -39,6 +39,8 @@ import * as G3 from './car/gt3-makes/chassis';
 import { gte } from './car/gte';
 import * as GE from './car/gte/chassis';
 import { helmetAlone } from './car/helmet';
+import { TROPHIES } from '../src/trophies';
+import { trophies } from './trophies';
 import { lmp1 } from './car/lmp1';
 import * as L1 from './car/lmp1/chassis';
 import { lmp900 } from './car/lmp900';
@@ -413,6 +415,17 @@ for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
   const fits = helmetAlone(detail)[0].mesh.tris.every(({ p }) => p.every(([x, y, z]) => Math.abs(x) < width / 2 && Math.abs(y) < height / 2 && Math.abs(z) < length / 2));
   check(`helmet${end} stays inside its box`, fits);
 }
+// The trophies: up to date, on the ground, as high as they say, and light enough.
+for (const { id, name, height } of TROPHIES)
+  for (const [end, detail, least, most] of [['', 'near', 4000, 11500], ['-far', 'far', 500, 2500]] as const) {
+    const parts = trophies[id](detail);
+    const tris = parts.flatMap(({ mesh }) => mesh.tris);
+    check(`trophies/${id}${end}.glb is up to date`, asset(`trophies/${id}${end}.glb`).equals(writeGlb(name, parts, true)));
+    check(`trophies/${id}${end} has ${least} to ${most} triangles`, tris.length >= least && tris.length <= most, tris.length);
+    const ys = tris.flatMap(({ p }) => p.map((q) => q[1]));
+    const [low, high] = ys.reduce(([a, b], y) => [Math.min(a, y), Math.max(b, y)], [Infinity, -Infinity]);
+    check(`trophies/${id}${end} stands on the ground and is ${height} m high`, Math.abs(low) < 1e-3 && Math.abs(high - height) < 0.015, [low, high]);
+  }
 // A helmet that can change colour has a map, and in its own colours the map gives its painting.
 for (const { id, colours } of HELMETS) {
   if (!colours) continue;

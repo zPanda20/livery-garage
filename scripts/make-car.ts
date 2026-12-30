@@ -1,4 +1,4 @@
-/** npm run car: writes the GT3, the Class 1 cars, the LMP900 and LMP1 cars, the GT1, GTE and GT3 cars, the Single Seaters, the R500 cars, the Stock Cars and the driver's helmet into assets/, each with a light version for far away. */
+/** npm run car: writes the GT3, the Class 1 cars, the LMP900 and LMP1 cars, the GT1, GTE and GT3 cars, the Single Seaters, the R500 cars, the Stock Cars the driver's helmet and the trophies into assets/, each with a light version for far away. */
 import { writeFileSync } from 'node:fs';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
@@ -21,11 +21,13 @@ import { lmp900 } from './car/lmp900';
 import { r500 } from './car/r500';
 import { singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
+import { trophies } from './trophies';
+import { TROPHIES } from '../src/trophies';
 
-function write(file: string, name: string, car: (detail: Detail) => Node[]) {
+function write(file: string, name: string, car: (detail: Detail) => Node[], onlyUsed = false) {
   for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
     const parts = car(detail);
-    const glb = writeGlb(name, parts);
+    const glb = writeGlb(name, parts, onlyUsed);
     writeFileSync(new URL(`../assets/${file}${end}.glb`, import.meta.url), glb);
     console.log(`${file}${end}.glb: ${parts.reduce((n, p) => n + p.mesh.tris.length, 0)} triangles, ${Math.round(glb.length / 1024)} KB`);
   }
@@ -41,3 +43,4 @@ for (const { id, name } of SINGLE) write(`single-seater/${id}`, name, singleSeat
 for (const { id, name } of R500) write(`r500/${id}`, name, r500[id]);
 for (const { id, name } of STOCK) write(`stock-car/${id}`, name, stock[id]);
 write('helmet', 'Helmet', helmetAlone);
+for (const { id, name } of TROPHIES) write(`trophies/${id}`, name, trophies[id], true);
