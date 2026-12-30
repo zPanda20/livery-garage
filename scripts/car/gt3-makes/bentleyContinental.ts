@@ -88,11 +88,11 @@ export function bentleyContinental(detail: Detail): Node[] {
   // Two round lamps on each side: the big one beside the grille, the small one round the corner and a little higher.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 && p[1] > 0.42 };
   for (const [x, y, r, w] of [[0.545, 0.566, 0.094, 0.95], [0.752, 0.598, 0.062, 0.9]]) {
-    if (near) m.sticker({ ...lamp, mat: 'Dark', depth: 0.003, shape: disc(x, y, r * 1.08, 14, w) });
+    if (near) m.sticker({ ...lamp, mat: 'Dark', depth: 0.003, shape: disc(x - r * 0.05, y, r * 1.12, 14, w) });
     m.sticker({ ...lamp, on: near ? ['Dark'] : ['Paint'], mat: near ? 'Steel' : 'Headlight', depth: 0.004, shape: disc(x, y, r, near ? 14 : 6, w) });
     if (near) {
-      m.sticker({ ...lamp, on: ['Steel'], mat: 'Headlight', depth: 0.003, shape: disc(x, y, r * 0.8, 12, w) });
-      m.sticker({ ...lamp, on: ['Headlight'], mat: 'Steel', depth: 0.003, shape: disc(x, y, r * 0.3, 8, w) });
+      m.sticker({ ...lamp, on: ['Steel'], mat: 'Headlight', depth: 0.003, shape: disc(x + r * 0.12, y + r * 0.05, r * 0.6, 12, w) });
+      m.sticker({ ...lamp, on: ['Headlight'], mat: 'Steel', depth: 0.003, shape: disc(x + r * 0.12, y + r * 0.05, r * 0.24, 8, w) });
     }
   }
 
@@ -103,14 +103,20 @@ export function bentleyContinental(detail: Detail): Node[] {
   ], 0, [0.33]);
   if (near) {
     const deep = (shape: Pt[]) => m.sticker({ ...front, on: ['Trim'], mat: 'Dark', depth: 0.004, shape });
-    deep([[0, 0.122], [0.33, 0.122], [0.36, 0.27], [0.345, 0.295], [0, 0.295]]);
-    deep([[0.42, 0.305], [0.7, 0.262], [0.745, 0.275], [0.68, 0.325], [0.55, 0.35], [0.4, 0.36]]);
-    deep([[0.4, 0.122], [0.79, 0.122], [0.77, 0.2], [0.72, 0.228], [0.42, 0.268]]);
+    deep([[0, 0.122], [0.33, 0.122], [0.33, 0.285], [0, 0.295]]);
+    deep([[0.41, 0.315], [0.69, 0.27], [0.73, 0.28], [0.67, 0.322], [0.55, 0.345], [0.4, 0.355]]);
+    deep([[0.42, 0.14], [0.77, 0.14], [0.75, 0.19], [0.7, 0.212], [0.42, 0.255]]);
+  }
+
+  // The middle of the splitter is raised, and drops to the rest of it in a step on each side.
+  if (near) {
+    m.plate('Trim', [[0, 0.19, 2.36], [0.31, 0.19, 2.335], [0.31, 0.19, 2.17], [0, 0.19, 2.2]], [0, 0.016, 0]);
+    m.plate('Trim', [[0.305, 0.206, 2.335], [0.305, 0.206, 2.17], [0.4, 0.09, 2.13], [0.4, 0.09, 2.3]], [0.016, 0, 0]);
   }
 
   // A scoop on each side of the bonnet, and the shut line round the nose.
   const bonnet = (p: P) => p[2] > 0.6 && p[1] > 0.55 && p[0] < 0.8;
-  b.cut({ axis: 1, mat: 'Dark', depth: 0.03, shape: [[0.3, 1.7], [0.46, 1.72], [0.55, 1.5], [0.565, 1.06], [0.545, 1.06]], zone: bonnet });
+  b.cut({ axis: 1, mat: 'Dark', depth: 0.03, shape: [[0.285, 1.7], [0.47, 1.72], [0.56, 1.5], [0.58, 1.15], [0.54, 1.15], [0.34, 1.5]], zone: bonnet });
   if (near) for (const [p, q] of [[[0, 1.98], [0.36, 1.95]], [[0.36, 1.95], [0.62, 1.62]], [[0.62, 1.62], [0.76, 0.78]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
 
   // The front wing ends in an upright black slit, and the oval of the exhaust sits low in the skirt.
@@ -127,8 +133,8 @@ export function bentleyContinental(detail: Detail): Node[] {
   const back = { ...rear, zone: (p: P) => p[2] < -1.8 };
   b.cut({ ...back, mat: near ? 'Dark' : 'Taillight', depth: 0.006, shape: [[0.52, 0.592], [0.8, 0.604], [0.84, 0.64], [0.852, 0.705], [0.83, 0.755], [0.78, 0.77], [0.595, 0.776], [0.555, 0.752], [0.502, 0.622]] });
   if (near) {
-    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.004, shape: [[0.543, 0.693], [0.838, 0.693], [0.838, 0.715], [0.82, 0.748], [0.775, 0.76], [0.6, 0.766], [0.566, 0.747]] });
-    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.004, shape: [[0.516, 0.624], [0.53, 0.603], [0.797, 0.614], [0.829, 0.645], [0.837, 0.682], [0.539, 0.682]] });
+    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.004, shape: [[0.555, 0.7], [0.6, 0.692], [0.77, 0.692], [0.822, 0.704], [0.815, 0.73], [0.772, 0.749], [0.61, 0.755], [0.572, 0.738]] });
+    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.004, shape: [[0.53, 0.636], [0.555, 0.614], [0.775, 0.622], [0.815, 0.645], [0.818, 0.664], [0.77, 0.677], [0.585, 0.677], [0.542, 0.66]] });
     m.sticker({ ...back, on: ['Paint'], mat: 'Dark', depth: 0.003, shape: stroke([0.43, 0.576], [0.51, 0.76], 0.007) });
   }
   b.cut({ ...back, mat: 'Dark', depth: 0.02, shape: [[0, 0.44], [0.32, 0.44], [0.35, 0.455], [0.427, 0.576], [0, 0.576]] });
@@ -142,7 +148,7 @@ export function bentleyContinental(detail: Detail): Node[] {
   underside(m, detail, {
     splitter: [[0, 2.36], [0.42, 2.335], [0.68, 2.23], [0.88, 2.06], [0.995, 1.86]],
     sill: [[0.94, 0.13], [-0.93, 0.13]],
-    diffuser: { edge: [[0, 0.215, -2.3], [0.3, 0.215, -2.29], [0.6, 0.21, -2.24], [0.7, 0.18, -2.19], [0.735, 0.08, -2.17]], fins: [0.2, 0.5] },
+    diffuser: { edge: [[0, 0.28, -2.29], [0.3, 0.28, -2.28], [0.6, 0.27, -2.22], [0.7, 0.23, -2.17], [0.735, 0.09, -2.15]], fins: [0.2, 0.5] },
     wing: { lift: 0.06, forward: 0.03, mat: 'Paint2', half: 0.95, support: { x: 0.375, shapes: ARM } },
     plate: { shape: [[-2.02, 1.06], [-2.02, 1.245], [-2.38, 1.255], [-2.38, 1.06]], mat: 'Paint2' },
   });
