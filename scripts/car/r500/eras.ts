@@ -67,3 +67,11 @@ export const EARLY_2010S: R500Era = {
     ...EARLY_2000S.rods.slice(6),
   ],
 };
+
+/** About 2015 to 2017: the same car made boxy, with large flat panels ahead of and behind the rear wheels. Measured in Luke's photos. */
+export const LATE_2010S: R500Era = {
+  ...EARLY_2010S,
+  size: { road: { nose: 2.47, tail: -2.62, half: 0.996, height: 1.06 }, oval: { nose: 2.47, tail: -2.62, half: 0.996, height: 1.06 } },
+  front: { ...EARLY_2000S.front, spokes: 8 },
+  rear: { ...EARLY_2000S.rear, spokes: 8 },
+};

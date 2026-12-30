@@ -133,3 +133,14 @@ export function finish(half: Mesh, detail: Detail, kit: Kit, era: R500Era, seat:
   return assemble(m, detail, { front: axle(era.front), rear: axle(era.rear), rims: kit === 'oval' ? 'silver' : (era.rims ?? 'dark') });
 }
 export { across };
+
+/** An upright box with a bent front and back edge, from x0 out to x1: rows of [y, front, back] from its foot to its top. */
+export function slabBox(m: Mesh, mat: Mat, x0: number, x1: number, rows: [y: number, front: number, back: number][]): void {
+  for (let i = 1; i < rows.length; i++) {
+    const [[a, af, ab], [b, bf, bb]] = [rows[i - 1], rows[i]];
+    for (const [x, d] of [[x0, -1], [x1, 1]] as const) m.face(mat, [[x, a, af], [x, a, ab], [x, b, bb], [x, b, bf]], { dir: [d, 0, 0] });
+    m.face(mat, [[x0, a, af], [x1, a, af], [x1, b, bf], [x0, b, bf]], { dir: [0, (af - bf) / (b - a), 1] });
+    m.face(mat, [[x0, a, ab], [x1, a, ab], [x1, b, bb], [x0, b, bb]], { dir: [0, (bb - ab) / (b - a), -1] });
+  }
+  for (const [[y, f, b], d] of [[rows[0], -1], [rows[rows.length - 1], 1]] as const) m.face(mat, [[x0, y, f], [x1, y, f], [x1, y, b], [x0, y, b]], { dir: [0, d, 0] });
+}

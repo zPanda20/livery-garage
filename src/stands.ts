@@ -153,6 +153,8 @@ const OPEN_WHEELS: Partial<Record<R500Id, Named>> = {
   'late-2000s-oval': { name: 'Late 2000s', about: 'R500, oval', palette: ['#17181b', W, ['#f2b71f', W, '#f2b71f']] },
   'early-2010s-road': { name: 'Early 2010s', about: 'R500, road', palette: ['#1b4fb8', W, ['#f06a1e', W, '#f06a1e']] },
   'early-2010s-oval': { name: 'Early 2010s', about: 'R500, oval', palette: ['#f06a1e', W, ['#1b4fb8', W, '#1b4fb8']] },
+  'late-2010s-road': { name: 'Late 2010s', about: 'R500, road', palette: ['#1f2f8f', W, ['#f4c21c', W, '#f4c21c']] },
+  'late-2010s-oval': { name: 'Late 2010s', about: 'R500, oval', palette: ['#f4c21c', K, ['#1f2f8f', K, '#1f2f8f']] },
 };
 /** VoltX's cars stand by chassis. */
 const STREET: Partial<Record<VoltxId, Named>> = {
