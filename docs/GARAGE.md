@@ -111,6 +111,12 @@ Asked for by Luke (December 2026): the cars of the Redline 500 (R500), the Ameri
 
 **Early 2010s:** the same axles and tyres again, 5.04 m from nose to tail, 1.06 m high, also measured in the photos. The bodywork covers the front and the back of the rear wheels.
 
+**Late 2010s:** the same axles and tyres, 5.07 m long, 1.06 m high. "A bit more boxy and flat" (Luke): a flat-backed engine cover, large flat panels ahead of the rear wheels and square blocks behind them.
+
+**Early 2020s:** the same axles and tyres, 5 m long, 1.12 m high with the camera. A tall see-through screen round the cockpit, and nothing behind the rear wheels any more.
+
+**Late 2020s:** the same axles and tyres, 5.1 m long, 1.1 m high. **Clearly another car than the early 2020s one, and its road and oval versions further apart than on any other era (Luke).**
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
