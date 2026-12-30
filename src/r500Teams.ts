@@ -63,6 +63,39 @@ export const R500_TEAMS: R500Team[] = [
       'late-2020s': ['#f4f5f5', '#121316'],
     },
   },
+  {
+    id: 'phantom-talon', name: 'Phantom Talon', race: '64',
+    eras: {
+      'early-2000s': ['#eceaf2', '#15141b'],
+      'late-2000s': ['#15141b', '#5f3fae'],
+      'early-2010s': ['#eceaf2', '#2a1a49'],
+      'late-2010s': ['#5f3fae', '#15141b'],
+      'early-2020s': ['#17161c', '#15141b'],
+      'late-2020s': ['#6d3df0', '#15141b'],
+    },
+  },
+  {
+    id: 'insurgent-motorsport', name: 'Insurgent Motorsport', race: '71',
+    eras: {
+      'early-2000s': ['#121418', '#121418'],
+      'late-2000s': ['#e2202e', '#121418'],
+      'early-2010s': ['#121418', '#121418'],
+      'late-2010s': ['#121418', '#121418'],
+      'early-2020s': ['#1a1b1f', '#1a1b1f'],
+      'late-2020s': ['#121418', '#121418'],
+    },
+  },
+  {
+    id: 'sugar-rush-racing', name: 'Sugar Rush Racing', race: '48',
+    eras: {
+      'early-2000s': ['#e20074', '#111114'],
+      'late-2000s': ['#e20074', '#111114'],
+      'early-2010s': ['#111114', '#111114'],
+      'late-2010s': ['#f6f6f7', '#111114'],
+      'early-2020s': ['#18181b', '#18181b'],
+      'late-2020s': ['#f2a7bb', '#111114'],
+    },
+  },
 ];
 
 /** One team's livery on a car, team by team. */
