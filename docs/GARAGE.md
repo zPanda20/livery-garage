@@ -97,6 +97,20 @@ Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 t
 
 **Late 2010s:** after Luke's nine pictures of 2018 and 2019: "much much bigger and aggressive". **Default:** its real size, 5.6 m long, 2 m wide and 3.66 m between the axles, with a halo. It is too long for the class's livery box, so it has one of 5.8 × 2 × 1.2 m, at 170 px per metre.
 
+## The R500 cars
+
+Asked for by Luke (December 2026): the cars of the Redline 500 (R500), the American single seater series of Motorsport World, on `r500.html`, in plain paint. One car for each era, after Luke's pictures of CART and IndyCar cars.
+
+**Decided:** every car has a road and an oval version, with a stronger contrast between the two than the real cars had. Road: a front wing in layers with tall ends, a high wide rear wing, flicks ahead of the rear wheels, open spoked wheels. Oval: one thin blade on each side of the nose, a small low rear wing, no flicks, smooth wheel covers. Both share the body and the livery. The early 2000s car has an open roll hoop, the late 2000s one a tall air scoop.
+
+**Default:** each car stands for an era, not for a make, as the Single Seaters do, and wears no badge. Each era has its own size and wheels; all share the Single Seaters' livery box. No spaces for tyre and oil partners yet.
+
+**Early 2000s:** 4.84 m from nose to tail, 1.99 m wide, 0.95 m high with the wing, 3.05 m between the axles, measured in Luke's photos.
+
+**Late 2000s:** the same axles and tyres, 4.98 m from nose to tail, 0.99 m high, also measured in the photos.
+
+**Early 2010s:** the same axles and tyres again, 5.04 m from nose to tail, 1.06 m high, also measured in the photos. The bodywork covers the front and the back of the rear wheels.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.
@@ -117,7 +131,7 @@ Luke's fictional drivers get 45 own designs, never a real driver's helmet. Most 
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, R500, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 
