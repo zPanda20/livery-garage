@@ -19,10 +19,50 @@ export interface R500Team {
  * Racing's two cars swap their colours, so each has an entry of its own here, with the same name: the pages make one team of them.
  */
 export const R500_TEAMS: R500Team[] = [
-  { id: 'panther-racing', name: 'Panther Racing', race: '98', eras: {} },
-  { id: 'dragon-racing-red', name: 'Dragon Racing', race: '7', eras: {} },
-  { id: 'dragon-racing-white', name: 'Dragon Racing', race: '6', eras: {} },
-  { id: 'chaparral', name: 'Chaparral', race: '66', eras: {} },
+  {
+    id: 'panther-racing', name: 'Panther Racing', race: '98',
+    eras: {
+      'early-2000s': ['#131316', '#f7c71b'],
+      'late-2000s': ['#131316', '#4be332'],
+      'early-2010s': ['#f7c71b', '#131316'],
+      'late-2010s': ['#d8172f', '#131316'],
+      'early-2020s': ['#1a1b1f', '#131316'],
+      'late-2020s': ['#d8172f', '#131316'],
+    },
+  },
+  {
+    id: 'dragon-racing-red', name: 'Dragon Racing', race: '7',
+    eras: {
+      'early-2000s': ['#a3112e', '#f4f3f1'],
+      'late-2000s': ['#a3112e', '#141216'],
+      'early-2010s': ['#a3112e', '#f4f3f1'],
+      'late-2010s': ['#f4f3f1', '#141216'],
+      'early-2020s': ['#17161a', '#141216'],
+      'late-2020s': ['#d3182f', '#141216'],
+    },
+  },
+  {
+    id: 'dragon-racing-white', name: 'Dragon Racing', race: '6',
+    eras: {
+      'early-2000s': ['#f4f3f1', '#a3112e'],
+      'late-2000s': ['#f4f3f1', '#141216'],
+      'early-2010s': ['#f4f3f1', '#a3112e'],
+      'late-2010s': ['#a3112e', '#141216'],
+      'early-2020s': ['#17161a', '#141216'],
+      'late-2020s': ['#fbfaf8', '#141216'],
+    },
+  },
+  {
+    id: 'chaparral', name: 'Chaparral', race: '66',
+    eras: {
+      'early-2000s': ['#f4f5f5', '#121316'],
+      'late-2000s': ['#121316', '#121316'],
+      'early-2010s': ['#f4f5f5', '#121316'],
+      'late-2010s': ['#4fb6e6', '#121316'],
+      'early-2020s': ['#1a1c20', '#121316'],
+      'late-2020s': ['#f4f5f5', '#121316'],
+    },
+  },
 ];
 
 /** One team's livery on a car, team by team. */

@@ -35,6 +35,17 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 - **To put a team in the garage:** copy `<team>-1.webp` and on to `liveries/voltx/`, and add `...team('<team>', 'Its Name', ['8', '9'], [[main, second], …])` to the car's list in `src/voltx.ts`. No two cars share a race number. Every page then has them.
 - A factory team wears its maker's name and emblem, as in the other classes. No outside sponsors.
 
+## The R500 cars
+
+- `paint('early-2000s-road', folder, 'my-team-early-2000s', …)`: one painting for each era, on the road car. The oval car wears it too, and the script paints its wings as well. Look at both.
+- Two more parts: `rear-cover` (what covers the rear wheels) and `aero`. See them with `preview.ts r500-parts <out.jpg>`.
+- **Pictures:** `npx tsx scripts/livery/preview.ts r500 <folder> <team> <out.jpg> [era]`, road and oval car side by side.
+- **To put a team in the garage:** copy the six files to `liveries/r500/`, fill `eras` in `src/r500Teams.ts`, and write `docs/r500-teams/<team>.md`.
+- The front wheel hides the side of the nose ahead of z 0.87, so a name there fits only at about z 0.6 to 0.7, 35 cm wide.
+- The rear wing leans back: it takes its paint half from above and half from the front, so a pen cuts a name on it in two. The painters give the letters as colours instead (`wingWord` in `lib.mts`, in the project's files under `r500/liveries/source`).
+- The sides of the mirrors share their paint with the top of the sidepods.
+- On the cars of the 2010s the plate at the foot of the sidepod shares its paint with the sidepod between z -0.5 and 0.4: art there shows twice.
+
 ## Traps
 
 - **Where does a name fit?** `spot(era, panel, parts, aspect, { from, to })` finds the biggest free place for something `aspect` times as wide as it is high: its middle, width and height. For a name across the car on top, ask for 1 / aspect: its width there is along the car.
