@@ -64,6 +64,20 @@ export function scoop(m: Mesh, near: boolean, rows: [z: number, wide: number, fo
   m.face('Paint', [[0, rows[0][2], rows[0][0]], [w * 0.94, rows[0][2], rows[0][0]], [w, top - w * 1.08, rows[0][0]], [0, top - w * 1.08, rows[0][0]]], { dir: [0, 0, 1] });
 }
 
+/** An air intake like an arch over the driver's head, with the mouth right down to the headrest. Rows of [z, foot's half width, foot, top], front to rear. */
+export function arch(m: Mesh, near: boolean, rows: [z: number, wide: number, foot: number, top: number][]): void {
+  const shape: Pt[] = near ? [[1, 0], [0.88, 0.42], [0.72, 0.72], [0.45, 0.93], [0, 1]] : [[1, 0], [0.78, 0.65], [0, 1]];
+  const row = ([z, w, foot, top]: (typeof rows)[number], s = 1): P[] => shape.map(([x, y]): P => [x * w * s, foot + (top - foot) * y * (s < 1 ? s + 0.07 : 1), z]);
+  loft(m, 'Paint', rows.map((r) => row(r)));
+  const [z, w, foot, top] = rows[0];
+  const [out, hole, deep] = [row(rows[0]), row([z + 0.003, w, foot, top], 0.76), row([z - 0.16, w, foot, top], 0.7)];
+  for (let i = 1; i < out.length; i++) {
+    m.face('Paint', [out[i - 1], out[i], hole[i], hole[i - 1]], { dir: [0, 0, 1] });
+    if (near) m.face('Dark', [hole[i - 1], hole[i], deep[i], deep[i - 1]], { from: [out[i][0] * 2 + 0.01, out[i][1] * 2 - foot, z] });
+  }
+  m.face('Dark', near ? [[0, foot, z - 0.16], ...deep] : [[0, foot, z + 0.003], ...hole], { dir: [0, 0, 1] });
+}
+
 /** A mirror on a stalk: its foot on the bodywork, and the middle of the glass. */
 export function mirrorOn(m: Mesh, near: boolean, foot: P, [x, y, z]: P, [w, h]: [number, number] = [0.085, 0.032]): void {
   const end = (dz: number, s: number): P[] => [[x - w * s, y - h * s, z + dz], [x + w * s, y - h * s, z + dz], [x + w * s, y + h * s, z + dz], [x - w * s, y + h * s, z + dz]];

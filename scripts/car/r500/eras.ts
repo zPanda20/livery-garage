@@ -50,3 +50,20 @@ export const LATE_2000S: R500Era = {
     ...EARLY_2000S.rods.slice(6),
   ],
 };
+
+/** About 2012 to 2014: covered in beside and behind the rear wheels, with a wide low nose. Measured in Luke's photos like the two before. */
+export const EARLY_2010S: R500Era = {
+  ...EARLY_2000S,
+  size: { road: { nose: 2.47, tail: -2.57, half: 0.996, height: 1.055 }, oval: { nose: 2.47, tail: -2.5, half: 0.996, height: 1.055 } },
+  front: { ...EARLY_2000S.front, spokes: 10 },
+  rear: { ...EARLY_2000S.rear, spokes: 10 },
+  rods: [
+    [[0.17, 0.42, 1.5], [0.74, 0.44, 1.22], 0.028, 0.01],
+    [[0.2, 0.44, 0.84], [0.74, 0.44, 1.18], 0.028, 0.01],
+    [[0.15, 0.17, 1.5], [0.74, 0.19, 1.22], 0.028, 0.01],
+    [[0.18, 0.16, 0.82], [0.74, 0.19, 1.18], 0.028, 0.01],
+    [[0.17, 0.46, 1.14], [0.72, 0.22, 1.2], 0.015, 0.014],
+    [[0.16, 0.33, 1.52], [0.74, 0.35, 1.33], 0.012, 0.009],
+    ...EARLY_2000S.rods.slice(6),
+  ],
+};
