@@ -105,19 +105,19 @@ export const GT3_CARS: Gt3Car[] = [
     ],
   }),
   car('jaguar-xkr', 'Jaguar XKR GT3', {
-    side: [0.87, 0.5, 0.0],
+    side: [0.864, 0.5, 0.0],
     top: { at: [0, 1.245, -0.5], slope: 0 },
     badge: [
-      { center: [0, 0.475, 2.29], normal: [0, 0.12, 1], width: 0.15, height: 0.0825 },
-      { center: [0, 0.7, -2.3], normal: [0, 0, -1], width: 0.2, height: 0.106 },
+      { center: [0, 0.475, 2.275], normal: [0, 0.35, 0.94], width: 0.15, height: 0.0825 },
+      { center: [0, 0.695, -2.263], normal: [0, 0.2, -0.98], width: 0.2, height: 0.106 },
     ],
   }),
   car('nissan-gtr-gt3', 'Nissan GT-R GT3', {
     side: [0.925, 0.5, 0.0],
     top: { at: [0, 1.247, -0.5], slope: 0 },
     badge: [
-      { center: [0, 0.5, 2.3], normal: [0, 0, 1], width: 0.1, height: 0.085 },
-      { center: [0, 0.75, -2.3], normal: [0, 0, -1], width: 0.13, height: 0.11 },
+      { center: [0, 0.497, 2.265], normal: [0, 0.17, 0.98], width: 0.085, height: 0.073 },
+      { center: [0, 0.735, -2.232], normal: [0, 0.35, -0.94], width: 0.13, height: 0.111 },
     ],
   }),
 ];

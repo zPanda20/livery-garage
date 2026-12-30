@@ -126,8 +126,8 @@ export function nissanGTR(detail: Detail): Node[] {
     m.sticker({ ...back, on: ['Paint'], mat: 'Dark', depth: 0.004, shape: disc(x, y, r * 1.12, near ? 12 : 6) });
     m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.006, shape: disc(x, y, r, near ? 12 : 6) });
     if (near) {
-      m.sticker({ ...back, on: ['Taillight'], mat: 'Dark', depth: 0.002, shape: disc(x, y, r * 0.62, 8) });
-      m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, y, r * 0.48, 8) });
+      m.sticker({ ...back, on: ['Taillight'], mat: 'Dark', depth: 0.002, shape: disc(x, y, r * 0.48, 8) });
+      m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, y, r * 0.38, 8) });
     }
   }
   if (near) for (const [p, q] of [[[0, 0.6], [0.31, 0.6]], [[0.31, 0.6], [0.36, 0.8]], [[0.36, 0.8], [0.4, 0.86]]] as [Pt, Pt][]) m.sticker({ ...back, on: ['Paint'], mat: 'Dark', depth: 0.003, shape: stroke(p, q, 0.009) });
@@ -135,7 +135,7 @@ export function nissanGTR(detail: Detail): Node[] {
   b.cut({ ...back, mat: 'Dark', wall: 'Paint', depth: 0.02, shape: [[0, 0.46], [0.24, 0.46], [0.28, 0.565], [0, 0.565]] });
   b.cut({ ...back, mat: 'Dark', depth: 0.05, shape: [[0, 0.302], [0.6, 0.275], [0.55, 0.36], [0.46, 0.4], [0, 0.41]] });
 
-  b.mirror([0.93, 0.935, 0.32], [0.78, 0.84, 0.42]);
+  b.mirror([0.905, 0.935, 0.32], [0.78, 0.84, 0.42]);
   b.wiper();
   underside(m, detail, {
     splitter: [[0, 2.36], [0.55, 2.33], [0.8, 2.2], [0.93, 2.03], [0.99, 1.8]],
