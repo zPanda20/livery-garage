@@ -410,7 +410,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The R500 cars
 
-- The single seaters of Luke's American series, the Redline 500, on `r500.html`: one invented car for each era, after Luke's pictures of CART and IndyCar cars, in plain paint. Built: **Early 2000s**, **Late 2000s** and **Early 2010s** (Luke approved these three shapes: keep them), then first drafts of **Late 2010s**, **Early 2020s** and **Late 2020s**.
+- The single seaters of Luke's American series, the Redline 500, on `r500.html`: one invented car for each era, after Luke's pictures of CART and IndyCar cars, in plain paint. Built: **Early 2000s**, **Late 2000s**, **Early 2010s**, **Late 2010s** and **Early 2020s** (Luke approved these five shapes: keep them), then a first draft of **Late 2020s**.
 - **Decided (Luke):** each car has a road and an oval version, with "a bit stronger contrast" than the real ones. Road: a front wing in layers with tall ends, a high wide rear wing, flicks ahead of the rear wheels, open spoked wheels. Oval: one thin blade on each side of the nose, a small low rear wing, no flicks, smooth wheel covers.
 - **Two cars in the list, one body and one livery:** `early-2000s-road` and `early-2000s-oval`. Only the wings, the flicks and the wheels differ (`Kit` in `scripts/car/r500/eras.ts`), so change the body once and both change. Liveries are painted on the road car's template. Wings and flicks take the livery.
 - `scripts/car/r500/parts.ts` is what the eras share (hoop, mirrors, sidepod mouth, wings, floor). Tyres, suspension, driver and the skin come from `scripts/car/single-seater/parts.ts`: **a change there changes the Single Seaters too.**
