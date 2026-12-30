@@ -91,7 +91,7 @@ export function astonMartinV12(detail: Detail): Node[] {
   // Leaf-shaped lamps that climb outwards along the wing, with two round lights.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 && p[1] > 0.44 };
   b.cut({ ...lamp, mat: 'Dark', depth: 0.008, shape: [[0.42, 0.482], [0.44, 0.525], [0.51, 0.572], [0.61, 0.608], [0.71, 0.622], [0.782, 0.612], [0.79, 0.575], [0.745, 0.518], [0.64, 0.478], [0.5, 0.466]] });
-  for (const [x, y] of [[0.575, 0.53], [0.685, 0.55]]) {
+  for (const [x, y] of [[0.535, 0.522], [0.662, 0.548]]) {
     if (near) m.sticker({ ...lamp, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: disc(x, y, 0.042, 10) });
     m.sticker({ ...lamp, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.005, shape: disc(x, y, 0.034, near ? 10 : 6) });
   }

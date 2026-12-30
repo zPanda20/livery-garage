@@ -1,7 +1,9 @@
 import type { Gt3Id } from '../../../src/gt3';
 import type { Detail, Node } from '../mesh';
+import { astonMartinV12 } from './astonMartinV12';
 import { astonMartinVantage } from './astonMartinVantage';
 import { audiR8 } from './audiR8';
+import { bentleyContinental } from './bentleyContinental';
 import { bmwZ4 } from './bmwZ4';
 import { ferrari458 } from './ferrari458';
 import { lamborghiniGallardo } from './lamborghiniGallardo';
@@ -19,4 +21,6 @@ export const gt3Makes: Record<Gt3Id, (detail: Detail) => Node[]> = {
   'audi-r8-gt3': audiR8,
   'mercedes-sls': mercedesSLS,
   'bmw-z4': bmwZ4,
+  'aston-martin-v12-gt3': astonMartinV12,
+  'bentley-continental': bentleyContinental,
 };
