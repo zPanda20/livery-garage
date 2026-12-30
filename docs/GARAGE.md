@@ -135,6 +135,10 @@ Asked for by Luke (December 2026): paint schemes for the driver's helmet, after 
 
 Luke's fictional drivers get 45 own designs, never a real driver's helmet. Most can change colour with the team; where the colours are the design, they stay. On `helmets.html` such a helmet has four colours to pick and a few teams' to try. Luke approved the first 25; the other 20 are a second set. **Default:** their names and first colours, and that Sundown, Koi, Kente, Azulejo, Marigold, Hanami and Jungle Cat keep theirs.
 
+## The trophies
+
+Asked for by Luke (December 2026): mid poly models of the three trophies of the Triple Crown (Monaco, Le Mans, Indianapolis), after seven pictures. `trophies.html` shows them, and they go on the Triple Crown page of Motorsport World. **Default:** which Monaco cup, made-up faces on the Indianapolis one, dashes in place of the winners' names, and the heights.
+
 ## All cars on one page
 
 Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, R500, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
