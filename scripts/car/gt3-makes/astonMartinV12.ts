@@ -58,8 +58,8 @@ const SPEC: GtSpec = {
 
 /** On each side two thin bars carry the wing: [z, y]. */
 const BARS: Pt[][] = [
-  [[-1.87, 0.86], [-1.9, 0.86], [-1.955, 1.14], [-1.925, 1.14]],
-  [[-1.96, 0.86], [-1.99, 0.86], [-2.12, 1.14], [-2.09, 1.14]],
+  [[-1.87, 0.86], [-1.9, 0.86], [-1.955, 1.095], [-1.925, 1.095]],
+  [[-1.96, 0.86], [-1.99, 0.86], [-2.12, 1.095], [-2.09, 1.095]],
 ];
 
 export function astonMartinV12(detail: Detail): Node[] {
@@ -142,8 +142,8 @@ export function astonMartinV12(detail: Detail): Node[] {
     splitter: [[0, 2.36], [0.42, 2.335], [0.7, 2.25], [0.88, 2.1], [0.985, 1.88]],
     sill: [[0.545, 0.225], [-0.95, 0.262]],
     diffuser: { edge: [[0, 0.13, -2.24], [0.28, 0.13, -2.23], [0.45, 0.128, -2.2], [0.62, 0.125, -2.15], [0.635, 0.075, -2.14]], fins: [0.28, 0.45] },
-    wing: { lift: 0.085, forward: 0.04, mat: 'Paint2', half: 0.95, support: { x: 0.33, shapes: BARS } },
-    plate: { shape: [[-1.94, 1.08], [-1.94, 1.275], [-2.38, 1.285], [-2.39, 1.08]], mat: 'Paint2' },
+    wing: { lift: 0.04, forward: 0.04, mat: 'Paint2', half: 0.95, support: { x: 0.33, shapes: BARS } },
+    plate: { shape: [[-1.94, 1.04], [-1.94, 1.23], [-2.38, 1.24], [-2.39, 1.04]], mat: 'Paint2' },
   });
   // The pipe comes out of the board along the sill.
   if (near) {

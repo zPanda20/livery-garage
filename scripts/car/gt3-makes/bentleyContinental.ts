@@ -59,7 +59,7 @@ const SPEC: GtSpec = {
 /** The wing's arms climb out of the ends of the black panel, stand behind the tail and lean forward: [z, y]. */
 const ARM: Pt[][] = [
   [[-2.2, 0.52], [-2.27, 0.44], [-2.36, 0.6], [-2.37, 0.78], [-2.27, 0.8]],
-  [[-2.27, 0.8], [-2.37, 0.78], [-2.3, 1.14], [-2.18, 1.13]],
+  [[-2.27, 0.8], [-2.37, 0.78], [-2.3, 1.125], [-2.18, 1.115]],
 ];
 
 export function bentleyContinental(detail: Detail): Node[] {
@@ -149,8 +149,8 @@ export function bentleyContinental(detail: Detail): Node[] {
     splitter: [[0, 2.36], [0.42, 2.335], [0.68, 2.23], [0.88, 2.06], [0.995, 1.86]],
     sill: [[0.94, 0.13], [-0.93, 0.13]],
     diffuser: { edge: [[0, 0.28, -2.29], [0.3, 0.28, -2.28], [0.6, 0.27, -2.22], [0.7, 0.23, -2.17], [0.735, 0.09, -2.15]], fins: [0.2, 0.5] },
-    wing: { lift: 0.06, forward: 0.03, mat: 'Paint2', half: 0.95, support: { x: 0.375, shapes: ARM } },
-    plate: { shape: [[-2.02, 1.06], [-2.02, 1.245], [-2.38, 1.255], [-2.38, 1.06]], mat: 'Paint2' },
+    wing: { lift: 0.045, forward: 0.03, mat: 'Paint2', half: 0.95, support: { x: 0.375, shapes: ARM } },
+    plate: { shape: [[-2.02, 1.045], [-2.02, 1.23], [-2.38, 1.24], [-2.38, 1.045]], mat: 'Paint2' },
   });
   return assemble(m.mirrored(), detail);
 }
