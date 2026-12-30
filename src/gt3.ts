@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -104,6 +104,22 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.755, -2.278], normal: [0, -0.3, -0.95], width: 0.075, height: 0.075 },
     ],
   }),
+  car('jaguar-xkr', 'Jaguar XKR GT3', {
+    side: [0.864, 0.5, 0.0],
+    top: { at: [0, 1.245, -0.5], slope: 0 },
+    badge: [
+      { center: [0, 0.475, 2.275], normal: [0, 0.35, 0.94], width: 0.15, height: 0.0825 },
+      { center: [0, 0.695, -2.263], normal: [0, 0.2, -0.98], width: 0.2, height: 0.106 },
+    ],
+  }),
+  car('nissan-gtr-gt3', 'Nissan GT-R GT3', {
+    side: [0.925, 0.5, 0.0],
+    top: { at: [0, 1.247, -0.5], slope: 0 },
+    badge: [
+      { center: [0, 0.497, 2.265], normal: [0, 0.17, 0.98], width: 0.085, height: 0.073 },
+      { center: [0, 0.735, -2.232], normal: [0, 0.35, -0.94], width: 0.13, height: 0.111 },
+    ],
+  }),
   car('aston-martin-v12-gt3', 'Aston Martin V12 Vantage GT3', {
     side: [0.905, 0.46, 0.1],
     top: { at: [0, 1.21, -0.45], slope: 0 },
@@ -132,6 +148,8 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'audi-r8-gt3': ['#d5d9dc', '#2a2d31'],
   'mercedes-sls': ['#cdd2d6', '#17191c'],
   'bmw-z4': ['#eceef0', '#1b3f8f'],
+  'jaguar-xkr': ['#1f62a8', '#15181c'],
+  'nissan-gtr-gt3': ['#1c2f7c', '#15181c'],
   'aston-martin-v12-gt3': ['#c9ced0', '#16191b'],
   'bentley-continental': ['#eef0f0', '#0d3b2a'],
 };
