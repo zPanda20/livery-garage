@@ -4,9 +4,11 @@ import { astonMartinVantage } from './astonMartinVantage';
 import { audiR8 } from './audiR8';
 import { bmwZ4 } from './bmwZ4';
 import { ferrari458 } from './ferrari458';
+import { jaguarXKR } from './jaguarXKR';
 import { lamborghiniGallardo } from './lamborghiniGallardo';
 import { mclaren12C } from './mclaren12C';
 import { mercedesSLS } from './mercedesSLS';
+import { nissanGTR } from './nissanGTR';
 import { porsche997 } from './porsche997';
 
 /** Every GT3 car after a real make, by its generator. What the engine needs to know about each is in src/gt3.ts. */
@@ -19,4 +21,6 @@ export const gt3Makes: Record<Gt3Id, (detail: Detail) => Node[]> = {
   'audi-r8-gt3': audiR8,
   'mercedes-sls': mercedesSLS,
   'bmw-z4': bmwZ4,
+  'jaguar-xkr': jaguarXKR,
+  'nissan-gtr-gt3': nissanGTR,
 };
