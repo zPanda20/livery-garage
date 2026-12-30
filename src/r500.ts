@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const R500_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const R500_LAYOUT = liveryLayout(R500_BOX);
 
-type EraId = 'early-2000s' | 'late-2000s' | 'early-2010s' | 'late-2010s';
+type EraId = 'early-2000s' | 'late-2000s' | 'early-2010s' | 'late-2010s' | 'early-2020s';
 export type R500Id = `${EraId}-${'road' | 'oval'}`;
 export type R500Car = SeriesCar<R500Id>;
 type Vec3 = [number, number, number];
@@ -46,7 +46,9 @@ export const R500: R500Car[] = [
   ...era('early-2010s', 'Early 2010s', { side: { at: [0.902, 0.27, -1.05], width: 0.3, turn: 0.2 }, top: { at: [0, 0.552, 1.3], slope: 0.28, width: 0.2 }, helmet: [0, 0.735, 0.03] }),
   // About 2015 to 2017, boxy and flat.
   ...era('late-2010s', 'Late 2010s', { side: { at: [0.961, 0.3, -1.05], width: 0.36 }, top: { at: [0, 0.557, 1.3], slope: 0.26, width: 0.2 }, helmet: [0, 0.755, -0.14] }),
+  // About 2020 to 2024, with a tall clear screen round the cockpit.
+  ...era('early-2020s', 'Early 2020s', { side: { at: [0.961, 0.33, -1.33], width: 0.27 }, top: { at: [0, 0.498, 1.5], slope: 0.25, width: 0.19 }, helmet: [0, 0.755, -0.1] }),
 ];
 
 /** Two colours for each car to start with. */
-export const R500_COLOURS: Record<R500Id, [string, string]> = { 'early-2000s-road': ['#c8161d', '#f3f1ea'], 'early-2000s-oval': ['#c8161d', '#f3f1ea'], 'late-2000s-road': ['#f2b71f', '#1f2328'], 'late-2000s-oval': ['#f2b71f', '#1f2328'], 'early-2010s-road': ['#1b4fb8', '#f06a1e'], 'early-2010s-oval': ['#1b4fb8', '#f06a1e'], 'late-2010s-road': ['#1f2f8f', '#f4c21c'], 'late-2010s-oval': ['#1f2f8f', '#f4c21c'] };
+export const R500_COLOURS: Record<R500Id, [string, string]> = { 'early-2000s-road': ['#c8161d', '#f3f1ea'], 'early-2000s-oval': ['#c8161d', '#f3f1ea'], 'late-2000s-road': ['#f2b71f', '#1f2328'], 'late-2000s-oval': ['#f2b71f', '#1f2328'], 'early-2010s-road': ['#1b4fb8', '#f06a1e'], 'early-2010s-oval': ['#1b4fb8', '#f06a1e'], 'late-2010s-road': ['#1f2f8f', '#f4c21c'], 'late-2010s-oval': ['#1f2f8f', '#f4c21c'], 'early-2020s-road': ['#0f7f86', '#f3f1ea'], 'early-2020s-oval': ['#0f7f86', '#f3f1ea'] };

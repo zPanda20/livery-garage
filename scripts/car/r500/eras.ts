@@ -75,3 +75,11 @@ export const LATE_2010S: R500Era = {
   front: { ...EARLY_2000S.front, spokes: 8 },
   rear: { ...EARLY_2000S.rear, spokes: 8 },
 };
+
+/** About 2020 to 2024: a tall clear screen round the cockpit, and nothing behind the rear wheels any more. Measured in Luke's photos. */
+export const EARLY_2020S: R500Era = {
+  ...EARLY_2010S,
+  size: { road: { nose: 2.4, tail: -2.62, half: 0.996, height: 1.12 }, oval: { nose: 2.4, tail: -2.62, half: 0.996, height: 1.12 } },
+  front: { ...EARLY_2000S.front, spokes: 6 },
+  rear: { ...EARLY_2000S.rear, spokes: 6 },
+};
