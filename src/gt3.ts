@@ -68,7 +68,7 @@ export const GT3_CARS: Gt3Car[] = [
     side: [0.895, 0.46, 0.0],
     top: { at: [0, 1.23, -0.5], slope: 0 },
     badge: [
-      { center: [0, 0.641, 2.239], normal: [0, 0.917, 0.399], width: 0.075, height: 0.075 },
+      { center: [0, 0.583, 2.202], normal: [0, 0.862, 0.507], width: 0.075, height: 0.075 },
       { center: [0, 0.755, -2.278], normal: [0, -0.3, -0.95], width: 0.075, height: 0.075 },
     ],
   }),
