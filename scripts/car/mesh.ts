@@ -15,6 +15,8 @@ interface Material {
   color: string;
   roughness: number;
   metalness?: number;
+  /** Below 1 the material is see-through. */
+  opacity?: number;
 }
 
 /** The same names as RallyX's cars. Paint and Paint2 take the livery. */
@@ -32,8 +34,8 @@ export const MATERIALS = {
   Taillight: { color: '#ff2b2b', roughness: 0.3 },
   /** The series' strip across the windscreen. Only in the files of cars that have one. */
   Strip: { color: '#f2f1ec', roughness: 0.5 },
-  /** A see-through windscreen. Only in VoltX's files. */
-  Screen: { color: '#0d151d', roughness: 0.1, metalness: 0.2 },
+  /** A see-through windscreen. Only in VoltX's files and those of the R500 cars of the 2020s. */
+  Screen: { color: '#0d151d', roughness: 0.1, metalness: 0.2, opacity: 0.45 },
   /** The driver's helmet. Only in the files of open cars, so that a game can give each driver a colour. */
   Helmet: { color: '#f4f4f0', roughness: 0.3 },
   /** Steel wheels that take the livery. Only in the files of the Stock Cars. */
@@ -305,9 +307,9 @@ export function writeGlb(name: string, parts: Node[]): Buffer {
       nodes,
       meshes,
       materials: mats.map((m) => {
-        const { color, roughness, metalness }: Material = MATERIALS[m];
+        const { color, roughness, metalness, opacity = 1 }: Material = MATERIALS[m];
         const c = new THREE.Color(color);
-        return { name: m, pbrMetallicRoughness: { baseColorFactor: [c.r, c.g, c.b, 1], metallicFactor: metalness ?? 0, roughnessFactor: roughness } };
+        return { name: m, ...(opacity < 1 && { alphaMode: 'BLEND', doubleSided: true }), pbrMetallicRoughness: { baseColorFactor: [c.r, c.g, c.b, opacity], metallicFactor: metalness ?? 0, roughnessFactor: roughness } };
       }),
       accessors,
       bufferViews,
