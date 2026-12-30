@@ -1,14 +1,18 @@
 /**
- * Pictures of painted Single Seaters and VoltX cars, without a browser.
+ * Pictures of painted Single Seaters, R500 cars and VoltX cars, without a browser.
  *   npx tsx scripts/livery/preview.ts row <folder> <team id> <out.jpg>          its eight eras in one row, from the front and from behind
  *   npx tsx scripts/livery/preview.ts car <folder> <team id> <era> <out.jpg>    one car from both sides, front, rear and top, and close up
  *   npx tsx scripts/livery/preview.ts parts <out.jpg>                           what each part is called, on every era
+ *   npx tsx scripts/livery/preview.ts r500 <folder> <team id> <out.jpg> [era]    a team's R500 cars, road and oval: its six eras, or one era from all sides
+ *   npx tsx scripts/livery/preview.ts r500-parts <out.jpg>                      what each part is called, on the R500 cars
  *   npx tsx scripts/livery/preview.ts voltx <folder> <arrow|bruiser|delta> <team id> <out.jpg>   a team's VoltX cars, one in each column
  *   npx tsx scripts/livery/preview.ts voltx-parts <out.jpg>                     what each part is called, on VoltX's cars
  */
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { type Canvas, createCanvas, loadImage } from '@napi-rs/canvas';
+import type { R500Id } from '../../src/r500';
 import type { SingleSeaterId } from '../../src/singleSeater';
+import { R500_ERA_IDS, R500_TEAMS } from '../../src/r500Teams';
 import { type Era, SINGLE_TEAMS } from '../../src/singleSeaterTeams';
 import { VOLTX, type VoltxId } from '../../src/voltx';
 import { draw, look, type Shot } from '../picture';
@@ -88,4 +92,26 @@ if (what === 'row') {
     for (const view of ['front34', 'rear34']) cards.push(await shoot(id, `/tmp/voltx-parts/${id}.webp`, undefined, SHOTS[view], 800));
   }
   sheet([0, 2, 4].map((i) => cards.slice(i, i + 2)), rest[0]);
-} else console.log('row <folder> <team> <out>  |  car <folder> <team> <era> <out>  |  parts <out>  |  voltx <folder> <car> <team> <out>  |  voltx-parts <out>');
+} else if (what === 'r500') {
+  const [folder, id, out, only] = rest;
+  const { race } = R500_TEAMS.find((t) => t.id === id)!;
+  const see = (era: string, kit: string, view: string, width: number, height = SHOTS[view].height) => shoot(`${era}-${kit}` as R500Id, `${full(folder)}${id}-${era}.webp`, race, { ...SHOTS[view], height }, width);
+  if (only) sheet([
+    [await see(only, 'road', 'front34', 960), await see(only, 'oval', 'front34', 960)],
+    [await see(only, 'road', 'left', 960), await see(only, 'oval', 'right', 960)],
+    [await see(only, 'road', 'rear34', 960), await see(only, 'oval', 'rear34', 960)],
+    [await see(only, 'road', 'front', 640), await see(only, 'road', 'rear', 640), await see(only, 'road', 'above', 640)],
+  ], out);
+  else {
+    const eras = R500_ERA_IDS.filter((era) => existsSync(`${full(folder)}${id}-${era}.webp`));
+    const row = (kit: string, view: string, height: number) => Promise.all(eras.map((era) => see(era, kit, view, 640, height)));
+    sheet([await row('road', 'front34', 380), await row('road', 'left', 180), await row('oval', 'rear34', 380)], out);
+  }
+} else if (what === 'r500-parts') {
+  const cards: Canvas[] = [];
+  for (const era of R500_ERA_IDS) {
+    paint(`${era}-road`, '/tmp/r500-parts', era, (_, part) => PART_COLOURS[part]);
+    for (const [kit, view] of [['road', 'front34'], ['road', 'rear34'], ['oval', 'front34'], ['oval', 'rear34']]) cards.push(await shoot(`${era}-${kit}` as R500Id, `/tmp/r500-parts/${era}.webp`, undefined, { ...SHOTS[view], height: 330 }, 560));
+  }
+  sheet(R500_ERA_IDS.map((_, i) => cards.slice(i * 4, i * 4 + 4)), rest[0]);
+} else console.log('row <folder> <team> <out>  |  car <folder> <team> <era> <out>  |  parts <out>  |  r500 <folder> <team> <out> [era]  |  r500-parts <out>  |  voltx <folder> <car> <team> <out>  |  voltx-parts <out>');

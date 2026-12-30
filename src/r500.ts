@@ -1,4 +1,5 @@
 import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import { type R500Era, r500LiveriesOf } from './r500Teams';
 import type { SeriesCar } from './series';
 
 /**
@@ -9,8 +10,7 @@ import type { SeriesCar } from './series';
 export const R500_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const R500_LAYOUT = liveryLayout(R500_BOX);
 
-type EraId = 'early-2000s' | 'late-2000s' | 'early-2010s' | 'late-2010s' | 'early-2020s' | 'late-2020s';
-export type R500Id = `${EraId}-${'road' | 'oval'}`;
+export type R500Id = `${R500Era}-${'road' | 'oval'}`;
 export type R500Car = SeriesCar<R500Id>;
 type Vec3 = [number, number, number];
 
@@ -23,7 +23,7 @@ interface Own {
   helmet: Vec3;
 }
 /** One era's car on road courses and on ovals. */
-const era = (id: EraId, name: string, { side, top, helmet }: Own): R500Car[] =>
+const era = (id: R500Era, name: string, { side, top, helmet }: Own): R500Car[] =>
   (['road', 'oval'] as const).map((kit) => {
     const spec: CarSpec = {
       livery: { Paint: 1, Paint2: 2 },
@@ -34,7 +34,7 @@ const era = (id: EraId, name: string, { side, top, helmet }: Own): R500Car[] =>
       lamps: { Taillight: { color: '#ff2a2a', strength: 1.5 } },
     };
     // Invented cars, so there is no maker's badge. The wings and the mirrors have the second colour.
-    return { id: `${id}-${kit}` as const, name: `${name}, ${kit}`, liveries: [], badge: [], helmet, twoTone: true, spec: { ...spec, layout: R500_LAYOUT }, spaces: [] };
+    return { id: `${id}-${kit}` as const, name: `${name}, ${kit}`, liveries: r500LiveriesOf(id, kit), badge: [], helmet, twoTone: true, spec: { ...spec, layout: R500_LAYOUT }, spaces: [] };
   });
 
 export const R500: R500Car[] = [

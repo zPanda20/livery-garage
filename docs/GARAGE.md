@@ -117,6 +117,8 @@ Asked for by Luke (December 2026): the cars of the Redline 500 (R500), the Ameri
 
 **Late 2020s:** the same axles and tyres, 5.1 m long, 1.1 m high. **Clearly another car than the early 2020s one, and its road and oval versions further apart than on any other era (Luke).**
 
+**Teams run through all six eras with a livery that evolves (Luke, December 2026),** as on the Single Seaters: one livery for each era, worn by its road and its oval car, and no sponsors. The first three are Panther Racing, Dragon Racing and Chaparral. What each era does is in `docs/r500-teams/`.
+
 ## The Stock Cars
 
 **Decided** by Luke (December 2026): Gen 4 NASCAR type cars for the ovals in Parc Fermé, called Stock Car, with modern makes. They sit low and flat, like Luke's reference pictures and a little lower than the real cars. They are nearly identical: one body, symmetrical, and only the front and the badges change. The wheels are the same on every model and a livery can paint them. The race numbers are much bigger than in the other classes, stylized, and not in a box, and each team has its own style for them. No Pontiac for now.

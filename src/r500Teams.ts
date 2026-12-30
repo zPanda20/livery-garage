@@ -1,0 +1,70 @@
+import type { FactoryLivery } from './series';
+
+export const R500_ERA_IDS = ['early-2000s', 'late-2000s', 'early-2010s', 'late-2010s', 'early-2020s', 'late-2020s'] as const;
+export type R500Era = (typeof R500_ERA_IDS)[number];
+
+export interface R500Team {
+  /** Its liveries are `liveries/r500/<id>-<era>.webp`. */
+  id: string;
+  /** Exactly as in the other classes and games, or the team hub makes two teams of it. */
+  name: string;
+  /** No two teams of the class share a number. */
+  race: string;
+  /** The eras it has a livery for, each with the car's own two colours under the painting: the main colour, and that of the wings. All six, or none yet. */
+  eras: Partial<Record<R500Era, [string, string]>>;
+}
+
+/**
+ * Teams that run through the R500 eras, as in singleSeaterTeams.ts. One livery for each era, on its road car and its oval car. Dragon
+ * Racing's two cars swap their colours, so each has an entry of its own here, with the same name: the pages make one team of them.
+ */
+export const R500_TEAMS: R500Team[] = [
+  {
+    id: 'panther-racing', name: 'Panther Racing', race: '98',
+    eras: {
+      'early-2000s': ['#131316', '#f7c71b'],
+      'late-2000s': ['#131316', '#4be332'],
+      'early-2010s': ['#f7c71b', '#131316'],
+      'late-2010s': ['#d8172f', '#131316'],
+      'early-2020s': ['#1a1b1f', '#131316'],
+      'late-2020s': ['#d8172f', '#131316'],
+    },
+  },
+  {
+    id: 'dragon-racing-red', name: 'Dragon Racing', race: '7',
+    eras: {
+      'early-2000s': ['#a3112e', '#f4f3f1'],
+      'late-2000s': ['#a3112e', '#141216'],
+      'early-2010s': ['#a3112e', '#f4f3f1'],
+      'late-2010s': ['#f4f3f1', '#141216'],
+      'early-2020s': ['#17161a', '#141216'],
+      'late-2020s': ['#d3182f', '#141216'],
+    },
+  },
+  {
+    id: 'dragon-racing-white', name: 'Dragon Racing', race: '6',
+    eras: {
+      'early-2000s': ['#f4f3f1', '#a3112e'],
+      'late-2000s': ['#f4f3f1', '#141216'],
+      'early-2010s': ['#f4f3f1', '#a3112e'],
+      'late-2010s': ['#a3112e', '#141216'],
+      'early-2020s': ['#17161a', '#141216'],
+      'late-2020s': ['#fbfaf8', '#141216'],
+    },
+  },
+  {
+    id: 'chaparral', name: 'Chaparral', race: '66',
+    eras: {
+      'early-2000s': ['#f4f5f5', '#121316'],
+      'late-2000s': ['#121316', '#121316'],
+      'early-2010s': ['#f4f5f5', '#121316'],
+      'late-2010s': ['#4fb6e6', '#121316'],
+      'early-2020s': ['#1a1c20', '#121316'],
+      'late-2020s': ['#f4f5f5', '#121316'],
+    },
+  },
+];
+
+/** One team's livery on a car, team by team. */
+export const r500LiveriesOf = (era: R500Era, kit: 'road' | 'oval'): FactoryLivery[] =>
+  R500_TEAMS.flatMap(({ id, name, race, eras }) => (eras[era] ? [{ id: `${id}-${era}-${kit}`, name, race, painting: `${id}-${era}`, colours: eras[era] }] : []));

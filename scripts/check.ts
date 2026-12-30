@@ -21,6 +21,7 @@ import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from 
 import { carsOf, pictured } from '../src/pictures';
 import { HALLS, paletteFrom } from '../src/stands';
 import { R500, R500_BOX, R500_LAYOUT } from '../src/r500';
+import { R500_TEAMS } from '../src/r500Teams';
 import { LONG_BOX, SINGLE, SINGLE_BOX, SINGLE_LAYOUT } from '../src/singleSeater';
 import { SINGLE_TEAMS } from '../src/singleSeaterTeams';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
@@ -317,6 +318,8 @@ for (const { id, name, spec, box: own, liveries } of SINGLE) {
 
 // The R500 cars: each era has its own size and wheels, and its road and oval car are the same but for the wings, the flicks and the wheels.
 check('the R500 template is 190 px per metre', R500_LAYOUT.pxPerM === 190, R500_LAYOUT.pxPerM);
+check('every R500 team has its own race number', new Set(R500_TEAMS.map((t) => t.race)).size === R500_TEAMS.length, R500_TEAMS.map((t) => t.race));
+for (const { name, eras } of R500_TEAMS) check(`${name} has a livery for all six R500 eras, or none`, [0, 6].includes(Object.keys(eras).length), Object.keys(eras));
 for (const { id, name, spec, liveries } of R500) {
   const { size: { nose, tail, half, height }, front, rear } = R500_ERAS[id];
   check(`${id} is inside its livery box`, Math.max(nose, -tail) <= R500_BOX.length / 2, [nose, tail]);
