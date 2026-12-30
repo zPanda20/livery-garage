@@ -82,7 +82,7 @@ Open-wheel cars, one for each era. They are original designs in the style of the
 
 ## The R500 cars
 
-The single seaters of the Redline 500, a series of the Americas on road courses and ovals. One invented car for each era, on `r500.html`, in two versions: **road**, with big wings and open wheels, and **oval**, with thin blades and covered wheels. The bodywork is the same, so a livery painted on the road car's template fits both. Built so far: **Early 2000s**, with an open roll hoop, **Late 2000s**, with a sharp nose and a tall air scoop, **Early 2010s**, covered in around the rear wheels, **Late 2010s**, boxy and flat, **Early 2020s**, with a tall clear screen, and **Late 2020s**, with a broad flat nose and a thin hoop.
+The single seaters of the Redline 500, a series of the Americas on road courses and ovals. One invented car for each era, on `r500.html`, in two versions: **road**, with big wings and open wheels, and **oval**, with thin blades and covered wheels. The bodywork is the same, so a livery painted on the road car's template fits both. Built so far: **Early 2000s**, with an open roll hoop, **Late 2000s**, with a sharp nose and a tall air scoop, **Early 2010s**, covered in around the rear wheels, **Late 2010s**, boxy and flat, and **Early 2020s**, with a tall clear screen.
 
 ## The Stock Cars
 

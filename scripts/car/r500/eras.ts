@@ -83,11 +83,3 @@ export const EARLY_2020S: R500Era = {
   front: { ...EARLY_2000S.front, spokes: 6 },
   rear: { ...EARLY_2000S.rear, spokes: 6 },
 };
-
-/** About 2028: a broad flat nose held high, a thin open roll hoop, and sidepods cut away far below. Measured in Luke's photos. */
-export const LATE_2020S: R500Era = {
-  ...EARLY_2010S,
-  size: { road: { nose: 2.5, tail: -2.597, half: 0.996, height: 1.105 }, oval: { nose: 2.5, tail: -2.543, half: 0.996, height: 1.105 } },
-  front: { ...EARLY_2000S.front, spokes: 10 },
-  rear: { ...EARLY_2000S.rear, spokes: 10 },
-};
