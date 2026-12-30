@@ -69,7 +69,7 @@ export function audiR8(detail: Detail): Node[] {
 
   b.windscreen();
   // One short, round side window.
-  b.glass({ ...side, shape: near ? [[0.67, 0.83], [0.5, 0.945], [0.33, 1.035], [0.12, 1.095], [-0.12, 1.115], [-0.3, 1.108], [-0.42, 0.85]] : [[0.67, 0.83], [0.33, 1.035], [-0.12, 1.115], [-0.3, 1.108], [-0.42, 0.85]], zone: cabin });
+  b.glass({ ...side, shape: near ? [[0.67, 0.83], [0.42, 0.992], [0.15, 1.092], [-0.12, 1.115], [-0.3, 1.108], [-0.42, 0.85]] : [[0.67, 0.83], [0.33, 1.035], [-0.12, 1.115], [-0.3, 1.108], [-0.42, 0.85]], zone: cabin });
 
   // The dark blade: from the roof down behind the window, over the shoulder and down to the sill. The intake is in its front edge.
   m.sticker({ ...side, mat: 'Paint2', depth: 0.004, shape: [[-0.34, 1.104], [-0.46, 0.855], [-0.88, 0.89], [-0.74, 0.985]], zone: cabin });
@@ -82,7 +82,7 @@ export function audiR8(detail: Detail): Node[] {
   b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: frame });
   if (near) {
     for (let i = 1; i < frame.length; i++) m.sticker({ ...front, on: ['Paint'], mat: 'Steel', depth: 0.004, shape: stroke(frame[i - 1], frame[i], 0.02) });
-    for (const y of [0.24, 0.297, 0.354, 0.411, 0.46]) m.sticker({ ...front, on: ['Dark'], mat: 'Steel', depth: 0.035, shape: [[0, y], [0.35, y], [0.35, y + 0.007], [0, y + 0.007]] });
+    for (const y of [0.245, 0.31, 0.375, 0.44]) m.sticker({ ...front, on: ['Dark'], mat: 'Steel', depth: 0.035, shape: [[0, y], [0.35, y], [0.35, y + 0.007], [0, y + 0.007]] });
     for (const x of [0.055, 0.135, 0.215]) m.sticker({ ...front, on: ['Dark'], mat: 'Steel', depth: 0.036, shape: [[x, 0.186], [x + 0.006, 0.186], [x * 1.12 + 0.006, 0.494], [x * 1.12, 0.494]] });
   }
   // A thin slot between the frame and the splitter.
@@ -91,26 +91,25 @@ export function audiR8(detail: Detail): Node[] {
   // Beside it, on each side, a black duct with slats, and over it a long lamp that climbs to the wing.
   const face = { ...front, zone: (p: P) => p[2] > 1.7 };
   joined(b, { ...face, mat: 'Dark', depth: near ? 0.045 : 0.04 }, [
-    [[0.375, 0.2], [0.43, 0.185], [0.6, 0.192], [0.6, 0.435], [0.455, 0.385]],
-    [[0.6, 0.192], [0.745, 0.215], [0.79, 0.29], [0.815, 0.47], [0.6, 0.435]],
+    [[0.362, 0.235], [0.385, 0.205], [0.6, 0.205], [0.6, 0.45], [0.42, 0.44]],
+    [[0.6, 0.205], [0.745, 0.222], [0.79, 0.26], [0.83, 0.475], [0.6, 0.45]],
   ], 0, [0.6]);
-  if (near) for (const [y, x0] of [[0.275, 0.41], [0.36, 0.44]]) m.sticker({ ...face, on: ['Dark'], mat: 'Trim', depth: 0.036, shape: [[x0, y], [0.8, y + 0.025], [0.8, y + 0.04], [x0, y + 0.014]] });
+  if (near) for (const [y, x0] of [[0.28, 0.385], [0.355, 0.405]]) m.sticker({ ...face, on: ['Dark'], mat: 'Trim', depth: 0.036, shape: [[x0, y], [0.81, y + 0.025], [0.81, y + 0.042], [x0, y + 0.016]] });
+  // The lamp: clear glass in a black edge, tall at the wing, with a bowed top that falls to a blunt end beside the frame.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.65 };
-  const shapes: Pt[][] = [[[0.452, 0.388], [0.6, 0.437], [0.6, 0.497], [0.44, 0.436]], [[0.6, 0.437], [0.815, 0.473], [0.848, 0.575], [0.77, 0.555], [0.6, 0.497]]];
-  for (const shape of shapes) m.sticker({ ...lamp, on: ['Paint', 'Dark'], mat: 'Rim', depth: 0.006, shape });
+  if (near) m.sticker({ ...lamp, on: ['Paint', 'Dark'], mat: 'Dark', depth: 0.006, shape: [[0.442, 0.428], [0.52, 0.414], [0.83, 0.466], [0.862, 0.505], [0.858, 0.584], [0.58, 0.557], [0.437, 0.486]] });
+  m.sticker({ ...lamp, on: near ? ['Dark'] : ['Paint'], mat: near ? 'Steel' : 'Headlight', depth: 0.004, shape: [[0.456, 0.436], [0.525, 0.424], [0.824, 0.476], [0.848, 0.508], [0.844, 0.572], [0.583, 0.546], [0.453, 0.48]] });
   if (near) {
-    // A row of bright points along the lower edge, and a round light at the outer end.
-    for (const [p, q] of [[[0.46, 0.402], [0.6, 0.45]], [[0.6, 0.45], [0.8, 0.484]]] as [Pt, Pt][]) m.sticker({ ...lamp, on: ['Rim'], mat: 'Headlight', depth: 0.004, shape: stroke(p, q, 0.014) });
-    m.sticker({ ...lamp, on: ['Rim'], mat: 'Steel', depth: 0.003, shape: disc(0.755, 0.52, 0.036, 10) });
+    // A row of lights along the lower edge, and above it a dark housing with two round ones.
+    m.sticker({ ...lamp, on: ['Steel'], mat: 'Headlight', depth: 0.004, shape: [[0.525, 0.425], [0.822, 0.477], [0.83, 0.491], [0.525, 0.441]] });
+    m.sticker({ ...lamp, on: ['Steel'], mat: 'Rim', depth: 0.003, shape: [[0.57, 0.468], [0.815, 0.502], [0.832, 0.556], [0.61, 0.535]] });
+    for (const [x, y, r] of [[0.772, 0.522, 0.026], [0.672, 0.508, 0.022]]) m.sticker({ ...lamp, on: ['Rim'], mat: 'Headlight', depth: 0.004, shape: disc(x, y, r, 8) });
   }
-  m.sticker({ ...lamp, on: near ? ['Steel'] : ['Rim'], mat: 'Headlight', depth: 0.005, shape: disc(0.755, 0.52, 0.028, near ? 8 : 6) });
-  m.sticker({ ...lamp, on: ['Rim'], mat: 'Headlight', depth: 0.005, shape: disc(0.645, 0.483, 0.022, near ? 8 : 5) });
 
   // The bonnet: its own panel with a slot along the front, two small ducts, and a dark vent at each corner of the windscreen.
   const bonnet = (p: P) => p[2] > 0.85 && p[1] > 0.5 && p[0] < 0.78;
   if (near) {
     m.sticker({ axis: 1, mat: 'Dark', depth: 0.003, shape: [[0, 1.735], [0.4, 1.7], [0.43, 1.665], [0, 1.705]], zone: bonnet });
-    m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke([0.43, 1.68], [0.67, 1.02], 0.008), zone: bonnet });
     m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.31, 1.97], [0.36, 1.965], [0.4, 1.89], [0.37, 1.865], [0.33, 1.9]], zone: bonnet });
     m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.7, 1.3], [0.78, 1.17], [0.7, 1.09]], zone: (p) => p[2] > 0.9 && p[1] > 0.7 });
   }
@@ -120,7 +119,7 @@ export function audiR8(detail: Detail): Node[] {
   b.cut({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.03, shape: [[0, -0.6], [0.47, -0.64], [0.38, -1.6], [0, -1.66]], zone: deck });
   if (near) {
     const roofAt = (z: number) => SPEC.roof.reduce((y, [a, , , h], i, all) => (i && z <= all[i - 1][0] && z >= a ? h + ((all[i - 1][3] - h) * (z - a)) / (all[i - 1][0] - a) : y), 0.9);
-    for (const z of [-0.68, -0.83, -0.98, -1.13, -1.28, -1.43]) {
+    for (const z of [-0.7, -0.88, -1.06, -1.24, -1.42]) {
       const half = 0.45 - (-0.68 - z) * 0.09;
       const [y0, y1] = [roofAt(z) + 0.004, roofAt(z - 0.1) - 0.006];
       m.plate('Paint', [[0, y0, z], [half, y0 - 0.034, z], [half - 0.01, y1 - 0.03, z - 0.1], [0, y1, z - 0.1]], [0, 0.008, 0]);
@@ -134,15 +133,25 @@ export function audiR8(detail: Detail): Node[] {
     m.sticker({ ...side, mat: 'Trim', depth: 0.005, shape: [[-0.28, 0.7], [-0.41, 0.705], [-0.41, 0.728], [-0.28, 0.723]], zone: flank });
   }
 
-  // The back: lamps that run out to a low point round the corners, mesh with slats under each, and a dark lower half.
+  // The back: lamps that run round the corners, mesh with slats under each, and a dark lower half.
   const back = { ...rear, zone: (p: P) => p[2] < -1.82 };
-  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.485, 0.725], [0.72, 0.7], [0.9, 0.705], [0.85, 0.77], [0.76, 0.82], [0.5, 0.84]] });
-  m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape: [[0.497, 0.735], [0.72, 0.711], [0.876, 0.714], [0.838, 0.764], [0.752, 0.81], [0.51, 0.829]] });
-  if (near) for (const x of [0.575, 0.7]) m.sticker({ ...back, on: ['Taillight'], mat: 'Accent', depth: 0.003, shape: [[x - 0.045, 0.75], [x + 0.045, 0.742], [x + 0.04, 0.795], [x - 0.04, 0.8]] });
-  b.cut({ ...back, mat: 'Dark', depth: 0.04, shape: [[0.47, 0.5], [0.76, 0.5], [0.85, 0.665], [0.48, 0.685]] });
+  // Each lamp is nearly as tall at its outer end as at its inner one, and falls a little on its way round the corner.
+  for (const shape of [[[0.472, 0.706], [0.7, 0.7], [0.7, 0.822], [0.508, 0.828]], [[0.7, 0.7], [0.91, 0.66], [0.9, 0.765], [0.7, 0.822]]] as Pt[][]) m.sticker({ ...back, mat: 'Dark', depth: 0.005, shape });
+  const lit = { ...back, on: ['Dark' as const], mat: near ? ('Accent' as const) : ('Taillight' as const), depth: 0.004 };
+  m.sticker({ ...lit, shape: [[0.488, 0.716], [0.7, 0.71], [0.7, 0.812], [0.518, 0.818]] });
+  m.sticker({ ...lit, shape: [[0.7, 0.71], [0.872, 0.677], [0.866, 0.766], [0.7, 0.812]] });
+  if (near) {
+    // Two rings of light, and a clear strip at the outer end.
+    for (const [x, y] of [[0.655, 0.763], [0.795, 0.739]]) {
+      m.sticker({ ...back, on: ['Accent'], mat: 'Taillight', depth: 0.003, shape: [[x - 0.06, y - 0.031], [x + 0.054, y - 0.041], [x + 0.054, y + 0.029], [x - 0.052, y + 0.039]] });
+      m.sticker({ ...back, on: ['Taillight'], mat: 'Accent', depth: 0.002, shape: [[x - 0.04, y - 0.013], [x + 0.036, y - 0.02], [x + 0.036, y + 0.014], [x - 0.036, y + 0.02]] });
+    }
+    m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: [[0.872, 0.677], [0.903, 0.671], [0.895, 0.757], [0.866, 0.766]] });
+  }
+  b.cut({ ...back, mat: 'Dark', depth: 0.04, shape: [[0.47, 0.5], [0.785, 0.5], [0.865, 0.652], [0.48, 0.685]] });
   if (near) for (const y of [0.55, 0.61]) m.sticker({ ...back, on: ['Dark'], mat: 'Trim', depth: 0.03, shape: [[0.475, y], [0.83, y - 0.004], [0.83, y + 0.012], [0.475, y + 0.018]] });
   // The gill in the corner behind the rear wheel.
-  b.cut({ ...back, zone: (p) => p[2] < -1.77 && p[0] > 0.8, mat: 'Dark', depth: 0.025, shape: [[0.835, 0.645], [0.93, 0.625], [0.93, 0.33], [0.88, 0.32]] });
+  m.sticker({ ...back, zone: (p) => p[2] < -1.77 && p[0] > 0.8, mat: 'Dark', depth: 0.004, shape: [[0.852, 0.622], [0.93, 0.605], [0.93, 0.33], [0.88, 0.32]] });
   // The bumper is open below: black, with a round pipe on each side.
   b.cut({ ...back, mat: 'Dark', depth: 0.05, shape: [[0, 0.205], [0.77, 0.205], [0.62, 0.4], [0, 0.415]] });
   if (near) {

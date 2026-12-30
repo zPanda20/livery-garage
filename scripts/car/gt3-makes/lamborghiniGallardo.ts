@@ -27,8 +27,8 @@ const SPEC: GtSpec = {
   keep: [1.76, 0.7, 0.3, -0.15, -0.65, -1.78],
   // Low and sharp: the bonnet's edge hangs over the openings, and climbs a little to the corners.
   nose: [
-    [[0, 0.11, 2.25], [0, 0.17, 2.262], [0, 0.262, 2.285], [0, 0.315, 2.335], [0, 0.4, 2.265]],
-    [[0.24, 0.11, 2.235], [0.24, 0.17, 2.247], [0.24, 0.265, 2.262], [0.24, 0.32, 2.305], [0.23, 0.402, 2.238]],
+    [[0, 0.11, 2.25], [0, 0.17, 2.262], [0, 0.238, 2.285], [0, 0.28, 2.335], [0, 0.4, 2.265]],
+    [[0.24, 0.11, 2.235], [0.24, 0.17, 2.247], [0.24, 0.243, 2.262], [0.24, 0.29, 2.308], [0.23, 0.402, 2.238]],
     [[0.48, 0.11, 2.185], [0.48, 0.17, 2.2], [0.48, 0.275, 2.205], [0.475, 0.342, 2.232], [0.45, 0.42, 2.16]],
     [[0.7, 0.11, 2.085], [0.7, 0.17, 2.1], [0.705, 0.285, 2.085], [0.69, 0.375, 2.085], [0.655, 0.455, 2.035]],
     [[0.83, 0.11, 1.985], [0.835, 0.17, 1.995], [0.835, 0.3, 1.965], [0.815, 0.4, 1.945], [0.755, 0.49, 1.93]],
@@ -75,23 +75,26 @@ export function lamborghiniGallardo(detail: Detail): Node[] {
   b.glass({ ...side, shape: [[-0.37, 0.825], [-0.26, 1.032], [-0.48, 1.0], [-0.72, 0.935], [-0.95, 0.868]], zone: cabin });
 
   // The mouth: a low black part in the middle, and a big opening on each side that runs up under the bonnet's edge.
-  b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0, 0.115], [0.2, 0.115], [0.158, 0.236], [0, 0.236]] });
-  b.cut({ ...front, mat: 'Dark', depth: 0.07, shape: [[0.19, 0.285], [0.215, 0.235], [0.285, 0.19], [0.385, 0.168], [0.68, 0.18], [0.455, 0.318], [0.24, 0.302]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.06, shape: [[0, 0.112], [0.215, 0.112], [0.155, 0.22], [0, 0.22]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.07, shape: [[0.2, 0.278], [0.232, 0.222], [0.4, 0.152], [0.705, 0.157], [0.468, 0.33]] });
   // Above it a black triangle in the corner. The bar between them is paint.
-  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.5, 0.332], [0.742, 0.198], [0.748, 0.3], [0.7, 0.372]] });
+  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.498, 0.34], [0.722, 0.18], [0.732, 0.29], [0.698, 0.372]] });
+
+  // Under the openings a lip in the second colour stands out. It climbs beside the mouth and runs on above it, under the bonnet's edge.
+  if (near) for (const shape of [[[0.4, 0.112], [0.77, 0.112], [0.735, 0.154], [0.4, 0.15]], [[0.217, 0.112], [0.4, 0.112], [0.4, 0.15], [0.229, 0.22]], [[0.155, 0.222], [0.217, 0.112], [0.229, 0.22], [0.197, 0.275]], [[0, 0.222], [0.155, 0.222], [0.197, 0.275], [0, 0.271]]] as Pt[][]) m.sticker({ ...front, on: ['Paint'], mat: 'Paint2', depth: 0.012, shape });
 
   // Lamps like a kite that lie on the wings: dark glass with a light in the tip and one below.
   const wing = { axis: 1 as const, zone: (p: P) => p[2] > 1.5 && p[1] > 0.4 };
-  b.cut({ ...wing, mat: 'Dark', depth: 0.006, shape: [[0.515, 2.105], [0.7, 2.0], [0.762, 1.66], [0.592, 1.79]] });
-  if (near) m.sticker({ ...wing, on: ['Dark'], mat: 'Rim', depth: 0.003, shape: [[0.54, 2.075], [0.688, 1.99], [0.747, 1.7], [0.61, 1.805]] });
-  for (const [x, z] of [[0.625, 1.975], [0.685, 1.86]]) {
-    if (near) m.sticker({ ...wing, on: ['Rim'], mat: 'Steel', depth: 0.002, shape: disc(x, z, 0.05, 10) });
-    m.sticker({ ...wing, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.004, shape: disc(x, z, 0.035, near ? 8 : 6) });
+  b.cut({ ...wing, mat: 'Dark', depth: 0.006, shape: [[0.507, 2.1], [0.752, 1.965], [0.768, 1.68], [0.607, 1.762]] });
+  if (near) m.sticker({ ...wing, on: ['Dark'], mat: 'Rim', depth: 0.003, shape: [[0.532, 2.068], [0.738, 1.953], [0.752, 1.704], [0.62, 1.774]] });
+  for (const [x, z] of [[0.636, 1.95], [0.69, 1.82]]) {
+    if (near) m.sticker({ ...wing, on: ['Rim'], mat: 'Steel', depth: 0.002, shape: disc(x, z, 0.056, 10) });
+    m.sticker({ ...wing, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.004, shape: disc(x, z, 0.04, near ? 8 : 6) });
   }
   if (near) {
     // The bonnet's edge runs from the lamps to the windscreen, and an oval duct stands near its corner.
     const bonnet = (p: P) => p[2] > 0.85 && p[1] > 0.4 && p[0] < 0.76;
-    for (const [p, q] of [[[0.592, 1.79], [0.69, 1.05]], [[0, 2.262], [0.51, 2.12]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
+    for (const [p, q] of [[[0.607, 1.762], [0.69, 1.05]]] as [Pt, Pt][]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
     m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.52, 1.34], [0.555, 1.35], [0.59, 1.31], [0.585, 1.25], [0.55, 1.235], [0.52, 1.28]], zone: bonnet });
   }
 
@@ -121,15 +124,15 @@ export function lamborghiniGallardo(detail: Detail): Node[] {
 
   // The back: a slanted lamp in each corner, a band of mesh right across below them with a pipe on each side, and the bumper.
   const back = { ...rear, zone: (p: P) => p[2] < -1.85 };
-  b.cut({ ...back, mat: 'Dark', depth: 0.025, shape: [[0, 0.58], [0.84, 0.575], [0.86, 0.69], [0, 0.698]] });
-  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.44, 0.708], [0.845, 0.7], [0.775, 0.805], [0.465, 0.812]] });
-  m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape: [[0.452, 0.717], [0.822, 0.71], [0.765, 0.797], [0.473, 0.804]] });
+  b.cut({ ...back, mat: 'Dark', depth: 0.025, shape: [[0, 0.6], [0.805, 0.595], [0.82, 0.707], [0, 0.715]] });
+  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.405, 0.716], [0.795, 0.709], [0.785, 0.813], [0.425, 0.822]] });
+  m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: near ? 0.008 : 0.006, shape: [[0.416, 0.725], [0.782, 0.718], [0.772, 0.805], [0.433, 0.814]] });
   if (near) {
-    m.sticker({ ...back, on: ['Taillight'], mat: 'Accent', depth: 0.003, shape: [[0.455, 0.717], [0.822, 0.71], [0.8, 0.745], [0.463, 0.752]] });
-    const oval = (r: number): Pt[] => disc(0.34, 0.638, r, 12).map(([x, y]): Pt => [0.34 + (x - 0.34) * 0.75, y]);
-    m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.05, shape: oval(0.056) });
-    m.sticker({ ...back, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: oval(0.044) });
-    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.012, shape: [[0, 0.615], [0.055, 0.615], [0.055, 0.66], [0, 0.66]] });
+    m.sticker({ ...back, on: ['Taillight'], mat: 'Accent', depth: 0.003, shape: [[0.416, 0.725], [0.782, 0.718], [0.778, 0.746], [0.422, 0.754]] });
+    const oval = (r: number): Pt[] => disc(0.34, 0.66, r, 12).map(([x, y]): Pt => [0.34 + (x - 0.34) * 0.75, y]);
+    m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.05, shape: oval(0.05) });
+    m.sticker({ ...back, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: oval(0.035) });
+    m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.012, shape: [[0, 0.638], [0.046, 0.638], [0.046, 0.68], [0, 0.68]] });
   }
   // The bumper: a hollow in the middle and a meshed opening in each corner.
   b.cut({ ...back, mat: 'Dark', depth: 0.03, shape: [[0.5, 0.31], [0.8, 0.31], [0.74, 0.44], [0.46, 0.45]] });
