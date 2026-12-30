@@ -1,23 +1,25 @@
 /**
- * Paints liveries for the Single Seaters and VoltX's cars by script. A design is a colour for each point ON the car, in metres, so a line runs on over
+ * Paints liveries for the Single Seaters, the R500 cars and VoltX's cars by script. A design is a colour for each point ON the car, in metres, so a line runs on over
  * an edge without a seam. Lettering and logos are drawn on the panels afterwards, and each one is checked: `npx tsx <painter>` warns
  * when art is cut off by the edge of a part, lies under a number plate, or can't be seen. See `docs/LIVERY-PAINTING.md`.
  */
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { type Canvas, createCanvas, type Image, loadImage, type SKRSContext2D } from '@napi-rs/canvas';
 import { carToTemplate, type LiveryLayout, type Panel, panelById, PLATE_ASPECT } from 'race-manager-3d-engine/render';
+import { R500, type R500Id } from '../../src/r500';
 import { SINGLE, type SingleSeaterId } from '../../src/singleSeater';
 import { VOLTX, VOLTX_SIZE, type VoltxId } from '../../src/voltx';
+import { r500, R500_ERAS } from '../car/r500';
 import { ERAS, singleSeater } from '../car/single-seater';
 import { cross, type Node, normalOf, type P, type Tri, unit } from '../car/mesh';
 import { voltx } from '../car/voltx';
 
 /** The cars that can be painted. */
-export type CarId = SingleSeaterId | VoltxId;
+export type CarId = SingleSeaterId | R500Id | VoltxId;
 export type Ctx = SKRSContext2D;
 export type Art = Canvas | Image;
 export type PanelId = 'left' | 'right' | 'top' | 'front' | 'rear';
-/** `nose` is the whole tub with the cockpit's edge, `cover` the engine cover with the airbox, `pod` the sidepods. `aero` is every small vane and winglet. VoltX's cars also have covers over their wheels. */
+/** `nose` is the whole tub with the cockpit's edge, `cover` the engine cover with the airbox, `pod` the sidepods. `aero` is every small vane and winglet. VoltX's cars and the R500 cars also have covers over or beside their wheels. */
 export type Part = 'nose' | 'cover' | 'pod' | 'fin' | 'front-wing' | 'front-plate' | 'rear-wing' | 'rear-plate' | 'mirror' | 'halo' | 'aero' | 'front-cover' | 'rear-cover';
 /** What a design may want to know about the car it is on: its size and where its axles are, in metres. */
 export interface CarFacts {
@@ -106,11 +108,16 @@ export function lay(c: Ctx, art: Art, w: number, h = Infinity): void {
 const yields = (part: Part, y: number) => part === 'aero' && y > 0.45;
 
 const isStreet = (id: CarId): id is VoltxId => VOLTX.some((c) => c.id === id);
+const isR500 = (id: CarId): id is R500Id => R500.some((c) => c.id === id);
 /** A car's entry in its class's list, its model and its measures. */
-export const carOf = (id: CarId) => [...SINGLE, ...VOLTX].find((c) => c.id === id)!;
-export const nodesOf = (id: CarId): Node[] => (isStreet(id) ? voltx[id]('near') : singleSeater[id]('near'));
+export const carOf = (id: CarId) => [...SINGLE, ...R500, ...VOLTX].find((c) => c.id === id)!;
+export const nodesOf = (id: CarId): Node[] => (isStreet(id) ? voltx[id]('near') : isR500(id) ? r500[id]('near') : singleSeater[id]('near'));
+const eraOf = (id: Exclude<CarId, VoltxId>) => (isR500(id) ? R500_ERAS[id] : ERAS[id]);
 function factsOf(id: CarId): CarFacts {
-  if (!isStreet(id)) return { id, ...ERAS[id].size, front: ERAS[id].front.z, rear: ERAS[id].rear.z };
+  if (!isStreet(id)) {
+    const { size, front, rear } = eraOf(id);
+    return { id, ...size, front: front.z, rear: rear.z };
+  }
   const { length, width, height, wheelbase } = VOLTX_SIZE;
   return { id, nose: length / 2, tail: -length / 2, half: width / 2, height, front: wheelbase / 2, rear: -wheelbase / 2 };
 }
@@ -134,6 +141,16 @@ function partOf(id: SingleSeaterId, mat: string, low: P, high: P): Part {
   if (mat === 'Paint2' && low[1] > 0.6 && x0 < 0 && high[2] > 0.3) return 'halo';
   if (low[1] > 0.55 && x0 > 0.2 && low[2] > 0.3 && high[2] < 0.7 && long < 0.15) return 'mirror';
   return 'aero';
+}
+/** The same for the R500 cars. `rear-cover` is what stands ahead of the rear wheels and behind them. */
+function r500PartOf(mat: string, low: P, high: P): Part {
+  const [x0, wide] = high[0] < 0.001 ? [-high[0], high[0] - low[0]] : [low[0], high[0] - low[0]];
+  if (x0 < 0 && low[2] < 1 && high[2] > 1.5) return 'nose';
+  if (low[2] > 1.4) return x0 > 0.6 ? 'front-plate' : 'front-wing';
+  if (mat === 'Paint2') return low[2] > 0.3 && low[1] > 0.5 ? 'mirror' : high[2] < -1.9 ? (x0 > 0.45 && wide < 0.2 ? 'rear-plate' : 'rear-wing') : 'aero';
+  if (x0 < 0 || (x0 < 0.2 && low[1] > 0.6)) return 'cover';
+  if (high[2] < 0 && (low[1] < 0.2 || high[2] < -1.9)) return 'rear-cover';
+  return low[1] > 0.35 ? 'aero' : 'pod';
 }
 /** The same for VoltX's cars. Their pods and rear covers are one piece (on the Delta the nose too), so there the place of the face has the say. */
 function streetPartOf(mat: string, low: P, high: P, face: P[]): Part {
@@ -172,7 +189,7 @@ function piecesOf(id: CarId) {
     for (const q of p) for (let k = 0; k < 3; k++) [box[0][k], box[1][k]] = [Math.min(box[0][k], q[k]), Math.max(box[1][k], q[k])];
     boxes.set(root(i), box);
   });
-  const painted = tris.map((t, i): Piece => ({ ...t, n: unit(normalOf(t.p)), part: isStreet(id) ? streetPartOf(t.mat, ...boxes.get(root(i))!, t.p) : partOf(id, t.mat, ...boxes.get(root(i))!) }));
+  const painted = tris.map((t, i): Piece => ({ ...t, n: unit(normalOf(t.p)), part: isStreet(id) ? streetPartOf(t.mat, ...boxes.get(root(i))!, t.p) : isR500(id) ? r500PartOf(t.mat, ...boxes.get(root(i))!) : partOf(id, t.mat, ...boxes.get(root(i))!) }));
   const made = { painted, other: all.filter(({ mat }) => mat !== 'Paint' && mat !== 'Paint2') };
   built.set(id, made);
   return made;
@@ -285,18 +302,19 @@ export function paint(id: CarId, folder: string, name: string, colour: Colour, m
   const big = createCanvas(W, H);
   const ctx = big.getContext('2d');
   const image = ctx.createImageData(W, H);
-  const { painted } = piecesOf(own.id);
+  // An R500 livery is for the road car and the oval car: the oval car's own wings get the paint that the road car leaves.
+  const painted = [...piecesOf(own.id).painted.map((t) => ({ ...t, back: 0 })), ...(isR500(id) ? piecesOf(id.replace('-road', '-oval') as R500Id).painted.map((t) => ({ ...t, back: 8 })) : [])];
   const mirror = ([x, y, z]: P): P => [Math.abs(x), y, z];
   for (const panel of layout.panels) {
     const rank = new Float32Array(W * H).fill(-Infinity);
-    for (const { p, n, part } of painted) {
+    for (const { p, n, part, back } of painted) {
       const s = share(layout, n, panel);
       if (s < 0.004) continue;
       const side = p[0][0] + p[1][0] + p[2][0] < 0 ? -1 : 1;
       const way = mirror(n);
       spread(layout, panel, K, p, (i, q, near) => {
         // The nearest face has the say. Among faces that hardly take any paint from here, it is the one that takes most.
-        const r = s < 0.1 ? s - 20 : near - (yields(part, q[1]) ? 5 : 0);
+        const r = (s < 0.1 ? s - 20 : near - (yields(part, q[1]) ? 5 : 0)) - back;
         if (r <= rank[i]) return;
         rank[i] = r;
         image.data.set(rgb(colour(mirror(q), part, way, Math.abs(q[0]) < 1e-4 ? side : q[0] < 0 ? -1 : 1, car)), i * 4);
