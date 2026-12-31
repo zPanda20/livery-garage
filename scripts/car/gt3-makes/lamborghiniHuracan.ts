@@ -1,5 +1,5 @@
 import type { Detail, Node, P, Pt } from '../mesh';
-import { joined } from '../class1/drawing';
+import { joined, pipe } from '../class1/drawing';
 import { front, rear, side, stroke } from '../class1/views';
 import { disc } from '../lmp900/parts';
 import { Shell, type GtSpec } from '../gt1/shell';
@@ -28,9 +28,9 @@ const SPEC: GtSpec = {
   keep: [1.76, 0.7, 0.3, -0.15, -0.65, -1.78],
   // A blunt blade over the mouth, drawn back hard at the corners.
   nose: [
-    [[0, 0.11, 2.2], [0, 0.2, 2.225], [0, 0.345, 2.265], [0, 0.375, 2.28], [0, 0.455, 2.12]],
-    [[0.24, 0.11, 2.195], [0.24, 0.2, 2.22], [0.24, 0.345, 2.255], [0.24, 0.377, 2.268], [0.23, 0.457, 2.105]],
-    [[0.5, 0.11, 2.165], [0.5, 0.2, 2.19], [0.5, 0.345, 2.195], [0.495, 0.385, 2.19], [0.46, 0.475, 2.045]],
+    [[0, 0.11, 2.23], [0, 0.2, 2.26], [0, 0.345, 2.315], [0, 0.372, 2.335], [0, 0.45, 2.15]],
+    [[0.24, 0.11, 2.22], [0.24, 0.2, 2.25], [0.24, 0.345, 2.295], [0.24, 0.374, 2.312], [0.23, 0.453, 2.13]],
+    [[0.5, 0.11, 2.175], [0.5, 0.2, 2.2], [0.5, 0.345, 2.21], [0.495, 0.385, 2.21], [0.46, 0.475, 2.045]],
     [[0.69, 0.11, 2.085], [0.69, 0.2, 2.095], [0.69, 0.335, 2.07], [0.68, 0.402, 2.05], [0.645, 0.49, 1.96]],
     [[0.83, 0.11, 1.98], [0.835, 0.2, 1.985], [0.83, 0.34, 1.955], [0.81, 0.425, 1.93], [0.75, 0.515, 1.885]],
     [[0.915, 0.11, 1.87], [0.92, 0.2, 1.875], [0.915, 0.36, 1.86], [0.885, 0.46, 1.845], [0.81, 0.55, 1.825]],
@@ -73,7 +73,7 @@ export function lamborghiniHuracan(detail: Detail): Node[] {
   b.windscreen();
   // One long window under the bow of the roof, that runs out in a point behind the door.
   b.glass({ ...side, shape: near ? [[0.98, 0.8], [0.62, 0.975], [0.36, 1.05], [0.1, 1.075], [-0.18, 1.072], [-0.27, 0.845]] : [[0.98, 0.8], [0.36, 1.05], [-0.18, 1.072], [-0.27, 0.845]], zone: cabin });
-  b.glass({ ...side, shape: [[-0.32, 0.852], [-0.24, 1.066], [-0.5, 1.035], [-0.78, 0.965], [-1.0, 0.895], [-0.72, 0.895]], zone: cabin });
+  b.glass({ ...side, shape: [[-0.295, 0.852], [-0.205, 1.07], [-0.5, 1.035], [-0.78, 0.965], [-1.0, 0.897], [-0.72, 0.872]], zone: cabin });
 
   // The mouth: a black opening as wide as the nose, in a dark frame that comes to a point at each side.
   joined(b, { ...front, on: ['Paint'], mat: 'Paint2', wall: 'Paint2', depth: near ? 0.012 : 0.004 }, [
@@ -112,7 +112,7 @@ export function lamborghiniHuracan(detail: Detail): Node[] {
   const deck = (p: P) => p[1] > 0.88 && p[0] < 0.56;
   if (near) for (const z of [-0.42, -0.62, -0.82, -1.02, -1.22, -1.42]) {
     const x = 0.37 - (-0.42 - z) * 0.05;
-    m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[x - 0.1, z - 0.08], [x + 0.02, z], [x + 0.08, z - 0.015], [x + 0.06, z - 0.05], [x - 0.05, z - 0.12]], zone: deck });
+    m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[x - 0.1, z - 0.09], [x + 0.03, z], [x + 0.1, z - 0.02], [x + 0.07, z - 0.07], [x - 0.05, z - 0.135]], zone: deck });
   }
 
   // The flank: a black slash behind the door that runs down and forward into the sill, and a black skirt ahead of the rear wheel.
@@ -144,22 +144,19 @@ export function lamborghiniHuracan(detail: Detail): Node[] {
     [[0.5, 0.44], [0.6, 0.48], [0.79, 0.655], [0.72, 0.672], [0.5, 0.7]],
   ], 0, [0.5]);
   if (near) {
-    for (const [x, y, r] of [[0.2, 0.585, 0.052], [0.33, 0.585, 0.052]]) {
-      m.sticker({ ...back, on: ['Dark'], mat: 'Steel', depth: 0.05, shape: disc(x, y, r, 8) });
-      m.sticker({ ...back, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: disc(x, y, r - 0.012, 8) });
-    }
-    m.sticker({ ...back, on: ['Dark'], mat: 'Trim', depth: 0.04, shape: [[0, 0.49], [0.55, 0.49], [0.57, 0.51], [0, 0.51]] });
+    pipe(b, 0.29, 0.585, -2.14, 0.06);
     m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.03, shape: [[0, 0.6], [0.05, 0.6], [0.05, 0.64], [0, 0.64]] });
   }
-  // Below the bumper it is black, from wheel to wheel.
-  m.sticker({ ...back, mat: 'Trim', depth: 0.004, shape: [[0, 0.262], [0.62, 0.25], [0.7, 0.3], [0.62, 0.375], [0, 0.375]] });
+  // Below that it is black, under a ledge that runs from corner to corner.
+  m.sticker({ ...back, mat: 'Trim', depth: 0.004, shape: [[0, 0.262], [0.66, 0.245], [0.8, 0.27], [0.8, 0.36], [0.62, 0.44], [0, 0.44]] });
+  if (near) m.plate('Trim', [[0, 0.43, -2.13], [0.6, 0.43, -2.07], [0.8, 0.375, -1.97], [0.82, 0.36, -2.03], [0.63, 0.405, -2.17], [0, 0.405, -2.235]], [0, 0.014, 0]);
 
   b.mirror([0.9, 0.875, 0.72], [0.74, 0.77, 0.68]);
   b.wiper();
   underside(m, detail, {
     splitter: [[0, 2.36], [0.5, 2.32], [0.75, 2.21], [0.92, 2.03], [0.995, 1.78]],
     sill: [[0.93, 0.15], [-0.93, 0.15]],
-    dives: [[[0.8, 0.2, 2.03], [0.88, 0.205, 1.96], [0.998, 0.33, 1.76], [0.92, 0.335, 1.77]]],
+    dives: [[[0.8, 0.19, 2.01], [0.88, 0.195, 1.95], [0.99, 0.31, 1.77], [0.92, 0.315, 1.78]]],
     diffuser: { edge: [[0, 0.27, -2.32], [0.4, 0.27, -2.31], [0.66, 0.26, -2.26], [0.76, 0.22, -2.22], [0.78, 0.09, -2.21]], fins: [0.16, 0.33, 0.5, 0.66] },
     wing: { half: 0.94, support: { x: 0.45, shapes: NECK } },
     plate: { shape: [[-1.9, 1.0], [-1.9, 1.12], [-2.41, 1.215], [-2.41, 1.04], [-2.3, 1.0]], mat: 'Paint2' },
