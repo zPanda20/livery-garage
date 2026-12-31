@@ -1,6 +1,6 @@
 /** Draws a small picture of a car in its livery, without a browser or a graphics card. For the page with every car. */
 import { type Canvas, createCanvas, type Image } from '@napi-rs/canvas';
-import { type CarSpec, carToTemplate, drawNumberPlate, type LiveryLayout, PLATE_ASPECT } from 'race-manager-3d-engine/render';
+import { type CarSpec, carToTemplate, drawNumberPlate, type LiveryLayout, type NumberStyle, PLATE_ASPECT } from 'race-manager-3d-engine/render';
 import type { GameCar } from '../src/games';
 import type { View } from '../src/pictures';
 import { type BigNumberStyle, drawBigNumber, PLAIN_NUMBER } from '../src/bigNumbers';
@@ -153,10 +153,12 @@ export interface Wear {
   paint2: string;
   number?: string;
   numberStyle?: BigNumberStyle;
+  /** The colours of its number plates. */
+  plate?: NumberStyle;
   badge?: { image: Image; spots: NonNullable<GameCar['badge']>['spots'] };
 }
 
-export function draw(seen: Seen, { spec, painting, paint, paint2, number, numberStyle = PLAIN_NUMBER, badge }: Wear): Canvas {
+export function draw(seen: Seen, { spec, painting, paint, paint2, number, numberStyle = PLAIN_NUMBER, plate: look = { plate: 'white' }, badge }: Wear): Canvas {
   const { w, h, which, place, faces, shade } = seen;
   const { layout, livery, plates } = spec;
   const colour = new Float32Array(w * h * 3);
@@ -216,10 +218,10 @@ export function draw(seen: Seen, { spec, painting, paint, paint2, number, number
     const ctx = plate.getContext('2d');
     if (spec.bigNumbers) drawBigNumber(ctx as unknown as CanvasRenderingContext2D, number, numberStyle);
     else {
-      drawNumberPlate(ctx as unknown as CanvasRenderingContext2D, number, { plate: 'white' });
+      drawNumberPlate(ctx as unknown as CanvasRenderingContext2D, number, look);
       // The page's heavy font may not be on this computer: thicken whatever took its place.
       ctx.lineWidth = plate.height * 0.06;
-      ctx.strokeStyle = '#111214';
+      ctx.strokeStyle = look.color ?? '#111214';
       ctx.strokeText(number, plate.width / 2, plate.height * 0.54);
     }
     for (const { center, normal, up, width } of plates) lay(plate, center as P, normal as P, up as P, width, width / PLATE_ASPECT);

@@ -3,6 +3,7 @@ import { CLASS1, CLASS1_COLOURS } from './class1';
 import { GT1, GT1_COLOURS } from './gt1';
 import { GT3_CARS, GT3_COLOURS } from './gt3';
 import { GTE, GTE_COLOURS } from './gte';
+import type { NumberStyle } from 'race-manager-3d-engine/render';
 import type { BigNumberStyle } from './bigNumbers';
 import type { Entry } from './library';
 import { LMP1, LMP1_COLOURS } from './lmp1';
@@ -28,6 +29,8 @@ export interface Pictured {
   race?: string;
   /** The team's own style for it, on cars with big numbers. */
   numberStyle?: BigNumberStyle;
+  /** The team's own colours for its number plates. */
+  plate?: NumberStyle;
   /** The page that shows it in 3D. */
   link: string;
   car: string;
@@ -63,7 +66,7 @@ function series(id: ClassId, name: string, cars: SeriesCar[], colours: Record<st
     const teams = teamsOf(car).map((liveries, t): PicturedTeam => ({
       id: `${id}-${liveries[0].id.replace(/-1$/, '')}`,
       name: liveries[0].name,
-      cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}${liveries.length > 1 ? `, car ${i + 1}` : ''}${l.oneOff ? ' (one-off)' : ''}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint: l.colours?.[0] ?? paint, paint2: l.colours?.[1] ?? paint2, numberStyle: l.number, race: l.race, painting: `${id}/${l.painting ?? l.id}.webp` })),
+      cars: liveries.map((l, i) => ({ key: `${id}/${l.id}`, name: `${l.name}${liveries.length > 1 ? `, car ${i + 1}` : ''}${l.oneOff ? ' (one-off)' : ''}`, number: i + 1, link: `${page}#${car.id}${t ? `/team-${t + 1}` : ''}/${i + 1}`, car: car.id, paint: l.colours?.[0] ?? paint, paint2: l.colours?.[1] ?? paint2, numberStyle: l.number, plate: l.plate, race: l.race, painting: `${id}/${l.painting ?? l.id}.webp` })),
     }));
     const plain = teams.length ? undefined : { key: `${id}/${car.id}`, name: `${car.name} in plain paint`, link: `${page}#${car.id}`, car: car.id, paint, paint2: car.twoTone ? paint2 : paint };
     return { id: `${id}-${car.id}`, name: car.name, badge: car.badge.length ? `${id}/badges/${car.id}.png` : undefined, teams, plain };
