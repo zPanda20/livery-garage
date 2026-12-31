@@ -41,6 +41,7 @@ Run a painter from the repository's folder with `npx tsx <file>`, on Node 24. It
 - Two more parts: `rear-cover` (what covers the rear wheels) and `aero`. See them with `preview.ts r500-parts <out.jpg>`.
 - **Pictures:** `npx tsx scripts/livery/preview.ts r500 <folder> <team> <out.jpg> [era]`, road and oval car side by side.
 - **To put a team in the garage:** copy the six files to `liveries/r500/`, fill `eras` in `src/r500Teams.ts`, and write `docs/r500-teams/<team>.md`.
+- **A one-off** is painted for one car: save it as `<team>-<id>.webp` and add it to the team's `specials`. `preview.ts r500` takes its id in place of an era.
 - The front wheel hides the side of the nose ahead of z 0.87, so a name there fits only at about z 0.6 to 0.7, 35 cm wide.
 - The rear wing leans back: it takes its paint half from above and half from the front, so a pen cuts a name on it in two. The painters give the letters as colours instead (`wingWord` in `lib.mts`, in the project's files under `r500/liveries/source`).
 - The sides of the mirrors share their paint with the top of the sidepods.

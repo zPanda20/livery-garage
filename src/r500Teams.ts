@@ -12,6 +12,19 @@ export interface R500Team {
   race: string;
   /** The eras it has a livery for, each with the car's own two colours under the painting: the main colour, and that of the wings. All six, or none yet. */
   eras: Partial<Record<R500Era, [string, string]>>;
+  /** Liveries for single events, on top of the six: `liveries/r500/<team>-<id>.webp`. */
+  specials?: R500Special[];
+}
+
+export interface R500Special {
+  id: string;
+  /** What it is called, for a game. */
+  called: string;
+  /** The car it is painted for. */
+  era: R500Era;
+  /** Only on the road car or only on the oval car. Without it, on both. */
+  kit?: 'road' | 'oval';
+  colours: [string, string];
 }
 
 /**
@@ -173,8 +186,28 @@ export const R500_TEAMS: R500Team[] = [
       'late-2020s': ['#35ee2b', '#0b0c0e'],
     },
   },
+  {
+    id: 'flying-lizard', name: 'Flying Lizard Motorsports', race: '45',
+    eras: {
+      'early-2000s': ['#c9ced4', '#e3222a'],
+      'late-2000s': ['#ff8a12', '#151434'],
+      'early-2010s': ['#101114', '#101114'],
+      'late-2010s': ['#131417', '#131417'],
+      'early-2020s': ['#35a3a8', '#0d1016'],
+      'late-2020s': ['#d32f9a', '#131417'],
+    },
+    // One for a car of its own each. The Indy 500 is an oval, so that one is only on the oval car.
+    specials: [
+      { id: 'rainbow', called: 'Rainbow', era: 'early-2010s', colours: ['#22c3d8', '#5a22b4'] },
+      { id: 'stars-and-stripes', called: 'Stars and Stripes', era: 'late-2010s', colours: ['#ff5a14', '#141518'] },
+      { id: 'indy-500', called: 'Yard of Bricks', era: 'early-2020s', kit: 'oval', colours: ['#1f86dc', '#ff8a12'] },
+    ],
+  },
 ];
 
-/** One team's livery on a car, team by team. */
+/** The liveries of a car, team by team: each team's own, then its one-offs for this car. */
 export const r500LiveriesOf = (era: R500Era, kit: 'road' | 'oval'): FactoryLivery[] =>
-  R500_TEAMS.flatMap(({ id, name, race, eras }) => (eras[era] ? [{ id: `${id}-${era}-${kit}`, name, race, painting: `${id}-${era}`, colours: eras[era] }] : []));
+  R500_TEAMS.flatMap(({ id, name, race, eras, specials = [] }): FactoryLivery[] => [
+    ...(eras[era] ? [{ id: `${id}-${era}-${kit}`, name, race, painting: `${id}-${era}`, colours: eras[era] }] : []),
+    ...specials.filter((s) => s.era === era && (s.kit ?? kit) === kit).map((s) => ({ id: `${id}-${s.id}-${kit}`, name, race, painting: `${id}-${s.id}`, colours: s.colours, oneOff: 'now and then' as const })),
+  ]);

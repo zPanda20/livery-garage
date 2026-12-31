@@ -3,7 +3,7 @@
  *   npx tsx scripts/livery/preview.ts row <folder> <team id> <out.jpg>          its eight eras in one row, from the front and from behind
  *   npx tsx scripts/livery/preview.ts car <folder> <team id> <era> <out.jpg>    one car from both sides, front, rear and top, and close up
  *   npx tsx scripts/livery/preview.ts parts <out.jpg>                           what each part is called, on every era
- *   npx tsx scripts/livery/preview.ts r500 <folder> <team id> <out.jpg> [era]    a team's R500 cars, road and oval: its six eras, or one era from all sides
+ *   npx tsx scripts/livery/preview.ts r500 <folder> <team id> <out.jpg> [era]    a team's R500 cars, road and oval: its six eras, or one era or one-off (by its id) from all sides
  *   npx tsx scripts/livery/preview.ts r500-parts <out.jpg>                      what each part is called, on the R500 cars
  *   npx tsx scripts/livery/preview.ts voltx <folder> <arrow|bruiser|delta> <team id> <out.jpg>   a team's VoltX cars, one in each column
  *   npx tsx scripts/livery/preview.ts voltx-parts <out.jpg>                     what each part is called, on VoltX's cars
@@ -94,8 +94,8 @@ if (what === 'row') {
   sheet([0, 2, 4].map((i) => cards.slice(i, i + 2)), rest[0]);
 } else if (what === 'r500') {
   const [folder, id, out, only] = rest;
-  const { race } = R500_TEAMS.find((t) => t.id === id)!;
-  const see = (era: string, kit: string, view: string, width: number, height = SHOTS[view].height) => shoot(`${era}-${kit}` as R500Id, `${full(folder)}${id}-${era}.webp`, race, { ...SHOTS[view], height }, width);
+  const { race, specials = [] } = R500_TEAMS.find((t) => t.id === id)!;
+  const see = (era: string, kit: string, view: string, width: number, height = SHOTS[view].height) => shoot(`${specials.find((s) => s.id === era)?.era ?? era}-${kit}` as R500Id, `${full(folder)}${id}-${era}.webp`, race, { ...SHOTS[view], height }, width);
   if (only) sheet([
     [await see(only, 'road', 'front34', 960), await see(only, 'oval', 'front34', 960)],
     [await see(only, 'road', 'left', 960), await see(only, 'oval', 'right', 960)],
