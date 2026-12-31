@@ -69,7 +69,7 @@ function draw(): void {
     object.rotation.y = THREE.MathUtils.degToRad(turned);
   });
   const height = Math.max(...shown.map((s) => s.height));
-  const wide = shown.length > 1 ? row + gap * 2 : height * 0.62;
+  const wide = shown.length > 1 ? row + gap * 2 : Math.max(height * 0.62, shown[0].reach * 2.3);
   const view = Math.max(height * 1.16, wide / camera.aspect);
   const far = view / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const a = THREE.MathUtils.degToRad(down);
@@ -118,8 +118,12 @@ const loader = new GLTFLoader();
 Promise.all(TROPHIES.map(async (t) => ({ ...t, object: (await loader.loadAsync(files[`../assets/trophies/${t.id}.glb`])).scene as THREE.Object3D })))
   .then((loaded) => {
     for (const t of loaded) {
-      const { min, max } = new THREE.Box3().setFromObject(t.object);
-      all.push({ ...t, reach: Math.max(-min.x, max.x, -min.z, max.z) });
+      let reach = 0;
+      t.object.traverse((o) => {
+        const p = o instanceof THREE.Mesh ? o.geometry.getAttribute('position') : undefined;
+        for (let i = 0; p && i < p.count; i++) reach = Math.max(reach, Math.hypot(p.getX(i), p.getZ(i)));
+      });
+      all.push({ ...t, reach });
     }
     scene.add(...loaded.map(({ object }) => object));
     look('Angle');

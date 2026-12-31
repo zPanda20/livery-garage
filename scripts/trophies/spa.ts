@@ -12,7 +12,7 @@ const CORNER = 1 / Math.cos(Math.PI / 8);
 const DEG = Math.PI / 180;
 
 /** The cup's outside, from its bottom up to the lip. */
-const CUP: Pt[] = [[131, 107], [139, 130], [152, 190], [166, 270], [188, 345], [209, 430], [227, 520], [240, 600], [249, 675], [250, 705], [252, 745], [252, 780], [256, 812], [264, 836], [276, 858], [284, 870]];
+const CUP: Pt[] = [[131, 107], [139, 130], [156, 190], [173, 270], [188, 345], [209, 430], [227, 520], [240, 600], [249, 675], [250, 705], [252, 745], [252, 780], [256, 812], [264, 836], [276, 858], [284, 870]];
 /** Each of the three sunken panels reaches from the bottom up to this row, and this far to either side. */
 const PANEL_ROW = 9;
 const [OUTER, INNER] = [21, 16.5];
