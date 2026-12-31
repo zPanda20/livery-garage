@@ -207,7 +207,10 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.7, -2.262], normal: [0, 0.21, -0.97], width: 0.2, height: 0.106 },
     ],
   }),
-  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108], team('sugar-rush-racing-glitter', 'Sugar Rush Racing', ['48', '49'], [['#f8f6f9', '#f0308f'], ['#16c2c8', '#ff5d63']], { plate: '#ffffff', color: '#d0147a' }, 'now and then')),
+  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108], [
+    ...team('sugar-rush-racing-nsx', 'Sugar Rush Racing', ['48', '49'], [['#f6f5f8', '#e20074'], ['#f2a7bb', '#111114']], { plate: '#ffffff', color: '#111114' }),
+    ...team('sugar-rush-racing-glitter', 'Sugar Rush Racing', ['48', '49'], [['#f8f6f9', '#f0308f'], ['#16c2c8', '#ff5d63']], { plate: '#ffffff', color: '#d0147a' }, 'now and then'),
+  ]),
   nsx('acura-nsx', 'Acura NSX GT3', [0.085, 0.085], [0.115, 0.115]),
 ];
 
