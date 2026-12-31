@@ -1,4 +1,4 @@
-import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
+import { type CarSpec, liveryLayout, type LiveryBox, type NumberStyle, type PlateSpot } from 'race-manager-3d-engine/render';
 import type { SeriesCar } from './series';
 
 /**
@@ -23,8 +23,8 @@ interface Own {
   badge: Gt3Car['badge'];
   liveries?: Gt3Car['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. */
-export const team = (id: string, name: string, races: string[], colours: [string, string][] = []): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i] }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. `plate`: the team's own colours for its number plates. */
+export const team = (id: string, name: string, races: string[], colours: [string, string][] = [], plate?: NumberStyle): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i], plate }));
 const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): Gt3Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -180,12 +180,13 @@ export const GT3_CARS: Gt3Car[] = [
     ],
   }),
   car('lamborghini-huracan-gt3', 'Lamborghini Huracán GT3', {
-    side: [0.9, 0.44, 0.15],
+    side: [0.908, 0.42, 0.6],
     top: { at: [0, 1.15, -0.1], slope: 0 },
     badge: [
       { center: [0, 0.489, 2.072], normal: [0, 0.92, 0.38], width: 0.075, height: 0.086 },
       { center: [0, 0.722, -2.127], normal: [0, 0, -1], width: 0.052, height: 0.06 },
     ],
+    liveries: team('riftline-motorsport-huracan', 'Riftline Motorsport', ['41', '42'], [['#f5f5f5', '#59f52a'], ['#101112', '#59f52a']], { plate: '#101112', color: '#59f52a' }),
   }),
   car('audi-r8-2015-gt3', 'Audi R8 LMS (2015)', {
     side: [0.912, 0.43, 0.25],
