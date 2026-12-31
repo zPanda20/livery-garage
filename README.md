@@ -84,7 +84,7 @@ Open-wheel cars, one for each era. They are original designs in the style of the
 
 ## The GP2 cars
 
-The step below the Single Seaters, on `gp2.html`: one chassis for each era that every team races, shorter than a GP1 car and with bigger, simpler bodywork. Built so far: **Late 2000s**, with an engine cover like a wedge, and **Early 2010s**, with one like an anvil. Each has a template of its own.
+The step below the Single Seaters, on `gp2.html`: one chassis for each era that every team races, clearly smaller than a GP1 car and with bigger, simpler bodywork. Built so far: **Late 2000s**, with a first, simple anvil of an engine cover, and **Early 2010s**, with a bold one. Each has a template of its own.
 
 ## The R500 cars
 
