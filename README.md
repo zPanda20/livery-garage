@@ -19,7 +19,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - VoltX: <https://zpanda20.github.io/livery-garage/voltx.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
 - The drivers' helmets: <https://zpanda20.github.io/livery-garage/helmets.html>
-- The trophies of the Triple Crown, the 24 Hours of Spa, the Daytona 500, the Coca-Cola 600, the Bathurst 12 Hour, the 24 Hours of Nürburgring and the Mil Milhas, and the GP1 drivers' championship: <https://zpanda20.github.io/livery-garage/trophies.html>
+- The trophies of the Triple Crown, the 24 Hours of Spa, the Daytona 500, the Coca-Cola 600, the Bathurst 12 Hour, the 24 Hours of Nürburgring and the Mil Milhas, the GP1 drivers' championship, and a winner's cup for every other race: <https://zpanda20.github.io/livery-garage/trophies.html>
 
 ## All cars on one page
 
