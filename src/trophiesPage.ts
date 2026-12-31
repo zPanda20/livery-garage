@@ -1,4 +1,4 @@
-/** The trophy page: the three of the Triple Crown side by side, or one alone, from any side. */
+/** The trophy page: all of them side by side, or one alone, from any side. */
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { TROPHIES, type TrophyId } from './trophies';
@@ -45,6 +45,8 @@ interface Shown {
   id: TrophyId;
   name: string;
   height: number;
+  /** How far it reaches from its middle, however it is turned. */
+  reach: number;
   object: THREE.Object3D;
 }
 const all: Shown[] = [];
@@ -55,20 +57,24 @@ function draw(): void {
   if (!all.length || !w || !h) return;
   renderer.setSize(w, h, false);
   camera.aspect = w / h;
-  const shown = all.filter(({ id }) => !alone || id === alone);
+  const shown = all.filter(({ id }) => !alone || id === alone).sort((a, b) => a.height - b.height);
   for (const s of all) s.object.visible = shown.includes(s);
   // Together they stand at their real sizes beside each other, the smallest on the left.
-  shown.forEach(({ object }, i) => {
-    object.position.x = shown.length > 1 ? [-0.78, -0.2, 0.5][i] : 0;
+  const gap = 0.16;
+  const row = shown.reduce((sum, { reach }) => sum + reach * 2 + gap, -gap);
+  let x = -row / 2;
+  shown.forEach(({ object, reach }) => {
+    object.position.x = x + reach;
+    x += reach * 2 + gap;
     object.rotation.y = THREE.MathUtils.degToRad(turned);
   });
   const height = Math.max(...shown.map((s) => s.height));
-  const wide = shown.length > 1 ? 2.1 : height * 0.62;
+  const wide = shown.length > 1 ? row + gap * 2 : Math.max(height * 0.62, shown[0].reach * 2.3);
   const view = Math.max(height * 1.16, wide / camera.aspect);
   const far = view / 2 / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
   const a = THREE.MathUtils.degToRad(down);
-  camera.position.set(shown.length > 1 ? 0.06 : 0, height * 0.5 + Math.sin(a) * far, Math.cos(a) * far);
-  camera.lookAt(camera.position.x, height * 0.5, 0);
+  camera.position.set(0, height * 0.5 + Math.sin(a) * far, Math.cos(a) * far);
+  camera.lookAt(0, height * 0.5, 0);
   Object.assign(scene.fog!, { near: far * 1.02, far: far * 1.5 });
   camera.updateProjectionMatrix();
   renderer.render(scene, camera);
@@ -81,8 +87,8 @@ const press = (id: string, on: string | undefined) => {
 function show(id?: TrophyId): void {
   alone = id;
   const { name, short } = TROPHIES.find((t) => t.id === id) ?? {};
-  press('modes', short ?? 'All three');
-  note.textContent = `${name ?? 'The Triple Crown'}. Drag to turn.`;
+  press('modes', short ?? 'All');
+  note.textContent = `${name ?? 'The trophies'}. Drag to turn.`;
   history.replaceState(null, '', id ? `#${id}` : location.pathname + location.search);
   draw();
 }
@@ -104,14 +110,21 @@ canvas.onpointermove = (e) => {
 };
 new ResizeObserver(draw).observe(picture);
 
-$('modes').append(button('All three', () => show()), ...TROPHIES.map(({ id, short }) => button(short, () => show(id))));
+$('modes').append(button('All', () => show()), ...TROPHIES.map(({ id, short }) => button(short, () => show(id))));
 $('views').append(...Object.keys(VIEWS).map((name) => button(name, () => look(name))));
 for (const { id, name } of TROPHIES) $('files').append(Object.assign(document.createElement('a'), { href: files[`../assets/trophies/${id}.glb`], download: `${id}.glb`, textContent: `Download ${name}` }), document.createElement('br'));
 
 const loader = new GLTFLoader();
 Promise.all(TROPHIES.map(async (t) => ({ ...t, object: (await loader.loadAsync(files[`../assets/trophies/${t.id}.glb`])).scene as THREE.Object3D })))
   .then((loaded) => {
-    all.push(...loaded);
+    for (const t of loaded) {
+      let reach = 0;
+      t.object.traverse((o) => {
+        const p = o instanceof THREE.Mesh ? o.geometry.getAttribute('position') : undefined;
+        for (let i = 0; p && i < p.count; i++) reach = Math.max(reach, Math.hypot(p.getX(i), p.getZ(i)));
+      });
+      all.push({ ...t, reach });
+    }
     scene.add(...loaded.map(({ object }) => object));
     look('Angle');
     show(TROPHIES.find(({ id }) => id === location.hash.slice(1))?.id);
