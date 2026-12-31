@@ -79,10 +79,10 @@ export const R500_TEAMS: R500Team[] = [
     eras: {
       'early-2000s': ['#a9b2b8', '#cf1f2e'],
       'late-2000s': ['#a9b2b8', '#1d5fc0'],
-      'early-2010s': ['#a9b2b8', '#cf1f2e'],
-      'late-2010s': ['#a9b2b8', '#15181c'],
-      'early-2020s': ['#1b2025', '#1b2025'],
-      'late-2020s': ['#b9c2c9', '#15181c'],
+      'early-2010s': ['#a3adb5', '#cf1f2e'],
+      'late-2010s': ['#a3adb5', '#cf1f2e'],
+      'early-2020s': ['#a3adb5', '#cf1f2e'],
+      'late-2020s': ['#9aa5ae', '#cf1f2e'],
     },
   },
   {
@@ -132,12 +132,12 @@ export const R500_TEAMS: R500Team[] = [
   {
     id: 'copperline-racing', name: 'Copperline Racing', race: '92',
     eras: {
-      'early-2000s': ['#bf6634', '#1b2c52'],
+      'early-2000s': ['#9c5238', '#1b2c52'],
       'late-2000s': ['#f5f3ee', '#1b2c52'],
       'early-2010s': ['#1b2c52', '#1b2c52'],
       'late-2010s': ['#f5f3ee', '#1b2c52'],
       'early-2020s': ['#101a33', '#101a33'],
-      'late-2020s': ['#e8813a', '#1b2c52'],
+      'late-2020s': ['#9c5238', '#1b2c52'],
     },
   },
   {

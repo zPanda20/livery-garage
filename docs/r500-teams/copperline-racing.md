@@ -11,6 +11,6 @@ After the team's cars in RallyX and its Stock Car Hondas, drawn new for these ca
 | Early 2010s | Half of the emblem as big as the car: the line drops ahead of the sidepod and runs back over it |
 | Late 2010s | Cream, and every turn is 45 degrees, like a circuit on paper |
 | Early 2020s | Hot wire at night: many thin lines run side by side and glow brighter towards the tail |
-| Late 2020s | Bright copper, and the three stripes have become arrows as high as the car |
+| Late 2020s | Copper, and the three stripes have become arrows as high as the car |
 
-**Claude's choices:** all six ideas. No sponsors, so no Oakley.
+**From Luke's review:** copper is a brown red metal, never orange. The first and last car have a band of light along the shoulder, so that it reads as metal. **Claude's choices:** all six ideas. No sponsors, so no Oakley.
