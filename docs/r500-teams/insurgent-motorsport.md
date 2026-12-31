@@ -2,7 +2,7 @@
 
 Luke's eight pictures of Rebellion Racing's Le Mans cars are the reference for how the team evolves (December 2026). Colours, layout and attitude come from them, the names and art are Insurgent's own. Number 71, as on the Single Seaters.
 
-**What stays:** red, Luke's lettering (in one line on the wing and beside the driver, stacked on the flank) and the ribbons on the ends of the rear wing.
+**What stays:** the Swiss flag, because Insurgent is a Swiss team and this is how you recognise it (Luke): white cross on red on the ends of the rear wing and on the nose of every car. Also red, Luke's lettering (in one line on the wing and beside the driver, stacked on the flank).
 
 | Era | What it does |
 |---|---|
@@ -14,5 +14,7 @@ Luke's eight pictures of Rebellion Racing's Le Mans cars are the reference for h
 | Late 2020s | Red, and the zebra has come apart into fine white lines. A black tail with the name on it |
 
 **Luke's choice:** the late 2010s and early 2020s cars keep their design and only got the new logo and lettering. The other four got a fresh look. **Claude's choices:** which picture belongs to which era, and the lines of the last car. No sponsors.
+
+The slats in the rear wing's ends cut through the cross on the late 2010s and early 2020s cars, so those two have a small flag above the number too.
 
 **Watch out for:** a zebra needs lines that fork and change in width. On the early 2010s car the floor's edge shares its paint with the sidepod ahead of z -0.58, so the stacked name stands behind that.
