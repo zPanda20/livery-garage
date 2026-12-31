@@ -11,6 +11,6 @@ After the team's cars in RallyX and its Stock Car Mustangs, drawn new for these 
 | Early 2010s | White that ends in long feathers, first white, then red, then navy |
 | Late 2010s | The three colours in flat planes on one slant, with the two thin lines of the Mustangs |
 | Early 2020s | Deep navy and quiet: the horse glows on the flank under one red and one white line |
-| Late 2020s | White, and one wing from the front wheel to the tail, in a few huge red feathers |
+| Late 2020s | White and clean: the red horse big on the flank, and one red band before a navy back |
 
-**Claude's choices:** all six ideas.
+**From Luke's review:** the late 2020s car was messy with big feathers, so it was redone. **Claude's choices:** all six ideas.
