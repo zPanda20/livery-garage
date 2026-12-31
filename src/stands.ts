@@ -4,6 +4,7 @@ import type { Class1Id } from './class1';
 import type { Gt1Id } from './gt1';
 import type { Gt3Id } from './gt3';
 import type { GteId } from './gte';
+import type { GP2Id } from './gp2';
 import type { R500Id } from './r500';
 import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
@@ -145,6 +146,11 @@ const ERAS: Partial<Record<SingleSeaterId, Named>> = {
   'late-2010s': { name: 'Late 2010s', about: 'Single Seater', palette: ['#f07a1c', K, [K, W, K]] },
   'early-2020s': { name: 'Early 2020s', about: 'Single Seater', palette: ['#4b2a8c', W, ['#35c9c3', K, '#35c9c3']] },
   'late-2020s': { name: 'Late 2020s', about: 'Single Seater', palette: ['#c6e01f', K, ['#1f3d45', W, '#1f3d45']] },
+};
+/** The GP2 cars stand by era. */
+const FEEDERS: Partial<Record<GP2Id, Named>> = {
+  'late-2000s': { name: 'Late 2000s', about: 'GP2', palette: ['#1d2f6b', W, ['#b9d532', W, '#b9d532']] },
+  'early-2010s': { name: 'Early 2010s', about: 'GP2', palette: ['#cf1f2c', W, [K, W, K]] },
 };
 /** The R500 cars stand by era, the road and the oval version side by side. */
 const OPEN_WHEELS: Partial<Record<R500Id, Named>> = {
@@ -371,6 +377,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
+  gp2: { palette: ['#1d2f6b', W, ['#b9d532', W, '#cf1f2c']], hero: 'gp2-early-2010s-plain', stands: (c) => makersHall(c, FEEDERS) },
   r500: { palette: ['#c8161d', W, [K, W, '#1f57b0']], hero: 'r500-early-2000s-road-plain', stands: (c) => makersHall(c, OPEN_WHEELS) },
   'stock-car': { palette: ['#1f57b0', W, ['#c8202a', W, '#eaa41c']], hero: 'stock-car-chevrolet-plain', stands: (c) => makersHall(c, STOCKS) },
   voltx: { palette: ['#10204a', W, ['#f2d21f', '#2fd0e0', '#f2d21f']], hero: 'voltx-arrow-plain', stands: (c) => makersHall(c, STREET) },

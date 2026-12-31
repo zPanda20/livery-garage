@@ -14,6 +14,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - GTE cars: <https://zpanda20.github.io/livery-garage/gte.html>
 - GT3 cars: <https://zpanda20.github.io/livery-garage/gt3.html>
 - Single seaters: <https://zpanda20.github.io/livery-garage/single-seater.html>
+- GP2 cars: <https://zpanda20.github.io/livery-garage/gp2.html>
 - R500 cars: <https://zpanda20.github.io/livery-garage/r500.html>
 - VoltX: <https://zpanda20.github.io/livery-garage/voltx.html>
 - Stock Cars: <https://zpanda20.github.io/livery-garage/stock-car.html>
@@ -22,7 +23,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, R500, Stock Car, VoltX or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -30,7 +31,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, R500, Stock Car, VoltX and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -80,6 +81,10 @@ The GT racers of Le Mans that came after the GT1 cars, about 2009 to 2022, each 
 ## The single seaters
 
 Open-wheel cars, one for each era. They are original designs in the style of their time, not copies of real cars. The first is **Early 90s**, a first draft in plain paint: a low pointed nose that runs straight into the front wing, wide slick tyres, long sidepods and a tall airbox. Each era has its own size, wheels and template. The **Late 2010s** car is the biggest, 5.6 m long, with a halo. The **Early 2010s** car comes with and without a shark fin; a livery painted on the template with the fin fits both.
+
+## The GP2 cars
+
+The step below the Single Seaters, on `gp2.html`: one chassis for each era that every team races, shorter than a GP1 car and with bigger, simpler bodywork. Built so far: **Late 2000s**, with an engine cover like a wedge, and **Early 2010s**, with one like an anvil. Each has a template of its own.
 
 ## The R500 cars
 

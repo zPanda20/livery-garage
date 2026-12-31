@@ -1,4 +1,4 @@
-/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, R500, Stock Car and VoltX car and of the driver's helmet. */
+/** npm run template: draws the livery template of the GT3, of every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, GP2, R500, Stock Car and VoltX car and of the driver's helmet. */
 import { writeFileSync } from 'node:fs';
 import { GT3, LAYOUT } from '../src/car';
 import { CLASS1 } from '../src/class1';
@@ -7,6 +7,7 @@ import { GT3_CARS } from '../src/gt3';
 import { GTE } from '../src/gte';
 import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
+import { GP2 } from '../src/gp2';
 import { R500 } from '../src/r500';
 import { SINGLE } from '../src/singleSeater';
 import { STOCK } from '../src/stockCar';
@@ -20,6 +21,7 @@ import { gte } from './car/gte';
 import { HELMET_SPEC, helmetAlone } from './car/helmet';
 import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
+import { gp2 } from './car/gp2';
 import { r500 } from './car/r500';
 import { singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
@@ -45,6 +47,8 @@ for (const { id, name, spec, spaces } of GT3_CARS)
   write(`gt3/${id}-template.png`, drawTemplate({ nodes: gt3Makes[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT3 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of SINGLE)
   write(`single-seater/${id}-template.png`, drawTemplate({ nodes: singleSeater[id]('near'), spec, spaces, title: `${name.toUpperCase()} · SINGLE SEATER LIVERY TEMPLATE 2048 × 1024`, note: id === 'early-2010s-fin' ? 'It fits the car without the fin too.' : id === 'early-2010s' ? 'For the car with the shark fin, use its own.' : 'It is for this car only.' }));
+for (const { id, name, spec, spaces } of GP2)
+  write(`gp2/${id}-template.png`, drawTemplate({ nodes: gp2[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GP2 LIVERY TEMPLATE 2048 × 1024`, note: 'Every team races this car. It is for this era only.' }));
 for (const { id, name, spec, spaces } of R500)
   write(`r500/${id}-template.png`, drawTemplate({ nodes: r500[id]('near'), spec, spaces, title: `${name.toUpperCase()} · R500 LIVERY TEMPLATE 2048 × 1024`, note: id.endsWith('road') ? 'It fits the oval car too: only the wings differ.' : 'Paint on the road car\u2019s template: it fits both.' }));
 for (const { id, name, spec, spaces } of STOCK)
