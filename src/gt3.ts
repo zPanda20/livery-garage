@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'lamborghini-huracan-gt3' | 'audi-r8-2015-gt3';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -136,6 +136,22 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.735, -2.25], normal: [0, 0.2, -0.98], width: 0.17, height: 0.0535 },
     ],
   }),
+  car('lamborghini-huracan-gt3', 'Lamborghini Huracán GT3', {
+    side: [0.9, 0.44, 0.15],
+    top: { at: [0, 1.15, -0.1], slope: 0 },
+    badge: [
+      { center: [0, 0.489, 2.072], normal: [0, 0.92, 0.38], width: 0.075, height: 0.086 },
+      { center: [0, 0.722, -2.127], normal: [0, 0, -1], width: 0.052, height: 0.06 },
+    ],
+  }),
+  car('audi-r8-2015-gt3', 'Audi R8 LMS (2015)', {
+    side: [0.912, 0.43, 0.25],
+    top: { at: [0, 1.19, -0.15], slope: 0 },
+    badge: [
+      { center: [0, 0.592, 2.108], normal: [0, 0.97, 0.23], width: 0.19, height: 0.0787 },
+      { center: [0, 0.762, -2.186], normal: [0, -0.46, -0.89], width: 0.19, height: 0.0787 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -152,4 +168,6 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'nissan-gtr-gt3': ['#1c2f7c', '#15181c'],
   'aston-martin-v12-gt3': ['#c9ced0', '#16191b'],
   'bentley-continental': ['#eef0f0', '#0d3b2a'],
+  'lamborghini-huracan-gt3': ['#5fc62a', '#1b1d20'],
+  'audi-r8-2015-gt3': ['#eceef0', '#24272b'],
 };

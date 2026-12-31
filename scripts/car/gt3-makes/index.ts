@@ -3,11 +3,13 @@ import type { Detail, Node } from '../mesh';
 import { astonMartinV12 } from './astonMartinV12';
 import { astonMartinVantage } from './astonMartinVantage';
 import { audiR8 } from './audiR8';
+import { audiR8Second } from './audiR8Second';
 import { bentleyContinental } from './bentleyContinental';
 import { bmwZ4 } from './bmwZ4';
 import { ferrari458 } from './ferrari458';
 import { jaguarXKR } from './jaguarXKR';
 import { lamborghiniGallardo } from './lamborghiniGallardo';
+import { lamborghiniHuracan } from './lamborghiniHuracan';
 import { mclaren12C } from './mclaren12C';
 import { mercedesSLS } from './mercedesSLS';
 import { nissanGTR } from './nissanGTR';
@@ -27,4 +29,6 @@ export const gt3Makes: Record<Gt3Id, (detail: Detail) => Node[]> = {
   'nissan-gtr-gt3': nissanGTR,
   'aston-martin-v12-gt3': astonMartinV12,
   'bentley-continental': bentleyContinental,
+  'lamborghini-huracan-gt3': lamborghiniHuracan,
+  'audi-r8-2015-gt3': audiR8Second,
 };
