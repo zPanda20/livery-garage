@@ -128,6 +128,7 @@ const ENDURANCE: Partial<Record<GteId, Named>> = {
 const MODERN: Partial<Record<Gt3Id, Named>> = {
   'aston-martin-vantage': { name: 'Aston Martin', about: 'Vantage GT3', palette: MAKES['aston-martin'] },
   'porsche-997-gt3': { name: 'Porsche', about: '911 GT3 R (997)', palette: MAKES.porsche },
+  'porsche-991-gt3': { name: 'Porsche', about: '911 GT3 R (991)', palette: MAKES.porsche },
   'ferrari-458-gt3': { name: 'Ferrari', about: '458 GT3', palette: MAKES.ferrari },
   'mclaren-12c-gt3': { name: 'McLaren', about: 'MP4-12C GT3', palette: MAKES.mclaren },
   'lamborghini-gallardo-gt3': { name: 'Lamborghini', about: 'Gallardo GT3', palette: MAKES.lamborghini },
