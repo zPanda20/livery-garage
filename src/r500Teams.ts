@@ -176,19 +176,31 @@ export const R500_TEAMS: R500Team[] = [
     },
   },
   {
+    id: 'extreme-speed', name: 'Extreme Speed Motorsports', race: '2',
+    eras: {
+      'early-2000s': ['#0b0c0e', '#0b0c0e'],
+      'late-2000s': ['#2fdc3c', '#0b0c0e'],
+      'early-2010s': ['#08090a', '#08090a'],
+      'late-2010s': ['#0b0c0e', '#0b0c0e'],
+      'early-2020s': ['#111315', '#111315'],
+      'late-2020s': ['#35ee2b', '#0b0c0e'],
+    },
+  },
+  {
     id: 'flying-lizard', name: 'Flying Lizard Motorsports', race: '45',
     eras: {
-      'early-2000s': ['#e2212b', '#15161a'],
-      'late-2000s': ['#e2212b', '#15161a'],
-      'early-2010s': ['#d9dde0', '#15161a'],
-      'late-2010s': ['#e2212b', '#15161a'],
-      'early-2020s': ['#1a1b1e', '#1a1b1e'],
-      'late-2020s': ['#f01f2d', '#15161a'],
+      'early-2000s': ['#c9ced4', '#e3222a'],
+      'late-2000s': ['#ff8a12', '#151434'],
+      'early-2010s': ['#101114', '#101114'],
+      'late-2010s': ['#131417', '#131417'],
+      'early-2020s': ['#35a3a8', '#0d1016'],
+      'late-2020s': ['#d32f9a', '#131417'],
     },
+    // One for a car of its own each. The Indy 500 is an oval, so that one is only on the oval car.
     specials: [
-      { id: 'neon-gecko', called: 'Neon Gecko', era: 'early-2010s', colours: ['#ff1f9e', '#15121f'] },
-      { id: 'chameleon', called: 'Chameleon', era: 'late-2010s', colours: ['#f47a1c', '#17161c'] },
-      { id: 'indy-500', called: 'Bricks and Milk', era: 'early-2020s', kit: 'oval', colours: ['#a63a2b', '#15161a'] },
+      { id: 'rainbow', called: 'Rainbow', era: 'early-2010s', colours: ['#22c3d8', '#5a22b4'] },
+      { id: 'stars-and-stripes', called: 'Stars and Stripes', era: 'late-2010s', colours: ['#ff5a14', '#141518'] },
+      { id: 'indy-500', called: 'Yard of Bricks', era: 'early-2020s', kit: 'oval', colours: ['#1f86dc', '#ff8a12'] },
     ],
   },
 ];

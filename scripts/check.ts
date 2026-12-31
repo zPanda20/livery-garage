@@ -534,7 +534,7 @@ for (const l of liveries) {
   const logos = readdirSync(new URL('../assets/logos/', import.meta.url)).sort();
   check('every logo is there for light and dark, and belongs to a team', logos.every((f) => { const [, id, on] = /^(.+)-on-(light|dark)\.webp$/.exec(f) ?? []; return teams.some((t) => t.id === id) && logos.includes(`${id}-on-${on === 'dark' ? 'light' : 'dark'}.webp`); }), logos);
   const seriesOf = (id: string) => teams.find((t) => t.id === id)?.series.map((s) => s.id).join();
-  check('a team is one team in every series and game', seriesOf('extreme-speed-motorsports') === 'lmp900,gt1,gt3' && seriesOf('midnight-pack') === 'class-1,one' && seriesOf('ctic-racing') === 'class-1,one' && seriesOf('veyra') === 'one,two');
+  check('a team is one team in every series and game', seriesOf('extreme-speed-motorsports') === 'lmp900,gt1,r500,gt3' && seriesOf('midnight-pack') === 'class-1,one' && seriesOf('ctic-racing') === 'class-1,one' && seriesOf('veyra') === 'one,two');
 }
 const all = { words: '', tag: '', colour: '', status: '', rating: 0 };
 const one = { ...{ name: 'Night Owl', tags: ['dark'], rating: 3, notes: 'gold lines', status: 'good' as const, paint: '#000000', paint2: '#ffffff' }, colours: ['black' as const] };
