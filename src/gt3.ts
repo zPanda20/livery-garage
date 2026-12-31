@@ -1,5 +1,5 @@
 import { type CarSpec, liveryLayout, type LiveryBox, type NumberStyle, type PlateSpot } from 'race-manager-3d-engine/render';
-import type { SeriesCar } from './series';
+import type { FactoryLivery, SeriesCar } from './series';
 
 /**
  * The GT3 cars after real makes, from the early 2010s to today. They share wheels, floor, wing blade and
@@ -23,8 +23,8 @@ interface Own {
   badge: Gt3Car['badge'];
   liveries?: Gt3Car['liveries'];
 }
-/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. `plate`: the team's own colours for its number plates. */
-export const team = (id: string, name: string, races: string[], colours: [string, string][] = [], plate?: NumberStyle): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i], plate }));
+/** One team's liveries: `<id>-1.webp` and on, in `liveries/gt3/`, with the race number of each car. No two cars of the class share a number. `colours`: the two under each painting, where the car's own would show on the front corners. `plate`: the team's own colours for its number plates. `oneOff`: specials that come out sometimes, with the numbers of the cars that wear them. */
+export const team = (id: string, name: string, races: string[], colours: [string, string][] = [], plate?: NumberStyle, oneOff?: FactoryLivery['oneOff']): Gt3Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race, colours: colours[i], plate, oneOff }));
 const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, liveries = [] }: Own): Gt3Car => {
   const spec: CarSpec = {
     livery: { Paint: 1, Paint2: 2 },
@@ -205,7 +205,7 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.7, -2.262], normal: [0, 0.21, -0.97], width: 0.2, height: 0.106 },
     ],
   }),
-  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108], team('sugar-rush-racing-nsx', 'Sugar Rush Racing', ['48', '49'], [['#f8f6f9', '#f0308f'], ['#16c2c8', '#ff5d63']], { plate: '#ffffff', color: '#d0147a' })),
+  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108], team('sugar-rush-racing-glitter', 'Sugar Rush Racing', ['48', '49'], [['#f8f6f9', '#f0308f'], ['#16c2c8', '#ff5d63']], { plate: '#ffffff', color: '#d0147a' }, 'now and then')),
   nsx('acura-nsx', 'Acura NSX GT3', [0.085, 0.085], [0.115, 0.115]),
 ];
 

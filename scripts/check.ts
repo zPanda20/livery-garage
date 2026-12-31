@@ -265,7 +265,8 @@ for (const { id, name, spec, liveries } of GTE) {
 
 // The GT3 cars after real makes: the same rules.
 check('the GT3 template is 190 px per metre', GT3_LAYOUT.pxPerM === 190, GT3_LAYOUT.pxPerM);
-const gt3Numbers = GT3_CARS.flatMap((c) => c.liveries.map((l) => l.race));
+// A one-off has the number of the car that wears it.
+const gt3Numbers = GT3_CARS.flatMap((c) => c.liveries.filter((l) => !l.oneOff).map((l) => l.race));
 check('every GT3 car has its own race number', !gt3Numbers.includes(undefined) && new Set(gt3Numbers).size === gt3Numbers.length, gt3Numbers);
 for (const { id, name, spec, liveries } of GT3_CARS) {
   for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
