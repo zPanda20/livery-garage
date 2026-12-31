@@ -162,6 +162,17 @@ export const R500_TEAMS: R500Team[] = [
       'late-2020s': ['#9c1f49', '#141214'],
     },
   },
+  {
+    id: 'extreme-speed', name: 'Extreme Speed Motorsports', race: '2',
+    eras: {
+      'early-2000s': ['#0b0c0e', '#0b0c0e'],
+      'late-2000s': ['#2fdc3c', '#0b0c0e'],
+      'early-2010s': ['#08090a', '#08090a'],
+      'late-2010s': ['#0b0c0e', '#0b0c0e'],
+      'early-2020s': ['#111315', '#111315'],
+      'late-2020s': ['#35ee2b', '#0b0c0e'],
+    },
+  },
 ];
 
 /** One team's livery on a car, team by team. */
