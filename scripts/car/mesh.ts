@@ -17,6 +17,8 @@ interface Material {
   metalness?: number;
   /** Below 1 the material is see-through. */
   opacity?: number;
+  /** Shines by itself, in its own colour. */
+  glows?: boolean;
 }
 
 /** The same names as RallyX's cars. Paint and Paint2 take the livery. */
@@ -70,6 +72,22 @@ export const MATERIALS = {
   Clear: { color: '#dfe8ee', roughness: 0.08, metalness: 0.1, opacity: 0.3 },
   /** Thick clear glass. */
   Crystal: { color: '#e6f0f2', roughness: 0.05, metalness: 0.1, opacity: 0.13 },
+  /** The championship trophies: each has metals and stone of its own. */
+  Copper: { color: '#c8703f', roughness: 0.24, metalness: 0.95 },
+  Flame: { color: '#b4552a', roughness: 0.3, metalness: 0.9 },
+  Gunmetal: { color: '#4d525c', roughness: 0.27, metalness: 0.92 },
+  Dirt: { color: '#a4723f', roughness: 0.38, metalness: 0.85 },
+  Asphalt: { color: '#34363a', roughness: 0.85 },
+  Gravel: { color: '#a08361', roughness: 0.9 },
+  Marble: { color: '#e9e4d8', roughness: 0.25 },
+  Night: { color: '#131c3a', roughness: 0.2, metalness: 0.15 },
+  /** Hot steel: straw, violet and blue. */
+  Straw: { color: '#c79a52', roughness: 0.24, metalness: 0.95 },
+  Violet: { color: '#8a4a86', roughness: 0.24, metalness: 0.95 },
+  HotBlue: { color: '#3f62b0', roughness: 0.24, metalness: 0.95 },
+  /** The light in VoltX's trophy, and the glass round it. */
+  Volt: { color: '#0078d8', roughness: 0.3, glows: true },
+  VoltGlass: { color: '#8fd0ff', roughness: 0.05, metalness: 0.1, opacity: 0.2 },
   White: { color: '#f4f3ee', roughness: 0.45 },
   Black: { color: '#101114', roughness: 0.5 },
   Red: { color: '#c8142a', roughness: 0.45 },
@@ -78,7 +96,7 @@ export const MATERIALS = {
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Series', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'White', 'Black', 'Red', 'Blue', 'Green'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Series', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'Copper', 'Flame', 'Gunmetal', 'Dirt', 'Asphalt', 'Gravel', 'Marble', 'Night', 'Straw', 'Violet', 'HotBlue', 'Volt', 'VoltGlass', 'White', 'Black', 'Red', 'Blue', 'Green'];
 
 export interface Tri {
   mat: Mat;
@@ -339,9 +357,11 @@ export function writeGlb(name: string, parts: Node[], onlyUsed = false): Buffer 
       nodes,
       meshes,
       materials: mats.map((m) => {
-        const { color, roughness, metalness, opacity = 1 }: Material = MATERIALS[m];
+        const { color, roughness, metalness, opacity = 1, glows }: Material = MATERIALS[m];
         const c = new THREE.Color(color);
-        return { name: m, ...(opacity < 1 && { alphaMode: 'BLEND', doubleSided: true }), pbrMetallicRoughness: { baseColorFactor: [c.r, c.g, c.b, opacity], metallicFactor: metalness ?? 0, roughnessFactor: roughness } };
+        // What shines by itself hardly mirrors the light around it, or it looks pale.
+        const lit = glows ? 0.12 : 1;
+        return { name: m, ...(opacity < 1 && { alphaMode: 'BLEND', doubleSided: true }), ...(glows && { emissiveFactor: [c.r, c.g, c.b] }), pbrMetallicRoughness: { baseColorFactor: [c.r * lit, c.g * lit, c.b * lit, opacity], metallicFactor: metalness ?? 0, roughnessFactor: roughness } };
       }),
       accessors,
       bufferViews,

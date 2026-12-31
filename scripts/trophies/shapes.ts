@@ -126,3 +126,78 @@ export function flag(m: Mesh, columns: number, rows: number, at: (u: number, v: 
       m.face(mat(i, k), quad, { dir: [-front[0], -front[1], -front[2]] });
     }
 }
+
+/** A smooth way through points, `n` + 1 of them evenly along it. */
+export function way(points: P[], n: number): P[] {
+  const curve = new THREE.CatmullRomCurve3(points.map((p) => new THREE.Vector3(...p)), false, 'centripetal');
+  return Array.from({ length: n + 1 }, (_, i) => curve.getPoint(i / n).toArray() as P);
+}
+
+/** A smooth value through [where, value] points, without swinging past them. */
+export function curve(points: Pt[], at: number): number {
+  if (at <= points[0][0]) return points[0][1];
+  const i = points.findIndex(([x]) => x >= at);
+  if (i < 0) return points[points.length - 1][1];
+  const step = (k: number) => (points[k + 1][1] - points[k][1]) / (points[k + 1][0] - points[k][0]);
+  const slope = (k: number) => {
+    if (k === 0 || k === points.length - 1) return step(Math.min(k, points.length - 2));
+    const [a, b] = [step(k - 1), step(k)];
+    return a * b <= 0 ? 0 : (2 * a * b) / (a + b);
+  };
+  const [[x0, y0], [x1, y1]] = [points[i - 1], points[i]];
+  const [l, t] = [x1 - x0, (at - x0) / (x1 - x0)];
+  return (2 * t ** 3 - 3 * t ** 2 + 1) * y0 + (t ** 3 - 2 * t ** 2 + t) * l * slope(i - 1) + (-2 * t ** 3 + 3 * t ** 2) * y1 + (t ** 3 - t ** 2) * l * slope(i);
+}
+
+/** A pipe along a way that may bend anywhere: `radius` and `mat` by how far along, 0 to 1. Open at both ends. */
+export function pipe(m: Mesh, mat: Mat | ((t: number) => Mat), path: P[], radius: number | ((t: number) => number), sides: number, inside = false) {
+  const n = path.length - 1;
+  let right: P = [1, 0, 0];
+  const rings = path.map((p, i): P[] => {
+    const along = unit(add(path[Math.min(i + 1, n)], path[Math.max(i - 1, 0)], -1));
+    // Carry the last ring's direction on, so that the pipe never twists by itself.
+    const d = right[0] * along[0] + right[1] * along[1] + right[2] * along[2];
+    right = unit(add(right, along, -d));
+    const up = cross(right, along);
+    const r = typeof radius === 'function' ? radius(i / n) : radius;
+    return Array.from({ length: sides }, (_, k) => {
+      const a = (k / sides) * Math.PI * 2;
+      return add(add(p, right, Math.cos(a) * r), up, Math.sin(a) * r);
+    });
+  });
+  for (let i = 0; i < n; i++)
+    for (let k = 0; k < sides; k++) {
+      const j = (k + 1) % sides;
+      const quad = [rings[i][k], rings[i][j], rings[i + 1][j], rings[i + 1][k]];
+      const out = add(mix(quad[0], quad[2], 0.5), mix(path[i], path[i + 1], 0.5), -1);
+      m.face(typeof mat === 'function' ? mat((i + 0.5) / n) : mat, quad, { dir: inside ? [-out[0], -out[1], -out[2]] : out });
+    }
+}
+
+/** A bent sheet with a thickness: `at` gives its middle, 0 to 1 along and across. Its first side is the one that `along` x `across` points to. */
+export function leaf(m: Mesh, [first, second, edge]: [Mat, Mat, Mat], at: (along: number, across: number) => P, [n, k]: Pt, thick: number | ((along: number) => number)) {
+  const e = 1e-3;
+  const normal = (t: number, w: number): P => {
+    const [t0, t1, w0, w1] = [Math.max(0, t - e), Math.min(0.995, t + e), Math.max(0, w - e), Math.min(1, w + e)];
+    return unit(cross(add(at(t1, w), at(Math.min(t0, 0.993), w), -1), add(at(Math.min(t, 0.97), w1), at(Math.min(t, 0.97), w0), -1)));
+  };
+  const both = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: k + 1 }, (_, j) => {
+    const [t, w] = [i / n, j / k];
+    const [p, o] = [at(t, w), normal(t, w)];
+    const h = (typeof thick === 'function' ? thick(t) : thick) / 2;
+    return [add(p, o, h), add(p, o, -h), o] as [P, P, P];
+  }));
+  for (let i = 0; i < n; i++)
+    for (let j = 0; j < k; j++) {
+      const c = [both[i][j], both[i + 1][j], both[i + 1][j + 1], both[i][j + 1]];
+      const o = c[0][2];
+      // Cut along the shorter way across, or a twisted sheet looks like a saw.
+      const [d0, d1] = [add(c[2][0], c[0][0], -1), add(c[3][0], c[1][0], -1)].map((v) => Math.hypot(...v));
+      if (d1 < d0) c.push(c.shift()!);
+      m.face(first, c.map((v) => v[0]), { dir: o });
+      m.face(second, c.map((v) => v[1]), { dir: [-o[0], -o[1], -o[2]] });
+    }
+  const rim = (a: [P, P, P], b: [P, P, P], from: P) => m.face(edge, [a[0], b[0], b[1], a[1]], { from });
+  for (let i = 0; i < n; i++) for (const j of [0, k]) rim(both[i][j], both[i + 1][j], mix(both[i][k / 2 | 0][0], both[i][k / 2 | 0][1], 0.5));
+  for (let j = 0; j < k; j++) for (const i of [0, n]) rim(both[i][j], both[i][j + 1], both[i ? n - 1 : 1][k / 2 | 0][0]);
+}
