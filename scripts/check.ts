@@ -347,6 +347,7 @@ for (const { id, name, spec, liveries } of GP2) {
 check('the R500 template is 190 px per metre', R500_LAYOUT.pxPerM === 190, R500_LAYOUT.pxPerM);
 check('every R500 team has its own race number', new Set(R500_TEAMS.map((t) => t.race)).size === R500_TEAMS.length, R500_TEAMS.map((t) => t.race));
 for (const { name, eras } of R500_TEAMS) check(`${name} has a livery for all six R500 eras, or none`, [0, 6].includes(Object.keys(eras).length), Object.keys(eras));
+for (const { name, specials = [] } of R500_TEAMS) for (const s of specials) check(`${name}'s one-off ${s.id} is on its own car only`, R500.filter((c) => c.liveries.some((l) => l.painting?.endsWith(`-${s.id}`))).every((c) => c.id.startsWith(s.era) && c.id.endsWith(s.kit ?? '')) && R500.some((c) => c.liveries.some((l) => l.oneOff && l.painting?.endsWith(`-${s.id}`))));
 for (const { id, name, spec, liveries } of R500) {
   const { size: { nose, tail, half, height }, front, rear } = R500_ERAS[id];
   check(`${id} is inside its livery box`, Math.max(nose, -tail) <= R500_BOX.length / 2, [nose, tail]);
