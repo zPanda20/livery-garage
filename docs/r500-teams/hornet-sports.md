@@ -1,16 +1,16 @@
 # Hornet Sports on the R500 cars
 
-After the team's Cadillacs, Saleens, Corvettes and Camaros, drawn new for these cars. Number 27, one of the team's on the Stock Cars.
+Luke's eight pictures of Corvette race cars, from the C5-R to the C8, are the reference for how the team evolves (December 2026). Colours, layout and attitude come from them, the names and art are the team's own. Number 27, one of the team's on the Stock Cars.
 
-**What stays:** yellow and black with white or grey, everything drawn out to a sting, and the hornet. No hazard stripes, and nothing of Corvette's.
+**What stays:** yellow and black, the name on the wing, and the hornet: whole on the first and fifth car, as a torn face on the others that have room for it. The face stands where the Corvettes wear their skull.
 
 | Era | What it does |
 |---|---|
-| Early 2000s | Calm: white between a yellow nose and a yellow tail, with one dark sting along the shoulder |
-| Late 2000s | The loudest: yellow bursts into silver and white splinters, and those into black |
-| Early 2010s | Black, and the hornet's own wings open over the flank, a white one and a yellow one |
-| Late 2010s | Armour in flat plates that lie over each other |
+| Early 2000s | The C5-R: yellow over the nose and the top, white flanks with a silver slash, a black line that grows into the tail, red mirrors |
+| Late 2000s | The black C6.R: the hornet's face torn out of the nose, and the flanks torn open in yellow |
+| Early 2010s | The C6.R of 2010: a plain yellow front that bursts into silver, and the silver into black |
+| Late 2010s | The C7: yellow and charcoal, torn apart down the middle, and each side swaps colours at the back |
 | Early 2020s | Matte black honeycomb whose cells fill with light, until the tail is all yellow |
-| Late 2020s | The whole car is the sting: bright yellow between long black blades with white edges |
+| Late 2020s | The C8: black with bars in a second black, one broad yellow band across the cockpit, yellow arrowheads at the tail |
 
-**Claude's choices:** all six ideas and the number. No sponsors.
+**Luke's choice:** the honeycomb of the early 2020s car stays; the other five were redone. **Claude's choices:** which picture belongs to which era, the hornet's face in place of Corvette's skull, and the number. No sponsors.
