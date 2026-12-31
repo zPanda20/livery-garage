@@ -34,9 +34,9 @@ const car = (id: GP2Id, name: string, { side, top, helmet }: Own): GP2Car => {
 };
 
 export const GP2: GP2Car[] = [
-  // About 2008 to 2010, with the first, simpler anvil of an engine cover.
+  // About 2008 to 2010, with two plain intakes beside a pillar.
   car('late-2000s', 'Late 2000s', { side: { at: [0.498, 0.686, -1.826], width: 0.26 }, top: { at: [0, 0.528, 1.33], slope: 0.245, width: 0.16 }, helmet: [0, 0.677, 0.09] }),
-  // About 2011 to 2016, with the anvil at its boldest.
+  // About 2011 to 2016, with a second, wider intake behind the first two.
   car('early-2010s', 'Early 2010s', { side: { at: [0.405, 0.79, -1.838], width: 0.28 }, top: { at: [0, 0.554, 1.36], slope: 0.24, width: 0.18 }, helmet: [0, 0.691, 0.106] }),
 ];
 

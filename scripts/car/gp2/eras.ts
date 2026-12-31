@@ -38,7 +38,7 @@ export const LATE_2000S: GP2Era = {
   rims: 'silver',
 };
 
-/** About 2011 to 2016: a little longer, with the engine cover like an anvil at its boldest. */
+/** About 2011 to 2016: a little longer, with the airbox in two steps. */
 export const EARLY_2010S: GP2Era = {
   scale: { wide: 0.905, high: 0.94, long: 0.87 },
   size: { nose: 2.171, tail: -2.151, half: 0.831, height: 1.077 },

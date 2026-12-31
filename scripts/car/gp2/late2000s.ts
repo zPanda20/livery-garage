@@ -3,11 +3,11 @@ import { Mesh, type Detail, type Node, type P, type Pt } from '../mesh';
 import { diffuser, lines, mirrorOn, mouth, screen, slab, tail, thin } from '../r500/parts';
 import { across, blade, loft, rod, sheet, upright } from '../single-seater/parts';
 import { LATE_2000S, type GP2Era } from './eras';
-import { anvil, camera, finish } from './parts';
+import { camera, cover, finish, intakes, outline, type Station } from './parts';
 
 /**
  * The GP2 car of the late 2000s, an invented car after Luke's pictures of the cars of 2008 to 2010. The shortest single seater of the
- * garage, already on slicks. Its engine cover is the first, simpler anvil: the top still falls to the rear like the wedge of the real cars.
+ * garage, already on slicks. Its airbox is the first, simpler step: two intakes beside a pillar, and an engine cover that starts at their rim and falls to the rear.
  * A low nose over a front wing that swings down to it, a big triangle of a board behind the front wheel, and one plain shoulder that
  * climbs ahead of each rear wheel.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
@@ -23,9 +23,9 @@ const POD = {
   fold: [[0.22, 0.31], [-0.1, 0.25], [-0.85, 0.14], [-1.8, 0.11]],
   foot: [[0.22, 0.46], [-0.1, 0.6], [-0.85, 0.7], [-1.3, 0.47], [-1.8, 0.18]],
 } satisfies Record<string, Line>;
-/** The deck between the sidepods, under the anvil. */
+/** The deck between the sidepods, under the engine cover. */
 const DECK = {
-  top: [[-0.4, 0.68], [-0.9, 0.6], [-1.5, 0.49], [-2.1, 0.41]],
+  top: [[-0.4, 0.668], [-0.9, 0.6], [-1.5, 0.49], [-2.1, 0.41]],
   wide: [[-0.4, 0.315], [-0.9, 0.27], [-1.5, 0.15], [-2.1, 0.08]],
 } satisfies Record<string, Line>;
 const [tub, pod, deck] = [lines(TUB), lines(POD), lines(DECK)];
@@ -59,7 +59,11 @@ function body(m: Mesh, near: boolean) {
   const decks = (near ? [-0.4, -0.9, -1.5, -2.1] : [-0.4, -1.3, -2.1]).map((z) => thin(near, deckRow(z), [0, 1, 3]));
   loft(m, 'Paint', decks);
   m.face('Trim', [[0, 0.33, -2.1], ...decks[decks.length - 1]], { dir: [0, 0, -1] });
-  anvil(m, near, [-0.38, -0.41, 0.67, 1.055, 0.2, 0.125, 0.085], [-0.92, -1.9, 0.55, 0.93, 0.09, 0.055, 0.05]);
+  // The airbox: two plain intakes beside a pillar. The engine cover starts at their rim.
+  const stations: Station[] = [[-0.49, -0.4, 0.68, 1.05, 0.25, 0.185, 0.05], [-0.85, -0.85, 0.59, 1.02, 0.25, 0.155, 0.05], [-1.32, -1.38, 0.505, 0.95, 0.17, 0.1, 0.045], [-1.78, -1.94, 0.43, 0.85, 0.08, 0.046, 0.036]];
+  const rim = outline(stations[0]);
+  intakes(m, near, (near ? [0, 1, 2, 3, 4, 5] : [0, 2, 4, 5]).map((i) => rim[i]), { foot: -0.31, top: -0.36, back: -0.5, high: 1.056, wide: 0.04 }, 'Paint2');
+  cover(m, near, stations);
   camera(m, near, 1.066, -0.52, 0.17, 'Accent');
 
   // The sidepods, hollow below.

@@ -1,6 +1,6 @@
 import { driver, assemble, box, loft, suspension } from '../single-seater/parts';
 import type { Seat } from '../lmp900/chassis';
-import { mix, Mesh, type Detail, type Mat, type Node, type P } from '../mesh';
+import { Mesh, type Detail, type Mat, type Node, type P } from '../mesh';
 import type { GP2Era } from './eras';
 
 /** What the GP2 cars share. Many small parts come from the R500 cars (../r500/parts.ts) and the single seaters. */
@@ -14,44 +14,71 @@ export function shrink({ scale: { wide, high, long }, front, rear }: GP2Era): (p
   return ([x, y, z]) => [x * wide, y * high, along(z)];
 }
 
-/** The airbox's mouth: a painted lip round a dark hole. `ring` runs from the foot at the outside up to the middle. */
-export function airMouth(m: Mesh, near: boolean, mat: Mat, ring: P[], deep: number): void {
-  const foot: P = [0, ring[0][1], ring[0][2]];
-  const c: P = [0, (ring[0][1] + ring[ring.length - 1][1]) / 2, ring[0][2]];
-  const all = [foot, ...ring];
-  const inner = all.map((p): P => { const q = mix(p, c, 0.24); return [q[0], q[1], p[2]]; });
-  for (let i = 1; i < all.length; i++) m.face(mat, [all[i - 1], all[i], inner[i], inner[i - 1]], { dir: [0, 0, 1] });
-  const back = inner.map(([x, y, z]): P => [x * 0.9, c[1] + (y - c[1]) * 0.9, z - deep]);
-  if (near) for (let i = 1; i < all.length; i++) m.face('Dark', [inner[i - 1], inner[i], back[i], back[i - 1]], { from: [inner[i][0] * 2 + 0.01, inner[i][1] * 2 - c[1], inner[i][2]] });
-  m.face('Dark', near ? back : inner, { dir: [0, 0, 1] });
-}
-
 /** The camera on the airbox: a bar on a small foot. */
 export function camera(m: Mesh, near: boolean, y: number, z: number, half: number, mat: Mat): void {
   box(m, 'Trim', [0, y - 0.012, z], [0.014, 0.022, 0.035]);
   if (near) box(m, mat, [half / 2, y + 0.02, z], [half / 2, 0.014, 0.034]);
 }
 
-/** One end of the anvil: where its foot and its top are, how high they are, and half its width at the foot, at the waist and on top. */
-type End = [foot: number, top: number, low: number, high: number, wide: number, waist: number, flat: number];
+/** A place along the engine cover: where its foot and its top are, how high they are, and half its width at the foot, the belly and on top. */
+export type Station = [foot: number, top: number, low: number, high: number, wide: number, belly: number, flat: number];
+/** Half of the cover's outline at a station, from its foot at the outside up to the middle. */
+export function outline([foot, top, low, high, wide, belly, flat]: Station): P[] {
+  const at = (t: number, x: number): P => [x, low + (high - low) * t, foot + (top - foot) * t ** 1.5];
+  return [at(0, wide), at(0.26, belly * 1.08), at(0.52, belly), at(0.76, belly * 0.78 + flat * 0.22), at(0.93, belly * 0.35 + flat * 0.65), at(1, flat), at(1, 0)];
+}
+const inward = (p: P, c: P, t: number, deep = 0): P => [p[0] + (c[0] - p[0]) * t, p[1] + (c[1] - p[1]) * t, p[2] - deep];
+
 /**
- * The engine cover like an anvil, the mark of every GP2 car: a flat top in the second colour that runs far out over the gearbox and ends
- * in a blunt horn, on a body that is cut away in a deep bow below it. From the driver's head (`front`) to the horn.
+ * The airbox: a slim pillar in the middle carries the roll hoop, with an air intake on either side of it. The intakes' rim starts at the
+ * pillar and sweeps back and down round them. `rim` runs from its foot at the outside up to the pillar.
  */
-export function anvil(m: Mesh, near: boolean, front: End, horn: End): void {
-  const row = (s: number): P[] => {
-    const [foot, top, low, high, wide, waist, flat] = front.map((v, i) => v + (horn[i] - v) * s);
-    const at = (t: number, x: number): P => [x, low + (high - low) * t, foot + (top - foot) * Math.min(1, t / 0.8) ** 2.3];
-    return [at(0, wide), at(0.3, waist * 1.05), at(0.56, waist), at(0.8, flat * 1.02), at(0.95, flat), at(1, flat * 0.78), at(1, 0)];
-  };
-  const keep = [0, 2, 3, 5, 6];
-  const rows = (near ? [0, 0.3, 0.65, 1] : [0, 1]).map((s) => (near ? row(s) : keep.map((i) => row(s)[i])));
-  const edge = rows[0].length - (near ? 3 : 2);
+export function intakes(m: Mesh, near: boolean, rim: P[], pillar: { foot: number; top: number; back: number; high: number; wide: number }, mat: Mat): void {
+  const { foot, top, back, high, wide } = pillar;
+  const low = rim[0][1];
+  m.hexa('Paint', [[0, low - 0.08, foot + 0.03], [wide * 1.15, low - 0.08, foot + 0.01], [wide * 1.9, low - 0.08, back], [0, low - 0.08, back], [0, high, top], [wide * 0.75, high, top - 0.015], [wide * 1.1, high, back], [0, high, back]]);
+  const c: P = [wide * 1.2, low + (high - low) * 0.42, (foot + rim[0][2]) / 2];
+  const line: P[] = [[wide * 1.2, low, foot - 0.09], ...rim];
+  const inner = line.map((p, i) => inward(p, c, i ? 0.17 : 0.1));
+  const inside = inner.map((p) => inward(p, c, 0.12, 0.13));
+  for (let i = 1; i < line.length; i++) {
+    m.face(mat, [line[i - 1], line[i], inner[i], inner[i - 1]], { dir: [0.35, 0, 1] });
+    if (near) m.face('Dark', [inner[i - 1], inner[i], inside[i], inside[i - 1]], { from: [inner[i][0] * 2 - c[0], inner[i][1] * 2 - c[1], inner[i][2]] });
+  }
+  m.face('Dark', near ? inside : inner, { dir: [0.3, 0, 1] });
+}
+
+/** A skin behind the intakes' rim that gets smaller to the rear, into the mouth of the engine cover. It stands on the deck, over a dark slot. */
+export function sleeve(m: Mesh, near: boolean, mat: Mat, rim: P[], back: number, small: number): void {
+  const rows = (near ? [0, 0.5, 1] : [0, 1]).map((s) => rim.map(([x, y, z]): P => [x * (1 - (1 - small) * s * s), rim[0][1] + (y - rim[0][1]) * (1 - (1 - small) * 0.5 * s * s), z + (back - z) * s]));
+  loft(m, mat, rows);
+  const down = ([x, y, z]: P): P => [x * 1.04, y - 0.09, z];
+  for (let i = 1; i < rows.length; i++) m.face(mat, [rows[i - 1][0], rows[i][0], down(rows[i][0]), down(rows[i - 1][0])], { dir: [1, 0, 0] });
+  const [x, y, z] = rim[0];
+  m.face('Dark', [[0.03, y, z + 0.09], [x, y, z], down([x, y, z]), [0.03, y - 0.09, z + 0.09]], { dir: [0, 0, 1] });
+}
+
+/**
+ * The engine cover, the mark of every GP2 car: it leaves the airbox at its full width, closes in slowly over the engine and only lets go of
+ * the deck behind it, where its flat top in the second colour runs on over the gearbox. With `mouth` its front is a second, larger intake.
+ */
+export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip: number; deep: number }): void {
+  const rows = (near ? stations : stations.filter((_, i) => i !== 1)).map(outline).map((r) => (near ? r : [0, 2, 4, 5, 6].map((i) => r[i])));
+  const edge = rows[0].length - 2;
   loft(m, 'Paint', rows.map((r) => r.slice(0, edge + 1)));
   loft(m, 'Paint2', rows.map((r) => r.slice(edge)));
   const end = rows[rows.length - 1];
-  for (let i = 1; i < end.length - 1; i++) m.face(i < 4 && near ? 'Paint' : 'Paint2', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, -0.6, -1] });
-  airMouth(m, near, 'Paint2', rows[0].slice(0, -1), 0.16);
+  for (let i = 1; i < edge + 1; i++) m.face('Paint', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, -0.6, -1] });
+  if (!mouth) return;
+  const front = rows[0];
+  const c: P = [0, front[0][1], front[0][2]];
+  const inner = front.map((p) => inward(p, c, mouth.lip));
+  const inside = inner.map((p) => inward(p, c, 0.04, mouth.deep));
+  for (let i = 1; i < front.length; i++) {
+    m.face('Paint', [front[i - 1], front[i], inner[i], inner[i - 1]], { dir: [0, 0, 1] });
+    if (near) m.face('Dark', [inner[i - 1], inner[i], inside[i], inside[i - 1]], { dir: [-inner[i][0], -0.1, 0] });
+  }
+  m.face('Dark', [[0, c[1], c[2] - (near ? mouth.deep : 0)], ...(near ? inside : inner)], { dir: [0, 0, 1] });
 }
 
 /** The finished car, out of its left half as it was drawn. */

@@ -3,11 +3,12 @@ import { Mesh, type Detail, type Node, type P, type Pt } from '../mesh';
 import { diffuser, lines, mirrorOn, mouth, screen, slab, tail, thin } from '../r500/parts';
 import { across, blade, loft, rod, upright } from '../single-seater/parts';
 import { EARLY_2010S, type GP2Era } from './eras';
-import { anvil, camera, finish } from './parts';
+import { camera, cover, finish, intakes, sleeve } from './parts';
 
 /**
- * The GP2 car of the early 2010s, an invented car after Luke's pictures of the Dallara GP2/11. Its mark is the engine cover like an anvil,
- * much bolder than on the real car. The rest is big and plain: a broad low nose, sidepods like slabs and a pillar ahead of each.
+ * The GP2 car of the early 2010s, an invented car after Luke's pictures of the Dallara GP2/11. Its mark is the
+ * airbox in two steps, after Luke's picture: two intakes beside a pillar, and behind them the wider mouth of the engine cover. The rest is
+ * big and plain: a broad low nose, sidepods like slabs and a pillar ahead of each.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
  */
 const TUB = {
@@ -15,9 +16,9 @@ const TUB = {
   bottom: [[2.49, 0.305], [2.42, 0.288], [2.1, 0.262], [1.6, 0.22], [1.1, 0.13], [0.6, 0.06], [-0.46, 0.06]],
   wide: [[2.49, 0.12], [2.42, 0.155], [2.1, 0.178], [1.42, 0.21], [0.8, 0.255], [0.3, 0.3], [-0.46, 0.31]],
 } satisfies Record<string, Line>;
-/** The deck between the sidepods, under the anvil. */
+/** The deck between the sidepods, under the engine cover. */
 const DECK = {
-  top: [[-0.3, 0.69], [-0.7, 0.63], [-1.1, 0.56], [-1.5, 0.5], [-1.95, 0.45]],
+  top: [[-0.3, 0.65], [-0.7, 0.628], [-1.1, 0.56], [-1.5, 0.5], [-1.95, 0.45]],
   wide: [[-0.3, 0.31], [-0.7, 0.29], [-1.1, 0.23], [-1.5, 0.15], [-1.95, 0.085]],
 } satisfies Record<string, Line>;
 const POD = {
@@ -58,7 +59,11 @@ function body(m: Mesh, near: boolean) {
   loft(m, 'Paint', decks);
   m.face('Trim', [[0, 0.34, -1.95], ...decks[decks.length - 1]], { dir: [0, 0, -1] });
 
-  anvil(m, near, [-0.33, -0.36, 0.69, 1.09, 0.2, 0.125, 0.085], [-0.98, -1.9, 0.56, 1.075, 0.09, 0.05, 0.05]);
+  // The airbox: two intakes beside the pillar, and behind them the wider mouth of the engine cover.
+  const rim: P[] = [[0.205, 0.725, -0.44], [0.205, 0.83, -0.45], [0.175, 0.93, -0.42], [0.115, 1.0, -0.37], [0.04, 1.035, -0.33]];
+  intakes(m, near, rim, { foot: -0.25, top: -0.3, back: -0.52, high: 1.088, wide: 0.036 }, 'Paint2');
+  sleeve(m, near, 'Paint2', rim, -0.66, 0.62);
+  cover(m, near, [[-0.68, -0.49, 0.67, 1.09, 0.265, 0.232, 0.06], [-0.95, -0.9, 0.59, 1.085, 0.265, 0.185, 0.055], [-1.32, -1.4, 0.515, 1.05, 0.185, 0.108, 0.047], [-1.72, -1.93, 0.455, 0.985, 0.095, 0.048, 0.036]], { lip: 0.07, deep: 0.12 });
   camera(m, near, 1.112, -0.47, 0.115, 'Accent');
 
   // The sidepods: long and level on top, hollow below at the front.
