@@ -14,7 +14,10 @@
 .team-line b { display: block; margin-bottom: 4px; font-size: 14px; }
 .team-line div { display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px; }
 .team-line img { aspect-ratio: 16 / 9; object-fit: contain; padding: 3px; border-radius: 6px; background: var(--tile); }
-@media (hover: hover) { .team-card:hover { outline: 2px solid #1b6cff; } }
+/* A team without a car: only its logos, large. */
+.team-logos { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 20px; margin-top: 12px; }
+.pictures-page .team-logos .logo { width: 100%; height: 120px; object-position: center; }
+@media (hover: hover) { a.team-card:hover { outline: 2px solid #1b6cff; } }
 /* One team. */
 #pick { display: flex; gap: 6px; }
 #pick button { flex: none; }
