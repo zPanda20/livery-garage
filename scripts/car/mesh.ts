@@ -48,12 +48,16 @@ export const MATERIALS = {
   Silver: { color: '#dcdfe3', roughness: 0.18, metalness: 0.95 },
   /** Silver one tone darker: the other squares of a chequered pattern, and grounds behind lettering. */
   Pewter: { color: '#969ba3', roughness: 0.28, metalness: 0.9 },
+  /** Polished bronze, paler than gold. */
+  PaleGold: { color: '#dcc58f', roughness: 0.14, metalness: 0.96 },
   /** Small engraved plates. */
   Brass: { color: '#d2bd7c', roughness: 0.34, metalness: 0.85 },
   /** The three tones of striped ebony. */
   Wood: { color: '#4a2a1c', roughness: 0.38, metalness: 0.05 },
   LightWood: { color: '#8a5b3a', roughness: 0.38, metalness: 0.05 },
   DarkWood: { color: '#21130f', roughness: 0.35, metalness: 0.05 },
+  /** Red wood under a coat of varnish. */
+  Mahogany: { color: '#360b0a', roughness: 0.2, metalness: 0.05 },
   Bronze: { color: '#5a3825', roughness: 0.42, metalness: 0.7 },
   Ebony: { color: '#15161b', roughness: 0.3, metalness: 0.1 },
   /** Black lacquer that shines. */
@@ -62,14 +66,17 @@ export const MATERIALS = {
   /** The other threads of the carbon's weave. */
   Weave: { color: '#222428', roughness: 0.6, metalness: 0.25 },
   Clear: { color: '#dfe8ee', roughness: 0.08, metalness: 0.1, opacity: 0.3 },
+  /** Thick clear glass. */
+  Crystal: { color: '#e6f0f2', roughness: 0.05, metalness: 0.1, opacity: 0.13 },
   White: { color: '#f4f3ee', roughness: 0.45 },
   Black: { color: '#101114', roughness: 0.5 },
   Red: { color: '#c8142a', roughness: 0.45 },
   Blue: { color: '#1440a8', roughness: 0.45 },
+  Green: { color: '#4c9f1f', roughness: 0.45 },
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Silver', 'Pewter', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'White', 'Black', 'Red', 'Blue'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'White', 'Black', 'Red', 'Blue', 'Green'];
 
 export interface Tri {
   mat: Mat;

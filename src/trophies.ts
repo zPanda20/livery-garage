@@ -1,10 +1,10 @@
 /** The trophies of the Triple Crown and of other crown jewels, for the trophy page and the games. The ids are those of Motorsport World: its crown jewels, and the track for GT3's. */
-export type TrophyId = 'monaco' | 'le-mans' | 'indy-500' | 'spa' | 'daytona';
+export type TrophyId = 'monaco' | 'le-mans' | 'indy-500' | 'spa' | 'daytona' | 'charlotte' | 'mount-panorama' | 'nurburgring';
 export interface Trophy {
   id: TrophyId;
   name: string;
   short: string;
-  /** Metres. Claude's estimate for Monaco, Le Mans and Spa, close to the real one for Indianapolis. */
+  /** Metres. Claude's estimate, but for Indianapolis and Daytona, which are close to the real ones. */
   height: number;
 }
 export const TROPHIES: Trophy[] = [
@@ -13,4 +13,7 @@ export const TROPHIES: Trophy[] = [
   { id: 'indy-500', name: 'Indianapolis 500', short: 'Indy 500', height: 1.64 },
   { id: 'spa', name: '24 Hours of Spa', short: 'Spa', height: 1 },
   { id: 'daytona', name: 'Daytona 500', short: 'Daytona', height: 1.2 },
+  { id: 'charlotte', name: 'Coca-Cola 600', short: 'Charlotte', height: 0.73 },
+  { id: 'mount-panorama', name: 'Bathurst 12 Hour', short: 'Bathurst', height: 0.45 },
+  { id: 'nurburgring', name: '24 Hours of Nürburgring', short: 'Nürburgring', height: 0.46 },
 ];

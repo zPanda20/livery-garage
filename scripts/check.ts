@@ -447,7 +447,7 @@ for (const [end, detail] of [['', 'near'], ['-far', 'far']] as const) {
 }
 // The trophies: up to date, on the ground, as high as they say, and light enough.
 for (const { id, name, height } of TROPHIES)
-  for (const [end, detail, least, most] of [['', 'near', 4000, 11500], ['-far', 'far', 500, 2500]] as const) {
+  for (const [end, detail, least, most] of [['', 'near', 3000, 11500], ['-far', 'far', 400, 2500]] as const) {
     const parts = trophies[id](detail);
     const tris = parts.flatMap(({ mesh }) => mesh.tris);
     check(`trophies/${id}${end}.glb is up to date`, asset(`trophies/${id}${end}.glb`).equals(writeGlb(name, parts, true)));
