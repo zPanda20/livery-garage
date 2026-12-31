@@ -53,19 +53,30 @@ export function intakes(m: Mesh, near: boolean, rim: P[], pillar: { foot: number
   m.face('Dark', near ? inside : inner, { dir: [0.3, 0, 1] });
 }
 
-/** A skin behind the intakes' rim that gets smaller to the rear, into the mouth of the engine cover. It stands on the deck, over a dark slot. */
-export function sleeve(m: Mesh, near: boolean, mat: Mat, rim: P[], back: number, small: number): void {
-  const rows = (near ? [0, 0.5, 1] : [0, 1]).map((s) => rim.map(([x, y, z]): P => [x * (1 - (1 - small) * s * s), rim[0][1] + (y - rim[0][1]) * (1 - (1 - small) * 0.5 * s * s), z + (back - z) * s]));
+/**
+ * The skin that runs on from the intakes' rim into the engine cover's mouth. Its foot spreads out over the deck and meets the cover's own at
+ * `wide`, and only its top gets smaller (`small`), so that the mouth is a gap above it and the rim never stands alone like a roll hoop.
+ */
+export function sleeve(m: Mesh, near: boolean, mat: Mat, rim: P[], back: number, small: number, wide: number): void {
+  const last = rim.length - 1;
+  const rows = (near ? [0, 0.5, 1] : [0, 1]).map((s) => {
+    const row = rim.map(([x, y, z], i): P => {
+      const t = i / last;
+      const to = i ? x * (1 - (1 - small) * Math.sqrt(t)) : wide;
+      return [x + (to - x) * s, rim[0][1] + (y - rim[0][1]) * (1 - (1 - small) * 0.5 * s * s), z + (back - z) * s];
+    });
+    const [x, y, z] = row[0];
+    return [[x + 0.07 - 0.055 * s, y - 0.1, z + 0.02] as P, ...row];
+  });
   loft(m, mat, rows);
-  const down = ([x, y, z]: P): P => [x * 1.04, y - 0.09, z];
-  for (let i = 1; i < rows.length; i++) m.face(mat, [rows[i - 1][0], rows[i][0], down(rows[i][0]), down(rows[i - 1][0])], { dir: [1, 0, 0] });
-  const [x, y, z] = rim[0];
-  m.face('Dark', [[0.03, y, z + 0.09], [x, y, z], down([x, y, z]), [0.03, y - 0.09, z + 0.09]], { dir: [0, 0, 1] });
+  // Ahead of it the bodywork closes in to the pillar, under the intake.
+  const [foot, edge] = rows[0];
+  m.face(mat, [[0.03, edge[1], edge[2] + 0.09], edge, foot, [0.03, foot[1], edge[2] + 0.16]], { dir: [0.2, 0.5, 1] });
 }
 
 /**
  * The engine cover, the mark of every GP2 car: it leaves the airbox at its full width and closes in over the engine. Its flat top is in the
- * second colour. Where its last station has a `cut`, the top runs on to a point over a dark outlet, and the foot runs out on the deck.
+ * second colour. Where its last station has a `cut`, the top runs on to a point and the back closes in a thin edge, like a shark's fin, while the foot runs out on the deck.
  * With `mouth` its front is a second, larger intake.
  */
 export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip: number; deep: number }): void {
@@ -74,9 +85,10 @@ export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip
   loft(m, 'Paint', rows.map((r) => r.slice(0, edge + 1)));
   loft(m, 'Paint2', rows.map((r) => r.slice(edge)));
   const end = rows[rows.length - 1];
+  const closed = stations[stations.length - 1][7] !== undefined;
   for (let i = 1; i < edge + 1; i++) {
     const up = end[i][2] > end[i - 1][2];
-    m.face(up ? 'Paint' : 'Dark', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, up ? 0.6 : -0.6, -1] });
+    m.face(closed ? 'Paint' : 'Dark', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, up ? 0.6 : -0.6, -1] });
   }
   if (!mouth) return;
   const front = rows[0];
