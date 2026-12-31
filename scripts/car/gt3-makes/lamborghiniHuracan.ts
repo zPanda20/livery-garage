@@ -78,21 +78,21 @@ export function lamborghiniHuracan(detail: Detail): Node[] {
   // The mouth: a black opening as wide as the nose, in a dark frame that comes to a point at each side.
   joined(b, { ...front, on: ['Paint'], mat: 'Paint2', wall: 'Paint2', depth: near ? 0.012 : 0.004 }, [
     [[0, 0.112], [0.45, 0.112], [0.45, 0.346], [0, 0.346]],
-    [[0.45, 0.112], [0.62, 0.112], [0.688, 0.215], [0.535, 0.346], [0.45, 0.346]],
+    [[0.45, 0.112], [0.63, 0.112], [0.688, 0.255], [0.61, 0.346], [0.45, 0.346]],
   ], 0, [0.45]);
-  b.cut({ ...front, on: ['Paint2'], mat: 'Dark', depth: 0.07, shape: [[0, 0.13], [0.36, 0.13], [0.4, 0.33], [0, 0.33]] });
-  // An upright blade at each end of it, and a slot in the frame.
+  b.cut({ ...front, on: ['Paint2'], mat: 'Dark', depth: 0.07, shape: [[0, 0.13], [0.385, 0.13], [0.35, 0.333], [0, 0.333]] });
+  // A slot in the frame at each end of it, whose foot stands further out.
   if (near) {
-    b.cut({ ...front, on: ['Paint2'], mat: 'Dark', depth: 0.03, shape: [[0.375, 0.135], [0.455, 0.135], [0.49, 0.32], [0.415, 0.325]] });
-    m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.05, shape: [[0, 0.21], [0.377, 0.21], [0.379, 0.222], [0, 0.222]] });
+    b.cut({ ...front, on: ['Paint2'], mat: 'Dark', depth: 0.03, shape: [[0.405, 0.135], [0.525, 0.135], [0.505, 0.25], [0.45, 0.325], [0.372, 0.325]] });
+    m.sticker({ ...front, on: ['Dark'], mat: 'Trim', depth: 0.05, shape: [[0, 0.19], [0.36, 0.19], [0.358, 0.202], [0, 0.202]] });
   }
 
-  // Lamps that climb outwards to a point, with a bright Y in dark glass.
+  // Lamps that climb outwards to a point, with a bright bar and a zigzag of light in dark glass.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.62 && p[1] > 0.36 };
   m.sticker({ ...lamp, mat: 'Dark', depth: 0.004, shape: [[0.447, 0.437], [0.53, 0.402], [0.722, 0.455], [0.79, 0.577], [0.61, 0.517]] });
   if (near) {
     m.sticker({ ...lamp, on: ['Dark'], mat: 'Rim', depth: 0.003, shape: [[0.475, 0.436], [0.533, 0.413], [0.712, 0.463], [0.765, 0.56], [0.615, 0.506]] });
-    for (const [p, q, w] of [[[0.548, 0.42], [0.6, 0.468], 0.022], [[0.598, 0.462], [0.606, 0.506], 0.022], [[0.6, 0.468], [0.735, 0.528], 0.018]] as [Pt, Pt, number][]) m.sticker({ ...lamp, on: ['Rim'], mat: 'Headlight', depth: 0.003, shape: stroke(p, q, w) });
+    for (const [p, q, w] of [[[0.506, 0.428], [0.512, 0.464], 0.016], [[0.545, 0.418], [0.618, 0.496], 0.018], [[0.612, 0.49], [0.638, 0.45], 0.016], [[0.632, 0.45], [0.752, 0.55], 0.02]] as [Pt, Pt, number][]) m.sticker({ ...lamp, on: ['Rim'], mat: 'Headlight', depth: 0.003, shape: stroke(p, q, w) });
     m.sticker({ ...lamp, on: ['Rim'], mat: 'Steel', depth: 0.002, shape: disc(0.658, 0.473, 0.018, 8) });
   } else m.sticker({ ...lamp, on: ['Dark'], mat: 'Headlight', depth: 0.004, shape: [[0.56, 0.425], [0.7, 0.465], [0.735, 0.54], [0.61, 0.5]] });
 
