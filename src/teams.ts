@@ -59,7 +59,7 @@ export function teamsFrom(classes: PicturedClass[], games: GameList[]): Team[] {
       for (const team of make.teams)
         team.cars.forEach((car, i) => {
           const called = car.number ? `${make.name}${team.cars.length > 1 ? `, car ${car.number}` : ''}` : car.name.startsWith(`${team.name} `) ? car.name.slice(team.name.length + 1) : car.name;
-          put(teamIdOf(team.name), nameOf(team.name), series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: car.race ?? String(car.number ?? i + 1), plate: 'white' }, numberStyle: car.numberStyle, link: car.link });
+          put(teamIdOf(team.name), nameOf(team.name), series, name, { name: called[0].toUpperCase() + called.slice(1), model: car.car, key: car.key, painting: car.painting!, paint: car.paint, paint2: car.paint2, number: { value: car.race ?? String(car.number ?? i + 1), plate: 'white', ...car.plate }, numberStyle: car.numberStyle, link: car.link });
         });
     }
 

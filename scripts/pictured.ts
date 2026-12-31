@@ -63,7 +63,7 @@ export function everyCar(): Drawn[] {
       const spec = own?.spec ?? { ...GT3, layout: LAYOUT };
       const badge = own?.badge.length ? { file: new URL(`../assets/${id}/badges/${own.id}.png`, import.meta.url), spots: own.badge } : undefined;
       const painting = car.painting ? new URL(`../liveries/${car.painting}`, import.meta.url) : undefined;
-      const hash = createHash('sha256').update(drawing).update(JSON.stringify([car.race ?? car.number, car.paint, car.paint2, spec.livery, spec.plates, badge?.spots]));
+      const hash = createHash('sha256').update(drawing).update(JSON.stringify([car.race ?? car.number, car.paint, car.paint2, spec.livery, spec.plates, badge?.spots, ...(car.plate ? [car.plate] : [])]));
       if (own?.bigNumbers) hash.update(digits).update(JSON.stringify(car.numberStyle ?? null));
       for (const file of [new URL(`../assets/${model}.glb`, import.meta.url), badge?.file, painting]) if (file) hash.update(readFileSync(file));
       return { car, model, nodes: () => (own ? series[id].nodes[own.id]('near') : gt3('near')), spec: { ...spec, bigNumbers: own?.bigNumbers }, badge, painting, mark: hash.digest('hex').slice(0, 16) };
