@@ -102,7 +102,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 - `teams.html` is every team, `team.html#phantom-talon` one of them with all its cars in 3D (also `#phantom-talon/gt1`, `#phantom-talon/gt1/2`, `#phantom-talon/track`). Luke asked for it: teams run cars in several series.
 - `src/teams.ts` joins the lists of `src/pictures.ts` with the games' `garage.json`, so a new car or team appears by itself. A team is found by its name: **give a team exactly the same name in every class.** A GT3 team also has to be named in `studio()` in `src/pictures.ts`. If a game calls a team something else, add it to `ALSO`: RallyX's Ralliart is Mitsubishi Motorsports here and its Sauber Racing is Alfa Corse (Luke).
-- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the maker's badge for the factory teams in `FACTORY`, else the one in RallyX or Parc Fermé (linked, not copied). A team without any just shows its name.
+- **Logos** (`src/logos.ts`): a team's own in `assets/logos/<team>-on-light.webp` and `-on-dark.webp`, else the maker's badge for the factory teams in `FACTORY`, else the one in RallyX or Parc Fermé (linked, not copied). A team without any just shows its name. Sugar Rush Racing, Insurgent Motorsport and Phantom Talon have new logos that Luke made himself (December 2026): **keep them exactly as drawn.** On dark they only get a thin white edge. Their liveries still wear the old marks, until Luke asks for new ones.
 - `src/lists.ts` fetches the games' lists without the 3D code.
 
 ## The cinematic view
@@ -502,7 +502,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 ## Phantom Talon
 
 - Luke's team (December 2026): Talon, the garage's team, and Phantom Circuit Racing, RallyX's, became one. **It is a team of its own that runs Koenigsegg's factory effort in GT1, like AF Corse for Ferrari.** It races Bentleys in LMP900 and Dacias in RallyX. **A team can run different makers in different series (Luke),** above all where the maker it works for doesn't race.
-- Its logo is Phantom's mask with three gold claw marks across one eye, linked from RallyX. The letters are Phantom's, with an L drawn to match. Purple, near black and white, with gold claws that tear from the sill back over the rear wheel.
+- Its logo is Luke's own mask with gold claw marks (`assets/logos/`). The cars and RallyX still wear the older one, Phantom's mask with three gold claw marks across one eye. The letters are Phantom's, with an L drawn to match. Purple, near black and white, with gold claws that tear from the sill back over the rear wheel.
 - On the Koenigsegg the maker's shield, word mark and ghost come first. On the Bentley the team's name is on the door and the wing and its mask on the roof. The gap in the wing's name is for the ridge of the tail, which wears the same part of TOP.
 - In the games the team's id is still `phantom-circuit-racing`, because saved seasons need it. `ALSO` in `src/teams.ts` joins them.
 
