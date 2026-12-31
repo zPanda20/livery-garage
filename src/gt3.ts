@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'cadillac-ats-v-gt3' | 'nissan-gtr-nismo-gt3';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -144,6 +144,22 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.735, -2.25], normal: [0, 0.2, -0.98], width: 0.17, height: 0.0535 },
     ],
   }),
+  car('cadillac-ats-v-gt3', 'Cadillac ATS-V.R GT3', {
+    side: [0.905, 0.5, 0.2],
+    top: { at: [0, 1.247, -0.4], slope: 0 },
+    badge: [
+      { center: [0, 0.545, 2.25], normal: [0, 0.4, 0.92], width: 0.17, height: 0.0641 },
+      { center: [0, 0.808, -2.24], normal: [0, 0.12, -0.99], width: 0.16, height: 0.0603 },
+    ],
+  }),
+  car('nissan-gtr-nismo-gt3', 'Nissan GT-R Nismo GT3', {
+    side: [0.905, 0.52, 0.1],
+    top: { at: [0, 1.227, -0.5], slope: 0 },
+    badge: [
+      { center: [0, 0.433, 2.262], normal: [0, 0.35, 0.94], width: 0.08, height: 0.0685 },
+      { center: [0, 0.73, -2.26], normal: [0, 0.3, -0.95], width: 0.13, height: 0.111 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -161,4 +177,6 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'nissan-gtr-gt3': ['#1c2f7c', '#15181c'],
   'aston-martin-v12-gt3': ['#c9ced0', '#16191b'],
   'bentley-continental': ['#eef0f0', '#0d3b2a'],
+  'cadillac-ats-v-gt3': ['#1c48b4', '#15171a'],
+  'nissan-gtr-nismo-gt3': ['#eceef0', '#c4161f'],
 };
