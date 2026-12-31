@@ -6,6 +6,8 @@ import { audiR18 } from './audiR18';
 import { audiR18Evo } from './audiR18Evo';
 import { cadillacLmp12 } from './cadillacLmp12';
 import { cadillacLmp12Evo } from './cadillacLmp12Evo';
+import { insurgentROne } from './insurgentROne';
+import { lolaB10 } from './lolaB10';
 import { nissanGtrLm } from './nissan';
 import { nissanR392 } from './nissanR392';
 import { peugeot908 } from './peugeot908';
@@ -31,4 +33,6 @@ export const lmp1: Record<Lmp1Id, (detail: Detail) => Node[]> = {
   'cadillac-lmp-12-evo': cadillacLmp12Evo,
   'acura-arx-lm': acuraArxLm,
   'acura-arx-lm-evo': acuraArxLmEvo,
+  'lola-b10': lolaB10,
+  'insurgent-r-one': insurgentROne,
 };
