@@ -107,16 +107,17 @@ export type Horns = [foot: P, waist: P, under: P, out: P, top: P, inner: P, wall
 
 /**
  * The twin airbox, after the McLaren M23: two intakes that stand apart like horns, slim beside the driver's head and wide above it, with a
- * low saddle between them. Behind, the horns sink and the saddle rises until they are one spine that falls to the gearbox.
- * What makes it modern: folded edges, horns that sweep back, a thin rim in the second colour, and a painted fin in the saddle that hides the roll hoop.
+ * low saddle between them. Behind, both ducts sink and close in over the engine, down to the deck.
+ * What makes it modern: folded edges, horns that sweep back, a thin rim in the second colour, and a painted fin that hides the roll hoop.
+ * `fin` runs back from there over the engine and closes in a thin edge: cross sections, front to rear, from its foot in the cover up to its middle on top.
  */
-export function horns(m: Mesh, near: boolean, stations: Horns[], fin: { foot: number; top: number; back: number; high: number; wide: number }): void {
+export function horns(m: Mesh, near: boolean, stations: Horns[], fin: P[][]): void {
   const rows = (near ? stations : stations.filter((_, i) => i !== 1)).map((r) => (near ? r : [0, 1, 2, 3, 5, 6, 7].map((i) => r[i])));
   const edge = near ? 4 : 3;
   loft(m, 'Paint', rows.map((r) => r.slice(0, edge + 1)));
   loft(m, 'Paint2', rows.map((r) => r.slice(edge)));
   const end = rows[rows.length - 1];
-  for (let i = 1; i < end.length; i++) m.face('Dark', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, -0.6, -1] });
+  for (let i = 1; i < end.length; i++) m.face('Paint', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, 0.3, -1] });
 
   // The mouth: its rim, and a hole in the shape of a boot upside down.
   const front = rows[0];
@@ -132,7 +133,7 @@ export function horns(m: Mesh, near: boolean, stations: Horns[], fin: { foot: nu
     return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k, p[2] - 0.004];
   });
   const deep = 0.14;
-  const inside = inner.map(([x, y, z]): P => (near ? [x * 0.9 + 0.012, y - Math.max(0, y - 0.8) * 0.12, z - deep] : [x, y, z]));
+  const inside = inner.map(([x, y, z]): P => (near ? [x * 0.9 + 0.012, y - Math.max(0, y - 0.8) * 0.3, z - deep] : [x, y, z]));
   ring.forEach((p, i) => {
     const n = (i + 1) % ring.length;
     m.face('Paint2', [p, ring[n], inner[n], inner[i]], { dir: [0, 0, 1] });
@@ -144,8 +145,12 @@ export function horns(m: Mesh, near: boolean, stations: Horns[], fin: { foot: nu
   // Between the mouths, and the fin that stands in the saddle.
   const low = front[front.length - 1];
   m.face('Paint', [[0, heel[1], heel[2] + 0.03], heel, wall, low], { dir: [0, 0, 1] });
-  const { foot, top, back, high, wide } = fin;
-  m.hexa('Paint', [[0, low[1] - 0.03, foot], [wide * 0.4, low[1] - 0.03, foot - 0.01], [wide, low[1] - 0.03, foot - 0.12], [0, low[1] - 0.03, back], [0, high, top], [wide * 0.35, high, top - 0.01], [wide * 0.6, high - 0.01, top - 0.11], [0, high - 0.02, top - 0.2]]);
+  const fins = near ? fin : fin.filter((_, n) => n !== 1);
+  const ridge = fin[0].length - 2;
+  loft(m, 'Paint', fins.map((r) => r.slice(0, ridge + 1)));
+  loft(m, 'Paint2', fins.map((r) => r.slice(ridge)));
+  for (const [r, to] of [[fins[0], 1], [fins[fins.length - 1], -1]] as const)
+    for (let i = 1; i < r.length; i++) m.face('Paint', [r[i - 1], r[i], [0, r[i][1], r[i][2]], [0, r[i - 1][1], r[i - 1][2]]], { dir: [0, 0, to] });
 }
 
 /** The finished car, out of its left half as it was drawn. */

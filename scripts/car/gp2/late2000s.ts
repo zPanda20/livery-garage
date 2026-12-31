@@ -7,7 +7,7 @@ import { camera, finish, horns } from './parts';
 
 /**
  * The GP2 car of the late 2000s, an invented car after Luke's pictures of the cars of 2008 to 2010. The shortest single seater of the
- * garage, already on slicks. Its airbox stands up in two horns like the McLaren M23's, and behind them the engine cover falls to the gearbox like a wedge, as on the real cars.
+ * garage, already on slicks. Its airbox stands up in two horns like the McLaren M23's, and both ducts sink down over the engine, under a closed fin like a shark's.
  * A low nose over a front wing that swings down to it, a big triangle of a board behind the front wheel, and one plain shoulder that
  * climbs ahead of each rear wheel.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
@@ -59,13 +59,20 @@ function body(m: Mesh, near: boolean) {
   const decks = (near ? [-0.4, -0.9, -1.5, -2.1] : [-0.4, -1.3, -2.1]).map((z) => thin(near, deckRow(z), [0, 1, 3]));
   loft(m, 'Paint', decks);
   m.face('Trim', [[0, 0.33, -2.1], ...decks[decks.length - 1]], { dir: [0, 0, -1] });
-  // The airbox: two horns with a saddle between them, and one spine that falls from them to the gearbox.
+  // The airbox: two horns whose ducts sink down over the engine, and a closed fin that runs back from the roll hoop between them.
   horns(m, near, [
     [[0.19, 0.69, -0.4], [0.185, 0.805, -0.42], [0.29, 0.848, -0.5], [0.295, 0.937, -0.5], [0.266, 0.963, -0.49], [0.095, 0.977, -0.42], [0.062, 0.822, -0.38], [0, 0.807, -0.38]],
-    [[0.21, 0.6, -0.78], [0.178, 0.74, -0.79], [0.238, 0.803, -0.83], [0.236, 0.888, -0.83], [0.208, 0.918, -0.83], [0.08, 0.938, -0.8], [0.048, 0.855, -0.79], [0, 0.845, -0.79]],
-    [[0.205, 0.545, -1.12], [0.15, 0.685, -1.13], [0.165, 0.755, -1.14], [0.15, 0.83, -1.14], [0.125, 0.862, -1.14], [0.055, 0.88, -1.14], [0.03, 0.876, -1.14], [0, 0.876, -1.14]],
-    [[0.085, 0.43, -1.84], [0.075, 0.5, -1.88], [0.072, 0.55, -1.91], [0.066, 0.61, -1.94], [0.05, 0.645, -1.96], [0.03, 0.66, -1.97], [0.015, 0.665, -1.97], [0, 0.665, -1.97]],
-  ], { foot: -0.42, top: -0.62, back: -1.12, high: 1.015, wide: 0.036 });
+    [[0.225, 0.6, -0.76], [0.21, 0.715, -0.77], [0.252, 0.77, -0.8], [0.246, 0.85, -0.8], [0.214, 0.88, -0.8], [0.088, 0.89, -0.77], [0.05, 0.815, -0.76], [0, 0.805, -0.76]],
+    [[0.24, 0.535, -1.1], [0.212, 0.63, -1.1], [0.208, 0.685, -1.11], [0.18, 0.742, -1.11], [0.142, 0.765, -1.11], [0.064, 0.782, -1.1], [0.035, 0.77, -1.1], [0, 0.77, -1.1]],
+    [[0.16, 0.46, -1.5], [0.137, 0.525, -1.5], [0.122, 0.566, -1.5], [0.1, 0.603, -1.5], [0.077, 0.62, -1.5], [0.044, 0.635, -1.5], [0.02, 0.638, -1.5], [0, 0.638, -1.5]],
+    [[0.088, 0.39, -2.0], [0.078, 0.425, -1.99], [0.066, 0.45, -1.97], [0.052, 0.472, -1.95], [0.038, 0.485, -1.93], [0.022, 0.495, -1.92], [0.01, 0.5, -1.92], [0, 0.5, -1.92]],
+  ], [
+    [[0.014, 0.79, -0.42], [0.012, 0.9, -0.52], [0.011, 1.005, -0.62], [0, 1.015, -0.62]],
+    [[0.036, 0.78, -0.56], [0.034, 0.9, -0.64], [0.026, 0.998, -0.74], [0, 1.006, -0.74]],
+    [[0.058, 0.72, -1.15], [0.03, 0.85, -1.17], [0.02, 0.978, -1.2], [0, 0.984, -1.2]],
+    [[0.045, 0.58, -1.55], [0.02, 0.75, -1.55], [0.014, 0.955, -1.62], [0, 0.96, -1.62]],
+    [[0.01, 0.48, -1.85], [0.008, 0.68, -1.72], [0.008, 0.93, -1.93], [0, 0.934, -1.93]],
+  ]);
   camera(m, near, 1.023, -0.67, 0.115, 'Accent');
 
   // The sidepods, hollow below.
