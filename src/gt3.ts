@@ -39,7 +39,7 @@ const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, l
 };
 
 /** The NSX is one body with two badges. `front` and `rear`: how wide and high each badge is. */
-const nsx = (id: Gt3Id, name: string, front: [number, number], rear: [number, number]) =>
+const nsx = (id: Gt3Id, name: string, front: [number, number], rear: [number, number], liveries?: Gt3Car['liveries']) =>
   car(id, name, {
     side: [0.915, 0.36, 0.35],
     top: { at: [0, 1.172, -0.22], slope: 0 },
@@ -47,6 +47,7 @@ const nsx = (id: Gt3Id, name: string, front: [number, number], rear: [number, nu
       { center: [0, 0.507, 2.158], normal: [0, 0.94, 0.33], width: front[0], height: front[1] },
       { center: [0, 0.715, -2.222], normal: [0, 0.27, -0.96], width: rear[0], height: rear[1] },
     ],
+    liveries,
   });
 
 export const GT3_CARS: Gt3Car[] = [
@@ -204,7 +205,7 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.7, -2.262], normal: [0, 0.21, -0.97], width: 0.2, height: 0.106 },
     ],
   }),
-  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108]),
+  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108], team('sugar-rush-racing-nsx', 'Sugar Rush Racing', ['48', '49'], [['#f8f6f9', '#f0308f'], ['#16c2c8', '#ff5d63']], { plate: '#ffffff', color: '#d0147a' })),
   nsx('acura-nsx', 'Acura NSX GT3', [0.085, 0.085], [0.115, 0.115]),
 ];
 
