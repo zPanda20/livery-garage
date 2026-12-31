@@ -25,7 +25,7 @@ const SPEC: GtSpec = {
     innerY: [[1.76, 0.628], [1.6, 0.67], [1.36, 0.73], [1.0, 0.775], [0.6, 0.775], [-0.3, 0.79], [-0.8, 0.835], [-1.3, 0.862], [-1.78, 0.856]],
     middle: [[1.76, 0.645], [1.6, 0.69], [1.36, 0.752], [1.15, 0.79], [0.9, 0.82], [-0.8, 0.85], [-1.3, 0.875], [-1.78, 0.868]],
   },
-  at: [1.76, 0.96, 0.86, 0.55, 0.25, -0.05, -0.3, -0.45, -0.6, -0.78, -0.95, -1.78],
+  at: [1.76, 0.96, 0.86, 0.45, 0, -0.3, -0.5, -0.72, -0.95, -1.78],
   keep: [1.76, 0.8, 0.3, -0.15, -0.65, -1.78],
   // A beak: the bonnet's edge hangs over the grille in the middle, and everything sweeps back hard to the corners.
   nose: [
@@ -73,7 +73,7 @@ export function nsx(detail: Detail): Node[] {
   b.windscreen();
   // The door's window, and behind it a black panel with slots and the filler cap that runs out in a point.
   b.glass({ ...side, shape: [[0.68, 0.79], [0.44, 0.93], [0.2, 1.03], [-0.02, 1.068], [-0.24, 1.066], [-0.26, 0.8]], zone: cabin });
-  b.cut({ ...side, mat: 'Dark', depth: 0.006, shape: [[-0.27, 0.8], [-0.25, 1.065], [-0.52, 1.03], [-0.78, 0.955], [-1.02, 0.88], [-0.62, 0.82]], zone: cabin });
+  m.sticker({ ...side, mat: 'Dark', depth: 0.004, shape: [[-0.27, 0.8], [-0.25, 1.065], [-0.52, 1.03], [-0.78, 0.955], [-1.02, 0.88], [-0.62, 0.82]], zone: cabin });
   if (near) {
     for (const z of [-0.33, -0.39, -0.45, -0.51]) m.sticker({ ...side, on: ['Dark'], mat: 'Trim', depth: 0.012, shape: [[z + 0.012, 0.86], [z - 0.022, 0.86], [z - 0.002, 0.985], [z + 0.032, 0.985]], zone: cabin });
     m.sticker({ ...side, on: ['Dark'], mat: 'Steel', depth: 0.006, shape: disc(-0.68, 0.915, 0.036, 8), zone: cabin });
@@ -82,14 +82,13 @@ export function nsx(detail: Detail): Node[] {
   // The grille: a V with its point down, in a frame that is a second V below it. Under that the mouth, which narrows to the splitter.
   b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: near ? [[0, 0.25], [0.17, 0.277], [0.335, 0.33], [0.385, 0.372], [0.432, 0.43], [0, 0.402]] : [[0, 0.25], [0.335, 0.33], [0.432, 0.43], [0, 0.402]] });
   if (near) {
-    inside(b, front, 'Trim', [[[0, 0.267], [0.165, 0.293], [0.32, 0.343], [0.395, 0.414], [0, 0.39]]], 0.018);
+    inside(b, front, 'Trim', [[[0, 0.298], [0.36, 0.366], [0.367, 0.373], [0, 0.306]], [[0, 0.346], [0.385, 0.396], [0.392, 0.403], [0, 0.354]]], 0.012);
     m.sticker({ ...front, on: ['Paint'], mat: 'Trim', depth: 0.006, shape: [[0, 0.405], [0.43, 0.43], [0.46, 0.462], [0, 0.432]] });
   }
   b.cut({ ...front, mat: 'Dark', depth: 0.04, shape: [[0, 0.112], [0.232, 0.112], [0.365, 0.272], [0.34, 0.283], [0, 0.212]] });
-  if (near) inside(b, front, 'Trim', [[[0, 0.125], [0.222, 0.125], [0.328, 0.258], [0, 0.192]]], 0.012);
   // The big intakes in the corners: wide at the top outside, and down to a point beside the mouth.
-  b.cut({ ...front, mat: 'Dark', depth: 0.07, zone: (p) => p[2] > 1.7, shape: near ? [[0.385, 0.165], [0.6, 0.183], [0.74, 0.215], [0.79, 0.3], [0.79, 0.4], [0.65, 0.375], [0.5, 0.3]] : [[0.385, 0.165], [0.74, 0.215], [0.79, 0.4], [0.62, 0.365]] });
-  if (near) inside(b, { ...front, zone: (p: P) => p[2] > 1.6 }, 'Trim', [[[0.44, 0.187], [0.6, 0.2], [0.72, 0.23], [0.765, 0.3], [0.765, 0.382], [0.655, 0.355], [0.52, 0.285]]], 0.018);
+  b.cut({ ...front, mat: 'Dark', depth: 0.07, zone: (p) => p[2] > 1.7, shape: [[0.375, 0.14], [0.77, 0.165], [0.815, 0.425], [0.62, 0.385], [0.485, 0.31]] });
+  if (near) inside(b, { ...front, zone: (p: P) => p[2] > 1.6 }, 'Trim', [0.21, 0.27, 0.33].map((y, i) => [[0.42 + i * 0.05, y], [0.78, y + 0.02], [0.78, y + 0.03], [0.42 + i * 0.05, y + 0.01]] as Pt[]), 0.02);
 
   // The lamps: slim blades that climb the wings, a row of square lights over one bright line.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.55 && p[1] > 0.36 };
@@ -106,9 +105,9 @@ export function nsx(detail: Detail): Node[] {
 
   // The bonnet: a painted ramp that sinks into a black scoop at the windscreen, and a long slatted leaf on each side.
   const bonnet = (p: P) => p[2] > 0.75 && p[1] > 0.4 && p[0] < 0.88;
-  if (near) b.cut({ axis: 1, mat: 'Paint', wall: 'Paint', depth: 0.028, shape: [[0, 1.5], [0.25, 1.46], [0.37, 1.34], [0.4, 1.18], [0, 1.24]], zone: bonnet });
-  m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0, 1.35], [0.36, 1.285], [0.395, 1.19], [0, 1.265]], zone: bonnet });
-  b.cut({ axis: 1, mat: 'Dark', depth: 0.02, shape: [[0.51, 1.8], [0.63, 1.63], [0.705, 1.42], [0.7, 1.33], [0.62, 1.36], [0.545, 1.56]], zone: bonnet });
+  if (near) b.cut({ axis: 1, mat: 'Paint', wall: 'Trim', depth: 0.045, shape: [[0, 1.56], [0.3, 1.5], [0.43, 1.17], [0, 1.24]], zone: bonnet });
+  m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0, 1.39], [0.36, 1.32], [0.41, 1.19], [0, 1.255]], zone: bonnet });
+  m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.51, 1.8], [0.7, 1.45], [0.7, 1.33], [0.6, 1.38]], zone: bonnet });
   if (near) {
     for (let i = 0; i < 5; i++) {
       const z = 1.66 - i * 0.068;
@@ -116,16 +115,16 @@ export function nsx(detail: Detail): Node[] {
     }
     // Slats on top of the front wheels.
     for (const z of [1.5, 1.43, 1.36, 1.29]) m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.8, z], [0.91, z], [0.91, z - 0.032], [0.8, z - 0.032]], zone: (p) => p[1] > 0.65 });
-    for (const [p, q] of [[[0.46, 2.1], [0.6, 1.62]], [[0.6, 1.62], [0.735, 0.95]]] as [Pt, Pt][]) m.sticker({ axis: 1, on: ['Paint'], mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
+    for (const [p, q] of [[[0.46, 2.1], [0.53, 1.8]]] as [Pt, Pt][]) m.sticker({ axis: 1, on: ['Paint'], mat: 'Dark', depth: 0.0025, shape: stroke(p, q, 0.008), zone: bonnet });
   }
 
   // Slats over the engine, with a painted spine between them.
   const deck = (p: P) => p[1] > 0.84 && p[0] < 0.52;
-  b.cut({ axis: 1, mat: 'Dark', wall: 'Dark', depth: 0.03, shape: [[0.045, -0.5], [0.43, -0.55], [0.36, -1.55], [0.045, -1.6]], zone: deck });
+  m.sticker({ axis: 1, mat: 'Dark', depth: 0.004, shape: [[0.05, -0.5], [0.43, -0.55], [0.36, -1.55], [0.05, -1.6]], zone: deck });
   if (near) {
     const roofAt = (z: number) => SPEC.roof.reduce((y, [a, , , h], i, all) => (i && z <= all[i - 1][0] && z >= a ? h + ((all[i - 1][3] - h) * (z - a)) / (all[i - 1][0] - a) : y), 0.9);
     for (const z of [-0.6, -0.76, -0.92, -1.08, -1.24, -1.4]) {
-      const [y0, y1] = [roofAt(z) + 0.004, roofAt(z - 0.09) - 0.012];
+      const [y0, y1] = [roofAt(z) + 0.03, roofAt(z - 0.09) + 0.008];
       m.plate('Trim', [[0.045, y0, z], [0.405, y0 - 0.034, z], [0.395, y1 - 0.03, z - 0.09], [0.045, y1, z - 0.09]], [0, 0.01, 0]);
     }
   }
@@ -143,9 +142,9 @@ export function nsx(detail: Detail): Node[] {
 
   // The back: a thin line of light under the lid that folds round the end of each lamp.
   const back = { ...rear, zone: (p: P) => p[2] < -1.8 && p[1] > 0.14 };
-  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.35, 0.78], [0.425, 0.685], [0.8, 0.708], [0.868, 0.75], [0.862, 0.812], [0.33, 0.812]] });
+  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.4, 0.7], [0.8, 0.7], [0.868, 0.75], [0.862, 0.814], [0.37, 0.814]] });
   m.sticker({ ...back, on: ['Paint'], mat: 'Taillight', depth: 0.006, shape: [[0, 0.79], [0.34, 0.79], [0.34, 0.811], [0, 0.813]] });
-  if (near) for (const shape of [[[0.32, 0.786], [0.82, 0.783], [0.862, 0.812], [0.32, 0.811]], [[0.82, 0.783], [0.795, 0.738], [0.86, 0.752], [0.862, 0.812]], [[0.42, 0.69], [0.8, 0.71], [0.86, 0.752], [0.795, 0.744], [0.4, 0.716]]] as Pt[][]) m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.007, shape });
+  if (near) for (const shape of [[[0.34, 0.782], [0.82, 0.778], [0.862, 0.812], [0.34, 0.812]], [[0.82, 0.778], [0.8, 0.74], [0.866, 0.752], [0.862, 0.812]], [[0.4, 0.702], [0.8, 0.704], [0.8, 0.74], [0.4, 0.728]], [[0.8, 0.704], [0.866, 0.752], [0.8, 0.74]]] as Pt[][]) m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.007, shape });
   else m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.006, shape: [[0.42, 0.7], [0.8, 0.712], [0.86, 0.755], [0.855, 0.808], [0.36, 0.808]] });
   // The corners are open and slatted, from under the lamps to the ground.
   b.cut({ ...back, mat: 'Dark', depth: 0.03, shape: [[0.62, 0.2], [0.885, 0.2], [0.895, 0.57], [0.64, 0.495]] });
@@ -158,7 +157,7 @@ export function nsx(detail: Detail): Node[] {
     m.sticker({ axis: 2, from: -1, on: ['Steel'], mat: 'Dark', depth: 0.002, shape: disc(0.38, 0.385, 0.036, 10), zone: (p) => p[2] < -2 });
   }
 
-  // The mirrors are in the car's own colour. So far they are all there is in the second one.
+  // On this car the mirrors have the car's own colour: the second one is only for the thin edges and the wing's end plates.
   b.mirror([0.9, 0.87, 0.72], [0.745, 0.765, 0.7]);
   for (const t of m.tris) if (t.mat === 'Paint2') t.mat = 'Paint';
   b.wiper();
