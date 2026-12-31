@@ -90,19 +90,19 @@ export function jaguarEmilFrey(detail: Detail): Node[] {
   b.cut({ ...front, mat: 'Dark', depth: 0.03, shape: [[0, 0.178], [0.44, 0.183], [0.515, 0.2], [0.505, 0.226], [0.42, 0.275], [0.27, 0.306], [0, 0.316]] });
   if (near) inside(b, front, 'Trim', [[[0, 0.19], [0.285, 0.19], [0.27, 0.294], [0, 0.305]], [[0.315, 0.193], [0.44, 0.196], [0.495, 0.21], [0.41, 0.265], [0.305, 0.288]]], 0.012);
 
-  // The lamps: the older car's almonds, smoked, with two small round lights deep in them.
+  // The lamps, traced from the three pictures: they lie level, with a flat foot, a round back and a pointed outer end.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.55 && p[1] > 0.47 };
-  const almond = (r: number): Pt[] => Array.from({ length: near ? 12 : 6 }, (_, i): Pt => {
-    const t = (2 * Math.PI * i) / (near ? 12 : 6);
-    // It leans up to the outside, and its outer end is the blunter one.
-    const x = Math.cos(t) * 0.19;
-    return [0.652 + x * r, 0.597 + (Math.sin(t) * (0.074 + x * 0.06) + x * 0.2) * r];
-  });
-  b.cut({ ...lamp, mat: 'Dark', depth: 0.008, shape: almond(1) });
-  if (near) m.sticker({ ...lamp, on: ['Dark'], mat: 'Glass', depth: 0.004, shape: almond(0.92) });
-  for (const [x, y, r] of [[0.575, 0.58, 0.027], [0.695, 0.602, 0.027]]) {
-    if (near) m.sticker({ ...lamp, on: ['Glass'], mat: 'Steel', depth: 0.002, shape: disc(x, y, r * 1.4, 8) });
-    m.sticker({ ...lamp, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.003, shape: disc(x, y, r, near ? 8 : 6) });
+  const outline: Pt[] = near
+    ? [[0.478, 0.585], [0.505, 0.64], [0.56, 0.667], [0.65, 0.676], [0.73, 0.665], [0.785, 0.642], [0.835, 0.606], [0.852, 0.585], [0.84, 0.569], [0.76, 0.548], [0.67, 0.531], [0.58, 0.529], [0.525, 0.541]]
+    : [[0.478, 0.585], [0.56, 0.667], [0.745, 0.667], [0.858, 0.585], [0.76, 0.54], [0.54, 0.532]];
+  const glass = outline.map(([x, y]): Pt => [0.668 + (x - 0.668) * 0.92, 0.602 + (y - 0.602) * 0.86]);
+  b.cut({ ...lamp, mat: 'Dark', depth: 0.008, shape: outline });
+  if (near) m.sticker({ ...lamp, on: ['Dark'], mat: 'Glass', depth: 0.004, shape: glass });
+  // The skin leans back and to the side here, so the lights are drawn skewed to look round from most sides.
+  const round = (x: number, y: number, r: number): Pt[] => disc(0, 0, r, near ? 8 : 6).map(([u, v]): Pt => [x + u * 0.95 + v * -0.13, y + u * -0.13 + v * 0.62]);
+  for (const [x, y] of [[0.59, 0.587], [0.712, 0.594]]) {
+    if (near) m.sticker({ ...lamp, on: ['Glass'], mat: 'Steel', depth: 0.002, shape: round(x, y, 0.036) });
+    m.sticker({ ...lamp, on: near ? ['Steel'] : ['Dark'], mat: 'Headlight', depth: 0.003, shape: round(x, y, 0.026) });
   }
 
   // The bonnet: two deep square vents that slant towards the nose, slats over the wheels, and a small duct at the windscreen.
