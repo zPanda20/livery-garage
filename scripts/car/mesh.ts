@@ -45,6 +45,8 @@ export const MATERIALS = {
   Name: { color: '#f2f1ec', roughness: 0.5 },
   /** Only in the files of the trophies (`scripts/trophies/`). */
   Gold: { color: '#e3a540', roughness: 0.26, metalness: 0.95 },
+  /** The band of the winner's cup: a game gives it the colour of the series. */
+  Series: { color: '#c8202f', roughness: 0.28, metalness: 0.35 },
   Silver: { color: '#dcdfe3', roughness: 0.18, metalness: 0.95 },
   /** Silver one tone darker: the other squares of a chequered pattern, and grounds behind lettering. */
   Pewter: { color: '#969ba3', roughness: 0.28, metalness: 0.9 },
@@ -76,7 +78,7 @@ export const MATERIALS = {
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'White', 'Black', 'Red', 'Blue', 'Green'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Series', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'White', 'Black', 'Red', 'Blue', 'Green'];
 
 export interface Tri {
   mat: Mat;

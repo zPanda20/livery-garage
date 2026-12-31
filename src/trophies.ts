@@ -1,5 +1,5 @@
-/** The trophies of the Triple Crown and of other crown jewels, for the trophy page and the games. The ids are those of Motorsport World: its crown jewels, and the track for GT3's. A championship's trophy has the name of its class. */
-export type TrophyId = 'monaco' | 'le-mans' | 'indy-500' | 'spa' | 'daytona' | 'charlotte' | 'mount-panorama' | 'nurburgring' | 'interlagos' | 'gp1-drivers';
+/** The trophies of the Triple Crown and of other crown jewels, for the trophy page and the games. The ids are those of Motorsport World: its crown jewels, and the track for GT3's. A championship's trophy has the name of its class, and `winner` is for every race without a trophy of its own. */
+export type TrophyId = 'monaco' | 'le-mans' | 'indy-500' | 'spa' | 'daytona' | 'charlotte' | 'mount-panorama' | 'nurburgring' | 'interlagos' | 'gp1-drivers' | 'winner';
 export interface Trophy {
   id: TrophyId;
   name: string;
@@ -18,4 +18,5 @@ export const TROPHIES: Trophy[] = [
   { id: 'nurburgring', name: '24 Hours of Nürburgring', short: 'Nürburgring', height: 0.46 },
   { id: 'interlagos', name: 'Mil Milhas', short: 'Mil Milhas', height: 0.55 },
   { id: 'gp1-drivers', name: "GP1 Drivers' Championship", short: 'GP1', height: 0.82 },
+  { id: 'winner', name: "Winner's cup", short: 'Winner', height: 0.35 },
 ];
