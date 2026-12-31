@@ -63,6 +63,105 @@ export const R500_TEAMS: R500Team[] = [
       'late-2020s': ['#f4f5f5', '#121316'],
     },
   },
+  {
+    id: 'hornet-sports', name: 'Hornet Sports', race: '27',
+    eras: {
+      'early-2000s': ['#ffc20e', '#131418'],
+      'late-2000s': ['#131418', '#131418'],
+      'early-2010s': ['#ffc20e', '#131418'],
+      'late-2010s': ['#ffc20e', '#131418'],
+      'early-2020s': ['#1b1c20', '#1b1c20'],
+      'late-2020s': ['#131418', '#131418'],
+    },
+  },
+  {
+    id: 'silver-bullet', name: 'Silver Bullet Racing', race: '40',
+    eras: {
+      'early-2000s': ['#a9b2b8', '#cf1f2e'],
+      'late-2000s': ['#a9b2b8', '#1d5fc0'],
+      'early-2010s': ['#a3adb5', '#cf1f2e'],
+      'late-2010s': ['#a3adb5', '#cf1f2e'],
+      'early-2020s': ['#a3adb5', '#cf1f2e'],
+      'late-2020s': ['#9aa5ae', '#cf1f2e'],
+    },
+  },
+  {
+    id: 'ironmile-racing', name: 'Ironmile Racing', race: '8',
+    eras: {
+      'early-2000s': ['#bdc4cd', '#111318'],
+      'late-2000s': ['#111318', '#111318'],
+      'early-2010s': ['#111318', '#111318'],
+      'late-2010s': ['#bdc4cd', '#111318'],
+      'early-2020s': ['#191b1f', '#191b1f'],
+      'late-2020s': ['#d3d9e0', '#111318'],
+    },
+  },
+  {
+    id: 'phantom-talon', name: 'Phantom Talon', race: '64',
+    eras: {
+      'early-2000s': ['#eceaf2', '#15141b'],
+      'late-2000s': ['#15141b', '#5f3fae'],
+      'early-2010s': ['#eceaf2', '#2a1a49'],
+      'late-2010s': ['#5f3fae', '#15141b'],
+      'early-2020s': ['#17161c', '#15141b'],
+      'late-2020s': ['#6d3df0', '#15141b'],
+    },
+  },
+  {
+    id: 'insurgent-motorsport', name: 'Insurgent Motorsport', race: '71',
+    eras: {
+      'early-2000s': ['#b4bac2', '#121418'],
+      'late-2000s': ['#f4f1e8', '#121418'],
+      'early-2010s': ['#121418', '#121418'],
+      'late-2010s': ['#121418', '#121418'],
+      'early-2020s': ['#1a1b1f', '#1a1b1f'],
+      'late-2020s': ['#e2202e', '#121418'],
+    },
+  },
+  {
+    id: 'sugar-rush-racing', name: 'Sugar Rush Racing', race: '48',
+    eras: {
+      'early-2000s': ['#e20074', '#111114'],
+      'late-2000s': ['#e20074', '#111114'],
+      'early-2010s': ['#111114', '#111114'],
+      'late-2010s': ['#f6f6f7', '#111114'],
+      'early-2020s': ['#18181b', '#18181b'],
+      'late-2020s': ['#f2a7bb', '#111114'],
+    },
+  },
+  {
+    id: 'copperline-racing', name: 'Copperline Racing', race: '92',
+    eras: {
+      'early-2000s': ['#9c5238', '#1b2c52'],
+      'late-2000s': ['#f5f3ee', '#1b2c52'],
+      'early-2010s': ['#1b2c52', '#1b2c52'],
+      'late-2010s': ['#f5f3ee', '#1b2c52'],
+      'early-2020s': ['#101a33', '#101a33'],
+      'late-2020s': ['#9c5238', '#1b2c52'],
+    },
+  },
+  {
+    id: 'mobil-1-racing', name: 'Mobil 1 Racing', race: '12',
+    eras: {
+      'early-2000s': ['#f3f4f5', '#0c1f4f'],
+      'late-2000s': ['#0c1f4f', '#e40010'],
+      'early-2010s': ['#f3f4f5', '#0c1f4f'],
+      'late-2010s': ['#f3f4f5', '#0c1f4f'],
+      'early-2020s': ['#0a1636', '#0a1636'],
+      'late-2020s': ['#fafbfc', '#0c1f4f'],
+    },
+  },
+  {
+    id: 'marc-vds', name: 'Marc VDS Racing Team', race: '23',
+    eras: {
+      'early-2000s': ['#f4f3f1', '#7a2140'],
+      'late-2000s': ['#7a2140', '#7a2140'],
+      'early-2010s': ['#b3b7ba', '#7a2140'],
+      'late-2010s': ['#7a2140', '#7a2140'],
+      'early-2020s': ['#1d1218', '#1d1218'],
+      'late-2020s': ['#9c1f49', '#141214'],
+    },
+  },
 ];
 
 /** One team's livery on a car, team by team. */
