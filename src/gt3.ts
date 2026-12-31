@@ -191,12 +191,13 @@ export const GT3_CARS: Gt3Car[] = [
     liveries: team('riftline-motorsport-huracan', 'Riftline Motorsport', ['41', '42'], [['#f5f5f5', '#59f52a'], ['#101112', '#59f52a']], { plate: '#101112', color: '#59f52a' }),
   }),
   car('audi-r8-2015-gt3', 'Audi R8 LMS (2015)', {
-    side: [0.912, 0.43, 0.25],
+    side: [0.912, 0.43, 0.57],
     top: { at: [0, 1.19, -0.15], slope: 0 },
     badge: [
       { center: [0, 0.592, 2.108], normal: [0, 0.97, 0.23], width: 0.19, height: 0.0787 },
       { center: [0, 0.762, -2.186], normal: [0, -0.46, -0.89], width: 0.19, height: 0.0787 },
     ],
+    liveries: team('chromapunk-racing-gt3', 'Chromapunk Racing', ['66', '67'], [['#ff267d', '#c9fa20'], ['#c9fa20', '#ff267d']]),
   }),
   car('emil-frey-jaguar', 'Emil Frey Jaguar GT3', {
     side: [0.862, 0.5, 0.0],
