@@ -1,4 +1,4 @@
-/** The trophies of the Triple Crown and of other crown jewels, for the trophy page and the games. The ids are those of Motorsport World: its crown jewels, and the track for GT3's. */
+/** The trophies of the Triple Crown and of other crown jewels, for the trophy page and the games. The ids are those of Motorsport World: its crown jewels, and the track for GT3's. A championship's trophy has the name of its class. */
 export type TrophyId = 'monaco' | 'le-mans' | 'indy-500' | 'spa' | 'daytona' | 'charlotte' | 'mount-panorama' | 'nurburgring' | 'interlagos' | 'gp1-drivers';
 export interface Trophy {
   id: TrophyId;
