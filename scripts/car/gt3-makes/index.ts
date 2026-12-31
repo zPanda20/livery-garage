@@ -8,6 +8,7 @@ import { bentleyContinental } from './bentleyContinental';
 import { bmwZ4 } from './bmwZ4';
 import { cadillacATSV } from './cadillacATSV';
 import { ferrari458 } from './ferrari458';
+import { jaguarEmilFrey } from './jaguarEmilFrey';
 import { jaguarXKR } from './jaguarXKR';
 import { lamborghiniGallardo } from './lamborghiniGallardo';
 import { lamborghiniHuracan } from './lamborghiniHuracan';
@@ -16,6 +17,7 @@ import { mercedesAMG } from './mercedesAMG';
 import { mercedesSLS } from './mercedesSLS';
 import { nissanGTR } from './nissanGTR';
 import { nissanGTRNismo } from './nissanGTRNismo';
+import { nsx } from './nsx';
 import { porsche991 } from './porsche991';
 import { porsche997 } from './porsche997';
 
@@ -39,4 +41,8 @@ export const gt3Makes: Record<Gt3Id, (detail: Detail) => Node[]> = {
   'nissan-gtr-nismo-gt3': nissanGTRNismo,
   'lamborghini-huracan-gt3': lamborghiniHuracan,
   'audi-r8-2015-gt3': audiR8Second,
+  'emil-frey-jaguar': jaguarEmilFrey,
+  // One body: only the badge differs.
+  'honda-nsx': nsx,
+  'acura-nsx': nsx,
 };

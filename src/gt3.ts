@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'cadillac-ats-v-gt3' | 'nissan-gtr-nismo-gt3' | 'lamborghini-huracan-gt3' | 'audi-r8-2015-gt3' | 'mercedes-amg-gt3';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'cadillac-ats-v-gt3' | 'nissan-gtr-nismo-gt3' | 'lamborghini-huracan-gt3' | 'audi-r8-2015-gt3' | 'mercedes-amg-gt3' | 'emil-frey-jaguar' | 'honda-nsx' | 'acura-nsx';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -37,6 +37,17 @@ const car = (id: Gt3Id, name: string, { side: [x, y, z], turn = 0, top, badge, l
   // The mirrors and the Aston's grille frame and thin edges have the second colour, as on the real cars. Partners' logos are not decided for these cars.
   return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: GT3_LAYOUT }, spaces: [] };
 };
+
+/** The NSX is one body with two badges. `front` and `rear`: how wide and high each badge is. */
+const nsx = (id: Gt3Id, name: string, front: [number, number], rear: [number, number]) =>
+  car(id, name, {
+    side: [0.915, 0.36, 0.35],
+    top: { at: [0, 1.172, -0.22], slope: 0 },
+    badge: [
+      { center: [0, 0.507, 2.158], normal: [0, 0.94, 0.33], width: front[0], height: front[1] },
+      { center: [0, 0.715, -2.222], normal: [0, 0.27, -0.96], width: rear[0], height: rear[1] },
+    ],
+  });
 
 export const GT3_CARS: Gt3Car[] = [
   car('aston-martin-vantage', 'Aston Martin Vantage GT3', {
@@ -184,6 +195,16 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.762, -2.186], normal: [0, -0.46, -0.89], width: 0.19, height: 0.0787 },
     ],
   }),
+  car('emil-frey-jaguar', 'Emil Frey Jaguar GT3', {
+    side: [0.862, 0.5, 0.0],
+    top: { at: [0, 1.235, -0.5], slope: 0 },
+    badge: [
+      { center: [0, 0.575, 2.116], normal: [0, 0.88, 0.47], width: 0.13, height: 0.069 },
+      { center: [0, 0.7, -2.262], normal: [0, 0.21, -0.97], width: 0.2, height: 0.106 },
+    ],
+  }),
+  nsx('honda-nsx', 'Honda NSX GT3', [0.09, 0.075], [0.13, 0.108]),
+  nsx('acura-nsx', 'Acura NSX GT3', [0.085, 0.085], [0.115, 0.115]),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -206,4 +227,7 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'mercedes-amg-gt3': ['#eceef0', '#1fa655'],
   'lamborghini-huracan-gt3': ['#5fc62a', '#1b1d20'],
   'audi-r8-2015-gt3': ['#eceef0', '#24272b'],
+  'emil-frey-jaguar': ['#3436b4', '#15181c'],
+  'honda-nsx': ['#eceeec', '#d8202c'],
+  'acura-nsx': ['#4a4f56', '#d8202c'],
 };
