@@ -8,7 +8,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo' | 'acura-arx-lm' | 'acura-arx-lm-evo';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo' | 'acura-arx-lm' | 'acura-arx-lm-evo' | 'lola-b10' | 'insurgent-r-one';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -172,6 +172,24 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.319, -2.263], normal: [0, 0, -1], width: 0.066, height: 0.066 },
     ],
   }),
+  // Two cars that independent teams can buy. The Lola B10/60 of 2010 and 2011.
+  car('lola-b10', 'Lola B10', {
+    side: [0.982, 0.33, 0.8],
+    top: { at: [0, 0.505, 1.56], slope: 0.31, width: 0.3 },
+    badge: [
+      { center: [0, 0.331, 1.985], normal: [0, 0.911, 0.412], width: 0.29, height: 0.0549 },
+      { center: [0, 0.395, -2.324], normal: [0, 0, -1], width: 0.2, height: 0.0377 },
+    ],
+  }),
+  // The real Rebellion R-One of 2014. Here Luke's team Insurgent Motorsport builds it, and sells it to others.
+  car('insurgent-r-one', 'Insurgent R-One', {
+    side: [0.985, 0.32, 0.86],
+    top: { at: [0, 0.57, 1.5], slope: 0.34, width: 0.34 },
+    badge: [
+      { center: [0, 0.403, 1.88], normal: [0, 0.89, 0.456], width: 0.17, height: 0.135 },
+      { center: [0, 0.317, -2.314], normal: [0, 0, -1], width: 0.105, height: 0.084 },
+    ],
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -190,4 +208,6 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'cadillac-lmp-12-evo': ['#23252a', '#c4141c'],
   'acura-arx-lm': ['#f1f1ee', '#e8502a'],
   'acura-arx-lm-evo': ['#f1f1ee', '#e8502a'],
+  'lola-b10': ['#1f7a45', '#1d1f23'],
+  'insurgent-r-one': ['#eceded', '#cf1626'],
 };
