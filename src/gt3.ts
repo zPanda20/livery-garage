@@ -156,12 +156,13 @@ export const GT3_CARS: Gt3Car[] = [
     ],
   }),
   car('cadillac-ats-v-gt3', 'Cadillac ATS-V.R GT3', {
-    side: [0.905, 0.5, 0.2],
-    top: { at: [0, 1.247, -0.4], slope: 0 },
+    side: [0.905, 0.5, 0.33],
+    top: { at: [0, 1.237, -0.71], slope: -0.12 },
     badge: [
       { center: [0, 0.545, 2.25], normal: [0, 0.4, 0.92], width: 0.17, height: 0.0641 },
       { center: [0, 0.808, -2.24], normal: [0, 0.12, -0.99], width: 0.16, height: 0.0603 },
     ],
+    liveries: team('hornet-sports-ats-v', 'Hornet Sports', ['28', '63'], [['#f8c70c', '#17181b'], ['#17181b', '#f8c70c']], { plate: '#17181b', color: '#f8c70c' }),
   }),
   car('nissan-gtr-nismo-gt3', 'Nissan GT-R Nismo GT3', {
     side: [0.905, 0.52, 0.1],
