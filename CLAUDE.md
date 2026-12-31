@@ -432,7 +432,7 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 
 ## The GP2 cars
 
-- The step below the Single Seaters, which Luke calls GP1, on `gp2.html`: one spec chassis for each era that every team races, in plain paint. Built: **Late 2000s** and **Early 2010s**, after Luke's nine pictures. Luke approved the shape of the late 2000s car: keep it. The early 2010s one is a fifth draft.
+- The step below the Single Seaters, which Luke calls GP1, on `gp2.html`: one spec chassis for each era that every team races, in plain paint. Built: **Late 2000s** and **Early 2010s**, after Luke's nine pictures. Luke approved both shapes: keep them.
 - **They have to be clearly smaller than the GP1 car of their era (Luke):** a first set was nearly as big, and did not follow the plan closely enough. Now they are about 15 % shorter, 8 to 10 % narrower and 5 to 9 % lower, on tyres of about the same size.
 - **Decided (Luke, December 2026):** a GP2 car must not look like another GP1 chassis, or like a smaller GP1 car. So it is drawn from scratch, never from our GP1 car; its wheelbase is short on tyres of about the same size, so that it looks stocky; its bodywork is big and simple with few small parts; and its engine cover is its mark, bolder than on the real cars. Luke really likes the Dallara GP2/11.
 - **GP2's rules run one year ahead of GP1's (Luke),** so that young drivers are ready to move up. "A shared design philosophy focus without copying the look." So the late 2000s car is already on slicks, when our GP1 car of that era has grooves.
