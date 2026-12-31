@@ -110,12 +110,12 @@ export const R500_TEAMS: R500Team[] = [
   {
     id: 'insurgent-motorsport', name: 'Insurgent Motorsport', race: '71',
     eras: {
-      'early-2000s': ['#121418', '#121418'],
-      'late-2000s': ['#e2202e', '#121418'],
+      'early-2000s': ['#b4bac2', '#121418'],
+      'late-2000s': ['#f4f1e8', '#121418'],
       'early-2010s': ['#121418', '#121418'],
       'late-2010s': ['#121418', '#121418'],
       'early-2020s': ['#1a1b1f', '#1a1b1f'],
-      'late-2020s': ['#121418', '#121418'],
+      'late-2020s': ['#e2202e', '#121418'],
     },
   },
   {

@@ -13,4 +13,6 @@ The team of the Koenigsegg GT1s, the Bentleys and the Single Seaters, drawn new 
 | Early 2020s | Matte black, and the mask looks out of the dark, as big as the flank, with the claws over its eye |
 | Late 2020s | Bright violet, with three claws as long as the car |
 
+**Luke's review:** the designs are good. The mask is Luke's own (`assets/logos/phantom-talon-*`), in dark tones on the early 2020s car.
+
 **Claude's choices:** all six ideas. No sponsors.
