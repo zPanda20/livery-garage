@@ -580,6 +580,8 @@ Built so far: its whole build order (the GT3 car, the template, the preview page
 - Flat-shaded, no textures. About 4,500 triangles near for Monaco and Le Mans, about 11,000 for Indianapolis because of its 120 faces; 700 to 2,200 far.
 - **The metals need something to mirror:** without an environment map in the scene, gold and silver are nearly black. `src/trophiesPage.ts` builds a small studio for that.
 - Claude's choices: Monaco is the cup of 2022 with the medallion, its royal monogram replaced by a crown over an M and its plate without a year; the faces on the Indianapolis cup are made up, never real drivers; the man with the flag wears shorts and is kept plain; the plates at Le Mans carry dashes in place of names; the heights of Monaco (0.55 m) and Le Mans (1.2 m).
+- **The other crown jewels get trophies too (Luke, December 2026).** Their id is the race's track in Motorsport World. The page shows them all in one row, by height, and finds its own spacing.
+- **24 Hours of Spa** (`spa.ts`, `spa`): the Art Deco cup of the 1920s on its eight-sided stand of striped ebony, after Luke's pictures, following the one on the start line and the podium; the third picture shows the cup on an older square stand. The grain of one side is the mirror of the next. Three sunken panels in the cup, counted from the angles in the pictures. Claude's choices: 1 m high (an estimate), dashes for the engraving, which can't be read in the pictures, and for the winners' names, seven plates in front and nine on the other sides.
 
 ## The GT3
 
