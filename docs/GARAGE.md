@@ -97,6 +97,18 @@ Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 t
 
 **Late 2010s:** after Luke's nine pictures of 2018 and 2019: "much much bigger and aggressive". **Default:** its real size, 5.6 m long, 2 m wide and 3.66 m between the axles, with a halo. It is too long for the class's livery box, so it has one of 5.8 × 2 × 1.2 m, at 170 px per metre.
 
+## The GP2 cars
+
+Asked for by Luke (December 2026): the cars of GP2, the step below the Single Seaters (GP1) in Motorsport World, on `gp2.html`, in plain paint.
+
+**Decided:** one spec chassis for each era that every team races, drawn from scratch and never from our GP1 car. Clearly smaller than the GP1 car of its era, with a shorter wheelbase on tyres of about the same size, so that it looks stocky. The airbox as its mark: intakes on either side of a pillar, and an engine cover that flows out of them without a sudden cut, shaped as on Luke's photos: a level top that ends in a closed shark's fin on the early 2010s car, a hump and a falling wedge on the late 2000s car. Big simple bodywork with few small parts. Its rules run one year ahead of GP1's.
+
+**Default:** no maker's badge, the Single Seaters' livery box, no spaces for partners yet.
+
+**Late 2000s:** 4.11 m from nose to tail, 1.69 m wide, 2.55 m between the axles, already on slicks.
+
+**Early 2010s:** 4.32 m from nose to tail, 1.66 m wide, 2.6 m between the axles, after the Dallara GP2/11.
+
 ## The R500 cars
 
 Asked for by Luke (December 2026): the cars of the Redline 500 (R500), the American single seater series of Motorsport World, on `r500.html`, in plain paint. One car for each era, after Luke's pictures of CART and IndyCar cars.
@@ -143,7 +155,7 @@ Asked for by Luke (December 2026): mid poly models of the three trophies of the 
 
 ## All cars on one page
 
-Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, R500, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
+Asked for by Luke (December 2026), after the RallyX grid: every Class 1, LMP900, LMP1, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX and GT3 car as a picture on `grid.html`, by make and team. The Class 1, LMP900, LMP1, GT1, GTE and Single Seater pages also show a whole class together in 3D, in rows or on the track.
 
 ## Team hub
 

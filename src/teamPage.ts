@@ -17,6 +17,7 @@ import { load, sizeFor } from './paintings';
 import { pictured } from './pictures';
 import { arrange, button, mark, nameCars, onPick, setCars } from './scene';
 import { listOf } from './series';
+import { GP2, GP2_BOX } from './gp2';
 import { R500, R500_BOX } from './r500';
 import { SINGLE, SINGLE_BOX } from './singleSeater';
 import { STOCK, STOCK_BOX } from './stockCar';
@@ -24,7 +25,7 @@ import { VOLTX, VOLTX_BOX } from './voltx';
 import { carsIn, type Team, type TeamCar, teamIdOf, teamsFrom, type TeamSeries } from './teams';
 
 const pictures = import.meta.glob<string>('../assets/pictures/**/*-front.webp', { eager: true, query: '?url&no-inline', import: 'default' });
-const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,r500,stock-car,voltx}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,r500,stock-car,voltx}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
+const assets = import.meta.glob<string>(['../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,gp2,r500,stock-car,voltx}/*.glb', '../assets/{class-1,lmp900,lmp1,gt1,gte,gt3,single-seater,gp2,r500,stock-car,voltx}/badges/*.png'], { eager: true, query: '?url', import: 'default' });
 const paintings = import.meta.glob<string>('../liveries/**/*.webp', { eager: true, query: '?url', import: 'default' });
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const note = $('note');
@@ -38,6 +39,7 @@ const lists = new Map<string, GameList>([
   ['gt1', listOf('gt1', 'GT1', GT1_BOX, GT1, asset('gt1'))],
   ['gte', listOf('gte', 'GTE', GTE_BOX, GTE, asset('gte'))],
   ['single-seater', listOf('single-seater', 'Single Seater', SINGLE_BOX, SINGLE, asset('single-seater'))],
+  ['gp2', listOf('gp2', 'GP2', GP2_BOX, GP2, asset('gp2'))],
   ['r500', listOf('r500', 'R500', R500_BOX, R500, asset('r500'))],
   ['stock-car', listOf('stock-car', 'Stock Car', STOCK_BOX, STOCK, asset('stock-car'))],
   ['voltx', listOf('voltx', 'VoltX', VOLTX_BOX, VOLTX, asset('voltx'))],

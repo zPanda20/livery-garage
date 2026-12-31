@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, R500, Stock Car and VoltX car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, GP2, R500, Stock Car and VoltX car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -12,6 +12,7 @@ import { GT3_CARS, GT3_LAYOUT } from '../src/gt3';
 import { GTE, GTE_LAYOUT } from '../src/gte';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
+import { GP2 } from '../src/gp2';
 import { R500 } from '../src/r500';
 import { SINGLE } from '../src/singleSeater';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
@@ -148,7 +149,7 @@ for (const [series, layout, car] of [...GT1.map(({ id }) => ['gt1', GT1_LAYOUT, 
     label('rear', 'R', [-0.75, 0.48, 0], 0.08);
   });
 
-for (const [series, { id: car, spec }] of [...SINGLE.map((c) => ['single-seater', c] as const), ...R500.map((c) => ['r500', c] as const)])
+for (const [series, { id: car, spec }] of [...SINGLE.map((c) => ['single-seater', c] as const), ...GP2.map((c) => ['gp2', c] as const), ...R500.map((c) => ['r500', c] as const)])
   await draw(spec.layout, `${series}/${car}-template.png`, `${series}/${car}-test.png`, ({ label, arrow }) => {
     for (const id of ['left', 'right'] as const) {
       label(id, id.toUpperCase(), [0, 0.3, -0.1], 0.1);

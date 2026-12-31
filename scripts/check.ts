@@ -20,6 +20,7 @@ import { COLOURS, type Entry, matches, readDetails, STATUSES } from '../src/libr
 import { groupedRows, MOST, MOST_COMPARED, panes, type Place, places, TV } from '../src/lineup';
 import { carsOf, pictured } from '../src/pictures';
 import { HALLS, paletteFrom } from '../src/stands';
+import { GP2, GP2_BOX, GP2_LAYOUT } from '../src/gp2';
 import { R500, R500_BOX, R500_LAYOUT } from '../src/r500';
 import { R500_TEAMS } from '../src/r500Teams';
 import { LONG_BOX, SINGLE, SINGLE_BOX, SINGLE_LAYOUT } from '../src/singleSeater';
@@ -46,6 +47,7 @@ import { lmp1 } from './car/lmp1';
 import * as L1 from './car/lmp1/chassis';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
+import { gp2, GP2_ERAS } from './car/gp2';
 import { r500, R500_ERAS } from './car/r500';
 import { ERAS, singleSeater } from './car/single-seater';
 import { stock } from './car/stock';
@@ -317,6 +319,30 @@ for (const { id, name, spec, box: own, liveries } of SINGLE) {
   }
 }
 
+// The GP2 cars: each era has its own size and wheels, shorter than the Single Seaters'.
+check('the GP2 template is 190 px per metre', GP2_LAYOUT.pxPerM === 190, GP2_LAYOUT.pxPerM);
+for (const { id, name, spec, liveries } of GP2) {
+  const { size: { nose, tail, half, height }, front, rear } = GP2_ERAS[id];
+  check(`${id} is inside its livery box`, Math.max(nose, -tail) <= GP2_BOX.length / 2, [nose, tail]);
+  for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
+    const file = `gp2/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, gp2[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    check(`${file} is its era's size, on the ground`, Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - tail) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [front, rear].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has its era's wheels`, wheels.join('|') === shared.join('|'), wheels);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height: high } = await loadImage(asset(`gp2/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && high === 1024, [width, high]);
+  }
+  for (const livery of liveries) {
+    const { width, height: high } = await loadImage(readFileSync(new URL(`../liveries/gp2/${livery.painting ?? livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && high === 1024, [width, high]);
+  }
+}
+
 // The R500 cars: each era has its own size and wheels, and its road and oval car are the same but for the wings, the flicks and the wheels.
 check('the R500 template is 190 px per metre', R500_LAYOUT.pxPerM === 190, R500_LAYOUT.pxPerM);
 check('every R500 team has its own race number', new Set(R500_TEAMS.map((t) => t.race)).size === R500_TEAMS.length, R500_TEAMS.map((t) => t.race));
@@ -404,7 +430,7 @@ check('no two VoltX cars share a race number', new Set(streetNumbers).size === s
 
 // The driver's helmet: one template, and in every open car it lies on the helmet.
 check("the helmet's template is 1335 px per metre", helmetLayout().pxPerM === 1335, helmetLayout().pxPerM);
-for (const { id, helmet, nodes } of [...LMP900.map((c) => ({ ...c, nodes: lmp900[c.id] })), ...SINGLE.map((c) => ({ ...c, nodes: singleSeater[c.id] })), ...R500.map((c) => ({ ...c, nodes: r500[c.id] })), ...VOLTX.map((c) => ({ ...c, nodes: voltx[c.id] }))])
+for (const { id, helmet, nodes } of [...LMP900.map((c) => ({ ...c, nodes: lmp900[c.id] })), ...SINGLE.map((c) => ({ ...c, nodes: singleSeater[c.id] })), ...GP2.map((c) => ({ ...c, nodes: gp2[c.id] })), ...R500.map((c) => ({ ...c, nodes: r500[c.id] })), ...VOLTX.map((c) => ({ ...c, nodes: voltx[c.id] }))])
   for (const detail of ['near', 'far'] as const) {
     const points = nodes(detail).flatMap(({ mesh }) => mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p));
     const alone = helmetAlone(detail)[0].mesh.tris.filter((t) => t.mat === 'Helmet').flatMap((t) => t.p);
