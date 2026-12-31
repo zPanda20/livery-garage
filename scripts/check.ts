@@ -28,6 +28,7 @@ import { SINGLE_TEAMS } from '../src/singleSeaterTeams';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
 import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
+import { NEW_TEAMS, waiting } from '../src/newTeams';
 import { VOLTX, VOLTX_BOX, VOLTX_LAYOUT, VOLTX_SIZE, VOLTX_WHEELS } from '../src/voltx';
 import { zip } from '../src/zip';
 import { gt3, WHEEL } from './car/gt3';
@@ -532,7 +533,8 @@ for (const l of liveries) {
   check('the team hub has every car of every team once', teams.flatMap((t) => t.series).flatMap((s) => s.cars).flatMap((c) => c.key ?? []).sort().join() === cars.sort().join());
   check('every team has its own address', new Set(teams.map((t) => t.id)).size === teams.length && teams.every((t) => /^[a-z0-9-]+$/.test(t.id)), teams.map((t) => t.id));
   const logos = readdirSync(new URL('../assets/logos/', import.meta.url)).sort();
-  check('every logo is there for light and dark, and belongs to a team', logos.every((f) => { const [, id, on] = /^(.+)-on-(light|dark)\.webp$/.exec(f) ?? []; return teams.some((t) => t.id === id) && logos.includes(`${id}-on-${on === 'dark' ? 'light' : 'dark'}.webp`); }), logos);
+  check('every logo is there for light and dark, and belongs to a team', logos.every((f) => { const [, id, on] = /^(.+)-on-(light|dark)\.webp$/.exec(f) ?? []; return (teams.some((t) => t.id === id) || NEW_TEAMS.some((t) => t.logos.includes(id))) && logos.includes(`${id}-on-${on === 'dark' ? 'light' : 'dark'}.webp`); }), logos);
+  check('every new team has its logos, and leaves the list with its first car', NEW_TEAMS.every((t) => t.logos.every((l) => logos.includes(`${l}-on-light.webp`))) && waiting(teams).every((n) => !teams.some((t) => t.name === n.name)) && waiting([{ id: 'arrows', name: 'Arrows', series: [] }]).length === NEW_TEAMS.length - 1);
   const seriesOf = (id: string) => teams.find((t) => t.id === id)?.series.map((s) => s.id).join();
   check('a team is one team in every series and game', seriesOf('extreme-speed-motorsports') === 'lmp900,gt1,r500,gt3' && seriesOf('midnight-pack') === 'class-1,one' && seriesOf('ctic-racing') === 'class-1,one' && seriesOf('veyra') === 'one,two');
 }

@@ -2,7 +2,8 @@
 import saved from '../liveries/liveries.json';
 import type { Entry } from './library';
 import { type GameList, loadLists } from './lists';
-import { logoOf } from './logos';
+import { logoOf, ownLogo } from './logos';
+import { type NewTeam, waiting } from './newTeams';
 import { pictured } from './pictures';
 import { carsIn, type Team, type TeamCar, teamsFrom } from './teams';
 
@@ -25,12 +26,15 @@ const card = (team: Team) =>
   make('a', { className: 'team-card', href: `./team.html#${team.id}` },
     make('div', { className: 'team-head' }, make('div', {}, make('h3', {}, team.name), make('p', {}, count(carsIn(team), 'car'))), ...logoOf(team)),
     ...team.series.map((s) => make('div', { className: 'team-line' }, make('b', {}, `${s.name} (${s.cars.length})`), make('div', {}, ...s.cars.slice(0, 4).map(image)))));
+/** A team without a car has no page of its own yet, so its card isn't a link. */
+const newCard = ({ name, logos }: NewTeam) =>
+  make('div', { className: 'team-card new' }, make('h3', {}, name), make('p', {}, 'No cars yet'), make('div', { className: 'team-logos' }, ...logos.flatMap(ownLogo)));
 
 const plain = (text: string) => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+const found = (text: string) => plain(words.value).split(/\s+/).every((w) => plain(text).includes(w));
 function matches(team: Team): boolean {
   if (series && !team.series.some((s) => s.id === series)) return false;
-  const text = plain([team.name, ...team.series.flatMap((s) => [s.name, ...s.cars.map((c) => c.name)])].join(' '));
-  return plain(words.value).split(/\s+/).every((w) => text.includes(w));
+  return found([team.name, ...team.series.flatMap((s) => [s.name, ...s.cars.map((c) => c.name)])].join(' '));
 }
 
 function draw(): void {
@@ -46,11 +50,15 @@ function draw(): void {
     b.setAttribute('aria-pressed', String(id === series));
     return b;
   }));
-  const found = teams.filter(matches);
-  const parts: [string, Team[]][] = [['In several series', found.filter((t) => t.series.length > 1)], ['In one series', found.filter((t) => t.series.length === 1)]];
-  $('teams-shown').replaceChildren(...parts.filter(([, own]) => own.length).map(([title, own]) =>
-    make('section', {}, make('div', { className: 'title' }, make('div', {}, make('h2', {}, title), make('p', {}, `${count(own.length, 'team')}, ${count(own.reduce((sum, t) => sum + carsIn(t), 0), 'car')}`))), make('div', { className: 'team-cards' }, ...own.map(card)))));
-  $('status').hidden = !!found.length;
+  const shown = teams.filter(matches);
+  const fresh = series ? [] : waiting(teams).filter((t) => found(t.name));
+  const parts: [string, Team[]][] = [['In several series', shown.filter((t) => t.series.length > 1)], ['In one series', shown.filter((t) => t.series.length === 1)]];
+  const section = (title: string, about: string, cards: HTMLElement[]) => make('section', {}, make('div', { className: 'title' }, make('div', {}, make('h2', {}, title), make('p', {}, about))), make('div', { className: 'team-cards' }, ...cards));
+  $('teams-shown').replaceChildren(
+    ...(fresh.length ? [section('New teams', `${count(fresh.length, 'team')}, waiting for a first car`, fresh.map(newCard))] : []),
+    ...parts.filter(([, own]) => own.length).map(([title, own]) => section(title, `${count(own.length, 'team')}, ${count(own.reduce((sum, t) => sum + carsIn(t), 0), 'car')}`, own.map(card))),
+  );
+  $('status').hidden = !!(shown.length || fresh.length);
   $('status').textContent = 'No team fits that.';
   // Kept in the address, so that Back from a team returns here.
   history.replaceState(null, '', `#${new URLSearchParams(Object.entries({ series, find: words.value.trim() }).filter(([, v]) => v))}`);
