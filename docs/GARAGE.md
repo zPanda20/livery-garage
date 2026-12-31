@@ -101,13 +101,13 @@ Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 t
 
 Asked for by Luke (December 2026): the cars of GP2, the step below the Single Seaters (GP1) in Motorsport World, on `gp2.html`, in plain paint.
 
-**Decided:** one spec chassis for each era that every team races, drawn from scratch and never from our GP1 car. A shorter wheelbase on tyres of about the same size, so that it looks stocky. An engine cover like an anvil as its mark, bolder than the real one. Big simple bodywork with few small parts. Its rules run one year ahead of GP1's.
+**Decided:** one spec chassis for each era that every team races, drawn from scratch and never from our GP1 car. Clearly smaller than the GP1 car of its era, with a shorter wheelbase on tyres of about the same size, so that it looks stocky. An engine cover like an anvil as its mark, bolder than the real one. Big simple bodywork with few small parts. Its rules run one year ahead of GP1's.
 
 **Default:** no maker's badge, the Single Seaters' livery box, no spaces for partners yet.
 
-**Late 2000s:** 4.53 m from nose to tail, 1.86 m wide, 2.8 m between the axles, already on slicks.
+**Late 2000s:** 4.11 m from nose to tail, 1.69 m wide, 2.55 m between the axles, already on slicks.
 
-**Early 2010s:** 4.83 m from nose to tail, 1.83 m wide, 2.85 m between the axles, after the Dallara GP2/11.
+**Early 2010s:** 4.32 m from nose to tail, 1.66 m wide, 2.6 m between the axles, after the Dallara GP2/11.
 
 ## The R500 cars
 
