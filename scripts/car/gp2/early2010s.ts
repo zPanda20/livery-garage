@@ -7,7 +7,7 @@ import { camera, cover, finish, intakes, sleeve } from './parts';
 
 /**
  * The GP2 car of the early 2010s, an invented car after Luke's pictures of the Dallara GP2/11. Its mark is the
- * airbox in two steps, after Luke's picture: two intakes beside a pillar, and behind them the wider mouth of the engine cover. The rest is
+ * airbox in two steps, after Luke's picture: two intakes beside a pillar, and behind them the wider mouth of the engine cover, whose level top runs on to a point like a swallow's tail. The rest is
  * big and plain: a broad low nose, sidepods like slabs and a pillar ahead of each.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
  */
@@ -63,7 +63,7 @@ function body(m: Mesh, near: boolean) {
   const rim: P[] = [[0.205, 0.725, -0.44], [0.205, 0.83, -0.45], [0.175, 0.93, -0.42], [0.115, 1.0, -0.37], [0.04, 1.035, -0.33]];
   intakes(m, near, rim, { foot: -0.25, top: -0.3, back: -0.52, high: 1.088, wide: 0.036 }, 'Paint2');
   sleeve(m, near, 'Paint2', rim, -0.66, 0.62);
-  cover(m, near, [[-0.68, -0.49, 0.67, 1.09, 0.265, 0.232, 0.06], [-0.95, -0.9, 0.59, 1.085, 0.265, 0.185, 0.055], [-1.32, -1.4, 0.515, 1.05, 0.185, 0.108, 0.047], [-1.72, -1.93, 0.455, 0.985, 0.095, 0.048, 0.036]], { lip: 0.07, deep: 0.12 });
+  cover(m, near, [[-0.68, -0.49, 0.67, 1.09, 0.265, 0.232, 0.06], [-0.92, -0.85, 0.6, 1.083, 0.265, 0.185, 0.055, -0.86], [-1.3, -1.22, 0.525, 1.063, 0.2, 0.115, 0.045, -1.08], [-1.78, -1.66, 0.45, 1.032, 0.09, 0.075, 0.03, -1.28]], { lip: 0.07, deep: 0.07 });
   camera(m, near, 1.112, -0.47, 0.115, 'Accent');
 
   // The sidepods: long and level on top, hollow below at the front.

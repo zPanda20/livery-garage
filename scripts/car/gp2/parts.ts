@@ -20,12 +20,17 @@ export function camera(m: Mesh, near: boolean, y: number, z: number, half: numbe
   if (near) box(m, mat, [half / 2, y + 0.02, z], [half / 2, 0.014, 0.034]);
 }
 
-/** A place along the engine cover: where its foot and its top are, how high they are, and half its width at the foot, the belly and on top. */
-export type Station = [foot: number, top: number, low: number, high: number, wide: number, belly: number, flat: number];
+/**
+ * A place along the engine cover: where its foot and its top are, how high they are, and half its width at the foot, the belly and on top.
+ * With `cut` the line between foot and top is hollow and reaches forward to there, halfway up: the swallow's tail of the GP2/11.
+ */
+export type Station = [foot: number, top: number, low: number, high: number, wide: number, belly: number, flat: number, cut?: number];
+const HALFWAY = 0.52;
 /** Half of the cover's outline at a station, from its foot at the outside up to the middle. */
-export function outline([foot, top, low, high, wide, belly, flat]: Station): P[] {
-  const at = (t: number, x: number): P => [x, low + (high - low) * t, foot + (top - foot) * t ** 1.5];
-  return [at(0, wide), at(0.26, belly * 1.08), at(0.52, belly), at(0.76, belly * 0.78 + flat * 0.22), at(0.93, belly * 0.35 + flat * 0.65), at(1, flat), at(1, 0)];
+export function outline([foot, top, low, high, wide, belly, flat, cut]: Station): P[] {
+  const along = (t: number): number => (cut === undefined ? foot + (top - foot) * t ** 1.5 : t < HALFWAY ? foot + (cut - foot) * (t / HALFWAY) ** 0.75 : cut + (top - cut) * ((t - HALFWAY) / (1 - HALFWAY)) ** 1.7);
+  const at = (t: number, x: number): P => [x, low + (high - low) * t, along(t)];
+  return [at(0, wide), at(0.26, belly * 1.08), at(HALFWAY, belly), at(0.76, belly * 0.78 + flat * 0.22), at(0.93, belly * 0.35 + flat * 0.65), at(1, flat), at(1, 0)];
 }
 const inward = (p: P, c: P, t: number, deep = 0): P => [p[0] + (c[0] - p[0]) * t, p[1] + (c[1] - p[1]) * t, p[2] - deep];
 
@@ -59,8 +64,9 @@ export function sleeve(m: Mesh, near: boolean, mat: Mat, rim: P[], back: number,
 }
 
 /**
- * The engine cover, the mark of every GP2 car: it leaves the airbox at its full width, closes in slowly over the engine and only lets go of
- * the deck behind it, where its flat top in the second colour runs on over the gearbox. With `mouth` its front is a second, larger intake.
+ * The engine cover, the mark of every GP2 car: it leaves the airbox at its full width and closes in over the engine. Its flat top is in the
+ * second colour. Where its last station has a `cut`, the top runs on to a point over a dark outlet, and the foot runs out on the deck.
+ * With `mouth` its front is a second, larger intake.
  */
 export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip: number; deep: number }): void {
   const rows = (near ? stations : stations.filter((_, i) => i !== 1)).map(outline).map((r) => (near ? r : [0, 2, 4, 5, 6].map((i) => r[i])));
@@ -68,7 +74,10 @@ export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip
   loft(m, 'Paint', rows.map((r) => r.slice(0, edge + 1)));
   loft(m, 'Paint2', rows.map((r) => r.slice(edge)));
   const end = rows[rows.length - 1];
-  for (let i = 1; i < edge + 1; i++) m.face('Paint', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, -0.6, -1] });
+  for (let i = 1; i < edge + 1; i++) {
+    const up = end[i][2] > end[i - 1][2];
+    m.face(up ? 'Paint' : 'Dark', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, up ? 0.6 : -0.6, -1] });
+  }
   if (!mouth) return;
   const front = rows[0];
   const c: P = [0, front[0][1], front[0][2]];

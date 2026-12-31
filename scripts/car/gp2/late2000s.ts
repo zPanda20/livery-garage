@@ -7,7 +7,7 @@ import { camera, cover, finish, intakes, outline, type Station } from './parts';
 
 /**
  * The GP2 car of the late 2000s, an invented car after Luke's pictures of the cars of 2008 to 2010. The shortest single seater of the
- * garage, already on slicks. Its airbox is the first, simpler step: two intakes beside a pillar, and an engine cover that starts at their rim and falls to the rear.
+ * garage, already on slicks. Its airbox is the first, simpler step: two intakes beside a pillar, and an engine cover that starts at their rim, humps and falls to the gearbox like a wedge, as on the real cars.
  * A low nose over a front wing that swings down to it, a big triangle of a board behind the front wheel, and one plain shoulder that
  * climbs ahead of each rear wheel.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
@@ -60,7 +60,7 @@ function body(m: Mesh, near: boolean) {
   loft(m, 'Paint', decks);
   m.face('Trim', [[0, 0.33, -2.1], ...decks[decks.length - 1]], { dir: [0, 0, -1] });
   // The airbox: two plain intakes beside a pillar. The engine cover starts at their rim.
-  const stations: Station[] = [[-0.49, -0.4, 0.68, 1.05, 0.25, 0.185, 0.05], [-0.85, -0.85, 0.59, 1.02, 0.25, 0.155, 0.05], [-1.32, -1.38, 0.505, 0.95, 0.17, 0.1, 0.045], [-1.78, -1.94, 0.43, 0.85, 0.08, 0.046, 0.036]];
+  const stations: Station[] = [[-0.49, -0.4, 0.68, 1.05, 0.25, 0.185, 0.05], [-0.85, -0.82, 0.59, 1.045, 0.25, 0.155, 0.055], [-1.32, -1.3, 0.505, 0.89, 0.17, 0.105, 0.05], [-1.84, -1.99, 0.43, 0.665, 0.085, 0.055, 0.04]];
   const rim = outline(stations[0]);
   intakes(m, near, (near ? [0, 1, 2, 3, 4, 5] : [0, 2, 4, 5]).map((i) => rim[i]), { foot: -0.31, top: -0.36, back: -0.5, high: 1.056, wide: 0.04 }, 'Paint2');
   cover(m, near, stations);
