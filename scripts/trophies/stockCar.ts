@@ -1,6 +1,6 @@
-/** The stock car championship: an engine's piston on its rod, and the fire on it is the cup. Claude's design, after an idea Luke picked. */
+/** The stock car championship: an engine's piston on its rod, before a wall of fire that waves like a chequered flag (Luke's idea, after the cup of the 2000s). */
 import { type Detail, type Mat, Mesh, type Node, type P, type Pt } from '../car/mesh';
-import { curve, lathe, leaf, lettering, pressed } from './shapes';
+import { lathe, leaf, lettering, pressed } from './shapes';
 
 /** Metres: the flywheel it stands on, the middle of the crank, the piston's pin, its foot and its crown, and the highest flame. */
 const [WHEEL, CRANK, PIN, SKIRT, CROWN, TOP] = [0.05, 0.128, 0.372, 0.33, 0.448, 0.72];
@@ -17,7 +17,8 @@ function flywheel(m: Mesh, near: boolean) {
     return [Math.sin(a) * r, Math.cos(a) * r];
   }) : ring(0.146, 16, 0);
   pressed(m, 'Steel', gear, 0.008, 0.032, { place: (x, y, z) => [x, z, y] });
-  lathe(m, 'Lacquer', [[0.134, 0.032], [0.1335, 0.034], [0.112, 0.0345], [0.108, WHEEL], [0, WHEEL]], near ? 48 : 16);
+  lathe(m, 'Lacquer', [[0.134, 0.032], [0.1335, 0.034], [0.118, 0.0345]], near ? 48 : 16);
+  lathe(m, 'Black', [[0.118, 0.0345], [0.113, WHEEL], [0, WHEEL]], near ? 48 : 16);
   if (!near) return;
   for (let i = 0; i < 12; i++) {
     const a = ((i + 0.5) / 12) * Math.PI * 2;
@@ -83,44 +84,61 @@ function piston(m: Mesh, near: boolean) {
     m.face('Silver', [at(BORE, a, foot(a)), at(BORE, b, foot(b)), at(BORE - 0.006, b, foot(b)), at(BORE - 0.006, a, foot(a))], { dir: [0, -1, 0] });
     m.face('Gunmetal', [at(BORE - 0.006, a, 0.398), at(BORE - 0.006, b, 0.398), at(0, 0, 0.398)], { dir: [0, -1, 0] });
   }
+  lathe(m, 'Copper', [[0.056, CROWN + 0.0004], [0.053, CROWN + 0.0022], [0.05, CROWN + 0.0004]], n);
   round(m, 'Silver', PIN, 0.028, -0.02, 0.02, near ? 24 : 8, 0.012);
   round(m, 'Copper', PIN, 0.0145, -BORE * 0.985, BORE * 0.985, near ? 20 : 6);
   if (near) for (const s of [-1, 1]) round(m, 'Silver', PIN, 0.022, s > 0 ? 0.05 : -BORE, s > 0 ? BORE : -0.05, 24, 0.0145);
 }
 
-/** Tongues of fire that stand on the crown and close up into a cup. Each is one sheet that narrows to a curled tip. */
+/** The wall of fire behind the piston: a sheet that waves like a chequered flag and fans out to one side. Each column of its squares ends in a flame. */
 function fire(m: Mesh, near: boolean) {
-  const layer = (count: number, turn: number, tips: number[], out: Pt[], lean: number, mats: [Mat, Mat, Mat]) => {
-    for (let k = 0; k < count; k++) {
-      const tip = tips[k % tips.length];
-      const way = k % 2 ? 1 : 0.72;
-      const at = (t: number, w: number): P => {
-        const y = CROWN - 0.002 + (tip - CROWN) * t;
-        const half = curve([[0, 1.04], [0.28, 1.06], [0.5, 0.72], [0.75, 0.36], [0.92, 0.12], [1, 0.012]], t) * (Math.PI / count);
-        // It leans one way, and its tip swings back.
-        const middle = ((k + turn) / count) * Math.PI * 2 + lean * way * (Math.sin(t * 4.4) * 0.6 + t * 0.5) * t;
-        const a = middle + (w * 2 - 1) * half;
-        const r = curve(out, (y - CROWN) / (TOP - CROWN)) + 0.007 * Math.cos((w * 2 - 1) * 1.5) * Math.min(1, t * 4) + (way - 0.8) * 0.03 * t * t;
-        return [Math.sin(a) * r, y, Math.cos(a) * r];
-      };
-      leaf(m, mats, at, near ? [16, 4] : [4, 1], 0.0035);
-    }
-  };
-  layer(8, 0, [TOP, 0.655, 0.7, 0.665], [[0, 0.056], [0.2, 0.079], [0.45, 0.093], [0.75, 0.1], [1, 0.121]], 0.62, ['Gold', 'Gold', 'Gold']);
-  layer(near ? 11 : 6, 0.4, [0.6, 0.548, 0.625, 0.562, 0.585], [[0, 0.066], [0.2, 0.094], [0.45, 0.112], [0.7, 0.128], [1, 0.14]], 0.5, ['Flame', 'Flame', 'Flame']);
+  const columns = 8;
+  const rows = 7;
+  const tips = [0.79, 0.86, 0.95, 0.89, 1, 0.92, 0.97, 0.85];
+  // Up to here the columns are one cloth.
+  const free = 0.62;
+  for (let k = 0; k < columns; k++) {
+    const at = (u: number, w: number): P => {
+      const v = u * tips[k];
+      const loose = Math.max(0, (v - free) / (tips[k] - free));
+      const narrow = 1 - 0.97 * loose ** 1.35;
+      // A flame leans and swings back at its tip.
+      const across = (k + 0.5 + (w - 0.5) * narrow * 1.004 + 0.75 * loose ** 1.2 * Math.sin(loose * 2.5 + 0.3)) / columns;
+      const lean = (-0.1 + across * 0.52) * v;
+      const x = -0.098 + across * 0.196 + lean * 0.62 + 0.012 * Math.sin(v * 5);
+      const y = WHEEL - 0.004 + (TOP - WHEEL) * v * (1 - 0.13 * (across - 0.55) ** 2);
+      // The waves run across the cloth and travel a little as they climb.
+      const z = -0.074 + (0.024 + 0.026 * v) * Math.sin(across * 11.4 - v * 2.1 + 0.7) - 0.05 * v;
+      return [x, y, z];
+    };
+    const hot = (t: number): Mat => (t < 0.24 ? 'Flame' : t < 0.52 ? 'Copper' : 'Gold');
+    const cloth = (u: number): [Mat, Mat, Mat] => {
+      const v = u * tips[k];
+      const dark = v < free + 0.03 && (Math.floor((v / (free + 0.03)) * rows) + k) % 2 === 0;
+      const mat: Mat = dark ? 'Gunmetal' : hot(v);
+      return [mat, mat, v > 0.6 ? 'Gold' : 'Copper'];
+    };
+    leaf(m, cloth, at, near ? [38, 4] : [11, 1], 0.0048);
+  }
 }
 
 export function stockCar(detail: Detail): Node[] {
   const m = new Mesh();
   const near = detail === 'near';
   flywheel(m, near);
-  rod(m, near);
-  piston(m, near);
+  // Rod and piston stand ahead of the fire.
+  const engine = new Mesh();
+  rod(engine, near);
+  piston(engine, near);
+  m.add(engine, ([x, y, z]): P => [x * 0.9, WHEEL + (y - WHEEL) * 0.9, z * 0.9 + 0.036]);
   fire(m, near);
   if (near) {
     // Its name stands on the slope between the wheel's rim and the crank.
-    const on = (r: number) => (u: number, v: number): P => [Math.sin(u / r) * r, 0.0422 + v, Math.cos(u / r) * (0.1125 - (v + 0.0077) * 0.26)];
-    lettering(m, 'Copper', 'STOCK CAR CHAMPION', 0.0092, 1.1, on(0.111), (x) => [Math.sin(x / 0.111), 0.2, Math.cos(x / 0.111)]);
+    const on = (u: number, v: number): P => {
+      const r = 0.1158 - v * 0.32 + 0.0006;
+      return [Math.sin(u / 0.116) * r, 0.0424 + v, Math.cos(u / 0.116) * r];
+    };
+    lettering(m, 'Gold', 'STOCK CAR CHAMPION', 0.0112, 1.15, on, (x) => [Math.sin(x / 0.116), 0.3, Math.cos(x / 0.116)]);
   }
   return [{ name: 'Trophy', mesh: m }];
 }

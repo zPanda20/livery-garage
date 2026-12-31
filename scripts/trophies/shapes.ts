@@ -175,7 +175,8 @@ export function pipe(m: Mesh, mat: Mat | ((t: number) => Mat), path: P[], radius
 }
 
 /** A bent sheet with a thickness: `at` gives its middle, 0 to 1 along and across. Its first side is the one that `along` x `across` points to. */
-export function leaf(m: Mesh, [first, second, edge]: [Mat, Mat, Mat], at: (along: number, across: number) => P, [n, k]: Pt, thick: number | ((along: number) => number)) {
+export function leaf(m: Mesh, mats: [Mat, Mat, Mat] | ((along: number, across: number) => [Mat, Mat, Mat]), at: (along: number, across: number) => P, [n, k]: Pt, thick: number | ((along: number, across: number) => number)) {
+  const of = (i: number, j: number) => (typeof mats === 'function' ? mats((i + 0.5) / n, (j + 0.5) / k) : mats);
   const e = 1e-3;
   const normal = (t: number, w: number): P => {
     const [t0, t1, w0, w1] = [Math.max(0, t - e), Math.min(0.995, t + e), Math.max(0, w - e), Math.min(1, w + e)];
@@ -184,7 +185,7 @@ export function leaf(m: Mesh, [first, second, edge]: [Mat, Mat, Mat], at: (along
   const both = Array.from({ length: n + 1 }, (_, i) => Array.from({ length: k + 1 }, (_, j) => {
     const [t, w] = [i / n, j / k];
     const [p, o] = [at(t, w), normal(t, w)];
-    const h = (typeof thick === 'function' ? thick(t) : thick) / 2;
+    const h = (typeof thick === 'function' ? thick(t, w) : thick) / 2;
     return [add(p, o, h), add(p, o, -h), o] as [P, P, P];
   }));
   for (let i = 0; i < n; i++)
@@ -194,10 +195,11 @@ export function leaf(m: Mesh, [first, second, edge]: [Mat, Mat, Mat], at: (along
       // Cut along the shorter way across, or a twisted sheet looks like a saw.
       const [d0, d1] = [add(c[2][0], c[0][0], -1), add(c[3][0], c[1][0], -1)].map((v) => Math.hypot(...v));
       if (d1 < d0) c.push(c.shift()!);
+      const [first, second] = of(i, j);
       m.face(first, c.map((v) => v[0]), { dir: o });
       m.face(second, c.map((v) => v[1]), { dir: [-o[0], -o[1], -o[2]] });
     }
-  const rim = (a: [P, P, P], b: [P, P, P], from: P) => m.face(edge, [a[0], b[0], b[1], a[1]], { from });
-  for (let i = 0; i < n; i++) for (const j of [0, k]) rim(both[i][j], both[i + 1][j], mix(both[i][k / 2 | 0][0], both[i][k / 2 | 0][1], 0.5));
-  for (let j = 0; j < k; j++) for (const i of [0, n]) rim(both[i][j], both[i][j + 1], both[i ? n - 1 : 1][k / 2 | 0][0]);
+  const rim = (a: [P, P, P], b: [P, P, P], from: P, i: number, j: number) => m.face(of(i, j)[2], [a[0], b[0], b[1], a[1]], { from });
+  for (let i = 0; i < n; i++) for (const j of [0, k]) rim(both[i][j], both[i + 1][j], mix(both[i][k / 2 | 0][0], both[i][k / 2 | 0][1], 0.5), i, Math.min(j, k - 1));
+  for (let j = 0; j < k; j++) for (const i of [0, n]) rim(both[i][j], both[i][j + 1], both[i ? n - 1 : 1][k / 2 | 0][0], Math.min(i, n - 1), j);
 }
