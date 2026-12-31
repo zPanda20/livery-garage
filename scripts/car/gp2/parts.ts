@@ -102,6 +102,52 @@ export function cover(m: Mesh, near: boolean, stations: Station[], mouth?: { lip
   m.face('Dark', [[0, c[1], c[2] - (near ? mouth.deep : 0)], ...(near ? inside : inner)], { dir: [0, 0, 1] });
 }
 
+/** A cross section of the twin airbox and the cover behind it: foot, waist, the horn's lower corner, its upper corners (outside and top), its inner top, the foot of its inner wall, and the saddle in the middle. */
+export type Horns = [foot: P, waist: P, under: P, out: P, top: P, inner: P, wall: P, saddle: P];
+
+/**
+ * The twin airbox, after the McLaren M23: two intakes that stand apart like horns, slim beside the driver's head and wide above it, with a
+ * low saddle between them. Behind, the horns sink and the saddle rises until they are one spine that falls to the gearbox.
+ * What makes it modern: folded edges, horns that sweep back, a thin rim in the second colour, and a painted fin in the saddle that hides the roll hoop.
+ */
+export function horns(m: Mesh, near: boolean, stations: Horns[], fin: { foot: number; top: number; back: number; high: number; wide: number }): void {
+  const rows = (near ? stations : stations.filter((_, i) => i !== 1)).map((r) => (near ? r : [0, 1, 2, 3, 5, 6, 7].map((i) => r[i])));
+  const edge = near ? 4 : 3;
+  loft(m, 'Paint', rows.map((r) => r.slice(0, edge + 1)));
+  loft(m, 'Paint2', rows.map((r) => r.slice(edge)));
+  const end = rows[rows.length - 1];
+  for (let i = 1; i < end.length; i++) m.face('Dark', [end[i - 1], end[i], [0, end[i][1], end[i][2]], [0, end[i - 1][1], end[i - 1][2]]], { dir: [0, -0.6, -1] });
+
+  // The mouth: its rim, and a hole in the shape of a boot upside down.
+  const front = rows[0];
+  const wall = front[front.length - 2];
+  const heel: P = [wall[0] + 0.035, front[0][1], wall[2]];
+  const ring = [heel, ...front.slice(0, -1)];
+  const lip = 0.02;
+  const inner = ring.map((p, i): P => {
+    const [a, b] = [ring[(i + ring.length - 1) % ring.length], ring[(i + 1) % ring.length]];
+    const side = (q: P, r: P) => { const l = Math.hypot(r[0] - q[0], r[1] - q[1]); return [-(r[1] - q[1]) / l, (r[0] - q[0]) / l]; };
+    const [u, v] = [side(a, p), side(p, b)];
+    const k = lip / Math.max(0.35, 1 + u[0] * v[0] + u[1] * v[1]);
+    return [p[0] + (u[0] + v[0]) * k, p[1] + (u[1] + v[1]) * k, p[2] - 0.004];
+  });
+  const deep = 0.14;
+  const inside = inner.map(([x, y, z]): P => (near ? [x * 0.9 + 0.012, y - Math.max(0, y - 0.8) * 0.12, z - deep] : [x, y, z]));
+  ring.forEach((p, i) => {
+    const n = (i + 1) % ring.length;
+    m.face('Paint2', [p, ring[n], inner[n], inner[i]], { dir: [0, 0, 1] });
+    if (near) m.face('Dark', [inner[i], inner[n], inside[n], inside[i]], { dir: [ring[n][1] - p[1] > 0 ? -1 : ring[n][1] - p[1] < 0 ? 1 : 0, ring[n][0] - p[0], 0] });
+  });
+  const last = inside.length - 1;
+  m.face('Dark', [inside[0], inside[1], inside[2], inside[last]], { dir: [0, 0, 1] });
+  m.face('Dark', [inside[last], ...inside.slice(2, last)], { dir: [0, 0, 1] });
+  // Between the mouths, and the fin that stands in the saddle.
+  const low = front[front.length - 1];
+  m.face('Paint', [[0, heel[1], heel[2] + 0.03], heel, wall, low], { dir: [0, 0, 1] });
+  const { foot, top, back, high, wide } = fin;
+  m.hexa('Paint', [[0, low[1] - 0.03, foot], [wide * 0.4, low[1] - 0.03, foot - 0.01], [wide, low[1] - 0.03, foot - 0.12], [0, low[1] - 0.03, back], [0, high, top], [wide * 0.35, high, top - 0.01], [wide * 0.6, high - 0.01, top - 0.11], [0, high - 0.02, top - 0.2]]);
+}
+
 /** The finished car, out of its left half as it was drawn. */
 export function finish(half: Mesh, detail: Detail, era: GP2Era, { x, y, z }: Seat): Node[] {
   const place = shrink(era);

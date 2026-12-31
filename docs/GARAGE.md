@@ -101,7 +101,7 @@ Asked for by Luke (December 2026), after Luke's six pictures of cars from 1990 t
 
 Asked for by Luke (December 2026): the cars of GP2, the step below the Single Seaters (GP1) in Motorsport World, on `gp2.html`, in plain paint.
 
-**Decided:** one spec chassis for each era that every team races, drawn from scratch and never from our GP1 car. Clearly smaller than the GP1 car of its era, with a shorter wheelbase on tyres of about the same size, so that it looks stocky. The airbox as its mark: intakes on either side of a pillar, and an engine cover that flows out of them without a sudden cut, shaped as on Luke's photos: a level top that ends in a closed shark's fin on the early 2010s car, a hump and a falling wedge on the late 2000s car. Big simple bodywork with few small parts. Its rules run one year ahead of GP1's.
+**Decided:** one spec chassis for each era that every team races, drawn from scratch and never from our GP1 car. Clearly smaller than the GP1 car of its era, with a shorter wheelbase on tyres of about the same size, so that it looks stocky. The airbox as its mark: intakes on either side of a pillar, and an engine cover that flows out of them without a sudden cut, shaped as on Luke's photos: a level top that ends in a closed shark's fin on the early 2010s car, two horns after the McLaren M23 and a falling wedge on the late 2000s car. Big simple bodywork with few small parts. Its rules run one year ahead of GP1's.
 
 **Default:** no maker's badge, the Single Seaters' livery box, no spaces for partners yet.
 

@@ -3,11 +3,11 @@ import { Mesh, type Detail, type Node, type P, type Pt } from '../mesh';
 import { diffuser, lines, mirrorOn, mouth, screen, slab, tail, thin } from '../r500/parts';
 import { across, blade, loft, rod, sheet, upright } from '../single-seater/parts';
 import { LATE_2000S, type GP2Era } from './eras';
-import { camera, cover, finish, intakes, outline, type Station } from './parts';
+import { camera, finish, horns } from './parts';
 
 /**
  * The GP2 car of the late 2000s, an invented car after Luke's pictures of the cars of 2008 to 2010. The shortest single seater of the
- * garage, already on slicks. Its airbox is the first, simpler step: two intakes beside a pillar, and an engine cover that starts at their rim, humps and falls to the gearbox like a wedge, as on the real cars.
+ * garage, already on slicks. Its airbox stands up in two horns like the McLaren M23's, and behind them the engine cover falls to the gearbox like a wedge, as on the real cars.
  * A low nose over a front wing that swings down to it, a big triangle of a board behind the front wheel, and one plain shoulder that
  * climbs ahead of each rear wheel.
  * Lines are [z, value], front to rear, at the size of the real car; `finish` makes it smaller.
@@ -59,12 +59,14 @@ function body(m: Mesh, near: boolean) {
   const decks = (near ? [-0.4, -0.9, -1.5, -2.1] : [-0.4, -1.3, -2.1]).map((z) => thin(near, deckRow(z), [0, 1, 3]));
   loft(m, 'Paint', decks);
   m.face('Trim', [[0, 0.33, -2.1], ...decks[decks.length - 1]], { dir: [0, 0, -1] });
-  // The airbox: two plain intakes beside a pillar. The engine cover starts at their rim.
-  const stations: Station[] = [[-0.49, -0.4, 0.68, 1.05, 0.25, 0.185, 0.05], [-0.85, -0.82, 0.59, 1.045, 0.25, 0.155, 0.055], [-1.32, -1.3, 0.505, 0.89, 0.17, 0.105, 0.05], [-1.84, -1.99, 0.43, 0.665, 0.085, 0.055, 0.04]];
-  const rim = outline(stations[0]);
-  intakes(m, near, (near ? [0, 1, 2, 3, 4, 5] : [0, 2, 4, 5]).map((i) => rim[i]), { foot: -0.31, top: -0.36, back: -0.5, high: 1.056, wide: 0.04 }, 'Paint2');
-  cover(m, near, stations);
-  camera(m, near, 1.066, -0.52, 0.17, 'Accent');
+  // The airbox: two horns with a saddle between them, and one spine that falls from them to the gearbox.
+  horns(m, near, [
+    [[0.19, 0.69, -0.4], [0.185, 0.85, -0.42], [0.285, 0.905, -0.5], [0.29, 1.02, -0.5], [0.262, 1.052, -0.49], [0.095, 1.07, -0.42], [0.062, 0.87, -0.38], [0, 0.85, -0.38]],
+    [[0.21, 0.6, -0.78], [0.178, 0.795, -0.79], [0.236, 0.872, -0.83], [0.234, 0.972, -0.83], [0.206, 1.006, -0.83], [0.08, 1.028, -0.8], [0.048, 0.92, -0.79], [0, 0.91, -0.79]],
+    [[0.205, 0.545, -1.12], [0.15, 0.73, -1.13], [0.165, 0.815, -1.14], [0.15, 0.9, -1.14], [0.125, 0.935, -1.14], [0.055, 0.955, -1.14], [0.03, 0.95, -1.14], [0, 0.95, -1.14]],
+    [[0.085, 0.43, -1.84], [0.075, 0.5, -1.88], [0.072, 0.55, -1.91], [0.066, 0.61, -1.94], [0.05, 0.645, -1.96], [0.03, 0.66, -1.97], [0.015, 0.665, -1.97], [0, 0.665, -1.97]],
+  ], { foot: -0.42, top: -0.62, back: -1.12, high: 1.1, wide: 0.036 });
+  camera(m, near, 1.108, -0.67, 0.115, 'Accent');
 
   // The sidepods, hollow below.
   const pods = (near ? [0.22, -0.1, -0.85, -1.3, -1.8] : [0.22, -0.1, -0.85, -1.8]).map(podRow);
