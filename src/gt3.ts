@@ -115,6 +115,8 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.408, 2.29], normal: [0, 0.03, 1], width: 0.2, height: 0.2 },
       { center: [0, 0.66, -2.287], normal: [0, 0.2, -1], width: 0.085, height: 0.085 },
     ],
+    // After the team's Macau touring cars, calmer than its later ones: 72 split down the middle, 26 with a neon middle.
+    liveries: team('red-lantern-racing-sls', 'Red Lantern Racing', ['72', '26'], [['#d01c26', '#0b4a3c'], ['#e2f01a', '#101619']], { plate: '#101619', color: '#ffc83a' }),
   }),
   car('bmw-z4', 'BMW Z4 GT3', {
     side: [0.895, 0.46, 0.0],
