@@ -30,7 +30,7 @@ const rods = (front: number, rear: number, lift: number): Era['rods'] => [
 /** About 2008 to 2010, drawn after Luke's photos of the cars of those years. */
 export const LATE_2000S: GP2Era = {
   scale: { wide: 0.91, high: 0.94, long: 0.9 },
-  size: { nose: 2.056, tail: -2.051, half: 0.845, height: 1.034 },
+  size: { nose: 2.056, tail: -2.051, half: 0.845, height: 0.995 },
   front: { z: 1.12, x: 0.69, radius: 0.32, halfWidth: 0.155, rim: 0.184, spokes: 10 },
   rear: { z: -1.43, x: 0.655, radius: 0.33, halfWidth: 0.19, rim: 0.184, spokes: 10 },
   rods: rods(1.12, -1.43, 0),
