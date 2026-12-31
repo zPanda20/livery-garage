@@ -85,9 +85,13 @@ export const MATERIALS = {
   Straw: { color: '#c79a52', roughness: 0.24, metalness: 0.95 },
   Violet: { color: '#8a4a86', roughness: 0.24, metalness: 0.95 },
   HotBlue: { color: '#3f62b0', roughness: 0.24, metalness: 0.95 },
-  /** The light in VoltX's trophy, and the metal round it. */
-  Volt: { color: '#0a94ff', roughness: 0.3, glows: true },
-  Titanium: { color: '#828b99', roughness: 0.2, metalness: 0.95 },
+  /** The light in VoltX's trophy, and the glass round it. */
+  Volt: { color: '#0070ff', roughness: 0.3, glows: true },
+  VoltGlass: { color: '#5f9fd0', roughness: 0.03, metalness: 0.6, opacity: 0.3 },
+  VoltIce: { color: '#a9d2f0', roughness: 0.05, metalness: 0.6, opacity: 0.4 },
+  VoltEdge: { color: '#eaf6ff', roughness: 0.1, metalness: 0.5 },
+  VoltHalo: { color: '#0060ff', roughness: 0.3, opacity: 0.42, glows: true },
+  Spark: { color: '#bfeaff', roughness: 0.3, glows: true },
   White: { color: '#f4f3ee', roughness: 0.45 },
   Black: { color: '#101114', roughness: 0.5 },
   Red: { color: '#c8142a', roughness: 0.45 },
@@ -96,7 +100,7 @@ export const MATERIALS = {
 } satisfies Record<string, Material>;
 export type Mat = keyof typeof MATERIALS;
 /** Left out of a file that doesn't use them. The others are in every file, used or not. */
-const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Series', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'Copper', 'Flame', 'Gunmetal', 'Dirt', 'Asphalt', 'Gravel', 'Marble', 'Night', 'Straw', 'Violet', 'HotBlue', 'Volt', 'Titanium', 'White', 'Black', 'Red', 'Blue', 'Green'];
+const OPTIONAL: Mat[] = ['Strip', 'Screen', 'Helmet', 'Wheel', 'Lettering', 'Name', 'Gold', 'Series', 'Silver', 'Pewter', 'PaleGold', 'Brass', 'Wood', 'LightWood', 'DarkWood', 'Mahogany', 'Bronze', 'Ebony', 'Lacquer', 'Carbon', 'Weave', 'Clear', 'Crystal', 'Copper', 'Flame', 'Gunmetal', 'Dirt', 'Asphalt', 'Gravel', 'Marble', 'Night', 'Straw', 'Violet', 'HotBlue', 'Volt', 'VoltGlass', 'VoltIce', 'VoltEdge', 'VoltHalo', 'Spark', 'White', 'Black', 'Red', 'Blue', 'Green'];
 
 export interface Tri {
   mat: Mat;

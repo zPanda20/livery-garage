@@ -1,4 +1,5 @@
 /** The stock car championship: an engine's piston on its rod, before a wall of fire that waves like a chequered flag (Luke's idea, after the cup of the 2000s). */
+import * as THREE from 'three';
 import { type Detail, type Mat, Mesh, type Node, type P, type Pt } from '../car/mesh';
 import { lathe, leaf, lettering, pressed } from './shapes';
 
@@ -90,35 +91,45 @@ function piston(m: Mesh, near: boolean) {
   if (near) for (const s of [-1, 1]) round(m, 'Silver', PIN, 0.022, s > 0 ? 0.05 : -BORE, s > 0 ? BORE : -0.05, 24, 0.0145);
 }
 
-/** The wall of fire behind the piston: a sheet that waves like a chequered flag and fans out to one side. Each column of its squares ends in a flame. */
+/** Where the piston runs: the middle of its cylinder ahead of the trophy's middle, and the cylinder's own radius. */
+const [AHEAD, BOW] = [0.018, 0.0835];
+/** The wall of fire, seen from above, from left to right: a wave, half the cylinder round the back of the piston, and longer waves. */
+const PLAN: P[] = [[-0.182, 0.046, 0], [-0.158, 0.012, 0], [-0.132, 0.012, 0], [-0.112, 0.046, 0], [-0.093, 0.05, 0], ...[-88, -66, -44, -22, 0, 22, 44, 66, 88].map((d): P => [Math.sin((d * Math.PI) / 180) * BOW, AHEAD - Math.cos((d * Math.PI) / 180) * BOW, 0]), [0.093, 0.05, 0], [0.113, 0.052, 0], [0.134, 0.016, 0], [0.158, -0.012, 0], [0.184, 0.012, 0], [0.206, 0.05, 0], [0.232, 0.052, 0], [0.254, 0.018, 0], [0.276, -0.008, 0]];
+
+/** One sheet of fire that waves like a chequered flag and holds the piston in its fold. Each column of its squares ends in a flame. */
 function fire(m: Mesh, near: boolean) {
-  const columns = 8;
+  const columns = 13;
   const rows = 7;
-  const tips = [0.79, 0.86, 0.95, 0.89, 1, 0.92, 0.97, 0.85];
+  const tips = [0.75, 0.82, 0.7, 0.82, 0.77, 0.88, 0.83, 0.94, 0.87, 1, 0.9, 0.95, 0.82];
+  const plan = new THREE.CatmullRomCurve3(PLAN.map((q) => new THREE.Vector3(...q)), false, 'centripetal');
+  const spots = plan.getSpacedPoints(240);
   // Up to here the columns are one cloth.
-  const free = 0.62;
+  const free = 0.6;
   for (let k = 0; k < columns; k++) {
     const at = (u: number, w: number): P => {
       const v = u * tips[k];
       const loose = Math.max(0, (v - free) / (tips[k] - free));
-      const narrow = 1 - 0.97 * loose ** 1.35;
       // A flame leans and swings back at its tip.
-      const across = (k + 0.5 + (w - 0.5) * narrow * 1.004 + 0.75 * loose ** 1.2 * Math.sin(loose * 2.5 + 0.3)) / columns;
-      const lean = (-0.1 + across * 0.52) * v;
-      const x = -0.098 + across * 0.196 + lean * 0.62 + 0.012 * Math.sin(v * 5);
-      const y = WHEEL - 0.004 + (TOP - WHEEL) * v * (1 - 0.13 * (across - 0.55) ** 2);
-      // The waves run across the cloth and travel a little as they climb.
-      const z = -0.074 + (0.024 + 0.026 * v) * Math.sin(across * 11.4 - v * 2.1 + 0.7) - 0.05 * v;
-      return [x, y, z];
+      const across = (k + 0.5 + (w - 0.5) * (1 - 0.97 * loose ** 1.35) * 1.004 + 0.7 * loose ** 1.2 * Math.sin(loose * 2.5 + 0.3)) / columns;
+      const f = across * 240;
+      const i = Math.min(239, Math.max(0, Math.floor(f)));
+      const q = spots[i].clone().lerp(spots[i + 1], f - i);
+      const s = Math.sign(q.x);
+      const out = Math.max(0, Math.abs(q.x) - BOW);
+      // Beside the cylinder it opens like a fan as it climbs. Behind the piston it stays upright, and above it leans back.
+      const x = s * (Math.min(Math.abs(q.x), BOW) + out * (0.34 + 0.86 * v)) + (s > 0 ? 0.16 : 0.03) * out * v + 0.03 * Math.max(0, v - 0.55);
+      const wave = Math.min(1, out / 0.02);
+      const z = q.y + wave * ((q.y - AHEAD) * (-0.45 + 0.75 * v)) - 0.09 * Math.max(0, v - 0.56) ** 1.2;
+      return [x, WHEEL - 0.004 + (TOP - WHEEL + 0.004) * v, z];
     };
-    const hot = (t: number): Mat => (t < 0.24 ? 'Flame' : t < 0.52 ? 'Copper' : 'Gold');
+    const hot = (t: number): Mat => (t < 0.22 ? 'Flame' : t < 0.46 ? 'Copper' : 'Gold');
     const cloth = (u: number): [Mat, Mat, Mat] => {
       const v = u * tips[k];
       const dark = v < free + 0.03 && (Math.floor((v / (free + 0.03)) * rows) + k) % 2 === 0;
       const mat: Mat = dark ? 'Gunmetal' : hot(v);
-      return [mat, mat, v > 0.6 ? 'Gold' : 'Copper'];
+      return [mat, mat, v > 0.5 ? 'Gold' : 'Copper'];
     };
-    leaf(m, cloth, at, near ? [38, 4] : [11, 1], 0.0048);
+    leaf(m, cloth, at, near ? [28, 3] : [7, 1], 0.0046);
   }
 }
 
@@ -126,11 +137,11 @@ export function stockCar(detail: Detail): Node[] {
   const m = new Mesh();
   const near = detail === 'near';
   flywheel(m, near);
-  // Rod and piston stand ahead of the fire.
+  // Rod and piston run in the fold of the fire, as in a cylinder cut open.
   const engine = new Mesh();
   rod(engine, near);
   piston(engine, near);
-  m.add(engine, ([x, y, z]): P => [x * 0.9, WHEEL + (y - WHEEL) * 0.9, z * 0.9 + 0.036]);
+  m.add(engine, ([x, y, z]): P => [x * 0.9, WHEEL + (y - WHEEL) * 0.98, z * 0.9 + AHEAD]);
   fire(m, near);
   if (near) {
     // Its name stands on the slope between the wheel's rim and the crank.
