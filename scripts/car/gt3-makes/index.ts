@@ -10,6 +10,7 @@ import { ferrari458 } from './ferrari458';
 import { jaguarXKR } from './jaguarXKR';
 import { lamborghiniGallardo } from './lamborghiniGallardo';
 import { mclaren12C } from './mclaren12C';
+import { mercedesAMG } from './mercedesAMG';
 import { mercedesSLS } from './mercedesSLS';
 import { nissanGTR } from './nissanGTR';
 import { nissanGTRNismo } from './nissanGTRNismo';
@@ -31,6 +32,7 @@ export const gt3Makes: Record<Gt3Id, (detail: Detail) => Node[]> = {
   'nissan-gtr-gt3': nissanGTR,
   'aston-martin-v12-gt3': astonMartinV12,
   'bentley-continental': bentleyContinental,
+  'mercedes-amg-gt3': mercedesAMG,
   'cadillac-ats-v-gt3': cadillacATSV,
   'nissan-gtr-nismo-gt3': nissanGTRNismo,
 };
