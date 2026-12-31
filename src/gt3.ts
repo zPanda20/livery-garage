@@ -9,7 +9,7 @@ import type { SeriesCar } from './series';
 export const GT3_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.25 };
 export const GT3_LAYOUT = liveryLayout(GT3_BOX);
 
-export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'cadillac-ats-v-gt3' | 'nissan-gtr-nismo-gt3' | 'lamborghini-huracan-gt3' | 'audi-r8-2015-gt3';
+export type Gt3Id = 'aston-martin-vantage' | 'porsche-997-gt3' | 'porsche-991-gt3' | 'ferrari-458-gt3' | 'mclaren-12c-gt3' | 'lamborghini-gallardo-gt3' | 'audi-r8-gt3' | 'mercedes-sls' | 'bmw-z4' | 'aston-martin-v12-gt3' | 'bentley-continental' | 'jaguar-xkr' | 'nissan-gtr-gt3' | 'cadillac-ats-v-gt3' | 'nissan-gtr-nismo-gt3' | 'lamborghini-huracan-gt3' | 'audi-r8-2015-gt3' | 'mercedes-amg-gt3';
 export type Gt3Car = SeriesCar<Gt3Id>;
 type Vec3 = [number, number, number];
 
@@ -160,6 +160,14 @@ export const GT3_CARS: Gt3Car[] = [
       { center: [0, 0.73, -2.26], normal: [0, 0.3, -0.95], width: 0.13, height: 0.111 },
     ],
   }),
+  car('mercedes-amg-gt3', 'Mercedes-AMG GT3', {
+    side: [0.944, 0.52, -0.2],
+    top: { at: [0, 1.23, -0.52], slope: 0 },
+    badge: [
+      { center: [0, 0.428, 2.272], normal: [0, 0.03, 1], width: 0.21, height: 0.21 },
+      { center: [0, 0.71, -2.287], normal: [0, 0.18, -1], width: 0.085, height: 0.085 },
+    ],
+  }),
   car('lamborghini-huracan-gt3', 'Lamborghini Huracán GT3', {
     side: [0.9, 0.44, 0.15],
     top: { at: [0, 1.15, -0.1], slope: 0 },
@@ -195,6 +203,7 @@ export const GT3_COLOURS: Record<Gt3Id, [string, string]> = {
   'bentley-continental': ['#eef0f0', '#0d3b2a'],
   'cadillac-ats-v-gt3': ['#1c48b4', '#15171a'],
   'nissan-gtr-nismo-gt3': ['#eceef0', '#c4161f'],
+  'mercedes-amg-gt3': ['#eceef0', '#1fa655'],
   'lamborghini-huracan-gt3': ['#5fc62a', '#1b1d20'],
   'audi-r8-2015-gt3': ['#eceef0', '#24272b'],
 };
