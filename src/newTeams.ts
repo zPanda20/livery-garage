@@ -12,6 +12,7 @@ const team = (name: string, ...others: string[]): NewTeam => ({ id: slug(name), 
 
 export const NEW_TEAMS: NewTeam[] = [
   team('Arrows', 'arrows-f1-team'),
+  team('Endless', 'endless-word'),
   team('Force India', 'force-india-word'),
   team('Genesis Magma Racing'),
   team('Hoonigan'),
