@@ -27,9 +27,9 @@ const SPEC: GtSpec = {
   at: [1.76, 0.95, 0.8, 0.6, 0.2, -0.3, -0.65, -0.88, -1.78],
   keep: [1.76, 0.8, 0.6, -0.3, -0.65, -1.78],
   nose: [
-    [[0, 0.11, 2.24], [0, 0.3, 2.3], [0, 0.44, 2.32], [0, 0.615, 2.335], [0, 0.665, 2.25]],
-    [[0.25, 0.11, 2.235], [0.25, 0.3, 2.29], [0.25, 0.44, 2.305], [0.25, 0.613, 2.315], [0.25, 0.66, 2.225]],
-    [[0.48, 0.11, 2.21], [0.48, 0.3, 2.255], [0.48, 0.44, 2.26], [0.47, 0.6, 2.25], [0.45, 0.655, 2.15]],
+    [[0, 0.11, 2.24], [0, 0.3, 2.285], [0, 0.45, 2.28], [0, 0.615, 2.34], [0, 0.665, 2.25]],
+    [[0.25, 0.11, 2.235], [0.25, 0.3, 2.275], [0.25, 0.45, 2.265], [0.25, 0.613, 2.32], [0.25, 0.66, 2.225]],
+    [[0.48, 0.11, 2.21], [0.48, 0.3, 2.245], [0.48, 0.45, 2.225], [0.47, 0.6, 2.255], [0.45, 0.655, 2.15]],
     [[0.68, 0.11, 2.15], [0.68, 0.3, 2.18], [0.68, 0.44, 2.175], [0.66, 0.6, 2.13], [0.62, 0.66, 2.03]],
     [[0.83, 0.11, 2.04], [0.84, 0.3, 2.06], [0.835, 0.44, 2.05], [0.81, 0.605, 2.0], [0.75, 0.67, 1.9]],
     [[0.92, 0.11, 1.9], [0.93, 0.3, 1.905], [0.93, 0.43, 1.9], [0.9, 0.61, 1.87], [0.84, 0.68, 1.82]],
@@ -72,19 +72,19 @@ export function bmwM6(detail: Detail): Node[] {
   b.glass({ ...side, shape: [[-0.49, 0.915], [-0.49, 1.17], [-0.8, 1.145], [-1.1, 1.065], [-1.22, 0.995], [-1.15, 0.94]], zone: cabin });
   b.glass({ axis: 1, shape: [[0, -1.0], [0.39, -1.03], [0.41, -1.3], [0.37, -1.7], [0, -1.74]], zone: (p) => p[1] > 0.97 && p[0] < 0.6 });
 
-  // The kidneys: two wide, flat openings side by side, with upright bars.
-  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.02, 0.46], [0.2, 0.445], [0.3, 0.46], [0.345, 0.505], [0.34, 0.56], [0.3, 0.595], [0.02, 0.608]] });
-  if (near) for (const x of [0.06, 0.11, 0.16, 0.21, 0.26]) inside(b, front, 'Trim', [[[x, 0.46], [x + 0.012, 0.46], [x + 0.012, 0.595], [x, 0.595]]], 0.04);
+  // The kidneys: two wide, flat openings side by side, with upright bars. They lean forward: their top edge leads the nose.
+  b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.02, 0.475], [0.22, 0.462], [0.31, 0.475], [0.365, 0.52], [0.378, 0.58], [0.355, 0.606], [0.02, 0.612]] });
+  if (near) for (const x of [0.06, 0.11, 0.16, 0.21, 0.26, 0.31]) inside(b, front, 'Trim', [[[x, 0.47], [x + 0.012, 0.47], [x + 0.012, 0.605], [x, 0.605]]], 0.04);
   // One mouth from corner to corner, and an opening in each corner.
   b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0, 0.12], [0.46, 0.12], [0.6, 0.3], [0.5, 0.41], [0, 0.415]] });
   b.cut({ ...front, mat: 'Dark', depth: 0.05, shape: [[0.66, 0.16], [0.9, 0.17], [0.915, 0.42], [0.74, 0.45], [0.64, 0.38]] });
 
-  // The lamps: slim, swept up towards the outside, with two rings of light.
+  // The lamps: swept up towards the outside, with two big rings of light.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.6 && p[1] > 0.45 };
-  m.sticker({ ...lamp, mat: 'Dark', depth: 0.004, shape: [[0.36, 0.54], [0.56, 0.5], [0.76, 0.53], [0.87, 0.6], [0.885, 0.675], [0.72, 0.668], [0.38, 0.6]] });
-  for (const [x, y] of [[0.5, 0.565], [0.635, 0.592]]) {
-    m.sticker({ ...lamp, on: ['Dark'], mat: 'Headlight', depth: 0.003, shape: disc(x, y, 0.047, near ? 9 : 5) });
-    if (near) m.sticker({ ...lamp, on: ['Headlight'], mat: 'Rim', depth: 0.003, shape: disc(x, y, 0.033, 8) });
+  m.sticker({ ...lamp, mat: 'Dark', depth: 0.004, shape: [[0.41, 0.52], [0.6, 0.487], [0.78, 0.51], [0.885, 0.585], [0.9, 0.685], [0.74, 0.695], [0.42, 0.635]] });
+  for (const [x, y] of [[0.53, 0.575], [0.668, 0.6]]) {
+    m.sticker({ ...lamp, on: ['Dark'], mat: 'Headlight', depth: 0.003, shape: disc(x, y, 0.06, near ? 10 : 6) });
+    if (near) m.sticker({ ...lamp, on: ['Headlight'], mat: 'Rim', depth: 0.003, shape: disc(x, y, 0.044, 10) });
   }
 
   // Two black openings in the bonnet.
@@ -96,9 +96,10 @@ export function bmwM6(detail: Detail): Node[] {
 
   // The tail lamps: wide, like an L that lies down.
   const back = { ...rear, zone: (p: P) => p[2] < -1.8 };
-  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.3, 0.785], [0.6, 0.755], [0.87, 0.76], [0.93, 0.805], [0.915, 0.875], [0.8, 0.895], [0.5, 0.865], [0.3, 0.825]] });
-  m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.006, shape: [[0.32, 0.792], [0.6, 0.764], [0.865, 0.769], [0.917, 0.808], [0.903, 0.868], [0.8, 0.886], [0.5, 0.856], [0.32, 0.819]] });
-  if (near) m.sticker({ ...back, on: ['Taillight'], mat: 'Dark', depth: 0.003, shape: stroke([0.45, 0.822], [0.9, 0.826], 0.008) });
+  b.cut({ ...back, mat: 'Dark', depth: 0.008, shape: [[0.32, 0.765], [0.6, 0.738], [0.885, 0.74], [0.948, 0.785], [0.938, 0.875], [0.83, 0.907], [0.58, 0.897], [0.32, 0.845]] });
+  m.sticker({ ...back, on: ['Dark'], mat: 'Taillight', depth: 0.006, shape: [[0.335, 0.774], [0.6, 0.748], [0.88, 0.75], [0.936, 0.79], [0.926, 0.869], [0.825, 0.897], [0.582, 0.887], [0.335, 0.836]] });
+  if (near) m.sticker({ ...back, on: ['Taillight'], mat: 'Dark', depth: 0.003, shape: stroke([0.36, 0.797], [0.9, 0.8], 0.007) });
+  if (near) m.sticker({ ...back, on: ['Taillight'], mat: 'Dark', depth: 0.003, shape: stroke([0.585, 0.752], [0.578, 0.885], 0.006) });
   b.cut({ ...back, mat: 'Dark', depth: 0.05, shape: [[0, 0.2], [0.62, 0.2], [0.66, 0.36], [0.55, 0.41], [0, 0.41]] });
   b.cut({ ...back, mat: 'Dark', depth: 0.03, shape: [[0.76, 0.25], [0.86, 0.25], [0.87, 0.5], [0.78, 0.5]] });
   if (near) {
