@@ -192,10 +192,10 @@ export const GT3_CARS: Gt3Car[] = [
     ],
   }),
   car('bmw-m4-gt3', 'BMW M4 GT3', {
-    side: [0.93, 0.5, 0],
+    side: [0.877, 0.5, 0],
     top: { at: [0, 1.243, -0.3], slope: 0 },
     badge: [
-      { center: [0, 0.668, 2.272], normal: [0, 0.8, 0.6], width: 0.075, height: 0.075 },
+      { center: [0, 0.675, 2.237], normal: [0, 0.82, 0.57], width: 0.075, height: 0.075 },
       { center: [0, 0.85, -2.293], normal: [0, -0.18, -1], width: 0.08, height: 0.08 },
     ],
   }),
