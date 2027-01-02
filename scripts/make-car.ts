@@ -1,9 +1,10 @@
-/** npm run car: writes the GT3, the Class 1 cars, the LMP900 and LMP1 cars, the GT1, GTE and GT3 cars, the Single Seaters, the GP2 and R500 cars, the Stock Cars the driver's helmet and the trophies into assets/, each with a light version for far away. */
+/** npm run car: writes the GT3, the Class 1 cars, the LMP900 and LMP1 cars, the Hypercars, the GT1, GTE and GT3 cars, the Single Seaters, the GP2 and R500 cars, the Stock Cars the driver's helmet and the trophies into assets/, each with a light version for far away. */
 import { writeFileSync } from 'node:fs';
 import { CLASS1 } from '../src/class1';
 import { GT1 } from '../src/gt1';
 import { GT3_CARS } from '../src/gt3';
 import { GTE } from '../src/gte';
+import { HYPERCARS } from '../src/hypercar';
 import { LMP1 } from '../src/lmp1';
 import { LMP900 } from '../src/lmp900';
 import { GP2 } from '../src/gp2';
@@ -17,6 +18,7 @@ import { gt1 } from './car/gt1';
 import { gt3Makes } from './car/gt3-makes';
 import { gte } from './car/gte';
 import { helmetAlone } from './car/helmet';
+import { hypercar } from './car/hypercar';
 import { lmp1 } from './car/lmp1';
 import { lmp900 } from './car/lmp900';
 import { gp2 } from './car/gp2';
@@ -38,6 +40,7 @@ write('gt3', 'GT3', gt3);
 for (const { id, name } of CLASS1) write(`class-1/${id}`, name, class1[id]);
 for (const { id, name } of LMP900) write(`lmp900/${id}`, name, lmp900[id]);
 for (const { id, name } of LMP1) write(`lmp1/${id}`, name, lmp1[id]);
+for (const { id, name } of HYPERCARS) write(`hypercar/${id}`, name, hypercar[id]);
 for (const { id, name } of GT1) write(`gt1/${id}`, name, gt1[id]);
 for (const { id, name } of GTE) write(`gte/${id}`, name, gte[id]);
 for (const { id, name } of GT3_CARS) write(`gt3/${id}`, name, gt3Makes[id]);

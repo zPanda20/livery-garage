@@ -1,5 +1,5 @@
 /**
- * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, GT1, GTE, GT3, Single Seater, GP2, R500, Stock Car and VoltX car. Every panel has its own
+ * npm run test-livery: draws a test livery for the GT3 and for every Class 1, LMP900, LMP1, Hypercar, GT1, GTE, GT3, Single Seater, GP2, R500, Stock Car and VoltX car. Every panel has its own
  * colour, its name, an arrow to the front and L / R marks, so a panel on the wrong side, or a mirrored one, shows at once.
  */
 import { writeFileSync } from 'node:fs';
@@ -10,6 +10,7 @@ import { CLASS1, CLASS1_LAYOUT } from '../src/class1';
 import { GT1, GT1_LAYOUT } from '../src/gt1';
 import { GT3_CARS, GT3_LAYOUT } from '../src/gt3';
 import { GTE, GTE_LAYOUT } from '../src/gte';
+import { HYPERCARS, HYPERCAR_LAYOUT } from '../src/hypercar';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { GP2 } from '../src/gp2';
@@ -133,6 +134,23 @@ for (const [series, layout, car, painted] of [...LMP900.map(({ id }) => ['lmp900
     label('rear', 'R', [-0.8, 0.68, 0], 0.09);
   }, painted ? wheel : undefined);
 
+// The Hypercars: the same labels, and the wheel's own picture.
+for (const [series, layout, car] of HYPERCARS.map(({ id }) => ['hypercar', HYPERCAR_LAYOUT, id] as const))
+  await draw(layout, `${series}/${car}-template.png`, `${series}/${car}-test.png`, ({ label, arrow }) => {
+    for (const id of ['left', 'right'] as const) {
+      label(id, id.toUpperCase(), [0, 0.19, 0.0], 0.13);
+      arrow(id, [0, 0.19, 0.32], [0, 0.19, 0.74], 0.06);
+    }
+    label('top', 'TOP', [0, 0, -1.55], 0.2);
+    for (const x of [0.8, -0.8]) arrow('top', [x, 0, 0.2], [x, 0, 0.9], 0.08);
+    label('top', 'L', [0.8, 0, -1.8], 0.16);
+    label('top', 'R', [-0.8, 0, -1.8], 0.16);
+    label('front', 'L', [0.8, 0.22, 0], 0.09);
+    label('front', 'R', [-0.8, 0.22, 0], 0.09);
+    label('rear', 'L', [0.8, 0.68, 0], 0.09);
+    label('rear', 'R', [-0.8, 0.68, 0], 0.09);
+  }, (ctx) => wheel(ctx, 0.26));
+
 for (const [series, layout, car] of [...GT1.map(({ id }) => ['gt1', GT1_LAYOUT, id] as const), ...GTE.map(({ id }) => ['gte', GTE_LAYOUT, id] as const), ...GT3_CARS.map(({ id }) => ['gt3', GT3_LAYOUT, id] as const)])
   await draw(layout, `${series}/${car}-template.png`, `${series}/${car}-test.png`, ({ label, arrow }) => {
     for (const id of ['left', 'right'] as const) {
@@ -166,14 +184,14 @@ for (const [series, { id: car, spec }] of [...SINGLE.map((c) => ['single-seater'
   });
 
 /** The wheel is orange, with a white line that points up and one that points to the front of the car on its left side. */
-function wheel(ctx: SKRSContext2D) {
+function wheel(ctx: SKRSContext2D, half = 0.23) {
   const [x, y] = WHEEL_AT;
   ctx.fillStyle = '#ff7a00';
-  ctx.fillRect(x - 0.23 * WHEEL_PX, y - 0.23 * WHEEL_PX, 0.46 * WHEEL_PX, 0.46 * WHEEL_PX);
+  ctx.fillRect(x - half * WHEEL_PX, y - half * WHEEL_PX, 2 * half * WHEEL_PX, 2 * half * WHEEL_PX);
   ctx.fillStyle = '#ffffff';
-  ctx.fillRect(x - 5, y - 0.23 * WHEEL_PX, 10, 0.23 * WHEEL_PX);
+  ctx.fillRect(x - 5, y - half * WHEEL_PX, 10, half * WHEEL_PX);
   ctx.fillStyle = '#1f63e6';
-  ctx.fillRect(x - 0.23 * WHEEL_PX, y - 5, 0.23 * WHEEL_PX, 10);
+  ctx.fillRect(x - half * WHEEL_PX, y - 5, half * WHEEL_PX, 10);
 }
 for (const { id: car } of STOCK)
   await draw(STOCK_LAYOUT, `stock-car/${car}-template.png`, `stock-car/${car}-test.png`, ({ label, arrow }) => {

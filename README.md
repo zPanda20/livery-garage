@@ -10,6 +10,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 - Class 1 cars: <https://zpanda20.github.io/livery-garage/class-1.html>
 - LMP900 cars: <https://zpanda20.github.io/livery-garage/lmp900.html>
 - LMP1 cars: <https://zpanda20.github.io/livery-garage/lmp1.html>
+- Hypercars: <https://zpanda20.github.io/livery-garage/hypercar.html>
 - GT1 cars: <https://zpanda20.github.io/livery-garage/gt1.html>
 - GTE cars: <https://zpanda20.github.io/livery-garage/gte.html>
 - GT3 cars: <https://zpanda20.github.io/livery-garage/gt3.html>
@@ -23,7 +24,7 @@ A place to paint livery ideas for Luke's racing games on a GT3 car. The plan is 
 
 ## All cars on one page
 
-Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
+Every make with its badge and a side view of each car, then a card for each team. Choose Class 1, LMP900, LMP1, Hypercar, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX or GT3, and see the cars from the front, the rear or the side. A picture opens its car in 3D.
 
 To see a class together in 3D, press **All together** on its page: car 1, 2 or 3 of each team, or every car, in rows or as a pack on the track. Tap a car to see which it is and open it.
 
@@ -31,7 +32,7 @@ To see a class together in 3D, press **All together** on its page: car 1, 2 or 3
 
 ## The race show
 
-The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
+The front page is a race show: an entrance, and a hall each for Class 1, LMP900, LMP1, Hypercar, GT1, GTE, Single Seater, GP2, R500, Stock Car, VoltX and GT3. Walk past the stands, stop at one, see a car up close, or find any car on the floor plan. New cars, teams and liveries appear in it by themselves.
 
 ## Teams
 
@@ -65,6 +66,10 @@ Le Mans prototypes of about 1999 to 2003, first drafts in plain paint: the Audi 
 ## The LMP1 cars
 
 The Le Mans prototypes that came after the LMP900 cars, about 2011 to 2017, first drafts in plain paint: the Peugeot 908 HDi FAP of 2010, the Audi R18 of 2011, the Audi R18 of 2016, which is called R18 Evo here, the Porsche 919 Hybrid of 2014, the one of 2017, which is called 919 Mk2 here, Toyota's TS030 (2012) and TS050 (2018), and the front-engined Nissan GT-R LM Nismo of 2015. Six cars are invented: the Nissan R392, the ordinary prototype Nissan might have built after it, the Peugeot 908 Evo, the 908 as Peugeot might have raced it around 2016, the Cadillac LMP-12 and LMP-12 Evo, an early and a late LMP1 with the face of Cadillac's DPi-V.R, and the Acura ARX-LM and ARX-LM Evo, the same after Acura's ARX-05 and ARX-06. Two are cars that independent teams buy: the Lola B10 of 2010 and the Insurgent R-One, which is the Rebellion R-One of 2014 under the name of the garage's own team. They share size, wheels, floor and rear wing. Each has its own template, and the page works like the Class 1 page.
+
+## The Hypercars
+
+The Le Mans prototypes after the LMP1 cars, after Sean Bull's concept drawings rather than the real cars, first drafts in plain paint: a Mercedes after the AMG One and a Mazda after the RX-Vision, both early cars with a tall fin. They share size, wheels, floor and wing, and each has its own body and livery template. Their wheels take the livery too, from a picture of a wheel at the bottom left of the sheet.
 
 ## The GT1 cars
 
