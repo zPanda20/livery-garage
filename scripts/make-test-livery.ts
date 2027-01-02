@@ -118,7 +118,7 @@ for (const { id: car, spaces } of CLASS1)
     for (const { kind, panel, at: [u, v] } of spaces) label(panel, kind.toUpperCase(), panel === 'left' || panel === 'right' ? [0, v, u] : [u, v, 0], kind === 'tyre' ? 0.065 : 0.1);
   });
 
-for (const [series, layout, car] of [...LMP900.map(({ id }) => ['lmp900', LMP900_LAYOUT, id] as const), ...LMP1.map(({ id }) => ['lmp1', LMP1_LAYOUT, id] as const)])
+for (const [series, layout, car, painted] of [...LMP900.map(({ id }) => ['lmp900', LMP900_LAYOUT, id, false] as const), ...LMP1.map(({ id, paintFrom }) => ['lmp1', LMP1_LAYOUT, id, !!paintFrom] as const)])
   await draw(layout, `${series}/${car}-template.png`, `${series}/${car}-test.png`, ({ label, arrow }) => {
     for (const id of ['left', 'right'] as const) {
       label(id, id.toUpperCase(), [0, 0.19, 0.0], 0.13);
@@ -132,7 +132,7 @@ for (const [series, layout, car] of [...LMP900.map(({ id }) => ['lmp900', LMP900
     label('front', 'R', [-0.8, 0.22, 0], 0.09);
     label('rear', 'L', [0.8, 0.68, 0], 0.09);
     label('rear', 'R', [-0.8, 0.68, 0], 0.09);
-  });
+  }, painted ? wheel : undefined);
 
 // The Hypercars: the same labels, and the wheel's own picture.
 for (const [series, layout, car] of HYPERCARS.map(({ id }) => ['hypercar', HYPERCAR_LAYOUT, id] as const))

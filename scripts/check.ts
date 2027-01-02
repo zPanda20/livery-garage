@@ -198,9 +198,16 @@ for (const { id, name, spec, liveries } of LMP900) {
 
 // The LMP1 cars: the same rules.
 check('the LMP1 template is 190 px per metre', LMP1_LAYOUT.pxPerM === 190, LMP1_LAYOUT.pxPerM);
+{
+  const { y, v0, x, u0 } = LMP1_LAYOUT.panels.find((p) => p.id === 'left')!;
+  const [, h, d] = wheelPaintOn(LMP1_LAYOUT)([0, 0, 0]);
+  check("an LMP1 wheel's paint is in the middle of its picture", Math.abs(x + (-d - u0) * 190 - WHEEL_AT[0]) < 1e-6 && Math.abs(y + (-h - v0) * 190 - WHEEL_AT[1]) < 1e-6);
+  const r = L1.RIM * WHEEL_PX;
+  check('no LMP1 panel touches that picture', WHEEL_AT[0] - r > 0 && WHEEL_AT[1] + r < LMP1_LAYOUT.height && LMP1_LAYOUT.panels.every((p) => p.y + p.heightM * 190 < WHEEL_AT[1] - r || p.x > WHEEL_AT[0] + r));
+}
 const lmp1Numbers = LMP1.flatMap((c) => c.liveries.map((l) => l.race));
 check('every LMP1 car has its own race number', !lmp1Numbers.includes(undefined) && new Set(lmp1Numbers).size === lmp1Numbers.length, lmp1Numbers);
-for (const { id, name, spec, liveries } of LMP1) {
+for (const { id, name, spec, liveries, paintFrom } of LMP1) {
   for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
     const file = `lmp1/${id}${end}`;
     const { root } = prepareCar(await load(file, name, lmp1[id], detail, range), spec);
@@ -210,6 +217,12 @@ for (const { id, name, spec, liveries } of LMP1) {
     const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
     const shared = [L1.FRONT, L1.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
     check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+    // From the Insurgent R-Two on, the rims take the livery (Luke).
+    if (paintFrom) {
+      let painted = 0;
+      root.traverse((o) => o instanceof THREE.Mesh && (o.material as THREE.Material).name === 'Wheel' && o.geometry.hasAttribute('_livery') && o.geometry.hasAttribute('_liverynormal') && painted++);
+      check(`${file} has four wheels that take the livery`, painted === 4, painted);
+    }
   }
   for (const file of [`${id}-template.png`, `${id}-test.png`]) {
     const { width, height } = await loadImage(asset(`lmp1/${file}`));
