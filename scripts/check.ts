@@ -11,6 +11,7 @@ import { GT3_CARS, GT3_LAYOUT } from '../src/gt3';
 import { GTE, GTE_LAYOUT } from '../src/gte';
 import { recolour } from '../src/helmetColours';
 import { HELMET_BOX, HELMETS, helmetLayout } from '../src/helmets';
+import { HYPERCARS, HYPERCAR_BOX, HYPERCAR_LAYOUT } from '../src/hypercar';
 import { LMP1, LMP1_LAYOUT } from '../src/lmp1';
 import { LMP900, LMP900_LAYOUT } from '../src/lmp900';
 import { makeMove, movesFor, programme } from '../src/cinema';
@@ -26,7 +27,7 @@ import { R500_TEAMS } from '../src/r500Teams';
 import { LONG_BOX, SINGLE, SINGLE_BOX, SINGLE_LAYOUT } from '../src/singleSeater';
 import { SINGLE_TEAMS } from '../src/singleSeaterTeams';
 import { STOCK, STOCK_LAYOUT } from '../src/stockCar';
-import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint } from '../src/stockWheel';
+import { STOCK_BOX, WHEEL_AT, WHEEL_PX, wheelPaint, wheelPaintOn } from '../src/stockWheel';
 import { teamsFrom } from '../src/teams';
 import { NEW_TEAMS, waiting } from '../src/newTeams';
 import { VOLTX, VOLTX_BOX, VOLTX_LAYOUT, VOLTX_SIZE, VOLTX_WHEELS } from '../src/voltx';
@@ -46,6 +47,8 @@ import { TROPHIES } from '../src/trophies';
 import { trophies } from './trophies';
 import { lmp1 } from './car/lmp1';
 import * as L1 from './car/lmp1/chassis';
+import { hypercar } from './car/hypercar';
+import * as HC from './car/hypercar/chassis';
 import { lmp900 } from './car/lmp900';
 import * as LMP from './car/lmp900/chassis';
 import { gp2, GP2_ERAS } from './car/gp2';
@@ -214,6 +217,41 @@ for (const { id, name, spec, liveries } of LMP1) {
   }
   for (const livery of liveries) {
     const { width, height } = await loadImage(readFileSync(new URL(`../liveries/lmp1/${livery.id}.webp`, import.meta.url)));
+    check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+}
+
+// The Hypercars: the same rules, and wheels that take their paint from a picture of their own, as the Stock Cars' do.
+check('the Hypercar template is 190 px per metre', HYPERCAR_LAYOUT.pxPerM === 190, HYPERCAR_LAYOUT.pxPerM);
+{
+  const { y, v0, x, u0 } = HYPERCAR_LAYOUT.panels.find((p) => p.id === 'left')!;
+  const [, h, d] = wheelPaintOn(HYPERCAR_LAYOUT)([0, 0, 0]);
+  check("the Hypercars' wheel paint is in the middle of its picture", Math.abs(x + (-d - u0) * 190 - WHEEL_AT[0]) < 1e-6 && Math.abs(y + (-h - v0) * 190 - WHEEL_AT[1]) < 1e-6);
+  const r = HC.RIM * WHEEL_PX;
+  check('no Hypercar panel touches that picture', WHEEL_AT[0] - r > 0 && WHEEL_AT[1] + r < HYPERCAR_LAYOUT.height && HYPERCAR_LAYOUT.panels.every((p) => p.y + p.heightM * 190 < WHEEL_AT[1] - r || p.x > WHEEL_AT[0] + r));
+}
+const hypercarNumbers = HYPERCARS.flatMap((c) => c.liveries.map((l) => l.race));
+check('every Hypercar has its own race number', !hypercarNumbers.includes(undefined) && new Set(hypercarNumbers).size === hypercarNumbers.length, hypercarNumbers);
+for (const { id, name, spec, liveries } of HYPERCARS) {
+  for (const [end, detail, range] of [['', 'near', [4000, 7500]], ['-far', 'far', [700, 1500]]] as [string, Detail, [number, number]][]) {
+    const file = `hypercar/${id}${end}`;
+    const { root } = prepareCar(await load(file, name, hypercar[id], detail, range), spec);
+    const box = new THREE.Box3().setFromObject(root, true);
+    const { nose, tail, half, height } = HC.SIZE;
+    check(`${file} is the shared size, on the ground, inside the livery's box`, nose <= HYPERCAR_BOX.length / 2 && Math.abs(box.min.y) < 0.03 && box.max.y <= height + 0.001 && box.max.x <= half + 0.001 && -box.min.x <= half + 0.001 && Math.abs(box.max.z - nose) < 1e-3 && Math.abs(box.min.z - tail) < 1e-3, box);
+    const wheels = (['Wheel_FL', 'Wheel_FR', 'Wheel_RL', 'Wheel_RR'] as const).map((n) => root.getObjectByName(n)!.getWorldPosition(new THREE.Vector3()).toArray().map((v) => +v.toFixed(4)).join());
+    const shared = [HC.FRONT, HC.REAR].flatMap(({ x, radius, z }) => [[x, radius, z].join(), [-x, radius, z].join()]);
+    check(`${file} has the shared wheels`, wheels.join('|') === shared.join('|'), wheels);
+    let painted = 0;
+    root.traverse((o) => o instanceof THREE.Mesh && (o.material as THREE.Material).name === 'Wheel' && o.geometry.hasAttribute('_livery') && o.geometry.hasAttribute('_liverynormal') && painted++);
+    check(`${file} has four wheels that take the livery`, painted === 4, painted);
+  }
+  for (const file of [`${id}-template.png`, `${id}-test.png`]) {
+    const { width, height } = await loadImage(asset(`hypercar/${file}`));
+    check(`${file} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
+  }
+  for (const livery of liveries) {
+    const { width, height } = await loadImage(readFileSync(new URL(`../liveries/hypercar/${livery.id}.webp`, import.meta.url)));
     check(`${livery.id} is 2048 x 1024`, width === 2048 && height === 1024, [width, height]);
   }
 }

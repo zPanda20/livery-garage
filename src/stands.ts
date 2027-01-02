@@ -10,6 +10,7 @@ import type { SingleSeaterId } from './singleSeater';
 import type { StockId } from './stockCar';
 import type { VoltxId } from './voltx';
 import { type Colour, colourName, type Entry, slug } from './library';
+import type { HypercarId } from './hypercar';
 import type { Lmp1Id } from './lmp1';
 import type { Lmp900Id } from './lmp900';
 import { type ClassId, carsOf, onStudioCar, type Pictured, pictured, type PicturedClass, type PicturedMake } from './pictures';
@@ -80,6 +81,11 @@ const PROTOTYPES: Partial<Record<Lmp900Id, Named>> = {
   acura: { name: 'Acura', about: '', palette: ['#e8641a', K, [K, C, K]] },
   nissan: { name: 'Nissan', about: 'R391', palette: MAKES.nissan },
   chrysler: { name: 'Chrysler', about: 'LMP', palette: ['#c9ced2', '#12275c', ['#12275c', W, '#c4111a']] },
+};
+/** The Hypercars stand by make. */
+const HYPERS: Partial<Record<HypercarId, Named>> = {
+  mercedes: { name: 'Mercedes', about: 'Hypercar', palette: ['#c5cacf', K, ['#19b5a5', K, '#19b5a5']] },
+  mazda: { name: 'Mazda', about: 'Hypercar', palette: ['#a90f1d', W, [K, W, K]] },
 };
 const HYBRIDS: Partial<Record<Lmp1Id, Named>> = {
   'audi-r18': { name: 'Audi', about: 'R18', palette: MAKES.audi },
@@ -374,6 +380,7 @@ const POSTERS: Record<ClassId, { palette: Palette; hero: string; stands(c: Pictu
   'class-1': { palette: ['#ffc21f', K, ['#10814a', C, '#ee5a1a']], hero: 'mazda-motorsports-1', stands: (c) => makersHall(c, plain(MAKES)) },
   lmp900: { palette: ['#1f8fd6', W, [W, K, W]], hero: 'lmp900-strakka-racing-3', stands: (c) => makersHall(c, PROTOTYPES) },
   lmp1: { palette: ['#1d1f22', W, ['#d8121f', '#c9ced2', '#d8121f']], hero: 'lmp1-audi-sport-r18-evo-1', stands: (c) => makersHall(c, HYBRIDS) },
+  hypercar: { palette: ['#10121a', W, ['#19b5a5', '#c5cacf', '#a90f1d']], hero: 'hypercar-mercedes-plain', stands: (c) => makersHall(c, HYPERS) },
   gt1: { palette: ['#f6ecd6', K, ['#6a3fc0', K, '#d8a13a']], hero: 'gt1-talon-koenigsegg-2', stands: (c) => makersHall(c, RACERS) },
   gte: { palette: ['#f0c419', K, [K, '#c4111a', K]], hero: 'gte-hornet-sports-c7r-3', stands: (c) => makersHall(c, ENDURANCE) },
   'single-seater': { palette: ['#c8161d', W, [K, '#ffd21f', K]], hero: 'single-seater-phantom-talon-early-90s', stands: (c) => makersHall(c, ERAS) },
