@@ -1,5 +1,6 @@
 import { type CarSpec, liveryLayout, type LiveryBox, type PlateSpot } from 'race-manager-3d-engine/render';
 import type { SeriesCar } from './series';
+import { PAINT_FROM } from './stockWheel';
 
 /**
  * The LMP1 cars: the closed Le Mans prototypes of 2011 to 2020, after the LMP900 cars. They share wheels, floor, wing and size,
@@ -8,7 +9,7 @@ import type { SeriesCar } from './series';
 export const LMP1_BOX: LiveryBox = { length: 5.2, width: 2, height: 1.2 };
 export const LMP1_LAYOUT = liveryLayout(LMP1_BOX);
 
-export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo' | 'acura-arx-lm' | 'acura-arx-lm-evo' | 'lola-b10' | 'insurgent-r-one';
+export type Lmp1Id = 'audi-r18' | 'audi-r18-evo' | 'porsche-919' | 'porsche-919-mk2' | 'toyota-ts030' | 'toyota-ts050' | 'nissan-gt-r-lm' | 'nissan-r392' | 'peugeot-908' | 'peugeot-908-evo' | 'cadillac-lmp-12' | 'cadillac-lmp-12-evo' | 'acura-arx-lm' | 'acura-arx-lm-evo' | 'lola-b10' | 'insurgent-r-one' | 'insurgent-r-two';
 export type Lmp1Car = SeriesCar<Lmp1Id>;
 type Vec3 = [number, number, number];
 
@@ -19,12 +20,14 @@ interface Own {
   top: { at: Vec3; slope: number; width?: number };
   badge: Lmp1Car['badge'];
   liveries?: Lmp1Car['liveries'];
+  /** Its rims take the livery, from the picture of a wheel on the sheet (`src/stockWheel.ts`). Every car from the Insurgent R-Two on (Luke). */
+  paintedRims?: boolean;
 }
 /** One team's liveries: `<id>-1.webp` and on, in `liveries/lmp1/`, with the race number of each car. No two cars of the class share a number. */
 export const team = (id: string, name: string, races: string[]): Lmp1Car['liveries'] => races.map((race, i) => ({ id: `${id}-${i + 1}`, name, race }));
-const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries = [] }: Own): Lmp1Car => {
+const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries = [], paintedRims }: Own): Lmp1Car => {
   const spec: CarSpec = {
-    livery: { Paint: 1, Paint2: 2 },
+    livery: { Paint: 1, Paint2: 2, ...(paintedRims && { Wheel: 2 }) },
     plates: [
       ...([1, -1] as const).map((s): PlateSpot => ({ name: s === 1 ? 'left' : 'right', center: [s * x, y, z], normal: [s, 0, 0], up: [0, 1, 0], width: 0.34 })),
       { name: 'roof', center: top.at, normal: [0, 1, top.slope], up: [0, 0, -1], width: top.width ?? 0.36 },
@@ -32,7 +35,7 @@ const car = (id: Lmp1Id, name: string, { side: [x, y, z], top, badge, liveries =
     lamps: { Headlight: { color: '#eef4ff', strength: 1.2 }, Taillight: { color: '#ff2a2a', strength: 1.5 } },
   };
   // The fin and other parts are dark on the real cars. Partners' logos are not decided for these cars.
-  return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: LMP1_LAYOUT }, spaces: [] };
+  return { id, name, liveries, badge, twoTone: true, spec: { ...spec, layout: LMP1_LAYOUT }, spaces: [], ...(paintedRims && { paintFrom: PAINT_FROM }) };
 };
 
 export const LMP1: Lmp1Car[] = [
@@ -190,6 +193,16 @@ export const LMP1: Lmp1Car[] = [
       { center: [0, 0.317, -2.314], normal: [0, 0, -1], width: 0.105, height: 0.084 },
     ],
   }),
+  // Its successor, after the Rebellion R13 of 2018 on, with the lamps and the rear arches of the ByKolles (Luke). The first car with painted rims.
+  car('insurgent-r-two', 'Insurgent R-Two', {
+    side: [0.985, 0.3, 0.81],
+    top: { at: [0, 0.578, 1.42], slope: 0.3, width: 0.32 },
+    badge: [
+      { center: [0, 0.408, 1.95], normal: [0, 0.944, 0.33], width: 0.16, height: 0.127 },
+      { center: [0, 0.317, -2.314], normal: [0, 0, -1], width: 0.105, height: 0.084 },
+    ],
+    paintedRims: true,
+  }),
 ];
 
 /** Two colours for each car to start with, after the pictures the cars were drawn from. */
@@ -210,4 +223,5 @@ export const LMP1_COLOURS: Record<Lmp1Id, [string, string]> = {
   'acura-arx-lm-evo': ['#f1f1ee', '#e8502a'],
   'lola-b10': ['#1f7a45', '#1d1f23'],
   'insurgent-r-one': ['#eceded', '#cf1626'],
+  'insurgent-r-two': ['#7d838a', '#c6e41b'],
 };

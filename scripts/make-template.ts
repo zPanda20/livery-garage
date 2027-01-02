@@ -37,8 +37,8 @@ for (const { id, name, spec, spaces } of CLASS1)
   write(`class-1/${id}-template.png`, drawTemplate({ nodes: class1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · CLASS 1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of LMP900)
   write(`lmp900/${id}-template.png`, drawTemplate({ nodes: lmp900[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP900 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
-for (const { id, name, spec, spaces } of LMP1)
-  write(`lmp1/${id}-template.png`, drawTemplate({ nodes: lmp1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
+for (const { id, name, spec, spaces, paintFrom } of LMP1)
+  write(`lmp1/${id}-template.png`, drawTemplate({ nodes: lmp1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · LMP1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.', ...(paintFrom && { wheel: { at: WHEEL_AT, pxPerM: WHEEL_PX } }) }));
 for (const { id, name, spec, spaces } of GT1)
   write(`gt1/${id}-template.png`, drawTemplate({ nodes: gt1[id]('near'), spec, spaces, title: `${name.toUpperCase()} · GT1 LIVERY TEMPLATE 2048 × 1024`, note: 'It is for this car only.' }));
 for (const { id, name, spec, spaces } of GTE)
