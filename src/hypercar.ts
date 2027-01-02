@@ -50,10 +50,10 @@ export const HYPERCARS: Hypercar[] = [
   }),
   // Sean Bull's number 55, after the RX-Vision.
   car('mazda', 'Mazda', {
-    side: [0.96, 0.58, 0.2],
-    top: { at: [0, 0.56, 1.72], slope: 0.19, width: 0.3 },
+    side: [0.945, 0.47, -0.25],
+    top: { at: [0, 0.55, 1.72], slope: 0.21, width: 0.3 },
     badge: [
-      { center: [0, 0.452, 2.08], normal: [0, 0.93, 0.36], width: 0.19, height: 0.157 },
+      { center: [0, 0.225, 2.318], normal: [0, 0, 1], width: 0.15, height: 0.124 },
       { center: [0, 0.225, -2.442], normal: [0, 0, -1], width: 0.13, height: 0.107 },
     ],
   }),
