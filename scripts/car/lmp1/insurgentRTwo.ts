@@ -5,8 +5,8 @@ import { assemble, CHASSIS, fin, underside } from './chassis';
 
 /**
  * The Insurgent R-Two: the car that follows the R-One, after the Rebellion R13 of 2018 to 2020 (Luke's pictures show it as the
- * Alpine A480), with two things from the ByKolles of the same years (Luke): its headlights, four square lights in an upright
- * dark lamp, and its rear arches, round and high, without an air scoop. Nose, body and tail are the R13's: a slim tongue of a
+ * Alpine A480), with two things from the ByKolles of the same years (Luke): the upright square
+ * shape of its headlights, with the R-One's lights inside, and its rear arches, round and high, without an air scoop. Nose, body and tail are the R13's: a slim tongue of a
  * nose between two deep black channels, tall square front wings, a sidepod that is cut away below, and tall wing plates.
  */
 const FRONT = 2.24;
@@ -64,16 +64,13 @@ export function insurgentRTwo(detail: Detail): Node[] {
   if (near) m.sticker({ axis: 0, on: ['Paint'], mat: 'Dark', depth: 0.003, shape: [[0.73, 0.71], [0.6, 0.86], [0.46, 0.955], [0.1, 0.955], [-0.26, 0.86], [-0.46, 0.72]], zone: (p) => cabin(p) && p[0] > 0.2 });
   m.sticker({ axis: 0, on: ['Paint'], mat: 'Glass', depth: 0.006, shape: [[0.69, 0.73], [0.57, 0.855], [0.44, 0.935], [0.11, 0.935], [-0.22, 0.85], [-0.38, 0.74]], zone: (p) => cabin(p) && p[0] > 0.2 });
 
-  // The lamps, after the ByKolles: an upright dark window with four square lights, two by two, and two small ones below.
+  // The lamps: the ByKolles's upright square window (Luke), with the R-One's lights in it, so that the two Insurgents belong
+  // together: a bright inner frame, one big square light and a row of three small ones over it.
   const lamp = { axis: 2 as const, zone: (p: P) => p[2] > 1.7 && p[0] > 0.6 };
   b.cut({ ...lamp, mat: 'Dark', depth: 0.012, shape: LAMP });
-  const light = (x: number, y: number, w: number, h: number): Pt[] => [[x - w, y - h], [x + w, y - h], [x + w, y + h], [x - w, y + h]];
-  for (const [y, h, lit] of [[0.615, 0.046, true], [0.5, 0.046, true], [0.4, 0.03, false]] as const)
-    for (const x of [0.757, 0.868]) {
-      if (!lit && !near) continue;
-      if (near) m.sticker({ ...lamp, on: ['Dark'], mat: 'Steel', depth: 0.003, shape: light(x, y, 0.05, h + 0.006) });
-      m.sticker({ ...lamp, on: [near ? 'Steel' : 'Dark'], mat: lit ? 'Headlight' : 'Dark', depth: 0.005, shape: light(x, y, 0.043, h) });
-    }
+  if (near) m.sticker({ ...lamp, on: ['Dark'], mat: 'Steel', depth: 0.004, shape: [[0.715, 0.351], [0.897, 0.351], [0.915, 0.377], [0.922, 0.658], [0.902, 0.693], [0.727, 0.689], [0.706, 0.662], [0.701, 0.377]] });
+  m.sticker({ ...lamp, on: [near ? 'Steel' : 'Dark'], mat: 'Headlight', depth: 0.005, shape: [[0.732, 0.385], [0.885, 0.385], [0.903, 0.415], [0.905, 0.545], [0.885, 0.578], [0.735, 0.578], [0.718, 0.545], [0.716, 0.412]] });
+  if (near) for (const x of [0.757, 0.812, 0.867]) m.sticker({ ...lamp, on: ['Steel'], mat: 'Headlight', depth: 0.005, shape: [[x - 0.019, 0.615], [x + 0.019, 0.615], [x + 0.02, 0.657], [x - 0.018, 0.659]] });
 
   // The open top over each front wheel, and slats beside the cabin.
   b.cut({ axis: 1, mat: 'Dark', depth: near ? 0.03 : 0.004, shape: [[0.69, 1.64], [0.91, 1.64], [0.91, 1.26], [0.69, 1.26]], zone: (p) => p[1] > 0.6 });
@@ -115,7 +112,9 @@ export function insurgentRTwo(detail: Detail): Node[] {
     { z: 0.0, x: 0, foot: 0.12, shoulder: 0.08, base: 1.0, top: 1.098 },
     { z: -0.45, x: 0, foot: 0.05, shoulder: 0.02, base: 0.92, top: 1.098 },
   ]);
-  fin(whole, detail, [[-0.3, 0.93, 1.098], [-0.9, 0.77, 1.098], [-1.55, 0.55, 1.098], [-1.78, 0.48, 1.098], [-1.95, 0.44, 0.99]], 'Paint');
+  fin(whole, detail, [[-0.3, 0.93, 1.098], [-0.9, 0.77, 1.098], [-1.55, 0.55, 1.098], [-1.78, 0.48, 1.098], [-1.95, 0.44, 0.95]], 'Paint');
+  // The swan's neck (Luke): a black arm from the top of the fin over the cut corner, down onto the wing.
+  fin(whole, detail, [[-1.72, 1.045, 1.098], [-1.9, 1.045, 1.098], [-2.0, 1.04, 1.09], [-2.07, 0.953, 1.06], [-2.1, 0.953, 1.0]], 'Trim');
   if (near) {
     mirrors(whole, [0.66, 0.925, 1.0], [0.66, 0.76, 1.03]);
     const on = (at: number, up: number): P => [0.02, b.height(0, at) + up, at];
