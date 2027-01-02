@@ -1,3 +1,5 @@
+import { LMP1_LAYOUT } from '../../../src/lmp1';
+import { wheelPaintOn } from '../../../src/stockWheel';
 import { wheel } from '../class1/chassis';
 import type { Mesh, Detail, Mat, Node, P, Pt } from '../mesh';
 
@@ -87,18 +89,25 @@ export function fin(m: Mesh, detail: Detail, rows: FinRow[], mat: Mat = 'Paint2'
   m.face(mat, [...at(1, last), ...at(-1, last).reverse()], { dir: [0, 0, -1] });
 }
 
-/** The finished car: the whole body, and the four wheels in their shared places. The same on every car, silver or dark. */
-export function assemble(body: Mesh, detail: Detail, rims: 'silver' | 'dark'): Node[] {
+/** The rim's outside edge, where the paint of the livery's wheel picture ends. */
+export const RIM = 0.25;
+
+/**
+ * The finished car: the whole body, and the four wheels in their shared places. The same on every car, silver or dark. From the
+ * Insurgent R-Two on the rims are `painted` (Luke): they take the livery from the picture of a wheel on the sheet, as the Stock Cars' do.
+ */
+export function assemble(body: Mesh, detail: Detail, rims: 'silver' | 'dark' | 'painted'): Node[] {
   const [front, rear] = [FRONT, REAR].map((axle) => {
     const m = wheel(detail, axle, 15);
-    if (rims === 'silver') for (const t of m.tris) if (t.mat === 'Rim') t.mat = 'Steel';
+    if (rims !== 'dark') for (const t of m.tris) if (t.mat === 'Rim') t.mat = rims === 'silver' ? 'Steel' : 'Wheel';
     return m;
   });
+  const paintAt = rims === 'painted' ? wheelPaintOn(LMP1_LAYOUT) : undefined;
   return [
     { name: 'Body', mesh: body },
-    { name: 'Wheel_FL', mesh: front, at: [FRONT.x, FRONT.radius, FRONT.z] },
-    { name: 'Wheel_FR', mesh: front, at: [-FRONT.x, FRONT.radius, FRONT.z], turned: true },
-    { name: 'Wheel_RL', mesh: rear, at: [REAR.x, REAR.radius, REAR.z] },
-    { name: 'Wheel_RR', mesh: rear, at: [-REAR.x, REAR.radius, REAR.z], turned: true },
+    { name: 'Wheel_FL', mesh: front, at: [FRONT.x, FRONT.radius, FRONT.z], paintAt },
+    { name: 'Wheel_FR', mesh: front, at: [-FRONT.x, FRONT.radius, FRONT.z], turned: true, paintAt },
+    { name: 'Wheel_RL', mesh: rear, at: [REAR.x, REAR.radius, REAR.z], paintAt },
+    { name: 'Wheel_RR', mesh: rear, at: [-REAR.x, REAR.radius, REAR.z], turned: true, paintAt },
   ];
 }
